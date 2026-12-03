@@ -1,0 +1,21 @@
+{
+  "$schema": "./schema/cv.schema.json",
+  "schemaVersion": 1,
+  "updated": "2026-12-03",
+  "locales": { "required": ["zh-Hans", "en"] },
+  "person": {
+    "name": { "zh-Hans": "", "en": "" },
+    "handle": "Lx050",
+    "headline": { "zh-Hans": "", "en": "" },
+    "location": { "country": "CN" },
+    "links": [
+      { "kind": "website", "url": "https://maniforld.com" },
+      { "kind": "github", "url": "https://github.com/Lx050" }
+    ]
+  },
+  "orgs": {},
+  "records": [],
+  "views": {
+    "default": { "title": { "zh-Hans": "履历", "en": "Curriculum Vitae" }, "sections": ["experience", "education", "award", "publication", "patent", "software-copyright", "certificate"] }
+  }
+}

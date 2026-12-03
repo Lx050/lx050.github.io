@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maniforld.com/data/schema/media.schema.json",
+  "title": "Media registry",
+  "description": "Every image, video, audio file, model or document used by the site. Other data refers to items by id only, never by path.",
+  "type": "object",
+  "required": ["schemaVersion", "bases", "items"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "updated": { "$ref": "common.schema.json#/$defs/date" },
+    "bases": {
+      "description": "Where each source scheme lives. `repo:` paths are relative to the site root; `r2:` keys sit under the R2 public domain.",
+      "type": "object", "additionalProperties": false, "required": ["repo"],
+      "properties": { "repo": { "type": "string" }, "r2": { "$ref": "common.schema.json#/$defs/url" } }
+    },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+  },
+  "$defs": {
+    "src": {
+      "description": "repo:<path in this repository> | r2:<object key> | an absolute https URL. Put a version in file names (demo.v2.mp4) instead of overwriting.",
+      "type": "string", "pattern": "^(repo:[^\\s]+|r2:[^\\s]+|https://\\S+)$"
+    },
+    "item": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "src"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "kind": { "enum": ["image", "video", "audio", "model", "document"] },
+        "src": { "$ref": "#/$defs/src" },
+        "type": { "description": "MIME type when it is not obvious from the extension", "type": "string" },
+        "format": { "type": "string" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "duration": { "description": "Seconds", "type": "number", "minimum": 0 },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "variants": {
+          "description": "Alternative renditions: thumb, webm, 1080p, hls …",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["src"],
+            "properties": {
+              "src": { "$ref": "#/$defs/src" }, "type": { "type": "string" },
+              "width": { "type": "integer" }, "height": { "type": "integer" }, "bytes": { "type": "integer" }
+            }
+          }
+        },
+        "poster": { "description": "Image item shown before a video plays", "$ref": "common.schema.json#/$defs/ref" },
+        "alt": { "description": "Text alternative, required for images and videos", "$ref": "common.schema.json#/$defs/text" },
+        "caption": { "$ref": "common.schema.json#/$defs/text" },
+        "captured": { "$ref": "common.schema.json#/$defs/date" },
+        "redacted": { "description": "Personal details were masked before upload (certificates, scans)", "type": "boolean" },
+        "credit": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "title": { "$ref": "common.schema.json#/$defs/text" },
+            "instrument": { "$ref": "common.schema.json#/$defs/text" },
+            "by": { "$ref": "common.schema.json#/$defs/text" },
+            "role": { "enum": ["author", "composer", "performer", "composer-performer", "arranger", "photographer", "source"] },
+            "license": { "description": "SPDX identifier, or LicenseRef-… for anything else", "type": "string" },
+            "url": { "$ref": "common.schema.json#/$defs/url" }
+          }
+        }
+      }
+    }
+  }
+}

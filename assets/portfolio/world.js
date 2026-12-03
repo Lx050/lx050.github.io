@@ -1,13 +1,12 @@
 /*
  * 灯港 · Lx050 作品集的 3D 场景
- * 数据来自 assets/portfolio/works.js；three.js r128（vendor/three.min.js，全局 THREE；
- * vendor/three/GLTFLoader.js 加载 assets/models 下的作品雕塑）。
+ * 数据来自 data/*.json（经 assets/portfolio/data.js 加载）：作品、媒体登记表里的雕塑模型与配乐。
+ * three.js r128（vendor/three.min.js，全局 THREE；vendor/three/GLTFLoader.js 加载 GLB）。
  * 画风「宋人夜游」：分段明暗 + 墨线描边，远山薄雾；每件作品是一座亭子，亭中陈列它的雕塑，
  * 檐角挂一盏灯：走近点亮，按 E 查看。亭名写在匾额上，六个方向各立一面幡。
  */
-(function () {
+(window.PORTFOLIO_READY || Promise.reject(new Error('data.js missing'))).then(function (P) {
   'use strict';
-  const P = window.PORTFOLIO;
   const T = window.THREE;
   const $ = id => document.getElementById(id);
   const canvas = $('scene');
@@ -524,15 +523,8 @@
   P.districts.forEach(d => { const pp = pavilionParts(d.id); pavGeo[d.id] = pp.keys().map(k => [k, pp.geo(k)]); });
 
   // sculptures: the repo's landmark models where a work has one, a small coded emblem otherwise
-  const MODEL = {
-    huayun: 'LM02_Huayun', rubbing: 'LM23_Rubbing', moxi: 'LM01_Moxi', mosheng: 'LM04_Mosheng', zhiyou: 'LM27_Konigsberg',
-    biaoshu: 'LM12_Dossier', skills: 'LM10_Vault', lianzhengrong: 'LM29_Toulouse', patent: 'LM08_Patent', editor: 'LM07_Paiban',
-    nuanling: 'LM05_Nuanling', reme: 'LM13_Lighthouse',
-    'ai-two-years': 'LM14_TwoYears', 'crying-city': 'LM17_CryingCity', biographies: 'LM15_Biography', 'causal-web': 'LM16_CausalChain',
-    'five-versions': 'LM19_FiveLayers', 'double-stars': 'LM18_DoubleStars', 'moon-snow': 'LM21_MoonSnow', qingyang: 'LM22_ProofDesk',
-    'inside-qingmei': 'LM20_Newsroom', butterfly: 'LM24_Butterfly',
-    api: 'LM11_Gateway', selfhost: 'LM09_RSS', workers: 'LM26_GitHub'
-  };
+  // sculpture per work comes from data/works.json → media.model (a GLB in data/media.json)
+  const MODEL = Object.fromEntries(P.works.filter(w => w.model).map(w => [w.id, w.model.url]));
   const BEAD = { R: 0x9e3f2c, Y: 0xd7a94e, I: 0xd8cfbb, J: 0x5f8574, D: 0x2c2f33 };
   function beads(parent, rows, size, pitch, y0, tilt) {
     const n = rows.length * rows[0].length;
@@ -917,7 +909,8 @@
     return out;
   }
   const Loader = T.GLTFLoader ? new T.GLTFLoader() : null;
-  const loadGLB = name => new Promise((res, rej) => Loader ? Loader.load(`assets/models/${name}.glb`, res, undefined, rej) : rej(new Error('no GLTFLoader')));
+  const loadGLB = url => new Promise((res, rej) => Loader && url ? Loader.load(url, res, undefined, rej) : rej(new Error('no GLTFLoader or model')));
+  const modelUrl = id => (P.media(id) || {}).url;
   let modelsLeft = 0;
   function loadModels() {
     if (!Loader) {
@@ -937,7 +930,7 @@
       pavilions.filter(p => MODEL[p.w.id] === name).forEach(p => { const pp = Parts(); EMBLEM.stele(pp); mountExhibit(p, pp); });
     }).then(() => { modelsLeft--; }));
 
-    loadGLB('StoneLantern').then(gltf => {
+    loadGLB(modelUrl('model-stone-lantern')).then(gltf => {
       const pp = fitParts(partsFrom(gltf.scene), 0.8, 1.6, 1);
       const mats = { stone: M.stone, glow: toon(0x3a2a1c, { emissive: col(AMBER), emissiveIntensity: 1.1 }) };
       pp.keys().forEach(k => {
@@ -948,7 +941,7 @@
       });
     }).catch(() => {});
 
-    loadGLB('Visitor').then(gltf => {
+    loadGLB(modelUrl('model-visitor')).then(gltf => {
       const root = gltf.scene, pivot = root.getObjectByName('LanternPivot');
       root.updateMatrixWorld(true);
       const pv = pivot ? new T.Vector3().setFromMatrixPosition(pivot.matrixWorld) : new T.Vector3(0.69, 1.1, 0);
@@ -1082,16 +1075,15 @@
 
   // guqin while you walk: two recordings from assets/audio/tracks, alternating, fading in on start
   const music = (() => {
-    const LIST = [
-      { f: 'guqin-yangguan-sandie.mp3', n: '阳关三叠' },
-      { f: 'guqin-zuiyu-changwan.mp3', n: '醉渔唱晚' }
-    ];
+    // tracks and their credits come from the media registry (data/media.json)
+    const LIST = ['audio-guqin-yangguan-sandie', 'audio-guqin-zuiyu-changwan'].map(P.media).filter(Boolean);
+    if (!LIST.length) return { start() {}, set() {}, tick() {}, visibility() {} };
     let el = null, i = Math.floor(Math.random() * LIST.length), on = true, vol = 0;
     const TARGET = 0.42;
     function load() {
-      el.src = `assets/audio/tracks/${LIST[i].f}`;
+      el.src = LIST[i].url;
       const pl = $('nowPlaying');
-      pl.querySelector('b').textContent = `古琴《${LIST[i].n}》`;
+      pl.innerHTML = '♪ ' + creditHTML(LIST[i]);
       pl.classList.add('show'); clearTimeout(load.t); load.t = setTimeout(() => pl.classList.remove('show'), 7000);
     }
     return {
@@ -1109,6 +1101,20 @@
     };
   })();
   document.addEventListener('visibilitychange', () => music.visibility());
+  // credit line from a media item: 古琴《阳关三叠》 · CharlieHuang 演奏 · CC BY-SA 3.0
+  function creditHTML(m) {
+    const c = m.credit || {}, esc = x => String(x || '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    const ROLE = { performer: '演奏', composer: '作曲', 'composer-performer': '作曲并演奏', arranger: '整理', source: '来源' };
+    const lic = /^CC-(BY(?:-SA|-NC|-ND)*)-(\d\.\d)$/.exec(c.license || '');
+    const license = lic ? `<a href="https://creativecommons.org/licenses/${lic[1].toLowerCase()}/${lic[2]}/deed.zh-hans" target="_blank" rel="noopener">CC ${lic[1].replace(/-/g, ' ').replace(/ (SA|NC|ND)/g, '-$1')} ${lic[2]}</a>`
+      : c.license === 'CC0-1.0' ? 'CC0' : c.license === 'LicenseRef-PublicDomain' ? '公有领域' : esc(c.license);
+    return `<b>${esc(c.instrument)}《${esc(c.title)}》</b> · ${esc(c.by)} ${ROLE[c.role] || ''} · ${license}`;
+  }
+  {
+    const tracks = ['audio-guqin-yangguan-sandie', 'audio-guqin-zuiyu-changwan'].map(P.media).filter(Boolean);
+    const el = document.querySelector('#dir .credit');
+    if (el && tracks.length) el.innerHTML = '配乐：' + tracks.map(creditHTML).join('；');
+  }
 
   // ── HUD / UI ────────────────────────────────────────────
   const TOUCH = matchMedia('(pointer: coarse)').matches;
@@ -1145,7 +1151,7 @@
     $('cardMeta').innerHTML = `<span class="lit-badge" style="--b:${isLit ? (d.lamp || d.color) : '#555'}">${isLit ? '已点亮' : '未点亮 · 走近即可点亮'}</span><span>${STATUS[w.status]}</span><span>${w.host}</span>`;
     const a = [];
     if (w.url) a.push(`<a class="primary" href="${w.url}" target="_blank" rel="noopener">打开作品 ↗</a>`);
-    if (w.repo) a.push(`<a href="https://github.com/${w.repo}" target="_blank" rel="noopener">源码</a>`);
+    if (w.repo) a.push(`<a href="${w.repo}" target="_blank" rel="noopener">源码</a>`);
     a.push(`<a href="./#d-${d.id}">在作品集中看</a>`);
     $('cardActions').innerHTML = a.join('');
     c.classList.remove('hidden');
@@ -1508,4 +1514,10 @@
 
   // debug / test hook
   window.__harbour = { pavilions, lit, teleport, state: S, islands, walkable, start, renderer, stele, shown, flights, openStele, models: () => modelsLeft, visitor: () => !!player.userData.visitor };
-})();
+}).catch(function (e) {
+  console.error(e);
+  const d = document.createElement('div');
+  d.className = 'fallback';
+  d.innerHTML = '<p>灯港数据加载失败，请刷新重试。<br><br><a href="./">回到作品集</a></p>';
+  document.body.appendChild(d);
+});

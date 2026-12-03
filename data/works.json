@@ -1,0 +1,1294 @@
+{
+  "$schema": "./schema/works.schema.json",
+  "schemaVersion": 1,
+  "updated": "2026-12-03",
+  "verified": "2026-12-03",
+  "sources": "Cloudflare account (DNS, Workers, Pages for maniforld.com / hyxs.art) and a live check of every public entry on 2026-12-03",
+  "locales": {
+    "required": [
+      "zh-Hans",
+      "en"
+    ],
+    "review": {
+      "en": "draft translation, to be reviewed"
+    }
+  },
+  "districts": [
+    {
+      "id": "heritage",
+      "name": {
+        "zh-Hans": "古艺新生",
+        "en": "Heritage × AI"
+      },
+      "pigment": {
+        "zh-Hans": "赭石",
+        "en": "Ochre"
+      },
+      "color": "#a8643f",
+      "lamp": "#e39a5c",
+      "blurb": {
+        "zh-Hans": "用模型修复古画、拓片与书法，让文物的细节被重新看见。",
+        "en": "Using models to restore ancient paintings, rubbings and calligraphy, so that the details of artefacts can be seen again."
+      }
+    },
+    {
+      "id": "tools",
+      "name": {
+        "zh-Hans": "工具与平台",
+        "en": "Tools & Platforms"
+      },
+      "pigment": {
+        "zh-Hans": "石青",
+        "en": "Azurite"
+      },
+      "color": "#3e6a8a",
+      "lamp": "#6fb3d9",
+      "blurb": {
+        "zh-Hans": "标书、专利、排版、企业协同：把重复的文书工作交给系统。",
+        "en": "Bids, patents, layout and business collaboration: handing repetitive paperwork to systems."
+      }
+    },
+    {
+      "id": "care",
+      "name": {
+        "zh-Hans": "陪伴与照护",
+        "en": "Care"
+      },
+      "pigment": {
+        "zh-Hans": "石绿",
+        "en": "Malachite"
+      },
+      "color": "#5d8a6c",
+      "lamp": "#8fcf9a",
+      "blurb": {
+        "zh-Hans": "面向长者和家人的守护产品，以及背后的实时中继服务。",
+        "en": "Products that look after elders and their families, and the real-time relay services behind them."
+      }
+    },
+    {
+      "id": "play",
+      "name": {
+        "zh-Hans": "游戏与互动",
+        "en": "Play"
+      },
+      "pigment": {
+        "zh-Hans": "藤黄",
+        "en": "Gamboge"
+      },
+      "color": "#b98d32",
+      "lamp": "#f0c050",
+      "blurb": {
+        "zh-Hans": "网页里的 3D 小游戏、合成游戏和文旅互动 H5。",
+        "en": "3D browser games, merge games and interactive cultural-tourism H5 pages."
+      }
+    },
+    {
+      "id": "writing",
+      "name": {
+        "zh-Hans": "人物与长文",
+        "en": "Writing"
+      },
+      "pigment": {
+        "zh-Hans": "黛",
+        "en": "Indigo black"
+      },
+      "color": "#6a6290",
+      "lamp": "#b5a3e8",
+      "blurb": {
+        "zh-Hans": "十篇长文：一座城、一群人，和与 AI 同行的两年。",
+        "en": "Ten long-form pieces: a city, a group of people, and two years alongside AI."
+      }
+    },
+    {
+      "id": "infra",
+      "name": {
+        "zh-Hans": "自托管与基础设施",
+        "en": "Infrastructure"
+      },
+      "pigment": {
+        "zh-Hans": "墨",
+        "en": "Ink"
+      },
+      "color": "#77736b",
+      "lamp": "#a9a69e",
+      "blurb": {
+        "zh-Hans": "支撑以上作品的 Workers、隧道与自托管服务。",
+        "en": "The Workers, tunnels and self-hosted services that support everything above."
+      }
+    }
+  ],
+  "tags": {
+    "ai-restoration": {
+      "zh-Hans": "AI 修复",
+      "en": "AI restoration"
+    },
+    "web-platform": {
+      "zh-Hans": "Web 平台",
+      "en": "Web platform"
+    },
+    "research": {
+      "zh-Hans": "研究",
+      "en": "Research"
+    },
+    "knowledge-graph": {
+      "zh-Hans": "知识图谱",
+      "en": "Knowledge graph"
+    },
+    "calligraphy-generation": {
+      "zh-Hans": "书法生成",
+      "en": "Calligraphy generation"
+    },
+    "annotation": {
+      "zh-Hans": "标注",
+      "en": "Annotation"
+    },
+    "ios": "iOS",
+    "swift": "Swift",
+    "react": "React",
+    "ai-npc": "AI NPC",
+    "knowledge-base": {
+      "zh-Hans": "知识库",
+      "en": "Knowledge base"
+    },
+    "interactive-narrative": {
+      "zh-Hans": "互动叙事",
+      "en": "Interactive narrative"
+    },
+    "ai-writing": {
+      "zh-Hans": "AI 写作",
+      "en": "AI writing"
+    },
+    "saas": "SaaS",
+    "cf-workers": "Workers",
+    "cf-access": "Access",
+    "cf-r2": "R2",
+    "agent": "Agent",
+    "multi-tenant": {
+      "zh-Hans": "多租户",
+      "en": "Multi-tenant"
+    },
+    "search": {
+      "zh-Hans": "检索",
+      "en": "Search"
+    },
+    "document-generation": {
+      "zh-Hans": "文书生成",
+      "en": "Document generation"
+    },
+    "editor": {
+      "zh-Hans": "编辑器",
+      "en": "Editor"
+    },
+    "image-processing": {
+      "zh-Hans": "图像处理",
+      "en": "Image processing"
+    },
+    "ci-relay": {
+      "zh-Hans": "CI 中继",
+      "en": "CI relay"
+    },
+    "pdf": "PDF",
+    "frontend-only": {
+      "zh-Hans": "纯前端",
+      "en": "Front-end only"
+    },
+    "platform": {
+      "zh-Hans": "平台",
+      "en": "Platform"
+    },
+    "llm": {
+      "zh-Hans": "大模型",
+      "en": "LLM"
+    },
+    "logistics": {
+      "zh-Hans": "物流",
+      "en": "Logistics"
+    },
+    "age-friendly": {
+      "zh-Hans": "适老化",
+      "en": "Age-friendly design"
+    },
+    "web-and-app": "Web + App",
+    "websocket": "WebSocket",
+    "durable-relay": {
+      "zh-Hans": "Durable 中继",
+      "en": "Durable relay"
+    },
+    "multimodal": {
+      "zh-Hans": "多模态",
+      "en": "Multimodal"
+    },
+    "threejs": "Three.js",
+    "game": {
+      "zh-Hans": "游戏",
+      "en": "Game"
+    },
+    "simulation": {
+      "zh-Hans": "模拟",
+      "en": "Simulation"
+    },
+    "mini-game": {
+      "zh-Hans": "小游戏",
+      "en": "Mini game"
+    },
+    "collection": {
+      "zh-Hans": "合集",
+      "en": "Collection"
+    },
+    "physics": {
+      "zh-Hans": "物理",
+      "en": "Physics"
+    },
+    "h5": {
+      "zh-Hans": "H5",
+      "en": "H5 (mobile web)"
+    },
+    "cf-workers-kv": "Workers KV",
+    "long-form": {
+      "zh-Hans": "长文",
+      "en": "Long-form"
+    },
+    "portrait": {
+      "zh-Hans": "人物",
+      "en": "Portrait"
+    },
+    "narrative-structure": {
+      "zh-Hans": "叙事结构",
+      "en": "Narrative structure"
+    },
+    "cf-tunnel": "Tunnel",
+    "dns": "DNS",
+    "gateway": {
+      "zh-Hans": "网关",
+      "en": "Gateway"
+    },
+    "rss": "RSS",
+    "password-vault": {
+      "zh-Hans": "密码库",
+      "en": "Password vault"
+    },
+    "kv": "KV"
+  },
+  "works": [
+    {
+      "id": "huayun",
+      "district": "heritage",
+      "name": {
+        "zh-Hans": "画韵新生",
+        "en": "Huayun Reborn"
+      },
+      "tagline": {
+        "zh-Hans": "AI 传统艺术修复与创作平台",
+        "en": "AI platform for restoring and creating traditional art"
+      },
+      "summary": {
+        "zh-Hans": "用 SGRGAN、DCADif、Relic2Contour 等模型修复古画、壁画与碑刻，并生成书法作品；馆藏覆盖五类艺术媒介。",
+        "en": "Restores ancient paintings, murals and stone inscriptions with models such as SGRGAN, DCADif and Relic2Contour, and generates calligraphy; the collection spans five art media."
+      },
+      "links": {
+        "site": "https://huayun.maniforld.com",
+        "mirror": "https://hyxs.art"
+      },
+      "hosting": "Cloudflare Tunnel",
+      "status": "live",
+      "tags": [
+        "ai-restoration",
+        "web-platform"
+      ],
+      "featured": 1,
+      "media": {
+        "cover": "shot-huayun",
+        "model": "model-lm02-huayun"
+      }
+    },
+    {
+      "id": "rubbing",
+      "district": "heritage",
+      "name": {
+        "zh-Hans": "从拓片到知识网络",
+        "en": "From Rubbings to a Knowledge Network"
+      },
+      "tagline": {
+        "zh-Hans": "画韵新生 · 碑帖研究工作流",
+        "en": "Huayun Reborn · a research workflow for steles and rubbings"
+      },
+      "summary": {
+        "zh-Hans": "面向碑帖与拓片研究的可追溯工作流：原件冻结、外部比对、非生成式可读性增强，再到与来源关联的知识提案。",
+        "en": "A traceable workflow for stele and rubbing research: freeze the original, compare against external sources, enhance legibility without generative models, then propose knowledge linked to its sources."
+      },
+      "links": {
+        "site": "https://rubbing.maniforld.com",
+        "repo": "https://github.com/Lx050/rubbing-to-knowledge"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "research",
+        "knowledge-graph"
+      ],
+      "featured": 3,
+      "media": {
+        "cover": "shot-rubbing",
+        "model": "model-lm23-rubbing"
+      }
+    },
+    {
+      "id": "moxi",
+      "district": "heritage",
+      "name": {
+        "zh-Hans": "墨息",
+        "en": "Moxi"
+      },
+      "tagline": {
+        "zh-Hans": "书法交互系统",
+        "en": "Interactive calligraphy system"
+      },
+      "summary": {
+        "zh-Hans": "把书法生成、笔画/结构/语义标注与数据管理连成一条线：生成、标注、归档三段工作流。",
+        "en": "Connects calligraphy generation, stroke/structure/semantic annotation and data management into one line: generate, annotate, archive."
+      },
+      "links": {
+        "site": "https://moxi.maniforld.com",
+        "repo": "https://github.com/Lx050/moxi"
+      },
+      "hosting": "Vercel",
+      "status": "live",
+      "tags": [
+        "calligraphy-generation",
+        "annotation"
+      ],
+      "media": {
+        "cover": "shot-moxi",
+        "model": "model-lm01-moxi"
+      }
+    },
+    {
+      "id": "mosheng",
+      "district": "heritage",
+      "name": {
+        "zh-Hans": "墨生 Mosheng",
+        "en": "Mosheng"
+      },
+      "tagline": {
+        "zh-Hans": "AI 古画修复 · 原生 iOS",
+        "en": "AI restoration of ancient paintings · native iOS"
+      },
+      "summary": {
+        "zh-Hans": "原生 iOS 应用，修复过程分微吸、成像、补缺、润展四阶段；附 58 秒演示、应用实拍与比赛材料。",
+        "en": "A native iOS app whose restoration runs in four stages — micro-suction, imaging, infilling and finishing — with a 58-second demo, footage of the app and competition materials."
+      },
+      "links": {
+        "site": "https://mosheng.maniforld.com",
+        "repo": "https://github.com/Lx050/mosheng-ios-public"
+      },
+      "hosting": "Vercel",
+      "status": "live",
+      "tags": [
+        "ios",
+        "swift"
+      ],
+      "featured": 2,
+      "media": {
+        "cover": "shot-mosheng",
+        "model": "model-lm04-mosheng"
+      }
+    },
+    {
+      "id": "zhiyou",
+      "district": "heritage",
+      "name": {
+        "zh-Hans": "智游文境",
+        "en": "Zhiyou Wenjing"
+      },
+      "tagline": {
+        "zh-Hans": "基于文化遗产的 AI 游戏工坊",
+        "en": "An AI game workshop built on cultural heritage"
+      },
+      "summary": {
+        "zh-Hans": "上传文物、人物与场景素材建成知识库，AI 自动生成点击式解谜游戏：收集青铜器、甲骨文等文物线索，与豆包驱动的 NPC 自然对话。",
+        "en": "Upload artefacts, characters and scenes to build a knowledge base, and the AI generates a point-and-click puzzle game: collect clues from bronzes and oracle bones, and talk naturally with NPCs powered by Doubao."
+      },
+      "links": {
+        "site": "https://zhiyou.maniforld.com",
+        "repo": "https://github.com/Lx050/zhiyou"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "react",
+        "ai-npc",
+        "knowledge-base"
+      ],
+      "featured": 5,
+      "media": {
+        "cover": "shot-zhiyou",
+        "model": "model-lm27-konigsberg"
+      }
+    },
+    {
+      "id": "stele",
+      "district": "heritage",
+      "name": {
+        "zh-Hans": "无名碑",
+        "en": "The Nameless Stele"
+      },
+      "tagline": {
+        "zh-Hans": "《山河有迹》",
+        "en": "“Traces on Mountains and Rivers”"
+      },
+      "summary": {
+        "zh-Hans": "一块只容百字的余石，一次关于“留下谁”的取舍。",
+        "en": "A leftover stone with room for only a hundred characters, and a choice about whom to keep."
+      },
+      "links": {
+        "site": "https://stele.maniforld.com",
+        "repo": "https://github.com/Lx050/nameless-stele"
+      },
+      "hosting": "Vercel",
+      "status": "live",
+      "tags": [
+        "interactive-narrative"
+      ],
+      "featured": 4,
+      "media": {
+        "cover": "shot-stele"
+      }
+    },
+    {
+      "id": "biaoshu",
+      "district": "tools",
+      "name": {
+        "zh-Hans": "知虾 AI 标书",
+        "en": "Zhixia AI Bid Writer"
+      },
+      "tagline": {
+        "zh-Hans": "标书智能生成系统",
+        "en": "Intelligent tender document generation"
+      },
+      "summary": {
+        "zh-Hans": "投标文件的生成、评审与协作平台，Web 端提供账号体系与邮件通知。",
+        "en": "A platform for generating, reviewing and collaborating on bid documents, with accounts and email notifications on the web."
+      },
+      "links": {
+        "site": "https://biaoshu.maniforld.com"
+      },
+      "hosting": "Cloudflare Tunnel",
+      "status": "login",
+      "tags": [
+        "ai-writing",
+        "saas"
+      ],
+      "media": {
+        "cover": "shot-biaoshu",
+        "model": "model-lm12-dossier"
+      }
+    },
+    {
+      "id": "skills",
+      "district": "tools",
+      "name": {
+        "zh-Hans": "标书 Skills 分发站",
+        "en": "Bid Skills Distribution Site"
+      },
+      "tagline": "Cloudflare Access + Worker",
+      "summary": {
+        "zh-Hans": "投标资格、商务响应、报价、递交、业绩等 Skill 的目录与下载站；Access 白名单鉴权，配套审阅与缺口追踪页面。",
+        "en": "A catalogue and download site for skills covering bid qualification, commercial response, pricing, submission and track records; access is whitelisted with Cloudflare Access, with companion pages for review and gap tracking."
+      },
+      "links": {
+        "site": "https://skills.maniforld.com"
+      },
+      "hosting": "Cloudflare Worker",
+      "status": "login",
+      "tags": [
+        "cf-workers",
+        "cf-access",
+        "cf-r2"
+      ],
+      "media": {
+        "model": "model-lm10-vault"
+      }
+    },
+    {
+      "id": "lianzhengrong",
+      "district": "tools",
+      "name": {
+        "zh-Hans": "链证融",
+        "en": "Lianzhengrong"
+      },
+      "tagline": {
+        "zh-Hans": "企业经营与产业协同 Agent",
+        "en": "An agent for business operations and industry collaboration"
+      },
+      "summary": {
+        "zh-Hans": "以真实企业资料为依据：理解企业、识别经营问题、匹配资源、推进任务并验收结果；企业资料按账号隔离。",
+        "en": "Grounded in a company’s real records: it understands the business, identifies operational problems, matches resources, drives tasks and checks the results; company data is isolated per account."
+      },
+      "links": {
+        "site": "https://lianzhengrong.maniforld.com"
+      },
+      "hosting": "Vercel + Worker",
+      "status": "live",
+      "tags": [
+        "agent",
+        "multi-tenant"
+      ],
+      "featured": 7,
+      "media": {
+        "cover": "shot-lianzhengrong",
+        "model": "model-lm29-toulouse"
+      }
+    },
+    {
+      "id": "patent",
+      "district": "tools",
+      "name": {
+        "zh-Hans": "金陵专利局",
+        "en": "Jinling Patent Bureau"
+      },
+      "tagline": {
+        "zh-Hans": "Jinling Patent Bureau",
+        "en": "Patent and trademark search workbench"
+      },
+      "summary": {
+        "zh-Hans": "关键词 → 技术分类 → 检索 → 鉴定书四阶段工作台，专利与商标结果归入项目档案。",
+        "en": "A four-stage workbench — keywords → technical classification → search → appraisal report — with patent and trademark results filed into project dossiers."
+      },
+      "links": {
+        "site": "https://patent.maniforld.com"
+      },
+      "hosting": "Cloudflare Tunnel",
+      "status": "live",
+      "tags": [
+        "search",
+        "document-generation"
+      ],
+      "media": {
+        "cover": "shot-patent",
+        "model": "model-lm08-patent"
+      }
+    },
+    {
+      "id": "editor",
+      "district": "tools",
+      "name": {
+        "zh-Hans": "我的排版助手",
+        "en": "My Layout Assistant"
+      },
+      "tagline": {
+        "zh-Hans": "公众号排版 + 微信 API 代理",
+        "en": "WeChat article layout + WeChat API proxy"
+      },
+      "summary": {
+        "zh-Hans": "四类刊发模板，沿输入、编辑、预览组织排版；配套 Worker 代理微信素材上传与草稿箱接口。",
+        "en": "Four publishing templates organised around input, editing and preview; a companion Worker proxies WeChat media uploads and the drafts API."
+      },
+      "links": {
+        "site": "https://editor.maniforld.com",
+        "repo": "https://github.com/Lx050/wx-layout"
+      },
+      "hosting": "Tunnel + Worker",
+      "status": "live",
+      "tags": [
+        "editor",
+        "cf-workers"
+      ],
+      "media": {
+        "cover": "shot-editor",
+        "model": "model-lm07-paiban"
+      }
+    },
+    {
+      "id": "pd",
+      "district": "tools",
+      "name": {
+        "zh-Hans": "我嘞个豆",
+        "en": "Wo Lei Ge Dou"
+      },
+      "tagline": {
+        "zh-Hans": "拼豆图纸工作台",
+        "en": "Fuse-bead pattern workbench"
+      },
+      "summary": {
+        "zh-Hans": "把图片转成拼豆图纸的工作台；生产部署由一个 Worker 校验 GitHub 事件后转发给 Vercel。",
+        "en": "A workbench that turns images into fuse-bead patterns; production deploys go through a Worker that verifies GitHub events and forwards them to Vercel."
+      },
+      "links": {
+        "site": "https://pd.maniforld.com"
+      },
+      "hosting": "Vercel + Worker",
+      "status": "live",
+      "tags": [
+        "image-processing",
+        "ci-relay"
+      ],
+      "media": {
+        "cover": "shot-pd"
+      }
+    },
+    {
+      "id": "xika",
+      "district": "tools",
+      "name": {
+        "zh-Hans": "席卡生成器",
+        "en": "Table Card Generator"
+      },
+      "tagline": {
+        "zh-Hans": "输入名字即出 PDF",
+        "en": "Type a name, get a PDF"
+      },
+      "summary": {
+        "zh-Hans": "输入姓名，自动生成 A4 对折席卡 PDF，中英文名通用，可直接打印。",
+        "en": "Type names and get printable A4 fold-over table cards as a PDF, for Chinese and English names alike."
+      },
+      "links": {
+        "site": "https://xika.maniforld.com",
+        "repo": "https://github.com/Lx050/xika-namecard"
+      },
+      "hosting": "Cloudflare Pages",
+      "status": "live",
+      "tags": [
+        "pdf",
+        "frontend-only"
+      ],
+      "media": {
+        "cover": "shot-xika"
+      }
+    },
+    {
+      "id": "smarthub",
+      "district": "tools",
+      "name": {
+        "zh-Hans": "智能枢纽服务平台",
+        "en": "SmartHub Service Platform"
+      },
+      "tagline": "SmartHub",
+      "summary": {
+        "zh-Hans": "综合服务枢纽平台，当前线上为应急模式页面。",
+        "en": "An integrated service hub; the live site currently shows its emergency-mode page."
+      },
+      "links": {
+        "site": "https://smarthub.maniforld.com"
+      },
+      "hosting": "Vercel",
+      "status": "live",
+      "tags": [
+        "platform"
+      ],
+      "media": {
+        "cover": "shot-smarthub"
+      }
+    },
+    {
+      "id": "aimap",
+      "district": "tools",
+      "name": "AI-MAP",
+      "tagline": {
+        "zh-Hans": "物流大模型平台",
+        "en": "Large-model platform for logistics"
+      },
+      "summary": {
+        "zh-Hans": "“撸串通道”物流场景的大模型平台。",
+        "en": "A large-model platform for the “Luchuan Corridor” logistics scenario."
+      },
+      "links": {
+        "site": "https://aimap.maniforld.com"
+      },
+      "hosting": "Cloudflare Tunnel",
+      "status": "live",
+      "tags": [
+        "llm",
+        "logistics"
+      ],
+      "media": {
+        "cover": "shot-aimap"
+      }
+    },
+    {
+      "id": "nuanling",
+      "district": "care",
+      "name": {
+        "zh-Hans": "暖聆",
+        "en": "Nuanling"
+      },
+      "tagline": {
+        "zh-Hans": "家人守护台",
+        "en": "A family care dashboard"
+      },
+      "summary": {
+        "zh-Hans": "以设备状态、家人留言与回应为中心的家庭界面；面向长者的 App 演示提供看、听、说、聊四项大尺寸操作。",
+        "en": "A family interface centred on device status, messages from family and responses; the companion app demo for elders offers four large controls: watch, listen, speak and chat."
+      },
+      "links": {
+        "site": "https://nuanling.maniforld.com",
+        "repo": "https://github.com/Lx050/nuanling-web"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "age-friendly",
+        "web-and-app"
+      ],
+      "featured": 6,
+      "media": {
+        "cover": "shot-nuanling",
+        "model": "model-lm05-nuanling"
+      }
+    },
+    {
+      "id": "reme",
+      "district": "care",
+      "name": "Reme",
+      "tagline": {
+        "zh-Hans": "家庭照护与实时中继",
+        "en": "Family care and real-time relay"
+      },
+      "summary": {
+        "zh-Hans": "家庭采集、匿名骨架/事件与家人关注；三个 Worker 负责 WebSocket 观看、活动与场景识别、危险语音和每日摘要。",
+        "en": "Home capture, anonymised skeletons and events, and family attention; three Workers handle WebSocket viewing, activity and scene recognition, dangerous-speech alerts and daily summaries."
+      },
+      "links": {
+        "site": "https://reme.maniforld.com"
+      },
+      "hosting": "Tunnel + Workers",
+      "status": "live",
+      "tags": [
+        "websocket",
+        "durable-relay",
+        "multimodal"
+      ],
+      "media": {
+        "cover": "shot-reme",
+        "model": "model-lm13-lighthouse"
+      }
+    },
+    {
+      "id": "games3d",
+      "district": "play",
+      "name": {
+        "zh-Hans": "3D 游戏合集",
+        "en": "3D Games Collection"
+      },
+      "tagline": {
+        "zh-Hans": "Three.js 网页游戏",
+        "en": "Three.js browser games"
+      },
+      "summary": {
+        "zh-Hans": "三个纯前端 3D 网页游戏：鹈鹕骑自行车、运输船穿越火线、卡丁车竞速。",
+        "en": "Three front-end-only 3D browser games: a pelican riding a bicycle, a cargo ship running through crossfire, and kart racing."
+      },
+      "links": {
+        "site": "https://xiaomimimogames.maniforld.com",
+        "repo": "https://github.com/Lx050/claude-opus-5-5-games"
+      },
+      "hosting": "Cloudflare Pages",
+      "status": "live",
+      "tags": [
+        "threejs",
+        "game"
+      ],
+      "featured": 8,
+      "media": {
+        "cover": "shot-games3d"
+      }
+    },
+    {
+      "id": "cowverse",
+      "district": "play",
+      "name": {
+        "zh-Hans": "COWVERSE 地球牛不牛",
+        "en": "COWVERSE"
+      },
+      "tagline": "Nature Designed It First",
+      "summary": {
+        "zh-Hans": "把一头牛扔进陌生世界，亲手设计它的生存方案。",
+        "en": "Drop a cow into a strange world and design its survival plan yourself."
+      },
+      "links": {
+        "site": "https://cowverse.maniforld.com"
+      },
+      "hosting": "Vercel",
+      "status": "live",
+      "tags": [
+        "simulation",
+        "game"
+      ],
+      "media": {
+        "cover": "shot-cowverse"
+      }
+    },
+    {
+      "id": "naiwa",
+      "district": "play",
+      "name": {
+        "zh-Hans": "奶蛙小游戏大全",
+        "en": "Milky Frog Mini Games"
+      },
+      "tagline": {
+        "zh-Hans": "62 款奶蛙游戏在线玩",
+        "en": "62 Milky Frog games to play online"
+      },
+      "summary": {
+        "zh-Hans": "奶蛙农场、奶蛙矿工、奶蛙滑雪、合成大奶蛙、召唤神龙……62 款奶蛙主题小游戏的合集站。",
+        "en": "A collection of 62 Milky Frog–themed mini games: Frog Farm, Frog Miner, Frog Skiing, Merge the Big Frog, Summon the Dragon and more."
+      },
+      "links": {
+        "site": "https://naiwa.maniforld.com"
+      },
+      "hosting": {
+        "zh-Hans": "Cloudflare 重定向 → milkyfrog.com",
+        "en": "Cloudflare redirect → milkyfrog.com"
+      },
+      "status": "live",
+      "tags": [
+        "mini-game",
+        "collection"
+      ],
+      "media": {
+        "cover": "shot-naiwa"
+      }
+    },
+    {
+      "id": "bignaiwa",
+      "district": "play",
+      "name": {
+        "zh-Hans": "合成大奶娃",
+        "en": "Merge Big Naiwa"
+      },
+      "tagline": {
+        "zh-Hans": "纯前端合成小游戏",
+        "en": "A front-end merge game"
+      },
+      "summary": {
+        "zh-Hans": "拖动瞄准、松手投放，相同的撞在一起合成更大的一只。（基于开源项目改编部署）",
+        "en": "Drag to aim and release to drop; matching pieces that collide merge into a bigger one. (Adapted and deployed from an open-source project.)"
+      },
+      "links": {
+        "site": "https://bignaiwa.maniforld.com",
+        "repo": "https://github.com/Lx050/BigNaiWa"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "physics",
+        "mini-game"
+      ],
+      "media": {
+        "cover": "shot-bignaiwa"
+      }
+    },
+    {
+      "id": "longyuan",
+      "district": "play",
+      "name": {
+        "zh-Hans": "绚丽陇原",
+        "en": "Splendid Longyuan"
+      },
+      "tagline": {
+        "zh-Hans": "陇上奇妙游 · H5 内测版",
+        "en": "A Wonderful Trip in Gansu · H5 beta"
+      },
+      "summary": {
+        "zh-Hans": "甘肃文旅磁力拼图的云旅游网页：跟着虚拟人物牛牛云游十个甘肃景区。Worker 从 KV 托管静态资源并支持音频 Range 请求。",
+        "en": "A virtual-tour site for Gansu’s magnetic jigsaw puzzles: follow the virtual guide Niuniu through ten scenic spots in Gansu. A Worker serves static assets from KV and supports audio range requests."
+      },
+      "links": {
+        "site": "https://longyuan.maniforld.com"
+      },
+      "hosting": "Cloudflare Worker + KV",
+      "status": "internal",
+      "tags": [
+        "h5",
+        "cf-workers-kv"
+      ],
+      "media": {
+        "cover": "shot-longyuan"
+      }
+    },
+    {
+      "id": "ai-two-years",
+      "district": "writing",
+      "name": {
+        "zh-Hans": "与 AI 同行的两年",
+        "en": "Two Years Alongside AI"
+      },
+      "tagline": {
+        "zh-Hans": "一份 session log",
+        "en": "A session log"
+      },
+      "summary": {
+        "zh-Hans": "十段经历：访问受阻、伦理边界、模仿失败、分工、疲惫与自我模型——工具增强并未取代人的判断。",
+        "en": "Ten episodes — blocked access, ethical limits, failed imitation, division of labour, fatigue and self-models: augmentation by tools did not replace human judgement."
+      },
+      "links": {
+        "site": "https://ai-two-years.maniforld.com",
+        "repo": "https://github.com/Lx050/ai-two-years"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "long-form"
+      ],
+      "media": {
+        "cover": "shot-ai-two-years",
+        "model": "model-lm14-two-years"
+      }
+    },
+    {
+      "id": "crying-city",
+      "district": "writing",
+      "name": {
+        "zh-Hans": "一个爱哭的城市",
+        "en": "A City That Cries Easily"
+      },
+      "tagline": {
+        "zh-Hans": "南京、巴别兽与三个附近",
+        "en": "Nanjing, a Babel creature and three kinds of nearness"
+      },
+      "summary": {
+        "zh-Hans": "从陌生、焦虑的雨中到达，走向协作归属，最终是晴天告别和回馈。",
+        "en": "From arriving in strange, anxious rain to belonging through collaboration, ending with a sunny farewell and giving back."
+      },
+      "links": {
+        "site": "https://crying-city.maniforld.com",
+        "repo": "https://github.com/Lx050/crying-city"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "long-form"
+      ],
+      "media": {
+        "cover": "shot-crying-city",
+        "model": "model-lm17-crying-city"
+      }
+    },
+    {
+      "id": "biographies",
+      "district": "writing",
+      "name": {
+        "zh-Hans": "凝结核·列传",
+        "en": "Condensation Nuclei: Biographies"
+      },
+      "tagline": {
+        "zh-Hans": "人物篇十二传",
+        "en": "Twelve portraits"
+      },
+      "summary": {
+        "zh-Hans": "十二个人物以不同距离和作用参与一个人的身份形成。",
+        "en": "Twelve people take part, at different distances and in different roles, in forming one person’s identity."
+      },
+      "links": {
+        "site": "https://biographies.maniforld.com",
+        "repo": "https://github.com/Lx050/biographies"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "portrait"
+      ],
+      "media": {
+        "cover": "shot-biographies",
+        "model": "model-lm15-biography"
+      }
+    },
+    {
+      "id": "causal-web",
+      "district": "writing",
+      "name": {
+        "zh-Hans": "因果网",
+        "en": "The Causal Web"
+      },
+      "tagline": {
+        "zh-Hans": "从因到果，中间不只是一条线",
+        "en": "From cause to effect, more than a single line"
+      },
+      "summary": {
+        "zh-Hans": "七股人物脉络与三次有后果的交汇；一条分支终止，其余关系继续。",
+        "en": "Seven character threads and three consequential intersections; one branch ends while the other relationships continue."
+      },
+      "links": {
+        "site": "https://causal-web.maniforld.com",
+        "repo": "https://github.com/Lx050/causal-web"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "narrative-structure"
+      ],
+      "media": {
+        "cover": "shot-causal-web",
+        "model": "model-lm16-causal-chain"
+      }
+    },
+    {
+      "id": "five-versions",
+      "district": "writing",
+      "name": {
+        "zh-Hans": "思想者的五个版本",
+        "en": "Five Versions of a Thinker"
+      },
+      "tagline": {
+        "zh-Hans": "一个人的预印本档案",
+        "en": "One person’s preprint archive"
+      },
+      "summary": {
+        "zh-Hans": "五次修订保留同一母题，容许支线、失败与下一稿。",
+        "en": "Five revisions keep the same motif while allowing side branches, failures and a next draft."
+      },
+      "links": {
+        "site": "https://five-versions.maniforld.com",
+        "repo": "https://github.com/Lx050/five-versions"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "portrait"
+      ],
+      "media": {
+        "cover": "shot-five-versions",
+        "model": "model-lm19-five-layers"
+      }
+    },
+    {
+      "id": "double-stars",
+      "district": "writing",
+      "name": {
+        "zh-Hans": "双星记",
+        "en": "Double Stars"
+      },
+      "tagline": {
+        "zh-Hans": "崔兴中观测报告",
+        "en": "An observation report on Cui Xingzhong"
+      },
+      "summary": {
+        "zh-Hans": "平等而独立的朋友：互补能力、共同中心与四类说话语域。",
+        "en": "Equal and independent friends: complementary abilities, a shared centre and four registers of speech."
+      },
+      "links": {
+        "site": "https://double-stars.maniforld.com",
+        "repo": "https://github.com/Lx050/double-stars"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "portrait"
+      ],
+      "media": {
+        "cover": "shot-double-stars",
+        "model": "model-lm18-double-stars"
+      }
+    },
+    {
+      "id": "moon-snow",
+      "district": "writing",
+      "name": {
+        "zh-Hans": "月色与雪色之外",
+        "en": "Beyond Moonlight and Snow"
+      },
+      "tagline": {
+        "zh-Hans": "王雪二年记",
+        "en": "Two years with Wang Xue"
+      },
+      "summary": {
+        "zh-Hans": "十节关系书写：称呼和语气逐渐改变，私人情感转成可靠协作。",
+        "en": "Ten sections on a relationship: forms of address and tone change gradually, and private feeling becomes reliable collaboration."
+      },
+      "links": {
+        "site": "https://moon-snow.maniforld.com",
+        "repo": "https://github.com/Lx050/moon-snow"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "portrait"
+      ],
+      "media": {
+        "cover": "shot-moon-snow",
+        "model": "model-lm21-moon-snow"
+      }
+    },
+    {
+      "id": "qingyang",
+      "district": "writing",
+      "name": {
+        "zh-Hans": "清样之前",
+        "en": "Before the Proofs"
+      },
+      "tagline": {
+        "zh-Hans": "高小倩人物故事",
+        "en": "The story of Gao Xiaoqian"
+      },
+      "summary": {
+        "zh-Hans": "从“弊多利少”到“舍不得走”，高小倩与文编的一年。",
+        "en": "From “more harm than good” to “hard to leave”: Gao Xiaoqian’s year on the copy desk."
+      },
+      "links": {
+        "site": "https://qingyang-before-proof.maniforld.com",
+        "repo": "https://github.com/Lx050/qingyang-before-proof"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "portrait"
+      ],
+      "media": {
+        "cover": "shot-qingyang",
+        "model": "model-lm22-proof-desk"
+      }
+    },
+    {
+      "id": "inside-qingmei",
+      "district": "writing",
+      "name": {
+        "zh-Hans": "置身青媒内",
+        "en": "Inside Qingmei"
+      },
+      "tagline": {
+        "zh-Hans": "梁博星离职自述",
+        "en": "Liang Boxing’s farewell account"
+      },
+      "summary": {
+        "zh-Hans": "十五节交接性文章：材料、分工、审核、归档与相互补位——不可见的协调劳动才是连接。",
+        "en": "Fifteen handover essays on materials, roles, review, archiving and covering for one another: the invisible work of coordination is what connects people."
+      },
+      "links": {
+        "site": "https://inside-qingmei.maniforld.com",
+        "repo": "https://github.com/Lx050/inside-qingmei"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "long-form"
+      ],
+      "media": {
+        "cover": "shot-inside-qingmei",
+        "model": "model-lm20-newsroom"
+      }
+    },
+    {
+      "id": "butterfly",
+      "district": "writing",
+      "name": {
+        "zh-Hans": "未上色的蝴蝶",
+        "en": "The Uncoloured Butterfly"
+      },
+      "tagline": {
+        "zh-Hans": "周杭一百天",
+        "en": "A hundred days of Zhou Hang"
+      },
+      "summary": {
+        "zh-Hans": "同时保留接收者读到的可能，与制作者承认的时间和能力限制。",
+        "en": "Keeps both the readings a recipient might take away and the limits of time and ability that the maker admits to."
+      },
+      "links": {
+        "site": "https://uncolored-butterfly.maniforld.com",
+        "repo": "https://github.com/Lx050/uncolored-butterfly"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "portrait"
+      ],
+      "media": {
+        "cover": "shot-butterfly",
+        "model": "model-lm24-butterfly"
+      }
+    },
+    {
+      "id": "tunnel",
+      "district": "infra",
+      "name": {
+        "zh-Hans": "Cloudflare Tunnel 集群",
+        "en": "Cloudflare Tunnel Cluster"
+      },
+      "tagline": {
+        "zh-Hans": "十余个子域名的统一入口",
+        "en": "One entry point for a dozen subdomains"
+      },
+      "summary": {
+        "zh-Hans": "画韵新生、标书、专利、排版、Reme 等服务经两条 Cloudflare Tunnel 从自有机器发布，泛域名兜底。",
+        "en": "Huayun Reborn, the bid writer, the patent bureau, the layout assistant, Reme and other services are published from self-owned machines through two Cloudflare Tunnels, with a wildcard fallback."
+      },
+      "hosting": "Cloudflare Tunnel",
+      "status": "code",
+      "tags": [
+        "cf-tunnel",
+        "dns"
+      ]
+    },
+    {
+      "id": "api",
+      "district": "infra",
+      "name": {
+        "zh-Hans": "API 网关",
+        "en": "API Gateway"
+      },
+      "tagline": "New API",
+      "summary": {
+        "zh-Hans": "统一协议的模型网关，兼容两类端点，为站内 AI 功能供给模型。",
+        "en": "A model gateway with a unified protocol, compatible with two kinds of endpoints, supplying models to the AI features across the site."
+      },
+      "links": {
+        "site": "https://api.maniforld.com"
+      },
+      "hosting": "Cloudflare Tunnel",
+      "status": "live",
+      "tags": [
+        "gateway"
+      ],
+      "media": {
+        "model": "model-lm11-gateway"
+      }
+    },
+    {
+      "id": "selfhost",
+      "district": "infra",
+      "name": {
+        "zh-Hans": "自托管服务",
+        "en": "Self-hosted Services"
+      },
+      "tagline": "WeWe RSS · Vaultwarden",
+      "summary": {
+        "zh-Hans": "公众号 RSS 订阅与密码库，均为个人自用、仅登录入口公开。",
+        "en": "RSS feeds for WeChat official accounts and a password vault, both for personal use, with only the login pages public."
+      },
+      "hosting": "Cloudflare Tunnel",
+      "status": "login",
+      "tags": [
+        "rss",
+        "password-vault"
+      ],
+      "media": {
+        "model": "model-lm09-rss"
+      }
+    },
+    {
+      "id": "workers",
+      "district": "infra",
+      "name": {
+        "zh-Hans": "Workers 工具箱",
+        "en": "Workers Toolbox"
+      },
+      "tagline": {
+        "zh-Hans": "10 个 Cloudflare Workers",
+        "en": "10 Cloudflare Workers"
+      },
+      "summary": {
+        "zh-Hans": "文件流式入口、部署中继、WebSocket 中继、Access 鉴权评估、KV 静态托管、微信 API 代理——每个作品背后的小零件。",
+        "en": "Streaming file entry points, deploy relays, WebSocket relays, Access policy checks, KV static hosting and a WeChat API proxy — the small parts behind each work."
+      },
+      "hosting": "Cloudflare Worker",
+      "status": "code",
+      "tags": [
+        "cf-workers",
+        "kv",
+        "cf-r2",
+        "cf-access"
+      ],
+      "media": {
+        "model": "model-lm26-git-hub"
+      }
+    }
+  ]
+}

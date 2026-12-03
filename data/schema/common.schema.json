@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maniforld.com/data/schema/common.schema.json",
+  "title": "Shared definitions",
+  "$defs": {
+    "id": {
+      "description": "Stable identifier: lowercase letters, digits and single hyphens. Never rename once published; list old ids in `aliases`.",
+      "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "locale": { "description": "BCP 47 language tag, e.g. zh-Hans, en", "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$" },
+    "text": {
+      "description": "A plain string when it reads the same in every language (proper nouns, product names, codes); otherwise a map of locale → string.",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "object", "minProperties": 1, "propertyNames": { "$ref": "#/$defs/locale" }, "additionalProperties": { "type": "string" } }
+      ]
+    },
+    "textList": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "date": {
+      "description": "ISO 8601 calendar date; precision follows the form: YYYY, YYYY-MM or YYYY-MM-DD",
+      "type": "string", "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$"
+    },
+    "url": { "type": "string", "pattern": "^https?://\\S+$" },
+    "country": { "description": "ISO 3166-1 alpha-2", "type": "string", "pattern": "^[A-Z]{2}$" },
+    "ref": { "description": "Reference to an id defined elsewhere (work, media item, organisation or record)", "$ref": "#/$defs/id" },
+    "refs": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true }
+  }
+}

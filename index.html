@@ -22,6 +22,8 @@
 // 旧版庭院的深链（?read=、?courtyard、?architectureQA）继续由 island.html 处理
 (function () { var q = new URLSearchParams(location.search); if (['read', 'chapter', 'courtyard', 'architectureQA'].some(function (k) { return q.has(k); })) location.replace('island.html' + location.search + location.hash); })();
 </script>
+<link rel="preload" href="data/works.json" as="fetch" crossorigin>
+<link rel="preload" href="data/media.json" as="fetch" crossorigin>
 <link rel="preload" href="assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/portfolio/portfolio.css">
 </head>
@@ -100,10 +102,9 @@
   </div>
 </footer>
 
-<script src="assets/portfolio/works.js"></script>
+<script src="assets/portfolio/data.js"></script>
 <script>
-(function () {
-  const P = window.PORTFOLIO;
+window.PORTFOLIO_READY.then(function (P) {
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const host = u => u ? u.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
@@ -124,13 +125,16 @@
   $('featuredNote').textContent = `${cn(featured.length)}件`;
   $('booksNote').textContent = `${cn(essays.length)}篇`;
 
-  const shot = (w, small, alt) => w.shot
-    ? `<span class="shot"><img src="${w.shot}${small ? '-s' : ''}.webp" alt="${esc(alt || w.name + ' 的线上页面')}" loading="lazy" decoding="async"${small ? ' width="480" height="300"' : ' width="1200" height="750"'}></span>`
-    : `<span class="shot blank" aria-hidden="true">${esc(w.name.slice(0, 1))}</span>`;
+  const shot = (w, small, alt) => {
+    const c = w.cover, v = c && (small && c.variants.thumb ? c.variants.thumb : c);
+    return v
+      ? `<span class="shot"><img src="${esc(v.url)}" alt="${esc(alt || c.alt || w.name)}" loading="lazy" decoding="async" width="${v.width}" height="${v.height}"></span>`
+      : `<span class="shot blank" aria-hidden="true">${esc(w.name.slice(0, 1))}</span>`;
+  };
   const links = (w, full) => {
     const a = [];
     if (w.url) a.push(`<a href="${esc(w.url)}" target="_blank" rel="noopener">${full ? '访问作品 ↗' : '访问 ↗'}</a>`);
-    if (w.repo) a.push(`<a href="https://github.com/${esc(w.repo)}" target="_blank" rel="noopener">源码</a>`);
+    if (w.repo) a.push(`<a href="${esc(w.repo)}" target="_blank" rel="noopener">源码</a>`);
     a.push(`<a class="quiet" href="world.html#${esc(w.id)}" title="在 3D 灯港中找到这盏灯">${full ? '在灯港中寻找' : '灯港'}</a>`);
     return `<span class="links">${a.join('')}</span>`;
   };
@@ -260,7 +264,11 @@
     }
     draw(0); kick();
   });
-})();
+}).catch(function (e) {
+  console.error(e);
+  const g = document.getElementById('groups');
+  if (g) g.innerHTML = '<p class="empty">作品数据加载失败，请刷新重试。</p>';
+});
 </script>
 </body>
 </html>

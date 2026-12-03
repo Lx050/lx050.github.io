@@ -7,7 +7,7 @@ Usage:
 
 The source fonts are Noto Serif SC (SIL Open Font License 1.1) from
 https://github.com/notofonts/noto-cjk (Serif/SubsetOTF/SC). Run this again
-after adding works to assets/portfolio/works.js so new characters are covered;
+after editing data/*.json (works, CV, media credits) so new characters are covered;
 missing glyphs fall back to the system serif.
 """
 import pathlib
@@ -16,7 +16,7 @@ import sys
 from fontTools import subset
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SOURCES = [ROOT / 'index.html', ROOT / 'world.html', *sorted((ROOT / 'assets/portfolio').glob('*.js'))]
+SOURCES = [ROOT / 'index.html', ROOT / 'world.html', *sorted((ROOT / 'assets/portfolio').glob('*.js')), *sorted((ROOT / 'data').glob('*.json'))]
 EXTRA = (
     ''.join(chr(c) for c in range(0x20, 0x7F))
     + '〇一二三四五六七八九十百千壹贰叁肆伍陆柒捌玖拾'

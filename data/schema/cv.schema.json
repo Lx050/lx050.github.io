@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maniforld.com/data/schema/cv.schema.json",
+  "title": "CV (curriculum vitae) — language-neutral facts",
+  "description": "Facts only. Levels, tiers and statuses are codes; renderers turn them into words for each language and culture. Everything in this file is public — private details go in cv.private.json (git-ignored).",
+  "type": "object",
+  "required": ["schemaVersion", "updated", "person", "orgs", "records"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "updated": { "$ref": "common.schema.json#/$defs/date" },
+    "locales": { "type": "object", "properties": { "required": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/locale" } } } },
+    "person": {
+      "type": "object", "additionalProperties": false, "required": ["name"],
+      "properties": {
+        "name": { "description": "Name as written in each script, e.g. {\"zh-Hans\": \"…\", \"en\": \"…\"}", "$ref": "common.schema.json#/$defs/text" },
+        "handle": { "type": "string" },
+        "headline": { "description": "One-line positioning", "$ref": "common.schema.json#/$defs/text" },
+        "summary": { "$ref": "common.schema.json#/$defs/text" },
+        "location": { "$ref": "#/$defs/place" },
+        "email": { "description": "Only if it is meant to be public", "type": "string" },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["lang"],
+            "properties": {
+              "lang": { "$ref": "common.schema.json#/$defs/locale" },
+              "level": { "description": "native, or a CEFR level", "enum": ["native", "C2", "C1", "B2", "B1", "A2", "A1"] },
+              "tests": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "score": { "type": "string" }, "date": { "$ref": "common.schema.json#/$defs/date" } } } }
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["kind", "url"],
+            "properties": { "kind": { "enum": ["website", "github", "orcid", "linkedin", "scholar", "blog", "other"] }, "url": { "$ref": "common.schema.json#/$defs/url" }, "label": { "$ref": "common.schema.json#/$defs/text" } }
+          }
+        },
+        "photo": { "$ref": "common.schema.json#/$defs/ref" }
+      }
+    },
+    "orgs": {
+      "description": "Schools, employers, issuers and publishers, defined once and referenced by id",
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["name"],
+        "properties": {
+          "name": { "$ref": "common.schema.json#/$defs/text" },
+          "short": { "$ref": "common.schema.json#/$defs/text" },
+          "kind": { "enum": ["university", "school", "company", "lab", "government", "association", "competition", "publisher", "other"] },
+          "country": { "$ref": "common.schema.json#/$defs/country" },
+          "city": { "$ref": "common.schema.json#/$defs/text" },
+          "url": { "$ref": "common.schema.json#/$defs/url" },
+          "ror": { "description": "Research Organization Registry id URL", "$ref": "common.schema.json#/$defs/url" },
+          "wikidata": { "type": "string", "pattern": "^Q\\d+$" },
+          "parent": { "$ref": "common.schema.json#/$defs/ref" }
+        }
+      }
+    },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" } },
+    "views": {
+      "description": "Purpose-specific selections (job application, academic, award application …). A view only selects and orders ids; it never copies data.",
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "properties": {
+          "title": { "$ref": "common.schema.json#/$defs/text" },
+          "sections": { "type": "array", "items": { "$ref": "#/$defs/recordType" } },
+          "include": { "description": "Record ids; a trailing * matches a prefix (award-*)", "type": "array", "items": { "type": "string" } },
+          "exclude": { "type": "array", "items": { "type": "string" } },
+          "highlight": { "$ref": "common.schema.json#/$defs/refs" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "recordType": { "enum": ["experience", "education", "award", "publication", "patent", "software-copyright", "certificate"] },
+    "place": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "country": { "$ref": "common.schema.json#/$defs/country" }, "city": { "$ref": "common.schema.json#/$defs/text" }, "remote": { "type": "boolean" } }
+    },
+    "person": {
+      "type": "object", "additionalProperties": false, "required": ["name"],
+      "properties": {
+        "name": { "$ref": "common.schema.json#/$defs/text" },
+        "me": { "description": "This entry is the CV owner", "type": "boolean" },
+        "corresponding": { "type": "boolean" },
+        "equal": { "description": "Equal contribution", "type": "boolean" },
+        "org": { "$ref": "common.schema.json#/$defs/ref" }
+      }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "url": { "$ref": "common.schema.json#/$defs/url" },
+        "doi": { "type": "string", "pattern": "^10\\.\\d{4,9}/\\S+$" },
+        "media": { "$ref": "common.schema.json#/$defs/ref" },
+        "note": { "$ref": "common.schema.json#/$defs/text" }
+      }
+    },
+    "record": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "aliases": { "$ref": "common.schema.json#/$defs/refs" },
+        "type": { "$ref": "#/$defs/recordType" },
+        "kind": { "description": "Subtype; allowed values depend on type", "type": "string" },
+        "title": { "$ref": "common.schema.json#/$defs/text" },
+        "role": { "$ref": "common.schema.json#/$defs/text" },
+        "org": { "$ref": "common.schema.json#/$defs/ref" },
+        "issuer": { "$ref": "common.schema.json#/$defs/ref" },
+        "location": { "$ref": "#/$defs/place" },
+        "start": { "$ref": "common.schema.json#/$defs/date" },
+        "end": { "description": "null = ongoing", "oneOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }] },
+        "date": { "$ref": "common.schema.json#/$defs/date" },
+        "summary": { "$ref": "common.schema.json#/$defs/text" },
+        "highlights": { "description": "Achievements: start with a verb, include a number where possible", "$ref": "common.schema.json#/$defs/textList" },
+        "degree": { "enum": ["high-school", "associate", "bachelor", "master", "doctorate", "exchange", "certificate", "other"] },
+        "field": { "$ref": "common.schema.json#/$defs/text" },
+        "grade": { "description": "GPA, ranking or classification as officially stated", "type": "string" },
+        "advisor": { "$ref": "common.schema.json#/$defs/text" },
+        "courses": { "$ref": "common.schema.json#/$defs/textList" },
+        "level": { "description": "Scope of an award", "enum": ["international", "national", "provincial", "municipal", "university", "other"] },
+        "tier": { "description": "Prize tier", "enum": ["grand", "gold", "silver", "bronze", "first", "second", "third", "honorable", "finalist", "winner", "other"] },
+        "rank": { "description": "Placing as officially stated, if not captured by tier", "$ref": "common.schema.json#/$defs/text" },
+        "team": { "type": "array", "items": { "$ref": "#/$defs/person" } },
+        "authors": { "type": "array", "items": { "$ref": "#/$defs/person" } },
+        "venue": { "$ref": "common.schema.json#/$defs/text" },
+        "doi": { "type": "string", "pattern": "^10\\.\\d{4,9}/\\S+$" },
+        "status": { "description": "publication: published|accepted|under-review|preprint · patent: filed|published|granted|lapsed · software-copyright: registered", "type": "string" },
+        "office": { "description": "Patent / copyright office as ISO 3166 code (CN, US) or EP / WO", "type": "string", "pattern": "^[A-Z]{2}$" },
+        "applicationNo": { "type": "string" },
+        "publicationNo": { "type": "string" },
+        "grantNo": { "type": "string" },
+        "registrationNo": { "type": "string" },
+        "filed": { "$ref": "common.schema.json#/$defs/date" },
+        "granted": { "$ref": "common.schema.json#/$defs/date" },
+        "credentialId": { "type": "string" },
+        "works": { "description": "Ids in data/works.json", "$ref": "common.schema.json#/$defs/refs" },
+        "media": { "description": "Ids in data/media.json", "$ref": "common.schema.json#/$defs/refs" },
+        "tags": { "description": "Ids from the tag vocabulary in data/works.json", "$ref": "common.schema.json#/$defs/refs" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "experience" } } }, "then": { "required": ["org", "role", "start"], "properties": { "kind": { "enum": ["employment", "internship", "research", "freelance", "founder", "volunteer", "project"] } } } },
+        { "if": { "properties": { "type": { "const": "education" } } }, "then": { "required": ["org", "degree", "start"] } },
+        { "if": { "properties": { "type": { "const": "award" } } }, "then": { "required": ["title", "date", "level"] } },
+        { "if": { "properties": { "type": { "const": "publication" } } }, "then": { "required": ["title", "authors", "status"], "properties": { "kind": { "enum": ["journal", "conference", "preprint", "book", "chapter", "thesis", "other"] }, "status": { "enum": ["published", "accepted", "under-review", "preprint"] } } } },
+        { "if": { "properties": { "type": { "const": "patent" } } }, "then": { "required": ["title", "office", "status", "authors"], "properties": { "kind": { "enum": ["invention", "utility", "design"] }, "status": { "enum": ["filed", "published", "granted", "lapsed"] } } } },
+        { "if": { "properties": { "type": { "const": "software-copyright" } } }, "then": { "required": ["title", "office", "registrationNo"] } },
+        { "if": { "properties": { "type": { "const": "certificate" } } }, "then": { "required": ["title", "date"] } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maniforld.com/data/schema/works.schema.json",
+  "title": "Works (portfolio catalogue)",
+  "type": "object",
+  "required": ["schemaVersion", "updated", "districts", "tags", "works"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "updated": { "$ref": "common.schema.json#/$defs/date" },
+    "verified": { "description": "Date the public entries were last checked live", "$ref": "common.schema.json#/$defs/date" },
+    "sources": { "type": "string" },
+    "locales": {
+      "type": "object",
+      "properties": {
+        "required": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/locale" } },
+        "review": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "districts": {
+      "description": "Directions the works are grouped into; order is display order",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "name", "color"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/id" },
+          "name": { "$ref": "common.schema.json#/$defs/text" },
+          "pigment": { "description": "Name of the mineral pigment the colour is taken from", "$ref": "common.schema.json#/$defs/text" },
+          "color": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+          "lamp": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+          "blurb": { "$ref": "common.schema.json#/$defs/text" }
+        }
+      }
+    },
+    "tags": {
+      "description": "Vocabulary of technique / stack tags: id → label",
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+      "additionalProperties": { "$ref": "common.schema.json#/$defs/text" }
+    },
+    "works": {
+      "description": "Order is catalogue order (it also fixes which character each work yields on the 灯港 stele)",
+      "type": "array",
+      "items": { "$ref": "#/$defs/work" }
+    }
+  },
+  "$defs": {
+    "work": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "district", "name", "tagline", "summary", "status"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "aliases": { "$ref": "common.schema.json#/$defs/refs" },
+        "district": { "$ref": "common.schema.json#/$defs/ref" },
+        "name": { "$ref": "common.schema.json#/$defs/text" },
+        "tagline": { "$ref": "common.schema.json#/$defs/text" },
+        "summary": { "$ref": "common.schema.json#/$defs/text" },
+        "links": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "site": { "$ref": "common.schema.json#/$defs/url" },
+            "mirror": { "$ref": "common.schema.json#/$defs/url" },
+            "repo": { "$ref": "common.schema.json#/$defs/url" },
+            "demo": { "$ref": "common.schema.json#/$defs/url" }
+          }
+        },
+        "hosting": { "$ref": "common.schema.json#/$defs/text" },
+        "status": {
+          "description": "live = public; login = only a login page is public; internal = internal or beta; code = backend / code only, no public page",
+          "enum": ["live", "login", "internal", "code"]
+        },
+        "tags": { "$ref": "common.schema.json#/$defs/refs" },
+        "featured": { "description": "Position among the featured works (1 = first)", "type": "integer", "minimum": 1 },
+        "period": {
+          "type": "object", "additionalProperties": false,
+          "properties": { "start": { "$ref": "common.schema.json#/$defs/date" }, "end": { "oneOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }] } }
+        },
+        "media": {
+          "description": "References into data/media.json",
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "cover": { "$ref": "common.schema.json#/$defs/ref" },
+            "video": { "$ref": "common.schema.json#/$defs/ref" },
+            "model": { "$ref": "common.schema.json#/$defs/ref" },
+            "gallery": { "$ref": "common.schema.json#/$defs/refs" }
+          }
+        }
+      }
+    }
+  }
+}

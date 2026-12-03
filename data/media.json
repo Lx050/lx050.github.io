@@ -1,0 +1,1034 @@
+{
+  "$schema": "./schema/media.schema.json",
+  "schemaVersion": 1,
+  "updated": "2026-12-03",
+  "bases": {
+    "repo": "",
+    "r2": "https://media.maniforld.com/"
+  },
+  "items": [
+    {
+      "id": "shot-huayun",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/huayun.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 44156,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/huayun-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "画韵新生 的线上页面",
+        "en": "Live page of Huayun Reborn"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-rubbing",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/rubbing.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 57898,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/rubbing-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "从拓片到知识网络 的线上页面",
+        "en": "Live page of From Rubbings to a Knowledge Network"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-moxi",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/moxi.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 10740,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/moxi-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "墨息 的线上页面",
+        "en": "Live page of Moxi"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-mosheng",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/mosheng.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 23458,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/mosheng-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "墨生 Mosheng 的线上页面",
+        "en": "Live page of Mosheng"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-zhiyou",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/zhiyou.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 59046,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/zhiyou-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "智游文境 的线上页面",
+        "en": "Live page of Zhiyou Wenjing"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-stele",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/stele.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 11470,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/stele-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "无名碑 的线上页面",
+        "en": "Live page of The Nameless Stele"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-biaoshu",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/biaoshu.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 11498,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/biaoshu-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "知虾 AI 标书 的线上页面",
+        "en": "Live page of Zhixia AI Bid Writer"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-lianzhengrong",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/lianzhengrong.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 9452,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/lianzhengrong-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "链证融 的线上页面",
+        "en": "Live page of Lianzhengrong"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-patent",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/patent.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 32656,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/patent-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "金陵专利局 的线上页面",
+        "en": "Live page of Jinling Patent Bureau"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-editor",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/editor.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 19772,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/editor-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "我的排版助手 的线上页面",
+        "en": "Live page of My Layout Assistant"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-pd",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/pd.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 36152,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/pd-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "我嘞个豆 的线上页面",
+        "en": "Live page of Wo Lei Ge Dou"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-xika",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/xika.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 13310,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/xika-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "席卡生成器 的线上页面",
+        "en": "Live page of Table Card Generator"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-smarthub",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/smarthub.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 31360,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/smarthub-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "智能枢纽服务平台 的线上页面",
+        "en": "Live page of SmartHub Service Platform"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-aimap",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/aimap.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 56034,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/aimap-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "AI-MAP 的线上页面",
+        "en": "Live page of AI-MAP"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-nuanling",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/nuanling.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 22136,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/nuanling-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "暖聆 的线上页面",
+        "en": "Live page of Nuanling"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-reme",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/reme.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 3102,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/reme-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "Reme 的线上页面",
+        "en": "Live page of Reme"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-games3d",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/games3d.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 10822,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/games3d-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "3D 游戏合集 的线上页面",
+        "en": "Live page of 3D Games Collection"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-cowverse",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/cowverse.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 29954,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/cowverse-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "COWVERSE 地球牛不牛 的线上页面",
+        "en": "Live page of COWVERSE"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-naiwa",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/naiwa.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 25904,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/naiwa-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "奶蛙小游戏大全 的线上页面",
+        "en": "Live page of Milky Frog Mini Games"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-bignaiwa",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/bignaiwa.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 11494,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/bignaiwa-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "合成大奶娃 的线上页面",
+        "en": "Live page of Merge Big Naiwa"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-longyuan",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/longyuan.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 36596,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/longyuan-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "绚丽陇原 的线上页面",
+        "en": "Live page of Splendid Longyuan"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-ai-two-years",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/ai-two-years.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 16854,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/ai-two-years-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "与 AI 同行的两年 的线上页面",
+        "en": "Live page of Two Years Alongside AI"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-crying-city",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/crying-city.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 20530,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/crying-city-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "一个爱哭的城市 的线上页面",
+        "en": "Live page of A City That Cries Easily"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-biographies",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/biographies.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 12556,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/biographies-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "凝结核·列传 的线上页面",
+        "en": "Live page of Condensation Nuclei: Biographies"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-causal-web",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/causal-web.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 16244,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/causal-web-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "因果网 的线上页面",
+        "en": "Live page of The Causal Web"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-five-versions",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/five-versions.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 23756,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/five-versions-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "思想者的五个版本 的线上页面",
+        "en": "Live page of Five Versions of a Thinker"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-double-stars",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/double-stars.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 17344,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/double-stars-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "双星记 的线上页面",
+        "en": "Live page of Double Stars"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-moon-snow",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/moon-snow.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 15096,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/moon-snow-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "月色与雪色之外 的线上页面",
+        "en": "Live page of Beyond Moonlight and Snow"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-qingyang",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/qingyang.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 19602,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/qingyang-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "清样之前 的线上页面",
+        "en": "Live page of Before the Proofs"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-inside-qingmei",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/inside-qingmei.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 37532,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/inside-qingmei-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "置身青媒内 的线上页面",
+        "en": "Live page of Inside Qingmei"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-butterfly",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/butterfly.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 8654,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/butterfly-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "未上色的蝴蝶 的线上页面",
+        "en": "Live page of The Uncoloured Butterfly"
+      },
+      "captured": "2026-12-03"
+    },
+    {
+      "id": "model-lm02-huayun",
+      "kind": "model",
+      "src": "repo:assets/models/LM02_Huayun.glb",
+      "bytes": 21284,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm23-rubbing",
+      "kind": "model",
+      "src": "repo:assets/models/LM23_Rubbing.glb",
+      "bytes": 22044,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm01-moxi",
+      "kind": "model",
+      "src": "repo:assets/models/LM01_Moxi.glb",
+      "bytes": 20120,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm04-mosheng",
+      "kind": "model",
+      "src": "repo:assets/models/LM04_Mosheng.glb",
+      "bytes": 14812,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm27-konigsberg",
+      "kind": "model",
+      "src": "repo:assets/models/LM27_Konigsberg.glb",
+      "bytes": 45572,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm12-dossier",
+      "kind": "model",
+      "src": "repo:assets/models/LM12_Dossier.glb",
+      "bytes": 21380,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm10-vault",
+      "kind": "model",
+      "src": "repo:assets/models/LM10_Vault.glb",
+      "bytes": 25368,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm29-toulouse",
+      "kind": "model",
+      "src": "repo:assets/models/LM29_Toulouse.glb",
+      "bytes": 21772,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm08-patent",
+      "kind": "model",
+      "src": "repo:assets/models/LM08_Patent.glb",
+      "bytes": 15040,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm07-paiban",
+      "kind": "model",
+      "src": "repo:assets/models/LM07_Paiban.glb",
+      "bytes": 34668,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm05-nuanling",
+      "kind": "model",
+      "src": "repo:assets/models/LM05_Nuanling.glb",
+      "bytes": 18788,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm13-lighthouse",
+      "kind": "model",
+      "src": "repo:assets/models/LM13_Lighthouse.glb",
+      "bytes": 32312,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm14-two-years",
+      "kind": "model",
+      "src": "repo:assets/models/LM14_TwoYears.glb",
+      "bytes": 22320,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm17-crying-city",
+      "kind": "model",
+      "src": "repo:assets/models/LM17_CryingCity.glb",
+      "bytes": 27364,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm15-biography",
+      "kind": "model",
+      "src": "repo:assets/models/LM15_Biography.glb",
+      "bytes": 21792,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm16-causal-chain",
+      "kind": "model",
+      "src": "repo:assets/models/LM16_CausalChain.glb",
+      "bytes": 52924,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm19-five-layers",
+      "kind": "model",
+      "src": "repo:assets/models/LM19_FiveLayers.glb",
+      "bytes": 9884,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm18-double-stars",
+      "kind": "model",
+      "src": "repo:assets/models/LM18_DoubleStars.glb",
+      "bytes": 26296,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm21-moon-snow",
+      "kind": "model",
+      "src": "repo:assets/models/LM21_MoonSnow.glb",
+      "bytes": 17080,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm22-proof-desk",
+      "kind": "model",
+      "src": "repo:assets/models/LM22_ProofDesk.glb",
+      "bytes": 30916,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm20-newsroom",
+      "kind": "model",
+      "src": "repo:assets/models/LM20_Newsroom.glb",
+      "bytes": 20892,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm24-butterfly",
+      "kind": "model",
+      "src": "repo:assets/models/LM24_Butterfly.glb",
+      "bytes": 28824,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm11-gateway",
+      "kind": "model",
+      "src": "repo:assets/models/LM11_Gateway.glb",
+      "bytes": 33996,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm09-rss",
+      "kind": "model",
+      "src": "repo:assets/models/LM09_RSS.glb",
+      "bytes": 42120,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm26-git-hub",
+      "kind": "model",
+      "src": "repo:assets/models/LM26_GitHub.glb",
+      "bytes": 35700,
+      "format": "glb"
+    },
+    {
+      "id": "model-stone-lantern",
+      "kind": "model",
+      "src": "repo:assets/models/StoneLantern.glb",
+      "bytes": 16724,
+      "format": "glb"
+    },
+    {
+      "id": "model-visitor",
+      "kind": "model",
+      "src": "repo:assets/models/Visitor.glb",
+      "bytes": 60648,
+      "format": "glb"
+    },
+    {
+      "id": "audio-guqin-yangguan-sandie",
+      "kind": "audio",
+      "src": "repo:assets/audio/tracks/guqin-yangguan-sandie.mp3",
+      "bytes": 4902078,
+      "duration": 350,
+      "credit": {
+        "title": {
+          "zh-Hans": "阳关三叠",
+          "en": "Three Refrains of Yang Pass"
+        },
+        "instrument": {
+          "zh-Hans": "古琴",
+          "en": "guqin"
+        },
+        "by": "CharlieHuang",
+        "role": "performer",
+        "license": "CC-BY-SA-3.0"
+      }
+    },
+    {
+      "id": "audio-guqin-zuiyu-changwan",
+      "kind": "audio",
+      "src": "repo:assets/audio/tracks/guqin-zuiyu-changwan.mp3",
+      "bytes": 4018147,
+      "duration": 287,
+      "credit": {
+        "title": {
+          "zh-Hans": "醉渔唱晚",
+          "en": "Evening Song of the Drunken Fisherman"
+        },
+        "instrument": {
+          "zh-Hans": "古琴",
+          "en": "guqin"
+        },
+        "by": "CharlieHuang",
+        "role": "performer",
+        "license": "CC-BY-SA-3.0"
+      }
+    },
+    {
+      "id": "audio-erhu-erquan-yingyue",
+      "kind": "audio",
+      "src": "repo:assets/audio/tracks/erhu-erquan-yingyue.mp3",
+      "bytes": 3754845,
+      "duration": 268,
+      "credit": {
+        "title": {
+          "zh-Hans": "二泉映月",
+          "en": "The Moon Reflected on the Second Spring"
+        },
+        "instrument": {
+          "zh-Hans": "二胡",
+          "en": "erhu"
+        },
+        "by": {
+          "zh-Hans": "阿炳",
+          "en": "Abing"
+        },
+        "role": "composer-performer",
+        "license": "CC-BY-SA-4.0"
+      }
+    },
+    {
+      "id": "audio-yuda-bajiao",
+      "kind": "audio",
+      "src": "repo:assets/audio/tracks/yuda-bajiao.mp3",
+      "bytes": 3564669,
+      "duration": 255,
+      "credit": {
+        "title": {
+          "zh-Hans": "雨打芭蕉",
+          "en": "Rain on the Plantain Leaves"
+        },
+        "instrument": {
+          "zh-Hans": "高胡与竹笛",
+          "en": "gaohu and dizi"
+        },
+        "by": {
+          "zh-Hans": "丘鹤俦（整理）",
+          "en": "Qiu Hechou (arr.)"
+        },
+        "role": "arranger",
+        "license": "CC-BY-SA-4.0"
+      }
+    },
+    {
+      "id": "audio-guzheng-morning",
+      "kind": "audio",
+      "src": "repo:assets/audio/tracks/guzheng-morning.mp3",
+      "bytes": 3041832,
+      "duration": 217,
+      "credit": {
+        "title": "Guzheng Morning",
+        "instrument": {
+          "zh-Hans": "古筝",
+          "en": "guzheng"
+        },
+        "by": "Antti Luode",
+        "role": "composer-performer",
+        "license": "CC-BY-3.0"
+      }
+    },
+    {
+      "id": "audio-shakuhachi-yoiyami",
+      "kind": "audio",
+      "src": "repo:assets/audio/tracks/shakuhachi-yoiyami.mp3",
+      "bytes": 1125549,
+      "duration": 70,
+      "credit": {
+        "title": {
+          "zh-Hans": "宵闇",
+          "en": "Yoiyami"
+        },
+        "instrument": {
+          "zh-Hans": "尺八与钢琴",
+          "en": "shakuhachi and piano"
+        },
+        "by": "OpenGameArt",
+        "role": "source",
+        "license": "CC0-1.0"
+      }
+    },
+    {
+      "id": "audio-koto-booth",
+      "kind": "audio",
+      "src": "repo:assets/audio/tracks/koto-booth.mp3",
+      "bytes": 3153546,
+      "duration": 197,
+      "credit": {
+        "title": "Koto Booth",
+        "instrument": {
+          "zh-Hans": "日本筝",
+          "en": "koto"
+        },
+        "by": "OpenGameArt",
+        "role": "source",
+        "license": "CC0-1.0"
+      }
+    },
+    {
+      "id": "audio-hot-spring-town",
+      "kind": "audio",
+      "src": "repo:assets/audio/tracks/hot-spring-town.mp3",
+      "bytes": 2497907,
+      "duration": 156,
+      "credit": {
+        "title": "Hot Spring Town",
+        "instrument": {
+          "zh-Hans": "日式小町",
+          "en": "Japanese town theme"
+        },
+        "by": "OpenGameArt",
+        "role": "source",
+        "license": "CC0-1.0"
+      }
+    },
+    {
+      "id": "audio-clair-de-lune",
+      "kind": "audio",
+      "src": "repo:assets/audio/tracks/clair-de-lune.mp3",
+      "bytes": 4258055,
+      "duration": 304,
+      "credit": {
+        "title": {
+          "zh-Hans": "月光",
+          "en": "Clair de Lune"
+        },
+        "instrument": {
+          "zh-Hans": "钢琴",
+          "en": "piano"
+        },
+        "by": {
+          "zh-Hans": "德彪西",
+          "en": "Claude Debussy"
+        },
+        "role": "composer",
+        "license": "LicenseRef-PublicDomain"
+      }
+    },
+    {
+      "id": "audio-fireflies-stardust",
+      "kind": "audio",
+      "src": "repo:assets/audio/tracks/fireflies-stardust.mp3",
+      "bytes": 3572088,
+      "duration": 255,
+      "credit": {
+        "title": "Fireflies and Stardust",
+        "instrument": {
+          "zh-Hans": "氛围",
+          "en": "ambient"
+        },
+        "by": "Kevin MacLeod",
+        "role": "composer-performer",
+        "license": "CC-BY-3.0"
+      }
+    },
+    {
+      "id": "audio-lanterns",
+      "kind": "audio",
+      "src": "repo:assets/audio/tracks/lanterns.mp3",
+      "bytes": 615213,
+      "duration": 38,
+      "credit": {
+        "title": "Lanterns in the Hollowed Forest",
+        "instrument": {
+          "zh-Hans": "氛围",
+          "en": "ambient"
+        },
+        "by": "Tsorthan Grove",
+        "role": "composer-performer",
+        "license": "CC0-1.0"
+      }
+    }
+  ]
+}

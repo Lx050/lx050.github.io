@@ -1,0 +1,31 @@
+{
+  "$schema": "./schema/cv.schema.json",
+  "schemaVersion": 1,
+  "updated": "2026-12-03",
+  "person": { "name": { "zh-Hans": "张三", "en": "San Zhang" }, "handle": "example", "location": { "country": "CN", "city": { "zh-Hans": "南京", "en": "Nanjing" } } },
+  "orgs": {
+    "org-example-univ": { "name": { "zh-Hans": "示例大学", "en": "Example University" }, "kind": "university", "country": "CN", "url": "https://example.edu" },
+    "org-example-co": { "name": { "zh-Hans": "示例科技有限公司", "en": "Example Technology Co., Ltd." }, "kind": "company", "country": "CN" },
+    "org-example-contest": { "name": { "zh-Hans": "示例创新大赛组委会", "en": "Example Innovation Contest Committee" }, "kind": "competition", "country": "CN" }
+  },
+  "records": [
+    { "id": "edu-example-bachelor", "type": "education", "org": "org-example-univ", "degree": "bachelor",
+      "field": { "zh-Hans": "计算机科学与技术", "en": "Computer Science and Technology" }, "start": "2022-09", "end": null, "grade": "GPA 3.8/4.0" },
+    { "id": "exp-example-intern", "type": "experience", "kind": "internship", "org": "org-example-co",
+      "role": { "zh-Hans": "前端开发实习生", "en": "Front-end Engineering Intern" }, "start": "2025-07", "end": "2025-09",
+      "highlights": [{ "zh-Hans": "重写报表页，首屏时间从 4.2 秒降到 1.1 秒", "en": "Rebuilt the reporting page, cutting first paint from 4.2 s to 1.1 s" }],
+      "works": ["huayun"], "tags": ["react"] },
+    { "id": "award-2025-example-contest", "type": "award", "title": { "zh-Hans": "示例创新大赛", "en": "Example Innovation Contest" },
+      "issuer": "org-example-contest", "date": "2025-11", "level": "national", "tier": "gold", "works": ["mosheng"],
+      "evidence": [{ "url": "https://example.org/results-2025" }] },
+    { "id": "patent-example-restoration", "type": "patent", "kind": "invention", "office": "CN", "status": "filed",
+      "title": { "zh-Hans": "一种古画修复方法", "en": "A method for restoring ancient paintings" }, "applicationNo": "CN202510000000.0", "filed": "2025-06-01",
+      "authors": [{ "name": { "zh-Hans": "张三", "en": "San Zhang" }, "me": true }, { "name": "Li Si" }], "works": ["huayun"] },
+    { "id": "swc-example-editor", "type": "software-copyright", "office": "CN", "title": { "zh-Hans": "排版助手软件 V1.0", "en": "Layout Assistant Software V1.0" },
+      "registrationNo": "2025SR0000000", "date": "2025-08", "works": ["editor"] }
+  ],
+  "views": {
+    "job": { "title": { "zh-Hans": "求职版", "en": "Job application" }, "sections": ["experience", "award", "education"], "include": ["exp-*", "award-*", "edu-*"] },
+    "academic": { "title": { "zh-Hans": "学术版", "en": "Academic" }, "sections": ["publication", "patent", "award", "education", "experience"] }
+  }
+}
