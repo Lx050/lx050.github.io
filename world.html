@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#07090c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230c0e10%22/><circle cx=%2250%22 cy=%2250%22 r=%2226%22 fill=%22%23c0563e%22/><circle cx=%2258%22 cy=%2242%22 r=%227%22 fill=%22%23e8e2d5%22 opacity=%220.55%22/></svg>">
+<title>灯港 · Lx050</title>
+<meta name="description" content="Lx050 作品集的 3D 场景：夜海上的六座岛，每件作品是一盏灯，走近把它点亮。">
+<link rel="canonical" href="https://maniforld.com/world.html">
+<meta property="og:site_name" content="Lx050">
+<meta property="og:title" content="灯港 · Lx050">
+<meta property="og:description" content="夜海上的六座岛，每件作品是一盏灯，走近把它点亮。">
+<meta property="og:url" content="https://maniforld.com/world.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/portfolio/world.css">
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="3D 灯港场景"></canvas>
+
+<div class="hud-tl glass" aria-live="polite">
+  <h1 class="serif"><i></i>灯港</h1>
+  <div class="progress">已点亮 <b id="litN">0</b> / <span id="litT">0</span> 盏</div>
+  <div class="dbars" id="dbars"></div>
+</div>
+
+<div class="hud-tr">
+  <button id="btnDir" title="作品目录 (Tab)">目录</button>
+  <button id="btnMap" class="wide" aria-pressed="true" title="小地图 (M)">地图</button>
+  <button id="btnSound" aria-pressed="true" title="声音">声音</button>
+  <a href="./" title="返回作品集">作品集</a>
+</div>
+
+<div class="hint glass"><kbd>WASD</kbd> 移动 · <kbd>Shift</kbd> 跑 · <kbd>Space</kbd> 跳 · 拖动转视角 · <kbd>E</kbd> 查看 · <kbd>Tab</kbd> 目录</div>
+<canvas id="minimap" width="336" height="336" aria-hidden="true"></canvas>
+
+<div class="prompt glass hidden" id="prompt"><span class="dot"></span><b id="promptName"></b><button id="promptBtn"><span class="k">E </span>查看</button></div>
+
+<aside class="card glass hidden" id="card" role="dialog" aria-modal="false" aria-labelledby="cardName">
+  <button class="close" id="cardClose" aria-label="关闭">×</button>
+  <div class="district" id="cardDistrict"></div>
+  <h2 class="serif" id="cardName"></h2>
+  <div class="tag" id="cardTag"></div>
+  <p id="cardDesc"></p>
+  <div class="stack" id="cardStack"></div>
+  <div class="meta" id="cardMeta"></div>
+  <div class="actions" id="cardActions"></div>
+</aside>
+
+<aside class="dir glass hidden" id="dir" role="dialog" aria-label="作品目录">
+  <header><h2 class="serif">作品目录</h2><button class="close" id="dirClose" style="border:0;background:none;color:var(--ink-3);font-size:18px" aria-label="关闭">×</button></header>
+  <div class="scroll" id="dirList"></div>
+  <footer><span>点击条目直接前往</span><button id="reset">重置点亮进度</button></footer>
+</aside>
+
+<div class="toast glass" id="toast"><b></b><span></span></div>
+
+<div class="touch">
+  <div class="joy" id="joy"><i></i></div>
+  <button class="tbtn jump" id="tJump">跳</button>
+  <button class="tbtn act hidden" id="tAct">查看</button>
+</div>
+
+<div class="intro" id="intro">
+  <div class="box">
+    <p class="eyebrow">LX050 · PORTFOLIO WORLD</p>
+    <h1 class="serif">灯港</h1>
+    <p>夜海上有六座岛。<br>每件作品是一盏灯，走近把它点亮；整座岛点亮后灯柱会升起，全部点亮后灯塔变成金色。</p>
+    <div class="keys">
+      <kbd>W A S D</kbd><span>移动（Shift 奔跑，Space 跳）</span>
+      <kbd>拖动鼠标</kbd><span>转动视角，滚轮缩放</span>
+      <kbd>E</kbd><span>查看身边的作品</span>
+      <kbd>Tab</kbd><span>作品目录，可直接前往</span>
+    </div>
+    <p class="touch-keys">左下摇杆移动，拖动屏幕转视角，靠近灯时点“查看”。</p>
+    <button class="start" id="start">提灯出发</button><br>
+    <a class="back" href="./">← 回到作品集</a>
+  </div>
+</div>
+
+<noscript><div class="fallback"><p>灯港需要 JavaScript 和 WebGL。<br><a href="./">回到作品集</a></p></div></noscript>
+
+<script src="vendor/three.min.js"></script>
+<script src="assets/portfolio/works.js"></script>
+<script src="assets/portfolio/world.js"></script>
+</body>
+</html>
