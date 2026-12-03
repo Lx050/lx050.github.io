@@ -226,6 +226,13 @@ def check_cv(cv, label, work_ids, tag_ids, media_ids, strict):
             err(at, 'duplicate id')
         seen_skills.add(g['id'])
         walk_text(g.get('name'), f'{at}.name', req)
+        walk_text(g.get('summary'), f'{at}.summary', req)
+        for r in g.get('records', []):
+            if r not in rec_ids:
+                err(at, f'record "{r}" not in records')
+        for w in g.get('works', []):
+            if w not in work_ids:
+                err(at, f'work "{w}" not in works.json')
         for i, it in enumerate(g.get('items', [])):
             walk_text(it, f'{at}.items[{i}]', req)
         for t in g.get('tags', []):

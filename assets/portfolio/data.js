@@ -111,7 +111,12 @@
         return { id, title: t(v.title), sections, highlight: new Set(v.highlight || []) };
       };
       const p = C.person || {};
-      const skills = (C.skills || []).map(g => Object.assign({}, g, { name: t(g.name), items: (g.items || []).map(t), raw: g }));
+      const skills = (C.skills || []).map(g => Object.assign({}, g, {
+        name: t(g.name), summary: t(g.summary), items: (g.items || []).map(t),
+        records: (g.records || []).map(id => byId.get(id)).filter(Boolean),
+        works: (g.works || []).map(id => workById.get(id)).filter(Boolean),
+        raw: g
+      }));
       cv = {
         person: Object.assign({}, p, { name: t(p.name), email: t(p.email), headline: t(p.headline), summary: t(p.summary), city: p.location ? t(p.location.city) : '' }),
         orgs, records, byId, view, skills, updated: C.updated, raw: C

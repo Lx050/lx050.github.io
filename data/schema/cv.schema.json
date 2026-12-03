@@ -68,7 +68,10 @@
         "properties": {
           "id": { "$ref": "common.schema.json#/$defs/id" },
           "name": { "$ref": "common.schema.json#/$defs/text" },
+          "summary": { "description": "One line on what this capability is used for", "$ref": "common.schema.json#/$defs/text" },
           "items": { "$ref": "common.schema.json#/$defs/textList" },
+          "records": { "description": "CV record ids that show this skill in use", "$ref": "common.schema.json#/$defs/refs" },
+          "works": { "description": "Work ids in data/works.json that show this skill", "$ref": "common.schema.json#/$defs/refs" },
           "tags": { "description": "Ids from the tag vocabulary in data/works.json", "$ref": "common.schema.json#/$defs/refs" }
         }
       }
