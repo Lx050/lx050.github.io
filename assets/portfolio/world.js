@@ -1,7 +1,9 @@
 /*
  * 灯港 · Lx050 作品集的 3D 场景
- * 数据来自 assets/portfolio/works.js；three.js r128（vendor/three.min.js，全局 THREE）。
- * 夜海上一座灯塔岛 + 六座方向岛，每件作品是一座亭子里的一盏灯：走近点亮，按 E 查看。
+ * 数据来自 assets/portfolio/works.js；three.js r128（vendor/three.min.js，全局 THREE；
+ * vendor/three/GLTFLoader.js 加载 assets/models 下的作品雕塑）。
+ * 画风「宋人夜游」：分段明暗 + 墨线描边，远山薄雾；每件作品是一座亭子，亭中陈列它的雕塑，
+ * 檐角挂一盏灯：走近点亮，按 E 查看。亭名写在匾额上，六个方向各立一面幡。
  */
 (function () {
   'use strict';
@@ -22,21 +24,24 @@
   try {
     renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   } catch (e) { return fail('你的浏览器没有开启 WebGL，无法进入灯港。'); }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  const COARSE = matchMedia('(pointer: coarse)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, COARSE ? 1.5 : 1.75));
   renderer.outputEncoding = T.sRGBEncoding;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.12;
 
-  const FOG = 0x0e1828;
+  // fog is mixed after tone mapping/encoding in r128, so these are display (sRGB) values
+  const MIST = 0x1d2631;
   const scene = new T.Scene();
-  scene.background = new T.Color(FOG);
-  scene.fog = new T.FogExp2(FOG, 0.0095);
+  scene.background = new T.Color(MIST);
+  scene.fog = new T.FogExp2(MIST, 0.0105);
   const camera = new T.PerspectiveCamera(55, 1, 0.1, 1000);
 
   const col = h => new T.Color(h).convertSRGBToLinear();
   const lerp = (a, b, t) => a + (b - a) * t;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt));
+  const glsl = h => { const c = new T.Color(h); return `vec3(${c.r.toFixed(3)},${c.g.toFixed(3)},${c.b.toFixed(3)})`; };
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -46,7 +51,91 @@
   try { (JSON.parse(localStorage.getItem(KEY) || '[]') || []).forEach(id => { if (P.works.some(w => w.id === id)) lit.add(id); }); } catch (e) { /* private mode */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...lit])); } catch (e) { /* ignore */ } };
 
-  // ── textures ────────────────────────────────────────────
+  // ── ink-wash materials ──────────────────────────────────
+  // three tones of light (toon gradient) + an inverted-hull ink line around each solid
+  const GRAD = new T.DataTexture(new Uint8Array([72, 150, 255]), 3, 1, T.LuminanceFormat);
+  GRAD.minFilter = GRAD.magFilter = T.NearestFilter; GRAD.generateMipmaps = false; GRAD.needsUpdate = true;
+  const AMBER = 0xffae58, INK = 0x0d0f12;
+  const toon = (hex, o) => new T.MeshToonMaterial(Object.assign({ color: col(hex), gradientMap: GRAD }, o));
+  const OUTLINES = {};
+  function outlineMat(w) {
+    const k = w.toFixed(3);
+    if (OUTLINES[k]) return OUTLINES[k];
+    const m = new T.MeshBasicMaterial({ color: col(INK), side: T.BackSide });
+    m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n  transformed += normal * ${k};`); };
+    m.customProgramCacheKey = () => 'ink-' + k;
+    return (OUTLINES[k] = m);
+  }
+  const noRay = () => {};
+  function ink(mesh, w) {
+    let o;
+    if (mesh.isInstancedMesh) {
+      o = new T.InstancedMesh(mesh.geometry, outlineMat(w), mesh.count);
+      o.instanceMatrix = mesh.instanceMatrix;
+      mesh.frustumCulled = o.frustumCulled = false;
+      o.position.copy(mesh.position); o.rotation.copy(mesh.rotation); o.scale.copy(mesh.scale);
+      (mesh.parent || scene).add(o);
+    } else { o = new T.Mesh(mesh.geometry, outlineMat(w)); mesh.add(o); }
+    o.raycast = noRay;
+    return mesh;
+  }
+
+  // collect primitives per material key, bake transforms, merge into one geometry per key
+  const _m4 = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _v = new T.Vector3(), _s = new T.Vector3();
+  function Parts() {
+    const by = {};
+    return {
+      add(geo, key, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx) {
+        _m4.compose(_v.set(x, y, z), _q.setFromEuler(_e.set(rx, ry, rz)), _s.set(sx, sy, sz));
+        return this.addM(geo, key, _m4);
+      },
+      addM(geo, key, m) {
+        const g = (geo.index ? geo.toNonIndexed() : geo.clone()).applyMatrix4(m);
+        (by[key] = by[key] || []).push(g);
+        return this;
+      },
+      keys: () => Object.keys(by),
+      geo: key => mergeGeos(by[key])
+    };
+  }
+  function mergeGeos(list) {
+    let n = 0; list.forEach(g => { n += g.attributes.position.count; });
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3);
+    let o = 0;
+    list.forEach(g => {
+      pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3);
+      o += g.attributes.position.count; g.dispose();
+    });
+    const out = new T.BufferGeometry();
+    out.setAttribute('position', new T.BufferAttribute(pos, 3));
+    out.setAttribute('normal', new T.BufferAttribute(nor, 3));
+    out.computeBoundingSphere(); out.computeBoundingBox();
+    return out;
+  }
+  function buildParts(pp, mats, w, parent) {
+    const out = {};
+    pp.keys().forEach(k => {
+      const mesh = new T.Mesh(pp.geo(k), mats[k] || mats.stone);
+      if (w && k !== 'glow') ink(mesh, w);
+      parent.add(mesh); out[k] = mesh;
+    });
+    return out;
+  }
+  const Box = (x, y, z) => new T.BoxGeometry(x, y, z);
+  const Cyl = (a, b, h, s) => new T.CylinderGeometry(a, b, h, s || 12);
+  const Sph = (r, a, b) => new T.SphereGeometry(r, a || 14, b || 10);
+
+  // palette (sRGB) shared by the procedural pieces and the GLB sculptures' material names
+  const PAL = { stone: 0x8a8475, ivory: 0xd8cfbb, dark: 0x2c2f33, wood: 0x5c4838, red: 0x9e3f2c, roof: 0x3b4147, glow: 0x6b5236,
+    jade: 0x5f8574, gold: 0xb48c50, lacquer: 0x6a2e24, paper: 0xcdbf9f };
+  const M = {
+    grass: toon(0x3d463a), cliff: toon(0x34312c), sand: toon(0x6b6658), pave: toon(0x4d4a43), plank: toon(0x4f4033),
+    trunk: toon(0x3a2f27), pine: toon(0x2e3d35), pine2: toon(0x3b4b40), rock: toon(0x3d3a35),
+    roof: toon(PAL.roof, { side: T.DoubleSide }), lampHead: toon(0x3a2a1c, { emissive: col(AMBER), emissiveIntensity: 1.3 })
+  };
+  Object.keys(PAL).forEach(k => { if (!M[k]) M[k] = toon(PAL[k], k === 'glow' ? { emissive: col(AMBER), emissiveIntensity: 0.6 } : undefined); });
+
+  // ── textures and plaques ────────────────────────────────
   function glowTexture() {
     const c = document.createElement('canvas'); c.width = c.height = 128;
     const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -56,27 +145,38 @@
     return new T.CanvasTexture(c);
   }
   const GLOW = glowTexture();
-  const FONT = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif';
-
-  function labelSprite(title, sub, color, big) {
-    const c = document.createElement('canvas');
-    const W = 512, H = big ? 150 : 128; c.width = W; c.height = H;
+  const SERIF = '"Lx Serif","Noto Serif SC","Songti SC","STSong","SimSun",serif';
+  const redraws = [];   // canvases are drawn again once the self-hosted serif has loaded
+  function canvasTex(w, h, draw) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
     const g = c.getContext('2d');
-    g.font = `600 ${big ? 56 : 44}px ${FONT}`;
-    const tw = Math.min(W - 40, Math.max(g.measureText(title).width, sub ? (g.font = `400 24px ${FONT}`, g.measureText(sub).width) : 0) + 56);
-    const x0 = (W - tw) / 2;
-    g.fillStyle = 'rgba(9,13,18,.74)';
-    const r = 18; g.beginPath();
-    g.moveTo(x0 + r, 6); g.arcTo(x0 + tw, 6, x0 + tw, H - 6, r); g.arcTo(x0 + tw, H - 6, x0, H - 6, r);
-    g.arcTo(x0, H - 6, x0, 6, r); g.arcTo(x0, 6, x0 + tw, 6, r); g.fill();
-    g.fillStyle = color; g.fillRect(x0 + 22, 6, 46, 5);
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillStyle = '#efe9dc'; g.font = `600 ${big ? 56 : 44}px ${FONT}`;
-    g.fillText(title, W / 2, sub ? H * 0.42 : H / 2, W - 60);
-    if (sub) { g.fillStyle = '#a9a294'; g.font = `400 24px ${FONT}`; g.fillText(sub, W / 2, H * 0.76, W - 60); }
     const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.anisotropy = 4;
+    const paint = () => { g.clearRect(0, 0, w, h); draw(g, w, h); tex.needsUpdate = true; };
+    paint(); redraws.push(paint);
+    return tex;
+  }
+  // 匾额: dark lacquer board, pigment frame, gilt lettering
+  function drawPlaque(g, W, H, title, sub, color, big) {
+    const fs = big ? 64 : 50;
+    g.font = `600 ${fs}px ${SERIF}`;
+    let tw = g.measureText(title).width;
+    if (sub) { g.font = `400 24px ${SERIF}`; tw = Math.max(tw, g.measureText(sub).width); }
+    const bw = Math.min(W - 8, tw + (big ? 120 : 92)), x0 = (W - bw) / 2, y0 = 4, bh = H - 8, ch = 14;
+    const path = (x, y, w, h, c) => { g.beginPath(); g.moveTo(x + c, y); g.lineTo(x + w - c, y); g.lineTo(x + w, y + c); g.lineTo(x + w, y + h - c); g.lineTo(x + w - c, y + h); g.lineTo(x + c, y + h); g.lineTo(x, y + h - c); g.lineTo(x, y + c); g.closePath(); };
+    path(x0, y0, bw, bh, ch); g.fillStyle = color; g.fill();
+    const gr = g.createLinearGradient(0, y0, 0, y0 + bh); gr.addColorStop(0, '#2e2420'); gr.addColorStop(1, '#1b1512');
+    path(x0 + 7, y0 + 7, bw - 14, bh - 14, ch - 5); g.fillStyle = gr; g.fill();
+    path(x0 + 13, y0 + 13, bw - 26, bh - 26, ch - 8); g.strokeStyle = 'rgba(196,160,96,.55)'; g.lineWidth = 1.5; g.stroke();
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#ead8ae'; g.font = `600 ${fs}px ${SERIF}`;
+    g.fillText(title, W / 2, sub ? H * 0.43 : H / 2 + 2, bw - 40);
+    if (sub) { g.fillStyle = '#a3967f'; g.font = `400 24px ${SERIF}`; g.fillText(sub, W / 2, H * 0.75, bw - 44); }
+  }
+  function labelSprite(title, sub, color, big) {
+    const W = 512, H = big ? 168 : (sub ? 150 : 112);
+    const tex = canvasTex(W, H, (g) => drawPlaque(g, W, H, title, sub, color, big));
     const s = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false }));
-    s.scale.set(big ? 9 : 4.4, (big ? 9 : 4.4) * H / W, 1);
+    s.scale.set(big ? 9 : 4.2, (big ? 9 : 4.2) * H / W, 1);
     s.renderOrder = 10;
     return s;
   }
@@ -86,7 +186,7 @@
     return s;
   }
 
-  // ── sky, stars, water ───────────────────────────────────
+  // ── sky, moon, distant mountains, water ─────────────────
   const moonDir = new T.Vector3(-0.45, 0.42, -0.78).normalize();
   const sky = new T.Mesh(new T.SphereGeometry(600, 32, 16), new T.ShaderMaterial({
     side: T.BackSide, depthWrite: false, fog: false,
@@ -94,24 +194,56 @@
     vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
     fragmentShader: `uniform vec3 uMoon; varying vec3 vP;
       void main(){ vec3 d = normalize(vP); float h = d.y;
-        vec3 c = mix(vec3(.055,.094,.157), vec3(.012,.02,.045), smoothstep(-.02,.55,h));
-        c += vec3(.20,.12,.10) * pow(1.-abs(h), 10.) * .5;
+        vec3 c = mix(${glsl(MIST)}, vec3(.045,.06,.08), smoothstep(-.02,.6,h));
+        c += vec3(.07,.06,.05) * pow(1.-abs(h), 14.);
         float m = max(dot(d, uMoon), 0.);
-        c += vec3(.92,.94,1.) * smoothstep(.9993,.9996,m) + vec3(.35,.42,.6) * pow(m, 60.) * .5 + vec3(.15,.2,.3) * pow(m, 6.) * .18;
+        c = mix(c, vec3(.91,.89,.83), smoothstep(.99935,.99955,m));
+        c += vec3(.30,.31,.30) * pow(m, 220.) * .6 + vec3(.16,.17,.18) * pow(m, 12.) * .35;
         gl_FragColor = vec4(c, 1.); }`
   }));
   scene.add(sky);
 
   {
-    const n = 1400, pos = new Float32Array(n * 3);
+    const n = 360, pos = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
-      const u = rnd() * Math.PI * 2, v = 0.04 + rnd() * 0.96;
+      const u = rnd() * Math.PI * 2, v = 0.25 + rnd() * 0.75;
       const y = v * v, r = Math.sqrt(1 - y * y);
       pos.set([Math.cos(u) * r * 520, y * 520, Math.sin(u) * r * 520], i * 3);
     }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3));
-    scene.add(new T.Points(g, new T.PointsMaterial({ color: col(0xdfe6ff), size: 1.6, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.85 })));
+    scene.add(new T.Points(g, new T.PointsMaterial({ color: col(0xcfd3da), size: 1.3, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.45 })));
   }
+
+  // three ranges of ink mountains, darker at the ridge and dissolving into mist at the foot
+  function range(radius, base, amp, ph, inkHex, mistK) {
+    const n = 200, pos = [], idx = [];
+    for (let i = 0; i <= n; i++) {
+      const a = i / n * Math.PI * 2;
+      const s1 = Math.abs(Math.sin(a * 2.5 + ph)), s2 = Math.abs(Math.sin(a * 6.3 + ph * 2.1)), s3 = Math.sin(a * 17.0 + ph * 3.7) * 0.5 + 0.5;
+      // keep a low notch toward the moon so its reflection lane reads
+      const notch = 1 - 0.55 * Math.exp(-Math.pow(Math.atan2(Math.sin(a - Math.atan2(moonDir.z, moonDir.x)), Math.cos(a - Math.atan2(moonDir.z, moonDir.x))) * 2.2, 2));
+      const h = base + amp * notch * (0.55 * Math.pow(s1, 1.6) + 0.33 * Math.pow(s2, 2.2) + 0.12 * s3);
+      const x = Math.cos(a) * radius, z = Math.sin(a) * radius;
+      pos.push(x, -6, z, x, h, z);
+      if (i < n) { const k = i * 2; idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+    const m = new T.Mesh(g, new T.ShaderMaterial({
+      side: T.DoubleSide, fog: false, depthWrite: true,
+      uniforms: { uTop: { value: base + amp * 0.8 } },
+      vertexShader: 'varying float vY; void main(){ vY = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+      fragmentShader: `uniform float uTop; varying float vY;
+        void main(){ float k = smoothstep(-2., uTop, vY);
+          vec3 c = mix(${glsl(MIST)}, ${glsl(inkHex)}, pow(k, .8) * ${mistK.toFixed(2)});
+          gl_FragColor = vec4(c, 1.); }`
+    }));
+    m.renderOrder = -5;
+    scene.add(m);
+  }
+  range(330, 26, 80, 1.3, 0x3a4552, 0.85);
+  range(250, 14, 58, 4.1, 0x222a33, 0.9);
+  range(180, 6, 34, 2.2, 0x121820, 0.95);
 
   const waterU = T.UniformsUtils.merge([T.UniformsLib.fog, { uTime: { value: 0 }, uMoon: { value: moonDir }, uGold: { value: 0 } }]);
   const water = new T.Mesh(new T.PlaneGeometry(900, 900, 180, 180).rotateX(-Math.PI / 2), new T.ShaderMaterial({
@@ -119,7 +251,7 @@
     vertexShader: `uniform float uTime; varying vec3 vW; varying float vH;
       #include <fog_pars_vertex>
       void main(){ vec4 wp = modelMatrix * vec4(position,1.);
-        float h = sin(wp.x*.11+uTime*.7)*.28 + sin(wp.z*.17+uTime*.55)*.22 + sin((wp.x-wp.z)*.37+uTime*1.4)*.07;
+        float h = sin(wp.x*.11+uTime*.7)*.24 + sin(wp.z*.17+uTime*.55)*.18 + sin((wp.x-wp.z)*.37+uTime*1.4)*.06;
         wp.y += h; vH = h; vW = wp.xyz;
         vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;
         #include <fog_vertex>
@@ -127,12 +259,15 @@
     fragmentShader: `uniform float uTime; uniform vec3 uMoon; uniform float uGold; varying vec3 vW; varying float vH;
       #include <fog_pars_fragment>
       void main(){
-        vec3 c = mix(vec3(.012,.04,.07), vec3(.05,.12,.16), smoothstep(-.45,.5,vH));
+        vec3 c = mix(vec3(.065,.085,.105), vec3(.12,.15,.17), smoothstep(-.4,.45,vH));
+        // fine ripple lines, like the net pattern of painted water
+        float rl = abs(sin((vW.z + sin(vW.x*.13 + uTime*.35)*2.4 + sin(vW.x*.041)*6.) * 1.15));
+        c += vec3(.62,.64,.62) * smoothstep(.965, 1., rl) * .07;
         float s = sin(vW.x*1.7+uTime*1.1)*sin(vW.z*1.3-uTime*.8);
-        float lane = exp(-pow((vW.x - vW.z*(uMoon.x/uMoon.z))*.03, 2.));
-        c += vec3(.55,.62,.8) * pow(max(s,0.), 18.) * (.18 + lane*.9);
+        float lane = exp(-pow((vW.x - vW.z*(uMoon.x/uMoon.z))*.035, 2.)) * smoothstep(40., -160., vW.z);
+        c += vec3(.75,.74,.70) * pow(max(s,0.), 14.) * (.08 + lane*.8);
         float d = length(vW.xz);
-        c += mix(vec3(.9,.6,.3), vec3(1.,.8,.4), uGold) * .06 * exp(-d*.035) * (1. + uGold);
+        c += mix(vec3(.9,.6,.3), vec3(1.,.8,.4), uGold) * .05 * exp(-d*.035) * (1. + uGold * 1.4);
         gl_FragColor = vec4(c, 1.);
         #include <fog_fragment>
       }`
@@ -141,27 +276,10 @@
   scene.add(water);
 
   // ── lights ──────────────────────────────────────────────
-  scene.add(new T.HemisphereLight(col(0x7f93b8), col(0x1a1410), 0.55));
-  const moon = new T.DirectionalLight(col(0xa9bcff), 0.55);
+  scene.add(new T.HemisphereLight(col(0x9fb0c6), col(0x2c2720), 0.9));
+  const moon = new T.DirectionalLight(col(0xd2d9e8), 0.75);
   moon.position.copy(moonDir).multiplyScalar(100);
   scene.add(moon);
-
-  // ── shared materials ────────────────────────────────────
-  const M = {
-    grass: new T.MeshStandardMaterial({ color: col(0x24382a), roughness: 1 }),
-    rock: new T.MeshStandardMaterial({ color: col(0x37322d), roughness: 1, flatShading: true }),
-    sand: new T.MeshStandardMaterial({ color: col(0x6f6450), roughness: 1 }),
-    pave: new T.MeshStandardMaterial({ color: col(0x4a463f), roughness: .95 }),
-    stone: new T.MeshStandardMaterial({ color: col(0x6c665c), roughness: .9 }),
-    wood: new T.MeshStandardMaterial({ color: col(0x5e3d27), roughness: .85 }),
-    plank: new T.MeshStandardMaterial({ color: col(0x4b3424), roughness: .9 }),
-    white: new T.MeshStandardMaterial({ color: col(0xd8d0c0), roughness: .7 }),
-    red: new T.MeshStandardMaterial({ color: col(0x9a3a2b), roughness: .7 }),
-    dark: new T.MeshStandardMaterial({ color: col(0x22262b), roughness: .6, metalness: .3 }),
-    trunk: new T.MeshStandardMaterial({ color: col(0x3b2a1f), roughness: 1 }),
-    leaf: new T.MeshStandardMaterial({ color: col(0x1d3a2c), roughness: 1, flatShading: true }),
-    lamp: new T.MeshStandardMaterial({ color: col(0x2a2118), emissive: col(0xffb35c), emissiveIntensity: 1.6 })
-  };
 
   // ── layout ──────────────────────────────────────────────
   const R0 = 16, RING = 50, PAV_R = 3.6;
@@ -187,9 +305,9 @@
 
   function islandMesh(r, x, z) {
     const g = new T.Group();
-    const top = new T.Mesh(new T.CylinderGeometry(r, r * 1.04 + 0.6, 2.2, 72, 1), [M.rock, M.grass, M.rock]);
-    top.position.y = -1.1; g.add(top);
-    const base = new T.Mesh(new T.CylinderGeometry(r * 1.04 + 0.6, r * 1.1 + 2.4, 3, 40, 1), M.rock);
+    const top = new T.Mesh(new T.CylinderGeometry(r, r * 1.04 + 0.6, 2.2, 72, 1), [M.cliff, M.grass, M.cliff]);
+    top.position.y = -1.1; g.add(top); ink(top, 0.12);
+    const base = new T.Mesh(new T.CylinderGeometry(r * 1.04 + 0.6, r * 1.1 + 2.4, 3, 40, 1), M.cliff);
     base.position.y = -3.7; g.add(base);
     const beach = new T.Mesh(new T.CylinderGeometry(r + 1.4, r + 2.8, 1, 72), M.sand);
     beach.position.y = -0.95; g.add(beach);
@@ -207,28 +325,47 @@
     m.rotation.x = -Math.PI / 2; m.rotation.z = Math.atan2(x2 - x1, z2 - z1);
     m.position.set((x1 + x2) / 2, y || 0.025, (z1 + z2) / 2); scene.add(m); return m;
   }
+  // a curved, upturned eave roof: lathe profile from the eave lip up to the apex
+  function eave(R, H, seg, flat) {
+    const pts = flat
+      ? [[R, H * 0.26], [R * 0.9, 0.02], [R * 0.72, H * 0.34], [R * 0.52, H * 0.78], [R * 0.4, H], [0.001, H]]
+      : [[R, H * 0.2], [R * 0.9, 0.02], [R * 0.73, H * 0.19], [R * 0.54, H * 0.45], [R * 0.34, H * 0.72], [R * 0.15, H * 0.92], [0.001, H]];
+    return new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), seg);
+  }
 
-  // central island + lighthouse
+  // central island + pagoda lighthouse (八角楼阁式塔)
   islandMesh(R0, 0, 0);
   flatRing(0.01, 9, M.pave, 0, 0);
   flatRing(9, 9.5, M.stone, 0, 0, 0.03);
   const lighthouse = new T.Group();
+  const LAMP_Y = 11.3;
   {
-    const add = (geo, mat, y) => { const m = new T.Mesh(geo, mat); m.position.y = y; lighthouse.add(m); return m; };
-    add(new T.CylinderGeometry(2.4, 2.8, 1.2, 16), M.stone, 0.6);
-    add(new T.CylinderGeometry(1.35, 1.9, 11, 20), M.white, 6.7);
-    add(new T.CylinderGeometry(1.62, 1.72, 1.1, 20), M.red, 4.2);
-    add(new T.CylinderGeometry(1.45, 1.53, 1.1, 20), M.red, 8.2);
-    add(new T.CylinderGeometry(1.9, 1.9, 0.3, 20), M.dark, 12.3);
-    lighthouse.userData.lamp = add(new T.CylinderGeometry(1.05, 1.05, 1.5, 12), new T.MeshStandardMaterial({ color: col(0x2b2014), emissive: col(0xffc477), emissiveIntensity: 2.2 }), 13.2);
-    add(new T.ConeGeometry(1.45, 1.4, 12), M.dark, 14.6);
-    add(new T.SphereGeometry(0.22, 10, 8), M.red, 15.4);
-    const light = new T.PointLight(col(0xffc98a), 2.2, 46, 2); light.position.y = 13.2; lighthouse.add(light);
+    const pp = Parts(), off = Math.PI / 8;
+    pp.add(Cyl(3.05, 3.35, 0.6, 8), 'stone', 0, 0.3, 0, 0, off);
+    pp.add(Cyl(2.55, 2.75, 0.5, 8), 'stone', 0, 0.85, 0, 0, off);
+    let y = 1.1;
+    [[2.0, 2.6], [1.78, 2.1], [1.56, 1.9], [1.34, 1.7]].forEach(([r, h]) => {
+      pp.add(Cyl(r * 0.94, r, h, 8), 'wall', 0, y + h / 2, 0, 0, off);
+      pp.add(Cyl(r * 0.97, r * 0.97, 0.16, 8), 'red', 0, y + h - 0.2, 0, 0, off);
+      pp.add(Box(0.5, h * 0.5, 0.06), 'dark', 0, y + h * 0.45, r * 0.94);   // doorway facing the bridge-less south
+      pp.addM(eave(r + 1.0, 0.62, 8), 'roof', _m4.compose(_v.set(0, y + h - 0.02, 0), _q.setFromEuler(_e.set(0, off, 0)), _s.set(1, 1, 1)));
+      y += h + 0.3;
+    });
+    // lantern chamber: eight posts round a glowing core
+    for (let k = 0; k < 8; k++) { const a = off + k * Math.PI / 4; pp.add(Box(0.1, 1.5, 0.1), 'dark', Math.sin(a) * 1.08, LAMP_Y, Math.cos(a) * 1.08); }
+    pp.addM(eave(2.1, 0.9, 8), 'roof', _m4.compose(_v.set(0, LAMP_Y + 0.72, 0), _q.setFromEuler(_e.set(0, off, 0)), _s.set(1, 1, 1)));
+    pp.add(Cyl(0.07, 0.1, 2.6, 6), 'dark', 0, LAMP_Y + 2.6, 0);
+    [0.36, 0.31, 0.26, 0.21, 0.16].forEach((r, k) => pp.add(Cyl(r, r, 0.08, 10), 'gold', 0, LAMP_Y + 1.85 + k * 0.32, 0));
+    pp.add(Sph(0.2), 'gold', 0, LAMP_Y + 3.95, 0);
+    buildParts(pp, Object.assign({ wall: toon(0xa39b89) }, M), 0.05, lighthouse);
+    lighthouse.userData.lamp = new T.Mesh(Cyl(0.92, 0.92, 1.35, 8), toon(0x2b2014, { emissive: col(AMBER), emissiveIntensity: 2.2 }));
+    lighthouse.userData.lamp.position.y = LAMP_Y; lighthouse.add(lighthouse.userData.lamp);
+    const light = new T.PointLight(col(0xffc98a), 1.1, 40, 2); light.position.y = LAMP_Y; lighthouse.add(light);
     lighthouse.userData.light = light;
-    const glow = glowSprite(0xffc98a, 9, 0.8); glow.position.y = 13.2; lighthouse.add(glow);
+    const glow = glowSprite(0xffc98a, 9, 0.8); glow.position.y = LAMP_Y; lighthouse.add(glow);
     lighthouse.userData.glow = glow;
     const beamMat = new T.MeshBasicMaterial({ color: col(0xffd9a0), transparent: true, opacity: 0.075, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false });
-    const beams = new T.Group(); beams.position.y = 13.2;
+    const beams = new T.Group(); beams.position.y = LAMP_Y;
     for (let k = 0; k < 2; k++) {
       const cone = new T.Mesh(new T.ConeGeometry(5.5, 70, 24, 1, true).translate(0, -35, 0), beamMat);
       cone.rotation.z = Math.PI / 2 + k * Math.PI; cone.rotation.x = 0.06; beams.add(cone);
@@ -237,95 +374,228 @@
     lighthouse.userData.beams = beams; lighthouse.userData.beamMat = beamMat;
   }
   scene.add(lighthouse);
-  obstacles.push({ x: 0, z: 0, r: 2.7 });
+  obstacles.push({ x: 0, z: 0, r: 3.4 });
   {
-    const sign = labelSprite('灯港', '走近每一盏灯，把它点亮', '#ffb060', true);
-    sign.position.set(0, 18, 0); scene.add(sign);
+    const sign = labelSprite('灯港', '走近每一盏灯，把它点亮', '#9e3f2c', true);
+    sign.position.set(0, 18.4, 0); scene.add(sign);
     lighthouse.userData.sign = sign;
   }
 
   // bridges
+  const lanternSpots = [];   // stone lanterns (GLB), placed once the model has loaded
   {
-    const postGeo = new T.BoxGeometry(0.16, 1.0, 0.16), headGeo = new T.BoxGeometry(0.26, 0.26, 0.26);
+    const postGeo = Box(0.16, 1.0, 0.16), headGeo = Box(0.24, 0.26, 0.24);
     const posts = [], heads = [];
+    const pp = Parts();
     for (const s of islands) {
       const a = s.a, c = Math.cos(a), sn = Math.sin(a);
       const t0 = R0 - 1, t1 = RING - s.r + 1, len = t1 - t0;
-      const deck = new T.Mesh(new T.BoxGeometry(len, 0.4, 2.8), M.plank);
-      deck.position.set(c * (t0 + len / 2), -0.2, sn * (t0 + len / 2)); deck.rotation.y = -a; scene.add(deck);
+      pp.add(Box(len, 0.4, 2.8), 'plank', c * (t0 + len / 2), -0.2, sn * (t0 + len / 2), 0, -a);
       for (const side of [-1, 1]) {
-        const rail = new T.Mesh(new T.BoxGeometry(len, 0.08, 0.1), M.wood);
-        rail.position.set(c * (t0 + len / 2) - sn * side * 1.35, 0.85, sn * (t0 + len / 2) + c * side * 1.35);
-        rail.rotation.y = -a; scene.add(rail);
+        pp.add(Box(len, 0.08, 0.1), 'wood', c * (t0 + len / 2) - sn * side * 1.35, 0.85, sn * (t0 + len / 2) + c * side * 1.35, 0, -a);
         for (let t = t0 + 1; t < t1; t += 3) {
           const p = new T.Vector3(c * t - sn * side * 1.35, 0.4, sn * t + c * side * 1.35);
           posts.push(p);
           if (Math.round((t - t0 - 1) / 3) % 2 === (side > 0 ? 0 : 1)) heads.push(new T.Vector3(p.x, 1.0, p.z));
         }
+        // stone lanterns flank both ends of every bridge
+        for (const t of [R0 - 1.6, RING - s.r + 1.7]) {
+          const lx = c * t - sn * side * 2.1, lz = sn * t + c * side * 2.1;
+          lanternSpots.push([lx, lz, -a]); obstacles.push({ x: lx, z: lz, r: 0.5 });
+        }
       }
-      // spoke paths on the central plaza and into the island
       strip(c * 9.5, sn * 9.5, c * (R0 - 0.6), sn * (R0 - 0.6), 2.6, M.pave);
       strip(s.x - c * (s.r - 0.4), s.z - sn * (s.r - 0.4), s.x - c * (s.rp - 1), s.z - sn * (s.rp - 1), 2.4, M.pave);
-      // pillars into the water
-      for (let t = t0 + 3; t < t1 - 1; t += 6) {
-        const pil = new T.Mesh(new T.CylinderGeometry(0.25, 0.3, 4, 8), M.wood);
-        pil.position.set(c * t, -2.4, sn * t); scene.add(pil);
-      }
+      for (let t = t0 + 3; t < t1 - 1; t += 6) pp.add(Cyl(0.25, 0.3, 4, 8), 'wood', c * t, -2.4, sn * t);
     }
+    buildParts(pp, M, 0.04, scene);
     const ip = new T.InstancedMesh(postGeo, M.wood, posts.length);
     posts.forEach((p, i) => ip.setMatrixAt(i, new T.Matrix4().makeTranslation(p.x, p.y, p.z)));
-    scene.add(ip);
-    const ih = new T.InstancedMesh(headGeo, M.lamp, heads.length);
+    scene.add(ip); ink(ip, 0.03);
+    const ih = new T.InstancedMesh(headGeo, M.lampHead, heads.length);
     heads.forEach((p, i) => ih.setMatrixAt(i, new T.Matrix4().makeTranslation(p.x, p.y, p.z)));
-    scene.add(ih);
+    scene.add(ih); ink(ih, 0.03);
   }
 
   // ── pavilions ───────────────────────────────────────────
-  function roofFor(d, color) {
-    const g = new T.Group();
-    const roofMat = new T.MeshStandardMaterial({ color: col(color).lerp(col(0x16191e), 0.62), roughness: .7, flatShading: true });
-    const trimMat = new T.MeshStandardMaterial({ color: col(color), emissive: col(color), emissiveIntensity: 0.25, roughness: .6 });
-    const add = (geo, mat, y, ry) => { const m = new T.Mesh(geo, mat); m.position.y = y; if (ry) m.rotation.y = ry; g.add(m); return m; };
-    switch (d) {
-      case 'heritage': // two-tier pagoda
-        add(new T.BoxGeometry(2.9, 0.12, 2.9), trimMat, 2.6);
-        add(new T.ConeGeometry(2.25, 1.0, 4), roofMat, 3.15, Math.PI / 4);
-        add(new T.BoxGeometry(1.2, 0.5, 1.2), M.wood, 3.6);
-        add(new T.ConeGeometry(1.4, 0.8, 4), roofMat, 4.15, Math.PI / 4);
-        add(new T.SphereGeometry(0.14, 8, 6), trimMat, 4.65);
-        break;
-      case 'tools': // flat modern slab
-        add(new T.BoxGeometry(3.1, 0.24, 3.1), roofMat, 2.66);
-        add(new T.BoxGeometry(3.12, 0.06, 3.12), trimMat, 2.5);
-        add(new T.BoxGeometry(1.6, 0.5, 1.6), roofMat, 3.0);
-        break;
-      case 'care': // dome
-        add(new T.CylinderGeometry(1.75, 1.75, 0.12, 24), trimMat, 2.58);
-        add(new T.SphereGeometry(1.7, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), roofMat, 2.62);
-        add(new T.SphereGeometry(0.16, 8, 6), trimMat, 4.38);
-        break;
-      case 'play': { // ring + spinning gem
-        add(new T.CylinderGeometry(1.9, 1.9, 0.18, 24), roofMat, 2.62);
-        add(new T.TorusGeometry(1.9, 0.07, 6, 32), trimMat, 2.62).rotation.x = Math.PI / 2;
-        const gem = add(new T.OctahedronGeometry(0.62), trimMat, 3.7);
-        g.userData.spin = gem;
-        break;
-      }
-      case 'writing': { // gable roof like an open book
-        const prism = add(new T.CylinderGeometry(1.7, 1.7, 3.1, 3), roofMat, 3.1);
-        prism.rotation.z = Math.PI / 2; prism.rotation.x = Math.PI / 2; prism.scale.set(1, 1, 0.75);
-        add(new T.BoxGeometry(3.15, 0.08, 0.08), trimMat, 3.98);
-        add(new T.BoxGeometry(3.0, 0.1, 3.0), trimMat, 2.55);
-        break;
-      }
-      default: { // infra: hex tower + antenna
-        add(new T.CylinderGeometry(1.5, 1.7, 0.5, 6), roofMat, 2.75);
-        add(new T.CylinderGeometry(0.05, 0.07, 2.2, 6), M.dark, 4.1);
-        const blink = add(new T.SphereGeometry(0.11, 8, 6), new T.MeshBasicMaterial({ color: col(0xff4a3a) }), 5.25);
-        g.userData.blink = blink;
-      }
+  // one roof per direction, all after Song-dynasty garden pavilions
+  const ROOF = {
+    heritage: { seg: 4, tiers: [[2.75, 1.25], [1.75, 1.05]] },          // 重檐四角
+    tools: { seg: 4, tiers: [[2.7, 1.05]], flat: true },                 // 盝顶
+    care: { seg: 16, tiers: [[2.55, 1.6]] },                             // 圆攒尖
+    play: { seg: 6, tiers: [[2.65, 1.75]] },                             // 六角
+    writing: { seg: 8, tiers: [[2.6, 1.7]] },                            // 八角
+    infra: { seg: 4, tiers: [[2.6, 1.95]] }                              // 四角攒尖
+  };
+  const COL_R = 1.7, BEAM_Y = 2.4;
+  function pavilionParts(did) {
+    const spec = ROOF[did] || ROOF.infra, seg = spec.seg, off = Math.PI / seg;
+    const nCol = seg === 16 ? 8 : seg, cOff = Math.PI / nCol;
+    const pp = Parts();
+    if (seg === 16) pp.add(Cyl(2.25, 2.35, 0.36, 24), 'stone', 0, 0.18, 0);
+    else pp.add(Cyl(2.45, 2.55, 0.36, seg), 'stone', 0, 0.18, 0, 0, off);
+    pp.add(Box(1.3, 0.18, 0.55), 'stone', 0, 0.09, 2.1);
+    const beamLen = 2 * COL_R * Math.sin(Math.PI / nCol), beamR = COL_R * Math.cos(Math.PI / nCol);
+    for (let k = 0; k < nCol; k++) {
+      const a = cOff + k * 2 * Math.PI / nCol, am = a + Math.PI / nCol;
+      pp.add(Cyl(0.085, 0.095, 2.2, 8), 'lacquer', Math.sin(a) * COL_R, 0.36 + 1.1, Math.cos(a) * COL_R);
+      pp.add(Box(beamLen + 0.12, 0.17, 0.13), 'trim', Math.sin(am) * beamR, BEAM_Y, Math.cos(am) * beamR, 0, am);
+      // low bench rail between columns, open at the front
+      if (Math.cos(am) < 0.9) pp.add(Box(beamLen - 0.1, 0.07, 0.1), 'wood', Math.sin(am) * beamR, 0.86, Math.cos(am) * beamR, 0, am);
     }
-    return g;
+    let y = BEAM_Y + 0.08;
+    spec.tiers.forEach(([R, H], i) => {
+      pp.addM(eave(R, H, seg, spec.flat), 'roof', _m4.compose(_v.set(0, y, 0), _q.setFromEuler(_e.set(0, off, 0)), _s.set(1, 1, 1)));
+      if (i < spec.tiers.length - 1) { pp.add(Cyl(0.9, 0.95, 0.55, seg), 'lacquer', 0, y + H * 0.55 + 0.1, 0, 0, off); y += H * 0.55 + 0.32; }
+      else y += H;
+    });
+    if (spec.flat) pp.add(Box(1.1, 0.14, 1.1), 'roof', 0, y + 0.02, 0, 0, Math.PI / 4);
+    else pp.add(Sph(0.15), 'gold', 0, y + 0.08, 0);
+    return pp;
+  }
+  // build each direction's pavilion once and instance it on its island
+  const pavGeo = {};
+  P.districts.forEach(d => { const pp = pavilionParts(d.id); pavGeo[d.id] = pp.keys().map(k => [k, pp.geo(k)]); });
+
+  // sculptures: the repo's landmark models where a work has one, a small coded emblem otherwise
+  const MODEL = {
+    huayun: 'LM02_Huayun', rubbing: 'LM23_Rubbing', moxi: 'LM01_Moxi', mosheng: 'LM04_Mosheng', zhiyou: 'LM27_Konigsberg',
+    biaoshu: 'LM12_Dossier', skills: 'LM10_Vault', lianzhengrong: 'LM29_Toulouse', patent: 'LM08_Patent', editor: 'LM07_Paiban',
+    nuanling: 'LM05_Nuanling', reme: 'LM13_Lighthouse',
+    'ai-two-years': 'LM14_TwoYears', 'crying-city': 'LM17_CryingCity', biographies: 'LM15_Biography', 'causal-web': 'LM16_CausalChain',
+    'five-versions': 'LM19_FiveLayers', 'double-stars': 'LM18_DoubleStars', 'moon-snow': 'LM21_MoonSnow', qingyang: 'LM22_ProofDesk',
+    'inside-qingmei': 'LM20_Newsroom', butterfly: 'LM24_Butterfly',
+    api: 'LM11_Gateway', selfhost: 'LM09_RSS', workers: 'LM26_GitHub'
+  };
+  const BEAD = { R: 0x9e3f2c, Y: 0xd7a94e, I: 0xd8cfbb, J: 0x5f8574, D: 0x2c2f33 };
+  function beads(parent, rows, size, pitch, y0, tilt) {
+    const n = rows.length * rows[0].length;
+    const im = new T.InstancedMesh(Cyl(size, size, size * 1.1, 8), toon(0xffffff), n);
+    let i = 0;
+    rows.forEach((row, r) => [...row].forEach((ch, c) => {
+      const x = (c - (row.length - 1) / 2) * pitch, yy = ((rows.length - 1) / 2 - r) * pitch;
+      _m4.compose(_v.set(x, y0 + yy * Math.cos(tilt), -yy * Math.sin(tilt) + 0.04), _q.setFromEuler(_e.set(Math.PI / 2 - tilt, 0, 0)), _s.set(1, 1, 1));
+      im.setMatrixAt(i, _m4); im.setColorAt(i++, col(BEAD[ch] || BEAD.I));
+    }));
+    im.frustumCulled = false;
+    parent.add(im);
+    return im;
+  }
+  function tiles(parent, grid, size, y) {
+    const n = grid.length * grid.length;
+    const im = new T.InstancedMesh(Box(size, size * 0.45, size), toon(0xffffff), n);
+    let i = 0;
+    grid.forEach((row, r) => row.forEach((hex, c) => {
+      im.setMatrixAt(i, _m4.makeTranslation((c - 1.5) * size * 1.15, y, (r - 1.5) * size * 1.15));
+      im.setColorAt(i++, col(hex));
+    }));
+    parent.add(im); ink(im, 0.02);
+    return im;
+  }
+  const EMBLEM = {
+    stele(pp) {   // 无字碑
+      pp.add(Box(1.0, 0.22, 0.62), 'stone', 0, 0.11, 0);
+      pp.add(Box(0.7, 1.32, 0.2), 'stone', 0, 0.22 + 0.66, 0);
+      pp.add(Box(0.82, 0.2, 0.26), 'stone', 0, 1.64, 0);
+      pp.add(Box(0.56, 0.14, 0.22), 'stone', 0, 1.81, 0);
+    },
+    pd(pp, g) {   // 拼豆板 on an easel
+      pp.add(Box(0.07, 1.5, 0.07), 'wood', -0.45, 0.72, -0.12, -0.18, 0, 0.08);
+      pp.add(Box(0.07, 1.5, 0.07), 'wood', 0.45, 0.72, -0.12, -0.18, 0, -0.08);
+      pp.add(Box(0.07, 1.3, 0.07), 'wood', 0, 0.62, -0.42, 0.42);
+      pp.add(Box(1.12, 1.12, 0.05), 'ivory', 0, 1.1, 0, -0.2);
+      pp.add(Box(1.0, 0.06, 0.16), 'wood', 0, 0.52, 0.11, -0.2);
+      beads(g, ['IIIIIIIII', 'IRRIIIRRI', 'RRRRIRRRR', 'RRYRRRRRR', 'RRRRRRRRR', 'IRRRRRRRI', 'IIRRRRRII', 'IIIRRRIII', 'IIIIRIIII'], 0.045, 0.112, 1.1, 0.2);
+    },
+    xika(pp) {    // 席卡 on a small table
+      pp.add(Box(1.3, 0.07, 0.72), 'wood', 0, 0.72, 0);
+      for (const [x, z] of [[-0.56, -0.28], [0.56, -0.28], [-0.56, 0.28], [0.56, 0.28]]) pp.add(Box(0.07, 0.72, 0.07), 'wood', x, 0.36, z);
+      pp.add(Box(0.95, 0.5, 0.025), 'ivory', 0, 0.98, 0.085, -0.33);
+      pp.add(Box(0.95, 0.5, 0.025), 'ivory', 0, 0.98, -0.085, 0.33);
+      pp.add(Box(0.14, 0.14, 0.035), 'red', 0, 0.98, 0.085, -0.33);
+    },
+    smarthub(pp) { // hub and spokes
+      pp.add(Cyl(0.45, 0.55, 0.16, 10), 'dark', 0, 0.08, 0);
+      pp.add(Cyl(0.06, 0.08, 0.95, 8), 'dark', 0, 0.55, 0);
+      pp.add(Sph(0.28), 'jade', 0, 1.1, 0);
+      const up = new T.Vector3(0, 1, 0);
+      for (let k = 0; k < 6; k++) {
+        const a = k * Math.PI / 3, node = new T.Vector3(Math.sin(a) * 0.72, k % 2 ? 0.88 : 1.34, Math.cos(a) * 0.72);
+        const dir = node.clone().sub(new T.Vector3(0, 1.1, 0)), len = dir.length();
+        const mid = node.clone().add(new T.Vector3(0, 1.1, 0)).multiplyScalar(0.5);
+        pp.addM(Cyl(0.025, 0.025, len, 6), 'gold', new T.Matrix4().compose(mid, new T.Quaternion().setFromUnitVectors(up, dir.normalize()), new T.Vector3(1, 1, 1)));
+        pp.addM(Sph(0.1), 'gold', new T.Matrix4().makeTranslation(node.x, node.y, node.z));
+      }
+    },
+    aimap(pp) {   // map table and pin
+      pp.add(Box(1.3, 0.07, 0.86), 'wood', 0, 0.72, 0);
+      for (const [x, z] of [[-0.56, -0.34], [0.56, -0.34], [-0.56, 0.34], [0.56, 0.34]]) pp.add(Box(0.07, 0.72, 0.07), 'wood', x, 0.36, z);
+      pp.add(Box(1.18, 0.025, 0.76), 'ivory', 0, 0.77, 0);
+      pp.add(Box(0.9, 0.03, 0.06), 'jade', -0.05, 0.785, 0.05, 0, 0.5);
+      pp.add(Box(0.5, 0.03, 0.05), 'jade', 0.3, 0.785, -0.2, 0, -0.4);
+      pp.add(new T.ConeGeometry(0.09, 0.32, 10), 'red', 0.18, 0.95, 0.06, Math.PI);
+      pp.add(Sph(0.1), 'red', 0.18, 1.14, 0.06);
+    },
+    games3d(pp) { // arcade cabinet
+      pp.add(Box(0.82, 1.62, 0.72), 'dark', 0, 0.81, -0.05);
+      pp.add(Box(0.64, 0.46, 0.03), 'glow', 0, 1.22, 0.32, -0.2);
+      pp.add(Box(0.84, 0.08, 0.34), 'red', 0, 0.93, 0.42, 0.28);
+      pp.add(Box(0.84, 0.2, 0.12), 'glow', 0, 1.72, 0.28);
+      pp.add(Cyl(0.035, 0.035, 0.14, 6), 'ivory', -0.15, 1.02, 0.44);
+      pp.add(Sph(0.05), 'red', -0.15, 1.1, 0.44);
+    },
+    cowverse(pp) { // globe on a stand
+      pp.add(Cyl(0.38, 0.44, 0.1, 16), 'wood', 0, 0.05, 0);
+      pp.add(Cyl(0.04, 0.05, 0.42, 8), 'wood', 0, 0.3, 0);
+      pp.add(Sph(0.52, 22, 16), 'jade', 0, 1.02, 0);
+      pp.add(new T.TorusGeometry(0.6, 0.028, 6, 40), 'gold', 0, 1.02, 0, 0, 0, 0.41);
+      pp.add(new T.TorusGeometry(0.535, 0.012, 4, 40), 'ivory', 0, 1.02, 0, Math.PI / 2);
+    },
+    naiwa(pp, g) { // tile grid
+      pp.add(Cyl(0.3, 0.42, 0.6, 8), 'stone', 0, 0.3, 0);
+      pp.add(Box(1.3, 0.1, 1.3), 'wood', 0, 0.65, 0);
+      tiles(g, [[0xd8cfbb, 0xd8cfbb, 0xd7a94e, 0x9e3f2c], [0xd8cfbb, 0xcdbf9f, 0xd7a94e, 0xd7a94e], [0x5f8574, 0xcdbf9f, 0xd8cfbb, 0xd8cfbb], [0x5f8574, 0x5f8574, 0xcdbf9f, 0xd8cfbb]], 0.26, 0.75);
+    },
+    bignaiwa(pp) { // merge spheres
+      pp.add(Box(1.2, 0.14, 0.9), 'wood', 0, 0.07, 0);
+      pp.add(Sph(0.42, 18, 12), 'red', -0.18, 0.56, 0);
+      pp.add(Sph(0.3, 16, 12), 'gold', 0.34, 0.44, 0.08);
+      pp.add(Sph(0.24, 14, 10), 'jade', 0.1, 1.06, 0.05);
+      pp.add(Sph(0.17, 12, 10), 'ivory', 0.38, 0.86, -0.02);
+      pp.add(Sph(0.12, 10, 8), 'red', -0.12, 1.35, 0.02);
+    },
+    longyuan(pp) { // jigsaw tile with a landscape
+      pp.add(Cyl(0.3, 0.42, 0.5, 8), 'stone', 0, 0.25, 0);
+      pp.add(Box(1.3, 0.12, 1.3), 'ivory', 0, 0.56, 0);
+      pp.add(Cyl(0.13, 0.13, 0.12, 12), 'ivory', 0.72, 0.56, 0);
+      pp.add(Cyl(0.13, 0.13, 0.12, 12), 'ivory', 0, 0.56, -0.72);
+      pp.add(new T.ConeGeometry(0.36, 0.95, 5), 'jade', -0.22, 1.09, -0.12);
+      pp.add(new T.ConeGeometry(0.28, 0.68, 5), 'dark', 0.26, 0.96, 0.12);
+      pp.add(new T.ConeGeometry(0.2, 0.42, 5), 'jade', -0.02, 0.83, 0.36);
+    },
+    tunnel(pp) {  // 牌坊 gate
+      pp.add(Box(1.5, 0.1, 0.4), 'stone', 0, 0.05, 0);
+      for (const x of [-0.58, 0.58]) { pp.add(Box(0.14, 1.5, 0.14), 'red', x, 0.8, 0); pp.add(Box(0.3, 0.22, 0.3), 'stone', x, 0.16, 0); }
+      pp.add(Box(1.45, 0.12, 0.17), 'red', 0, 1.18, 0);
+      pp.add(Box(1.6, 0.13, 0.19), 'dark', 0, 1.52, 0);
+      pp.add(Box(0.42, 0.2, 0.05), 'glow', 0, 1.35, 0.06);
+      pp.add(Box(1.86, 0.07, 0.48), 'roof', 0, 1.64, 0);
+      pp.add(Box(1.5, 0.12, 0.2), 'roof', 0, 1.73, 0);
+    }
+  };
+  function exhibitMats() {
+    const m = {};
+    Object.keys(PAL).forEach(k => { m[k] = toon(PAL[k], { emissive: col(AMBER), emissiveIntensity: k === 'glow' ? 0.25 : 0 }); });
+    m.trim = m.stone;
+    return m;
+  }
+  function mountExhibit(p, pp, ex) {
+    p.ex.clear();
+    const mats = exhibitMats();
+    const used = buildParts(pp, mats, 0.025, p.ex);
+    Object.keys(used).forEach(k => { (k === 'glow' ? p.exGlow : p.exBody).push(mats[k]); });
+    if (ex) p.ex.add(ex);
+    p.ex.traverse(o => { if (o.isMesh) o.userData.work = p.w; });
   }
 
   for (const s of islands) {
@@ -334,58 +604,106 @@
     const n = s.works.length;
     const entry = Math.atan2(-s.z, -s.x); // direction from island centre toward the harbour
     const span = n === 1 ? 0 : Math.min(Math.PI * 1.45, n * 0.62);
+    const pigment = s.d.color, trim = toon(pigment);
+    const mats = Object.assign({}, M, { trim });
+    const inst = pavGeo[s.d.id].map(([k, geo]) => {
+      const im = new T.InstancedMesh(geo, mats[k] || M.stone, n);
+      scene.add(im); ink(im, k === 'roof' ? 0.045 : 0.03);
+      return im;
+    });
     s.works.forEach((w, k) => {
       const ang = entry + Math.PI + (n === 1 ? 0 : -span / 2 + span * k / (n - 1));
       const x = s.x + Math.cos(ang) * s.rp, z = s.z + Math.sin(ang) * s.rp;
       const g = new T.Group(); g.position.set(x, 0, z);
       g.rotation.y = Math.atan2(s.x - x, s.z - z); // face the island centre
-      const base = new T.Mesh(new T.CylinderGeometry(1.75, 1.95, 0.36, 8), M.stone); base.position.y = 0.18; g.add(base);
-      for (const [px, pz] of [[1.05, 1.05], [-1.05, 1.05], [1.05, -1.05], [-1.05, -1.05]]) {
-        const post = new T.Mesh(new T.BoxGeometry(0.16, 2.2, 0.16), M.wood); post.position.set(px, 1.46, pz); g.add(post);
-      }
-      const roof = roofFor(s.d.id, (s.d.lamp || s.d.color)); g.add(roof);
-      const cord = new T.Mesh(new T.CylinderGeometry(0.015, 0.015, 0.7, 4), M.dark); cord.position.y = 2.2; g.add(cord);
-      const lampMat = new T.MeshStandardMaterial({ color: col(0x2a2622), emissive: col((s.d.lamp || s.d.color)), emissiveIntensity: 0.05, roughness: .5 });
-      const lamp = new T.Mesh(new T.SphereGeometry(0.3, 16, 12), lampMat); lamp.position.y = 1.72; lamp.scale.y = 1.2; g.add(lamp);
-      const cap = new T.Mesh(new T.CylinderGeometry(0.12, 0.2, 0.1, 10), M.dark); cap.position.y = 2.1; g.add(cap);
-      const glow = glowSprite((s.d.lamp || s.d.color), 3.4, 0); glow.position.y = 1.72; g.add(glow);
-      // a small plaque at the foot, facing outward to the path
-      const plaque = new T.Mesh(new T.BoxGeometry(0.9, 0.5, 0.08), new T.MeshStandardMaterial({ color: col((s.d.lamp || s.d.color)).lerp(col(0x111111), 0.5), roughness: .8 }));
-      plaque.position.set(0, 0.62, 1.6); plaque.rotation.x = -0.25; g.add(plaque);
-      const label = labelSprite(w.name, w.tag, (s.d.lamp || s.d.color)); label.position.y = 5.3; label.material.opacity = 0; g.add(label);
+      g.updateMatrix();
+      inst.forEach(im => im.setMatrixAt(k, g.matrix));
+
+      // hanging lantern under the front-right eave corner
+      const lantern = new T.Group(); lantern.position.set(1.42, 2.66, 1.42); g.add(lantern);
+      const cord = new T.Mesh(Cyl(0.012, 0.012, 0.42, 4), M.dark); cord.position.y = -0.21; lantern.add(cord);
+      const lampMat = toon(0x7a2e22, { emissive: col(AMBER), emissiveIntensity: 0.05 });
+      const lamp = new T.Mesh(Sph(0.22, 16, 12), lampMat); lamp.position.y = -0.66; lamp.scale.y = 1.22; lantern.add(lamp); ink(lamp, 0.018);
+      for (const dy of [-0.4, -0.93]) { const cap = new T.Mesh(Cyl(0.11, 0.13, 0.07, 10), M.dark); cap.position.y = dy; lantern.add(cap); }
+      const tassel = new T.Mesh(Cyl(0.02, 0.05, 0.22, 6), M.red); tassel.position.y = -1.08; lantern.add(tassel);
+      const glow = glowSprite(AMBER, 3.4, 0); glow.position.y = -0.66; lantern.add(glow);
+
+      // 匾额 on the front beam, and a floating one above the roof for reading from afar
+      const bw = Math.min(1.2, 2 * COL_R * Math.sin(Math.PI / (ROOF[s.d.id].seg === 16 ? 8 : ROOF[s.d.id].seg)) - 0.12);
+      const boardTex = canvasTex(512, 150, (c, W, H) => drawPlaque(c, W, H, w.name, '', pigment, false));
+      const board = new T.Mesh(new T.PlaneGeometry(bw, bw * 150 / 512), new T.MeshBasicMaterial({ map: boardTex, transparent: true, color: new T.Color(0.6, 0.6, 0.6) }));
+      board.position.set(0, BEAM_Y - 0.25, COL_R * Math.cos(Math.PI / (ROOF[s.d.id].seg === 16 ? 8 : ROOF[s.d.id].seg)) + 0.08); g.add(board);
+      const label = labelSprite(w.name, w.tag, pigment); label.position.y = 5.6; label.material.opacity = 0; g.add(label);
+
+      // the sculpture sits on the plinth; a hidden cylinder makes the whole pavilion clickable
+      const ex = new T.Group(); ex.position.y = 0.36; g.add(ex);
+      const proxy = new T.Mesh(Cyl(2.1, 2.1, 4.8, 10), new T.MeshBasicMaterial({ visible: false })); proxy.position.y = 2.4; g.add(proxy);
       g.traverse(o => { if (o.isMesh) o.userData.work = w; });
       scene.add(g);
-      obstacles.push({ x, z, r: 1.45 });
-      pavilions.push({ w, s, g, x, z, lamp, glow, label, roof, lightT: lit.has(w.id) ? 1 : 0, pulse: 0 });
+      obstacles.push({ x, z, r: 2.05 });
+      const p = { w, s, g, x, z, lamp, lantern, glow, board, label, ex, exGlow: [], exBody: [], lightT: lit.has(w.id) ? 1 : 0, pulse: 0 };
+      pavilions.push(p);
+      if (!MODEL[w.id]) {
+        const pp = Parts(), extra = new T.Group();
+        (EMBLEM[w.id] || EMBLEM.stele)(pp, extra);
+        mountExhibit(p, pp, extra);
+      }
     });
+    inst.forEach(im => { im.instanceMatrix.needsUpdate = true; });
 
-    // district beacon at the island centre
+    // 幡: a tall pole with a vertical banner bearing the direction's name
     const b = new T.Group(); b.position.set(s.x, 0, s.z);
-    const foot = new T.Mesh(new T.CylinderGeometry(0.9, 1.1, 0.5, 8), M.stone); foot.position.y = 0.25; b.add(foot);
-    const pole = new T.Mesh(new T.CylinderGeometry(0.12, 0.18, 5, 8), M.dark); pole.position.y = 2.9; b.add(pole);
-    const orbMat = new T.MeshStandardMaterial({ color: col(0x1a1a1a), emissive: col((s.d.lamp || s.d.color)), emissiveIntensity: 0.3 });
-    const orb = new T.Mesh(new T.SphereGeometry(0.55, 20, 14), orbMat); orb.position.y = 5.7; b.add(orb);
-    const orbGlow = glowSprite((s.d.lamp || s.d.color), 4, 0.25); orbGlow.position.y = 5.7; b.add(orbGlow);
-    const colMat = new T.MeshBasicMaterial({ color: col((s.d.lamp || s.d.color)), transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, fog: false, side: T.DoubleSide });
+    b.rotation.y = Math.atan2(-s.x, -s.z);     // face the harbour
+    const bp = Parts();
+    bp.add(Cyl(0.9, 1.1, 0.5, 8), 'stone', 0, 0.25, 0);
+    bp.add(Cyl(0.1, 0.14, 8.6, 8), 'wood', 0, 4.8, 0);
+    bp.add(Box(2.1, 0.11, 0.11), 'wood', 0, 8.0, 0);
+    bp.add(Sph(0.16), 'gold', 0, 9.2, 0);
+    buildParts(bp, M, 0.035, b);
+    const banner = new T.Group(); banner.position.set(0, 7.95, 0.14); b.add(banner);
+    const BW = 256, BH = 820, chars = [...s.d.name];
+    const drawBanner = (g2) => {
+      // silk in the direction's mineral pigment, swallow-tailed hem, name in vertical gilt script
+      g2.fillStyle = pigment;
+      g2.beginPath(); g2.moveTo(8, 0); g2.lineTo(BW - 8, 0); g2.lineTo(BW - 8, BH - 4); g2.lineTo(BW * 0.5, BH - 110); g2.lineTo(8, BH - 4); g2.closePath(); g2.fill();
+      g2.fillStyle = 'rgba(0,0,0,.28)'; g2.fillRect(8, 0, BW - 16, 64);
+      g2.fillStyle = 'rgba(0,0,0,.2)'; g2.fillRect(8, 64, 10, BH - 180); g2.fillRect(BW - 18, 64, 10, BH - 180);
+      g2.strokeStyle = 'rgba(234,216,174,.5)'; g2.lineWidth = 2; g2.strokeRect(30, 84, BW - 60, BH - 260);
+      const fs = Math.min(112, (BH - 300) / chars.length);
+      g2.fillStyle = '#f1e4c4'; g2.font = `600 ${fs}px ${SERIF}`; g2.textAlign = 'center'; g2.textBaseline = 'middle';
+      const y0 = 84 + (BH - 260) / 2 - (chars.length - 1) * fs * 0.55;
+      chars.forEach((ch, k) => g2.fillText(ch, BW / 2, y0 + k * fs * 1.1));
+      g2.fillStyle = 'rgba(241,228,196,.7)'; g2.font = `400 30px ${SERIF}`; g2.fillText(s.d.pigment, BW / 2, BH - 150);
+    };
+    const btex = canvasTex(BW, BH, drawBanner);
+    for (const side of [0, 1]) {
+      const cloth = new T.Mesh(new T.PlaneGeometry(1.5, 1.5 * BH / BW), new T.MeshBasicMaterial({ map: btex, alphaTest: 0.5, color: new T.Color(0.62, 0.6, 0.57) }));
+      cloth.position.set(0, -1.5 * BH / BW / 2, side ? -0.02 : 0.02); cloth.rotation.y = side * Math.PI; banner.add(cloth);
+    }
+    const orbMat = toon(0x6a2a20, { emissive: col(s.d.lamp || pigment), emissiveIntensity: 0.3 });
+    const orb = new T.Mesh(Sph(0.42, 18, 12), orbMat); orb.scale.y = 1.2; orb.position.set(0.95, 7.35, 0); b.add(orb); ink(orb, 0.02);
+    const hook = new T.Mesh(Cyl(0.012, 0.012, 0.15, 4), M.dark); hook.position.set(0.95, 7.9, 0); b.add(hook);
+    const orbGlow = glowSprite((s.d.lamp || pigment), 4, 0.25); orbGlow.position.copy(orb.position); b.add(orbGlow);
+    const colMat = new T.MeshBasicMaterial({ color: col((s.d.lamp || pigment)), transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, fog: false, side: T.DoubleSide });
     const column = new T.Mesh(new T.CylinderGeometry(0.7, 1.4, 80, 20, 1, true), colMat); column.position.y = 45; b.add(column);
-    const name = labelSprite(s.d.name, s.d.en, (s.d.lamp || s.d.color), true); name.position.y = 8.6; b.add(name);
     scene.add(b);
     obstacles.push({ x: s.x, z: s.z, r: 1.2 });
-    s.beacon = { orbMat, orbGlow, colMat, name, on: 0 };
+    s.beacon = { orbMat, orbGlow, colMat, banner, on: 0 };
   }
 
-  // trees and rocks (instanced)
+  const treeSpots = [];   // [x, z, scale] — the follow camera steps in front of any pine it would end up inside
+  // pines and rocks (instanced), painted the way Song landscapes stack pine needles in flat tiers
   {
     const spots = [];
     const free = (x, z, pad) => obstacles.every(o => (x - o.x) ** 2 + (z - o.z) ** 2 > (o.r + pad) ** 2);
-    const onPath = (s, x, z) => { const d = Math.hypot(x - s.x, z - s.z); return Math.abs(d - s.rp) < 1.6; };
+    const onPath = (s, x, z) => { const d = Math.hypot(x - s.x, z - s.z); return Math.abs(d - s.rp) < 2.2; };
     for (const s of islands) {
       const entry = Math.atan2(-s.z, -s.x);
       for (let k = 0; k < s.r * 2.2; k++) {
         const ang = rnd() * Math.PI * 2;
-        let da = Math.abs(((ang - entry + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+        const da = Math.abs(((ang - entry + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
         if (da < 0.35) continue;
-        const rr = rnd() < 0.7 ? s.r - 1.2 - rnd() * 1.2 : 2 + rnd() * (s.rp - 3.5);
+        const rr = s.r - 1.2 - rnd() * 1.1;
         const x = s.x + Math.cos(ang) * rr, z = s.z + Math.sin(ang) * rr;
         if (onPath(s, x, z) || !free(x, z, 1.4)) continue;
         spots.push([x, z, 0.75 + rnd() * 0.6]);
@@ -395,46 +713,55 @@
       const ang = rnd() * Math.PI * 2, rr = 11 + rnd() * 3.6;
       const x = Math.cos(ang) * rr, z = Math.sin(ang) * rr;
       if (islands.some(s => Math.abs(((ang - s.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI) < 0.22)) continue;
+      if (!free(x, z, 1)) continue;
       spots.push([x, z, 0.8 + rnd() * 0.5]);
     }
-    const trunks = new T.InstancedMesh(new T.CylinderGeometry(0.12, 0.18, 1.4, 6), M.trunk, spots.length);
-    const leaves = new T.InstancedMesh(new T.ConeGeometry(0.95, 2.6, 7), M.leaf, spots.length);
-    const leaves2 = new T.InstancedMesh(new T.ConeGeometry(0.7, 1.8, 7), M.leaf, spots.length);
-    const m4 = new T.Matrix4(), q = new T.Quaternion(), sc = new T.Vector3();
+    const n = spots.length;
+    treeSpots.push(...spots);
+    const trunks = new T.InstancedMesh(Cyl(0.11, 0.2, 2.6, 6).translate(0, 1.3, 0), M.trunk, n);
+    const tierGeo = new T.CylinderGeometry(0.9, 1.15, 0.38, 9);
+    const tiers = [[M.pine, 2.55, 0.0, 1.0], [M.pine2, 3.05, 0.35, 0.78], [M.pine, 3.5, -0.2, 0.58], [M.pine2, 2.15, -0.5, 0.62]];
+    const tierMeshes = tiers.map(([m]) => new T.InstancedMesh(tierGeo, m, n));
+    const up = new T.Vector3(0, 1, 0);
     spots.forEach(([x, z, k], i) => {
-      sc.setScalar(k); q.setFromAxisAngle(new T.Vector3(0, 1, 0), rnd() * 6);
-      trunks.setMatrixAt(i, m4.compose(new T.Vector3(x, 0.7 * k, z), q, sc));
-      leaves.setMatrixAt(i, m4.compose(new T.Vector3(x, 2.2 * k, z), q, sc));
-      leaves2.setMatrixAt(i, m4.compose(new T.Vector3(x, 3.3 * k, z), q, sc));
+      const yaw = rnd() * 6.28, lean = (rnd() - 0.5) * 0.35;
+      _q.setFromEuler(_e.set(lean, yaw, 0));
+      trunks.setMatrixAt(i, _m4.compose(_v.set(x, 0, z), _q, _s.setScalar(k)));
+      tiers.forEach(([, y, off, sc], t) => {
+        const ox = Math.cos(yaw + t * 2.1) * off * k, oz = Math.sin(yaw + t * 2.1) * off * k;
+        _q.setFromAxisAngle(up, yaw + t);
+        tierMeshes[t].setMatrixAt(i, _m4.compose(_v.set(x + ox + Math.sin(lean) * y * k * 0.3, y * k, z + oz), _q, _s.set(sc * k, k, sc * k)));
+      });
       obstacles.push({ x, z, r: 0.45 * k });
     });
-    scene.add(trunks, leaves, leaves2);
+    scene.add(trunks); ink(trunks, 0.03);
+    tierMeshes.forEach(m => { scene.add(m); ink(m, 0.05); });
 
     const rocks = [];
-    for (let k = 0; k < 60; k++) {
+    for (let k = 0; k < 70; k++) {
       const ang = rnd() * Math.PI * 2, rr = 20 + rnd() * 110;
       const x = Math.cos(ang) * rr, z = Math.sin(ang) * rr;
       if (walkable(x, z) || islands.some(s => Math.hypot(x - s.x, z - s.z) < s.r + 5) || Math.hypot(x, z) < R0 + 4) continue;
-      rocks.push([x, z, 0.6 + rnd() * 2.2]);
+      rocks.push([x, z, 0.6 + rnd() * 2.4]);
     }
     const rk = new T.InstancedMesh(new T.DodecahedronGeometry(1, 0), M.rock, rocks.length);
     rocks.forEach(([x, z, k], i) => {
-      q.setFromEuler(new T.Euler(rnd() * 3, rnd() * 3, rnd() * 3)); sc.set(k, k * 0.7, k);
-      rk.setMatrixAt(i, m4.compose(new T.Vector3(x, -0.8, z), q, sc));
+      _q.setFromEuler(_e.set(rnd() * 0.6, rnd() * 3, rnd() * 0.6));
+      rk.setMatrixAt(i, _m4.compose(_v.set(x, -0.9 + k * 0.35, z), _q, _s.set(k * 0.8, k * (1 + rnd() * 0.9), k * 0.8)));
     });
-    scene.add(rk);
+    scene.add(rk); ink(rk, 0.07);
   }
 
   // fireflies
   const flies = (() => {
-    const n = 260, pos = new Float32Array(n * 3), base = [];
+    const n = 170, pos = new Float32Array(n * 3), base = [];
     for (let i = 0; i < n; i++) {
       const s = rnd() < 0.15 ? { x: 0, z: 0, r: R0 } : islands[Math.floor(rnd() * islands.length)];
       const ang = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * (s.r + 2);
       base.push([s.x + Math.cos(ang) * rr, 0.6 + rnd() * 3.4, s.z + Math.sin(ang) * rr, rnd() * 10]);
     }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3));
-    const pts = new T.Points(g, new T.PointsMaterial({ map: GLOW, color: col(0xffe7a8), size: 0.5, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
+    const pts = new T.Points(g, new T.PointsMaterial({ map: GLOW, color: col(0xffd59a), size: 0.42, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
     scene.add(pts);
     return { pts, pos, base };
   })();
@@ -455,29 +782,112 @@
   }
 
   // ── player ──────────────────────────────────────────────
+  // a simple figure first; the Visitor model (straw hat, robe, hand lantern) replaces it once loaded
   const player = new T.Group();
   const body = new T.Group(); player.add(body);
+  const carry = new T.Group(); carry.position.set(0.32, 1.25, 0.62); body.add(carry);   // the hand lantern's pivot
   {
-    const robe = new T.Mesh(new T.CylinderGeometry(0.26, 0.42, 1.05, 12), new T.MeshStandardMaterial({ color: col(0x2f5163), roughness: .9 }));
-    robe.position.y = 0.72; body.add(robe);
-    const sash = new T.Mesh(new T.CylinderGeometry(0.29, 0.31, 0.1, 12), M.red); sash.position.y = 0.95; body.add(sash);
-    const head = new T.Mesh(new T.SphereGeometry(0.23, 16, 12), new T.MeshStandardMaterial({ color: col(0xe3c6a2), roughness: .8 }));
-    head.position.y = 1.5; body.add(head);
-    const hat = new T.Mesh(new T.ConeGeometry(0.56, 0.3, 18), new T.MeshStandardMaterial({ color: col(0xa1814c), roughness: .9 }));
-    hat.position.y = 1.74; body.add(hat);
-    const arm = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 0.9, 5), M.wood);
-    arm.position.set(0.32, 1.15, 0.28); arm.rotation.x = 0.9; body.add(arm);
-    const lan = new T.Mesh(new T.SphereGeometry(0.13, 12, 10), new T.MeshStandardMaterial({ color: col(0x332211), emissive: col(0xffb866), emissiveIntensity: 2.5 }));
-    lan.position.set(0.32, 1.25, 0.62); lan.scale.y = 1.25; body.add(lan);
-    const lg = glowSprite(0xffb866, 1.8, 0.7); lg.position.copy(lan.position); body.add(lg);
-    const pl = new T.PointLight(col(0xffb866), 1.5, 14, 2); pl.position.set(0.32, 1.4, 0.62); body.add(pl);
+    const robe = new T.Mesh(Cyl(0.26, 0.42, 1.05, 12), toon(0x3e5560)); robe.position.y = 0.72; body.add(robe); ink(robe, 0.02);
+    const head = new T.Mesh(Sph(0.23, 16, 12), toon(0xe3c6a2)); head.position.y = 1.5; body.add(head);
+    const hat = new T.Mesh(new T.ConeGeometry(0.56, 0.3, 18), toon(0xa1814c)); hat.position.y = 1.74; body.add(hat); ink(hat, 0.02);
+    const lan = new T.Mesh(Sph(0.13, 12, 10), toon(0x332211, { emissive: col(AMBER), emissiveIntensity: 2.5 }));
+    lan.scale.y = 1.25; carry.add(lan);
+    body.userData.fallback = [robe, head, hat, lan];
     const shadow = new T.Mesh(new T.CircleGeometry(0.5, 20), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
     shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.03; player.add(shadow);
     player.userData.shadow = shadow;
   }
+  const carryGlow = glowSprite(AMBER, 1.8, 0.7); carry.add(carryGlow);
+  const carryLight = new T.PointLight(col(0xffb866), 1.0, 11, 2); carryLight.position.y = 0.12; carry.add(carryLight);
   scene.add(player);
   const S = { x: 4, z: -9, y: 0, vy: 0, vx: 0, vz: 0, face: Math.PI, yaw: 0.12, pitch: 0.38, dist: 10, grounded: true, walk: 0 };
   player.position.set(S.x, 0, S.z);
+
+  // ── models (GLB) ────────────────────────────────────────
+  // material names in the repo's models (stone / ivory / dark / wood / red / glow / roof) map onto the palette
+  const keyOf = m => { const k = String((m && m.name) || 'stone').replace(/\.\d+$/, '').toLowerCase(); return PAL[k] !== undefined ? k : 'stone'; };
+  function partsFrom(root, rel) {
+    root.updateMatrixWorld(true);
+    const pp = Parts(), inv = rel ? new T.Matrix4().copy(rel.matrixWorld).invert() : null;
+    root.traverse(o => {
+      if (!o.isMesh || !o.geometry.attributes.normal || o.geometry.attributes.position.isInterleavedBufferAttribute) return;
+      const m = inv ? new T.Matrix4().multiplyMatrices(inv, o.matrixWorld) : o.matrixWorld;
+      pp.addM(o.geometry, keyOf(o.material), m);
+    });
+    return pp;
+  }
+  function fitParts(pp, maxW, maxH, maxUp) {
+    // bounding box over all keys, then rescale so the sculpture fits the plinth
+    const box = new T.Box3(), list = pp.keys().map(k => [k, pp.geo(k)]);
+    list.forEach(([, g]) => box.union(g.boundingBox));
+    const size = box.getSize(new T.Vector3());
+    const k = Math.min(maxW / Math.max(size.x, size.z, 1e-3), maxH / Math.max(size.y, 1e-3), maxUp);
+    const c = box.getCenter(new T.Vector3());
+    const m = new T.Matrix4().makeScale(k, k, k).multiply(new T.Matrix4().makeTranslation(-c.x, -box.min.y, -c.z));
+    const out = Parts();
+    list.forEach(([key, g]) => { out.addM(g, key, m); g.dispose(); });
+    return out;
+  }
+  const Loader = T.GLTFLoader ? new T.GLTFLoader() : null;
+  const loadGLB = name => new Promise((res, rej) => Loader ? Loader.load(`assets/models/${name}.glb`, res, undefined, rej) : rej(new Error('no GLTFLoader')));
+  let modelsLeft = 0;
+  function loadModels() {
+    if (!Loader) {
+      pavilions.forEach(p => { if (MODEL[p.w.id]) { const pp = Parts(); EMBLEM.stele(pp); mountExhibit(p, pp); } });
+      return;
+    }
+    const files = [...new Set(Object.values(MODEL))];
+    modelsLeft = files.length;
+    files.forEach(name => loadGLB(name).then(gltf => {
+      const base = fitParts(partsFrom(gltf.scene), 1.5, 1.9, 1.15);
+      const keys = base.keys().map(k => [k, base.geo(k)]);
+      pavilions.filter(p => MODEL[p.w.id] === name).forEach(p => {
+        const pp = Parts(); keys.forEach(([k, g]) => pp.addM(g, k, new T.Matrix4()));
+        mountExhibit(p, pp);
+      });
+    }).catch(() => {
+      pavilions.filter(p => MODEL[p.w.id] === name).forEach(p => { const pp = Parts(); EMBLEM.stele(pp); mountExhibit(p, pp); });
+    }).then(() => { modelsLeft--; }));
+
+    loadGLB('StoneLantern').then(gltf => {
+      const pp = fitParts(partsFrom(gltf.scene), 0.8, 1.6, 1);
+      const mats = { stone: M.stone, glow: toon(0x3a2a1c, { emissive: col(AMBER), emissiveIntensity: 1.1 }) };
+      pp.keys().forEach(k => {
+        const im = new T.InstancedMesh(pp.geo(k), mats[k] || M.stone, lanternSpots.length);
+        lanternSpots.forEach(([x, z, ry], i) => im.setMatrixAt(i, _m4.compose(_v.set(x, 0, z), _q.setFromEuler(_e.set(0, ry, 0)), _s.set(1, 1, 1))));
+        im.frustumCulled = false;
+        scene.add(im); if (k !== 'glow') ink(im, 0.025);
+      });
+    }).catch(() => {});
+
+    loadGLB('Visitor').then(gltf => {
+      const root = gltf.scene, pivot = root.getObjectByName('LanternPivot');
+      root.updateMatrixWorld(true);
+      const pv = pivot ? new T.Vector3().setFromMatrixPosition(pivot.matrixWorld) : new T.Vector3(0.69, 1.1, 0);
+      const lanternNodes = new Set();
+      if (pivot) pivot.traverse(o => lanternNodes.add(o));
+      const bodyPP = Parts(), lanPP = Parts(), inv = new T.Matrix4().makeTranslation(-pv.x, -pv.y, -pv.z);
+      root.traverse(o => {
+        if (!o.isMesh) return;
+        if (lanternNodes.has(o)) lanPP.addM(o.geometry, keyOf(o.material), new T.Matrix4().multiplyMatrices(inv, o.matrixWorld));
+        else bodyPP.addM(o.geometry, keyOf(o.material), o.matrixWorld);
+      });
+      const mats = Object.assign({}, M, { glow: toon(0x3a2a1c, { emissive: col(AMBER), emissiveIntensity: 2.4 }), roof: toon(0x2d3236), ivory: toon(0xcfc3a8), red: toon(0x4f6270) });   // a blue-grey 青衫 robe
+      body.userData.fallback.forEach(m => m.parent.remove(m));
+      buildParts(bodyPP, mats, 0.02, body);
+      carry.position.copy(pv);
+      buildParts(lanPP, mats, 0.015, carry);
+      carryLight.position.set(0, -0.5, 0); carryGlow.position.set(0, -0.55, 0);
+      player.userData.visitor = true;
+    }).catch(() => {});
+  }
+  loadModels();
+
+  // repaint plaques and banners in the self-hosted serif once it is ready
+  if (document.fonts && document.fonts.load) {
+    Promise.all([document.fonts.load(`600 48px "Lx Serif"`), document.fonts.load(`400 24px "Lx Serif"`)])
+      .then(() => redraws.forEach(f => f())).catch(() => {});
+  }
 
   // ── input ───────────────────────────────────────────────
   const keys = new Set();
@@ -709,8 +1119,18 @@
     camWant.set(S.x + Math.sin(S.yaw) * cp * S.dist, S.y + 1.5 + Math.sin(S.pitch) * S.dist, S.z + Math.cos(S.yaw) * cp * S.dist);
     // keep the camera out of the lighthouse and above the sea
     const lr = Math.hypot(camWant.x, camWant.z);
-    if (lr < 3.2 && camWant.y < 16) { const k = 3.2 / Math.max(lr, 0.01); camWant.x *= k; camWant.z *= k; }
+    if (lr < 4 && camWant.y < 17) { const k = 4 / Math.max(lr, 0.01); camWant.x *= k; camWant.z *= k; }
     camWant.y = Math.max(camWant.y, 0.6);
+    // if a pine stands between the player and the camera, bring the camera in front of it
+    let keep = 1;
+    for (const [x, z, s] of treeSpots) {
+      if ((x - camTarget.x) ** 2 + (z - camTarget.z) ** 2 > (S.dist + 3) ** 2) continue;
+      for (let t = 0.3; t <= 1.001; t += 0.1) {
+        const px = lerp(camTarget.x, camWant.x, t), py = lerp(camTarget.y, camWant.y, t), pz = lerp(camTarget.z, camWant.z, t);
+        if (py < 4.3 * s && (px - x) ** 2 + (pz - z) ** 2 < (1.3 * s) ** 2) { keep = Math.min(keep, t - 0.12); break; }
+      }
+    }
+    if (keep < 1) camWant.lerpVectors(camTarget, camWant, Math.max(keep, 0.22));
   }
   function snapCamera() { desiredCamera(); camera.position.copy(camWant); camera.lookAt(camTarget); }
 
@@ -720,11 +1140,11 @@
     const W = mm.width, C = W / 2, k = (W / 2 - 8) / (RING + 22);
     mctx.clearRect(0, 0, W, W);
     mctx.save(); mctx.beginPath(); mctx.arc(C, C, C - 2, 0, 7); mctx.clip();
-    mctx.fillStyle = '#08121b'; mctx.fillRect(0, 0, W, W);
+    mctx.fillStyle = '#121921'; mctx.fillRect(0, 0, W, W);
     const X = x => C + x * k, Z = z => C + z * k;
     mctx.strokeStyle = '#5b4632'; mctx.lineWidth = 2.8 * k;
     for (const s of islands) { mctx.beginPath(); mctx.moveTo(X(Math.cos(s.a) * R0), Z(Math.sin(s.a) * R0)); mctx.lineTo(X(s.x - Math.cos(s.a) * s.r), Z(s.z - Math.sin(s.a) * s.r)); mctx.stroke(); }
-    mctx.fillStyle = '#23382a';
+    mctx.fillStyle = '#3a4238';
     mctx.beginPath(); mctx.arc(X(0), Z(0), R0 * k, 0, 7); mctx.fill();
     for (const s of islands) { mctx.beginPath(); mctx.arc(X(s.x), Z(s.z), s.r * k, 0, 7); mctx.fill(); }
     for (const s of islands) {
@@ -797,6 +1217,7 @@
     player.rotation.y = S.face;
     body.position.y = S.grounded ? Math.abs(Math.sin(S.walk)) * 0.08 * Math.min(sp / 5, 1) : 0;
     body.rotation.z = Math.sin(S.walk) * 0.05 * Math.min(sp / 5, 1);
+    carry.rotation.x = -Math.sin(S.walk * 2) * 0.22 * Math.min(sp / 5, 1); carry.rotation.z = Math.sin(t * 1.3) * 0.04;
     player.userData.shadow.position.y = 0.03 - S.y; player.userData.shadow.scale.setScalar(1 / (1 + S.y * 0.4));
 
     // camera
@@ -837,12 +1258,15 @@
       p.lightT = damp(p.lightT, target, 3, dt);
       p.pulse = Math.max(0, p.pulse - dt * 0.8);
       const flick = 0.92 + 0.08 * Math.sin(t * 7 + p.x) * Math.sin(t * 3.1 + p.z);
-      p.lamp.material.emissiveIntensity = 0.06 + p.lightT * 2.6 * flick + p.pulse * 3;
-      p.glow.material.opacity = p.lightT * 0.85 * flick;
-      p.glow.scale.setScalar(3.2 + p.pulse * 6 + (near === p ? 0.6 : 0));
-      p.lamp.position.y = 1.72 + Math.sin(t * 1.3 + p.x) * 0.025;
-      if (p.roof.userData.spin) { p.roof.userData.spin.rotation.y = t * 1.2; p.roof.userData.spin.position.y = 3.7 + Math.sin(t * 2 + p.z) * 0.12; }
-      if (p.roof.userData.blink) p.roof.userData.blink.visible = Math.sin(t * 3 + p.x) > 0.2;
+      p.lamp.material.emissiveIntensity = 0.05 + p.lightT * 1.25 * flick + p.pulse * 2;
+      p.glow.material.opacity = p.lightT * 0.8 * flick;
+      p.glow.scale.setScalar(3.0 + p.pulse * 6 + (near === p ? 0.6 : 0));
+      p.lantern.rotation.z = Math.sin(t * 1.1 + p.x) * 0.05; p.lantern.rotation.x = Math.sin(t * 0.8 + p.z) * 0.04;
+      // the lantern wakes the sculpture and the plaque
+      const wake = p.lightT + p.pulse * 0.6;
+      for (const m of p.exGlow) m.emissiveIntensity = 0.2 + wake * 1.5 * flick;
+      for (const m of p.exBody) m.emissiveIntensity = wake * 0.09;
+      p.board.material.color.setScalar(0.55 + p.lightT * 0.45);
     }
     // district beacons
     for (const s of islands) {
@@ -854,7 +1278,7 @@
       s.beacon.orbGlow.scale.setScalar(4 + s.beacon.on * 7 + Math.sin(t * 2) * 0.3 * s.beacon.on);
       const cd = camera.position.distanceTo(new T.Vector3(s.x, 8, s.z));
       s.beacon.colMat.opacity = s.beacon.on * (0.11 + Math.sin(t * 1.5 + s.i) * 0.025) * clamp((cd - 8) / 16, 0, 1);
-      s.beacon.name.material.opacity = started ? clamp((130 - cd) / 40, 0, 1) * clamp((cd - 9) / 8, 0, 1) : 0.9;
+      s.beacon.banner.rotation.x = Math.sin(t * 0.7 + s.i) * 0.035; s.beacon.banner.rotation.z = Math.sin(t * 0.53 + s.i * 2) * 0.025;
     }
     // lighthouse
     const L = lighthouse.userData;
@@ -862,9 +1286,9 @@
     const gold = allDone ? 1 : 0;
     waterU.uGold.value = damp(waterU.uGold.value, gold, 0.8, dt);
     const g = waterU.uGold.value;
-    L.beamMat.opacity = 0.07 + g * 0.12;
+    L.beamMat.opacity = 0.06 + g * 0.04;
     L.beamMat.color.copy(col(0xffd9a0)).lerp(col(0xffc24a), g);
-    L.light.intensity = 2.2 + g * 2;
+    L.light.intensity = 1.1 + g * 0.9;
     L.lamp.material.emissiveIntensity = 2.2 + g * 2.5;
     L.glow.scale.setScalar(9 + g * 8);
     L.sign.material.opacity = started ? clamp((Math.hypot(camera.position.x, camera.position.z) - 6) / 10, 0, 1) : 1;
@@ -911,5 +1335,5 @@
   requestAnimationFrame(loop);
 
   // debug / test hook
-  window.__harbour = { pavilions, lit, teleport, state: S, islands, walkable, start };
+  window.__harbour = { pavilions, lit, teleport, state: S, islands, walkable, start, renderer, models: () => modelsLeft, visitor: () => !!player.userData.visitor };
 })();

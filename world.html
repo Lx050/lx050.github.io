@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#07090c">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230c0e10%22/><circle cx=%2250%22 cy=%2250%22 r=%2226%22 fill=%22%23c0563e%22/><circle cx=%2258%22 cy=%2242%22 r=%227%22 fill=%22%23e8e2d5%22 opacity=%220.55%22/></svg>">
 <title>灯港 · Lx050</title>
-<meta name="description" content="Lx050 作品集的 3D 场景：夜海上的六座岛，每件作品是一盏灯，走近把它点亮。">
+<meta name="description" content="Lx050 作品集的 3D 场景：水墨夜色里的六座岛，每件作品是一座亭子和一盏灯，走近把它点亮。">
 <link rel="canonical" href="https://maniforld.com/world.html">
 <meta property="og:site_name" content="Lx050">
 <meta property="og:title" content="灯港 · Lx050">
@@ -15,10 +15,12 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary">
+<link rel="preload" href="assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/portfolio/world.css">
 </head>
 <body>
 <canvas id="scene" tabindex="0" aria-label="3D 灯港场景"></canvas>
+<div class="paper" aria-hidden="true"></div>
 
 <div class="hud-tl glass" aria-live="polite">
   <h1 class="serif"><i></i>灯港</h1>
@@ -67,7 +69,7 @@
   <div class="box">
     <p class="eyebrow">LX050 · PORTFOLIO WORLD</p>
     <h1 class="serif">灯港</h1>
-    <p>夜海上有六座岛。<br>每件作品是一盏灯，走近把它点亮；整座岛点亮后灯柱会升起，全部点亮后灯塔变成金色。</p>
+    <p>夜海上有六座岛，岛上的亭子里陈列着作品。<br>每座亭子檐下挂一盏灯，走近把它点亮；整座岛点亮后灯柱会升起，全部点亮后灯塔变成金色。</p>
     <div class="keys">
       <kbd>W A S D</kbd><span>移动（Shift 奔跑，Space 跳）</span>
       <kbd>拖动鼠标</kbd><span>转动视角，滚轮缩放</span>
@@ -83,6 +85,7 @@
 <noscript><div class="fallback"><p>灯港需要 JavaScript 和 WebGL。<br><a href="./">回到作品集</a></p></div></noscript>
 
 <script src="vendor/three.min.js"></script>
+<script src="vendor/three/GLTFLoader.js"></script>
 <script src="assets/portfolio/works.js"></script>
 <script src="assets/portfolio/world.js"></script>
 </body>
