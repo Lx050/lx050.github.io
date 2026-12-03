@@ -60,6 +60,19 @@
       }
     },
     "records": { "type": "array", "items": { "$ref": "#/$defs/record" } },
+    "skills": {
+      "description": "Skill groups. Items are plain names (product and tool names are the same in every language) or localized text.",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "name", "items"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/id" },
+          "name": { "$ref": "common.schema.json#/$defs/text" },
+          "items": { "$ref": "common.schema.json#/$defs/textList" },
+          "tags": { "description": "Ids from the tag vocabulary in data/works.json", "$ref": "common.schema.json#/$defs/refs" }
+        }
+      }
+    },
     "views": {
       "description": "Purpose-specific selections (job application, academic, award application …). A view only selects and orders ids; it never copies data.",
       "type": "object",
@@ -121,6 +134,7 @@
         "highlights": { "description": "Achievements: start with a verb, include a number where possible", "$ref": "common.schema.json#/$defs/textList" },
         "degree": { "enum": ["high-school", "associate", "bachelor", "master", "doctorate", "exchange", "certificate", "other"] },
         "field": { "$ref": "common.schema.json#/$defs/text" },
+        "expectedEnd": { "description": "Expected completion for ongoing education (end is null)", "$ref": "common.schema.json#/$defs/date" },
         "grade": { "description": "GPA, ranking or classification as officially stated", "type": "string" },
         "advisor": { "$ref": "common.schema.json#/$defs/text" },
         "courses": { "$ref": "common.schema.json#/$defs/textList" },
@@ -146,7 +160,9 @@
         "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } }
       },
       "allOf": [
-        { "if": { "properties": { "type": { "const": "experience" } } }, "then": { "required": ["org", "role", "start"], "properties": { "kind": { "enum": ["employment", "internship", "research", "freelance", "founder", "volunteer", "project"] } } } },
+        { "if": { "properties": { "type": { "const": "experience" } } }, "then": { "required": ["role", "start"], "properties": { "kind": { "enum": ["employment", "internship", "research", "freelance", "founder", "volunteer", "activity", "project"] } } } },
+        { "if": { "properties": { "type": { "const": "experience" }, "kind": { "enum": ["employment", "internship", "research"] } }, "required": ["kind"] }, "then": { "required": ["org"] } },
+        { "if": { "properties": { "type": { "const": "experience" }, "kind": { "const": "project" } }, "required": ["kind"] }, "then": { "required": ["title"] } },
         { "if": { "properties": { "type": { "const": "education" } } }, "then": { "required": ["org", "degree", "start"] } },
         { "if": { "properties": { "type": { "const": "award" } } }, "then": { "required": ["title", "date", "level"] } },
         { "if": { "properties": { "type": { "const": "publication" } } }, "then": { "required": ["title", "authors", "status"], "properties": { "kind": { "enum": ["journal", "conference", "preprint", "book", "chapter", "thesis", "other"] }, "status": { "enum": ["published", "accepted", "under-review", "preprint"] } } } },

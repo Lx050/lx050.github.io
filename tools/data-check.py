@@ -212,11 +212,25 @@ def check_cv(cv, label, work_ids, tag_ids, media_ids, strict):
             walk_text(r.get(f), f'{at}.{f}', req)
         for i, h in enumerate(r.get('highlights', [])):
             walk_text(h, f'{at}.highlights[{i}]', req)
+        if r.get('expectedEnd') and r.get('end') is not None:
+            warn(at, 'expectedEnd is only meaningful while end is null (ongoing)')
         if r.get('start') and r.get('end') and r['end'] < r['start']:
             err(at, f'ends ({r["end"]}) before it starts ({r["start"]})')
         people = r.get('authors', []) + r.get('team', [])
         if people and not any(x.get('me') for x in people):
             warn(at, 'no author/team member is marked "me": true')
+    seen_skills = set()
+    for g in cv.get('skills', []):
+        at = f'{label}.skills.{g["id"]}'
+        if g['id'] in seen_skills or g['id'] in rec_ids or g['id'] in orgs:
+            err(at, 'duplicate id')
+        seen_skills.add(g['id'])
+        walk_text(g.get('name'), f'{at}.name', req)
+        for i, it in enumerate(g.get('items', [])):
+            walk_text(it, f'{at}.items[{i}]', req)
+        for t in g.get('tags', []):
+            if t not in tag_ids:
+                err(at, f'tag "{t}" not in the works.json tag vocabulary')
     for vid, v in cv.get('views', {}).items():
         for pat in v.get('include', []) + v.get('exclude', []):
             if pat.endswith('*'):

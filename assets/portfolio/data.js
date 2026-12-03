@@ -111,9 +111,10 @@
         return { id, title: t(v.title), sections, highlight: new Set(v.highlight || []) };
       };
       const p = C.person || {};
+      const skills = (C.skills || []).map(g => Object.assign({}, g, { name: t(g.name), items: (g.items || []).map(t), raw: g }));
       cv = {
         person: Object.assign({}, p, { name: t(p.name), headline: t(p.headline), summary: t(p.summary), city: p.location ? t(p.location.city) : '' }),
-        orgs, records, byId, view, updated: C.updated, raw: C
+        orgs, records, byId, view, skills, updated: C.updated, raw: C
       };
     }
 

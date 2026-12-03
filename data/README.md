@@ -44,6 +44,8 @@ python3 tools/portfolio-font-subset.py <Noto Serif SC 所在目录>   # 有新�
 
 域名只在 `media.json` 的 `bases` 里配置一次。文件名带版本号（`v1`、`v2`），替换时发新文件、改引用，不覆盖旧文件（可以永久缓存）。图片和视频必须有中英文 `alt`；证书类上传前打码并标 `"redacted": true`。视频规格：H.264 MP4（可加 WebM 变体），720p，静音可循环的演示片段 2–4 MB，附海报帧。
 
+**履历记录的写法。** 经历的 `kind`：`employment`、`internship`、`research` 必须写机构 `org`；`activity`（社团、社区活动）、`volunteer`、`project`（个人或团队项目，必须写 `title`）可以不写。在读的学历写 `"end": null` 加 `"expectedEnd": "2028-06"`。技能写在顶层 `skills`，按组列出，工具名直接写字符串。队友、指导老师等他人的姓名和联系方式不写进公开文件。
+
 **用途靠视图，不复制数据。** `cv.json` 的 `views` 只选择和排序记录 id（支持 `award-*` 前缀匹配），求职版、学术版、某次申报版共用同一份记录。
 
 **公开与私密。** 本仓库公开，`cv.json` 里的一切都会公开。`tools/data-check.py` 会拦下看起来像手机号、身份证号、街道地址的内容，以及 `phone`、`address` 这类字段。
