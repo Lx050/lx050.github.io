@@ -4,10 +4,11 @@ title: 从一枚奖牌，看见 AI 走进生活的路
 written: 2026-09
 group: event
 summary: 2026 小米黑客马拉松回看：需求、分寸和落地，以及一位想拔掉摄像头电源的老人。
+verse: 四十八时，一枚奖牌；老翁拔线，分寸方来。
 note: 2026 年 9 月写于得到笔记，原为小米黑客马拉松活动稿，2026 年 12 月改定。
 works: reme
 theme: mist
-kicker: Xiaomi Hackathon 2026 · 活动稿
+kicker: 活动稿
 range: 2026.09 — 北京
 accent: 9,10
 art: skeleton right

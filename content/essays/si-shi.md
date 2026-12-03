@@ -4,9 +4,11 @@ title: 四时
 written: 2026-09
 group: photo
 summary: 树下的猫，跑道上的人，台上的歌，初雪里的伞。四时不言，万物自行。
+verse: 天何言哉？四时行焉，百物生焉。
+cite: 《论语·阳货》
 note: 据 2026 年 9 月的四篇照片札记（春景、运动会、毕业音乐会、初雪）合并重写，2026 年 12 月改定。
 theme: snow
-kicker: Si Shi · 照片札记
+kicker: 照片札记
 range: 春 · 夏 · 毕业 · 初雪
 accent: 1
 art: ring right

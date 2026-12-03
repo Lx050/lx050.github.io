@@ -4,9 +4,11 @@ title: 灯下
 written: 2026-11
 group: photo
 summary: 会展楼的灯，深夜的台灯，穹顶下的屏幕。我们点亮的每一盏灯里，都有一缕亿万年前的阳光。
+verse: 何当共剪西窗烛，却话巴山夜雨时。
+cite: 李商隐《夜雨寄北》
 note: 据 2026 年 10—11 月的三篇照片札记（会展中心夜景、饭点、体育馆「青春再出发」）合并重写，2026 年 12 月改定。
 theme: lights
-kicker: Deng Xia · 照片札记
+kicker: 照片札记
 range: 2026.09—11 — 三处灯火
 accent: 0
 art: lamp right

@@ -5,13 +5,14 @@ written: 2026-10
 group: event
 works: rubbing
 summary: 书生博智科探挑战赛颁奖典礼上的几分钟路演：一个碑文项目怎样讲出来，台下又给了什么提醒。
+verse: 拓得残碑三两行，沪上登台一刻长；台下一言如棒喝，散场犹记面汤香。
 note: 2026 年 10 月 27 日写于得到笔记，依据 10 月 23 日现场录音转写与手机相册原图整理。录音中颁奖环节与本项目获奖情况未能确认，正文不作表述。
 theme: stone
-kicker: Shanghai · 活动稿
+kicker: 活动稿
 range: 2026.10 — 10 月 23 日
 accent: 1,2,4,5
 art: rubbing right
-lead: 当着评审和投资人的面，把一个碑文项目讲一遍。
+lead: 把技术做通只是一半，另一半是让懂文史的人一起坐到桌边。
 ---
 ## 会场
 @scene paper

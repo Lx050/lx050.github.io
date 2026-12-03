@@ -4,13 +4,15 @@ title: 三山记
 written: 2026-10
 group: photo
 summary: 武当问道，骊山怀古，最后一座山，只是坐着看。
+verse: 相看两不厌，只有敬亭山。
+cite: 李白《独坐敬亭山》
 note: 据 2026 年 10 月的三篇照片札记（武当山、骊山、山前一把椅子）合并重写，2026 年 12 月改定。
 theme: mist
-kicker: San Shan Ji · 照片札记
+kicker: 照片札记
 range: 2026.10 — 三座山
 accent: 1
 art: mountains top
-lead: 十月的相册里，有三座山。
+lead: 可山不管这些，山只管自己高。
 ---
 ## 武当
 @scene temple

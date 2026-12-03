@@ -4,9 +4,10 @@ title: 竹篾成灯
 written: 2026-09
 group: photo
 summary: 一盏灯笼从一把乱竹里长出来，用的和星系成形是同一个道理，只是这里的引力，是一双手。
+verse: 乱竹一把，聚而成灯；手是引力，篾是星辰。
 note: 据 2026 年 9 月的照片札记《一盏灯笼成形之前》重写，2026 年 12 月改定。
 theme: paper
-kicker: Zhumie Cheng Deng · 照片札记
+kicker: 照片札记
 range: 2026.09 — 一盏灯笼成形之前
 accent: 3
 art: lantern right

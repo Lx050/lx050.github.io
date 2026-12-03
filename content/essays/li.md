@@ -4,9 +4,11 @@ title: 立
 written: 2025-03
 group: early
 summary: 网络时代说话的分寸：先立诚，再开口。
+verse: 莫见乎隐，莫显乎微，故君子慎其独也。
+cite: 《礼记·中庸》
 note: 2025 年 3 月写于得到笔记，2026 年 12 月改定。
 theme: paper
-kicker: Li · 早期随笔
+kicker: 早期随笔
 range: 2025.03 — 说话的分寸
 accent: 0
 lead: 先立诚，再开口。

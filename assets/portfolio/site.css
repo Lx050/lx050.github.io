@@ -124,6 +124,8 @@ a.door:hover .arrow { transform: translateX(4px); color: var(--c); }
 .essay-list time { color: var(--ink-3); font: 400 14px/1.7 var(--serif); letter-spacing: .06em; padding-top: 3px; }
 .essay-list b { font: 600 20px/1.5 var(--serif); letter-spacing: .04em; transition: color .3s; }
 .essay-list span { grid-column: 2; color: var(--ink-2); font-size: 14.5px; line-height: 1.8; }
+.essay-list span.v { font-family: var(--serif); letter-spacing: .14em; }
+.essay-list span.v cite { font-style: normal; font-size: 12px; letter-spacing: .1em; color: var(--ink-3); margin-left: .9em; white-space: nowrap; }
 .essay-list a:hover b { color: var(--seal); }
 
 @media (max-width: 960px) {

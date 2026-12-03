@@ -4,13 +4,14 @@ title: 几何依旧壮阔——Lx 的由来
 written: 2025-06
 group: early
 summary: 一个关于流形的想法，和这个网站名字里的 Lx。
+verse: 以形定量，以流为名；几何壮阔，一笔而成。
 note: 原题《几何似依旧壮阔，引人波澜——Lx 的由来》，2025 年 6 月写于得到笔记，2026 年 12 月改定。
 theme: ink
-kicker: Lx · 这个网站名字的由来
+kicker: 这个网站名字的由来
 range: 2025.06 — 流形
 accent: 8,9
 art: manifold right
-lead: 用形状，去定义别的量、别的过程。
+lead: 我觉得这很重要，却证明不了。
 ---
 ## 形状
 @hint 以形定量

@@ -4,9 +4,11 @@ title: 红梅迎新
 written: 2025-03
 group: early
 summary: 向宇宙的第一声响动问好，也向刚刚相识半年的人说一声欢迎。
+verse: 墙角数枝梅，凌寒独自开。
+cite: 王安石《梅花》
 note: 原题《前》，2025 年 3 月写于得到笔记，2026 年 12 月改定。
 theme: plum
-kicker: Hongmei Yingxin · 原题《前》
+kicker: 原题《前》
 range: 2025.03 — 相识半年
 accent: 1
 art: plum right

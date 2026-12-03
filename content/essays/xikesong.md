@@ -4,13 +4,14 @@ title: 从桌边到台前，回看西客松
 written: 2026-10
 group: event
 summary: 一场黑客松的三种尺度：一间会场、一张桌子，和一个站到台前的人。
+verse: 一间会场，一张长桌；一人登台，三日如梭。
 note: 2026 年 10 月写于得到笔记，依据西客松全程记录、筹备录音与 10 月 2—4 日的照片整理，2026 年 12 月改定。
 theme: night
-kicker: Xikesong · 活动稿
+kicker: 活动稿
 range: 2026.10 — 10 月 2—4 日
 accent: 9,10,11
 art: tables right
-lead: 一间会场、一张桌子，和一个站到台前的人。
+lead: 照片没有记录他们说了什么，但留下了讨论发生时的距离。
 ---
 ## 相册
 @scene paper

@@ -67,6 +67,10 @@ a { color: inherit; }
 .cover .eyebrow { display: block; color: var(--accent); font-size: 12px; letter-spacing: .14em; margin-bottom: 14px; }
 .cover .lead { margin: 0 0 22px; font: 400 clamp(26px, 2.6vw, 36px)/1.45 var(--display); letter-spacing: .04em; }
 .cover .lead-small { margin: 0 0 32px; color: var(--ink-2); font: 400 16px/1.9 var(--text); max-width: 26em; }
+/* 题款：竖写，自右而左；引句出处另起一行，字小、起首低 */
+.cover .tk { writing-mode: vertical-rl; margin: 0 0 32px; font: 400 17px/2 var(--text); letter-spacing: .26em; color: var(--ink-2); white-space: nowrap; }
+.cover .tk span { display: block; }
+.cover .tk cite { display: block; padding-top: 2.4em; margin-right: .35em; font: 400 12px/2 var(--text); font-style: normal; letter-spacing: .16em; color: var(--soft); }
 .cover .start { display: inline-flex; justify-content: space-between; align-items: center; gap: 48px; padding: 0 0 10px; border-bottom: 1px solid var(--accent); font-size: 13px; text-decoration: none; letter-spacing: .06em; }
 .cover .start span { color: var(--accent); font-size: 20px; line-height: 1; }
 .cover-panel { border-top: 1px solid var(--rule); padding-top: 16px; }

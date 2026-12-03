@@ -4,9 +4,11 @@ title: 背景的人们
 written: 2025-03
 group: early
 summary: 黑暗是背景，人也是背景。世人的悲欢相同，却难以相通。
+verse: 寄蜉蝣于天地，渺沧海之一粟。
+cite: 苏轼《前赤壁赋》
 note: 2025 年 3 月写于得到笔记，2026 年 12 月改定。
 theme: night
-kicker: Beijing de Renmen · 早期随笔
+kicker: 早期随笔
 range: 2025.03 — 星空之下
 accent: 1
 art: night full

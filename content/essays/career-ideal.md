@@ -5,13 +5,14 @@ subtitle: 我的职业理想
 written: 2026-11
 group: career
 summary: 从陕西历史博物馆里半张残缺的脸说起：想做一名数字时代的修复者，也想先学会敬畏。
+verse: 半面残妆，千年待补；以算为笔，敬而后举。
 note: 2026 年 11 月写于得到笔记，2026 年 12 月改定。
 theme: temple
-kicker: Career · 我的职业理想
+kicker: 我的职业理想
 range: 2026.11 — 西安
 accent: 9,10
 art: cracks right
-lead: 想做一名数字时代的修复者。
+lead: 他们大多没有留下名字，但他们守护过的作品，至今仍在被人凝视。
 ---
 ## 壁画前
 @hint 半张脸

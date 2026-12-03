@@ -4,9 +4,11 @@ title: 牺牲与未来
 written: 2025-03
 group: early
 summary: 热烈是短暂的，生活是平静的。知道自己会错，才格外谨慎。
+verse: 人生自古谁无死，留取丹心照汗青。
+cite: 文天祥《过零丁洋》
 note: 原题《牺牲与未来的思考》，2025 年 3 月写于得到笔记，2026 年 12 月改定。
 theme: dusk
-kicker: Xisheng yu Weilai · 原题《牺牲与未来的思考》
+kicker: 原题《牺牲与未来的思考》
 range: 2025.03 — 早期随笔
 accent: 3,4
 art: constellation full

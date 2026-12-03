@@ -4,9 +4,11 @@ title: 什么是生命
 written: 2025-02
 group: early
 summary: 关于生命、梦、时间与灵魂的一连串追问。不担心犯错，总好过不去思考。
+verse: 遂古之初，谁传道之？上下未形，何由考之？
+cite: 屈原《天问》
 note: 2025 年 2 月初稿，同年 12 月修订，2026 年 12 月改定。
 theme: night
-kicker: Shenme shi Shengming · 早期随笔
+kicker: 早期随笔
 range: 2025.02 — 一连串追问
 accent: 2,3
 art: spiral right

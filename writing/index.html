@@ -29,7 +29,7 @@
 <link rel="preload" href="../data/works.json" as="fetch" crossorigin>
 <link rel="preload" href="../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/portfolio/portfolio.css?v=a8402845">
-<link rel="stylesheet" href="../assets/portfolio/site.css?v=559db387">
+<link rel="stylesheet" href="../assets/portfolio/site.css?v=965d3a7d">
 </head>
 <body>
 <header class="top">
@@ -83,7 +83,7 @@ fetch(new URL('data/essays.json', window.PORTFOLIO_DATA.root)).then(r => r.json(
   document.getElementById('essays').innerHTML = E.groups.map(g => {
     const es = E.essays.filter(e => e.group === g.id);
     return es.length ? `<div class="essays-group"><h3>${esc(g.name)}</h3><ul class="essay-list">${es.map(e => `<li><a href="${esc(e.id)}/">
-      <time datetime="${esc(e.written)}">${esc(ym(e.written))}</time><b>${esc(e.title)}</b><span>${esc(e.summary)}</span></a></li>`).join('')}</ul></div>` : '';
+      <time datetime="${esc(e.written)}">${esc(ym(e.written))}</time><b>${esc(e.title)}</b>${e.verse ? `<span class="v">${esc(e.verse)}${e.cite ? `<cite>${esc(e.cite)}</cite>` : ''}</span>` : `<span>${esc(e.summary)}</span>`}</a></li>`).join('')}</ul></div>` : '';
   }).join('');
 }).catch(function (e) { console.error(e); document.getElementById('essays').innerHTML = '<p class="empty">随笔列表加载失败，请刷新重试。</p>'; });
 </script>

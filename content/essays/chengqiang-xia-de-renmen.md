@@ -4,9 +4,10 @@ title: 城墙下的人们
 written: 2026-09
 group: photo
 summary: 墙太大了，大到人站在它跟前便成了背景。砖石不言，替所有路过的人站着。
+verse: 城高人自小，砖老日常新。
 note: 据 2026 年 9 月整理的城墙照片札记重写，2026 年 12 月改定。
 theme: stone
-kicker: Chengqiang xia de Renmen · 照片札记
+kicker: 照片札记
 range: 2026.09 — 西安城墙
 accent: 1
 art: wall top
