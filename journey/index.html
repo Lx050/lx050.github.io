@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1012">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230c0e10%22/><circle cx=%2250%22 cy=%2250%22 r=%2226%22 fill=%22%23c0563e%22/><circle cx=%2258%22 cy=%2242%22 r=%227%22 fill=%22%23e8e2d5%22 opacity=%220.55%22/></svg>">
+<title>履历 · 梁博星</title>
+<meta name="description" content="梁博星的履历：教育、项目与科研、活动、获奖和能力方向。">
+<link rel="canonical" href="https://maniforld.com/journey/">
+<meta property="og:site_name" content="Lx050">
+<meta property="og:title" content="履历 · 梁博星">
+<meta property="og:url" content="https://maniforld.com/journey/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="zh_CN">
+<link rel="preload" href="../data/cv.json" as="fetch" crossorigin>
+<link rel="preload" href="../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/portfolio/portfolio.css">
+<link rel="stylesheet" href="../assets/portfolio/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="seal">墨</span>Lx050</a>
+    <nav aria-label="站点导航">
+      <a href="../works/">作品集</a>
+      <a href="../writing/">文章</a>
+      <a href="./" aria-current="page">履历</a>
+      <a class="go" href="../world.html">入灯港</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="page-head">
+    <p class="kicker">履历 · JOURNEY</p>
+    <h1 id="name">梁博星</h1>
+    <p class="lead" id="summary"></p>
+    <ul class="contact" id="contact"></ul>
+  </section>
+  <div id="cv"><p class="empty">正在载入……</p></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><p id="updated"></p></div>
+    <div>
+      <p><a href="../">首页</a> · <a href="../works/">作品集</a> · <a href="../writing/">文章</a></p>
+      <div class="sign"><span class="seal sm">墨</span><span>© Lx050</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/portfolio/data.js"></script>
+<script>
+window.PORTFOLIO_READY.then(function (P) {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const cv = P.cv;
+  if (!cv) { $('cv').innerHTML = '<p class="empty">履历数据加载失败，请刷新重试。</p>'; return; }
+  const p = cv.person;
+  const ym = s => s ? String(s).slice(0, 10).replace(/-/g, '.') : '';
+  const range = r => {
+    const a = ym(r.start), b = r.end === null ? '至今' : ym(r.end);
+    return a && b && a !== b ? `${a} — ${b}` : a || b || ym(r.date);
+  };
+  const KIND = { employment: '工作', internship: '实习', research: '科研', freelance: '外包', founder: '创业', volunteer: '志愿', activity: '活动', project: '项目' };
+  const SEC = { education: ['教育', 'Education', '学'], experience: ['经历', 'Experience', '历'], award: ['获奖', 'Awards', '奖'],
+    publication: ['论文', 'Publications', '文'], patent: ['专利', 'Patents', '专'], 'software-copyright': ['软件著作权', 'Software copyrights', '著'], certificate: ['证书', 'Certificates', '证'] };
+  const workLinks = ws => ws.length ? `<div class="rel"><span>相关作品</span>${ws.map(w => `<a href="${esc(w.url || '../works/#catalog')}"${w.url ? ' target="_blank" rel="noopener"' : ''}>${esc(w.name)}</a>`).join('')}</div>` : '';
+  const head = (key, n) => { const [zh, en, s] = SEC[key] || [key, '', '·']; return `<div class="sec-head"><span class="seal">${s}</span><h2>${zh}</h2><span class="en">${en}</span><span class="rule"></span><span class="note">${n} 项</span></div>`; };
+
+  document.title = `履历 · ${p.name}`;
+  $('name').textContent = p.name;
+  $('summary').textContent = p.summary || p.headline || '';
+  const gh = (p.links || []).find(l => l.kind === 'github');
+  $('contact').innerHTML = [p.headline && `<li>${esc(p.headline)}</li>`, p.city && `<li>${esc(p.city)}</li>`,
+    p.email && `<li><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>`,
+    gh && `<li><a href="${esc(gh.url)}" rel="noopener">GitHub</a></li>`].filter(Boolean).join('');
+  if (cv.updated) $('updated').textContent = `更新于 ${cv.updated}`;
+
+  const v = cv.view('default');
+  const out = v.sections.map(sec => {
+    const rs = sec.records, hl = id => v.highlight.has(id) ? '<span class="hl" title="代表经历">◆</span>' : '';
+    let body;
+    if (sec.type === 'award') {
+      body = `<ul class="awards">${rs.map(r => `<li>
+        <time>${esc(ym(r.date))}</time>
+        <div><b>${esc(r.title)}</b>${hl(r.id)}<span class="rank"><em>${esc(r.rank || '')}</em>${r.summary ? ' · ' + esc(r.summary) : ''}</span></div>
+        <span class="by">${esc(r.issuer ? r.issuer.name : '')}</span></li>`).join('')}</ul>`;
+    } else {
+      body = `<ol class="tl">${rs.map(r => {
+        const title = r.title || (r.org && r.org.name) || '';
+        const sub = [r.title && r.org && r.org.name, r.role, r.field, r.degree === 'bachelor' ? '本科' : '', r.advisor && `指导：${r.advisor}`].filter(Boolean);
+        const exp = r.expectedEnd ? `<small>预计 ${esc(ym(r.expectedEnd))} 毕业</small>` : '';
+        return `<li><time>${esc(range(r))}${exp}</time><div>
+          ${KIND[r.kind] ? `<span class="kind">${KIND[r.kind]}</span>` : ''}<h3>${esc(title)}</h3>${hl(r.id)}
+          ${sub.length ? `<p class="sub">${sub.map(esc).join(' · ')}</p>` : ''}
+          ${r.summary ? `<p class="sum">${esc(r.summary)}</p>` : ''}
+          ${r.highlights.length ? `<ul class="pts">${r.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+          ${workLinks(r.works)}
+        </div></li>`;
+      }).join('')}</ol>`;
+    }
+    return `<section class="cv-sec" id="${sec.type}">${head(sec.type, rs.length)}${body}</section>`;
+  });
+  if (cv.skills.length) {
+    out.push(`<section class="cv-sec" id="skills"><div class="sec-head"><span class="seal">能</span><h2>能力方向</h2><span class="en">Capabilities</span><span class="rule"></span></div>
+      <div class="skills">${cv.skills.map(g => `<div class="skill"><h3>${esc(g.name)}</h3>${g.summary ? `<p>${esc(g.summary)}</p>` : ''}
+        <ul>${g.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+        ${g.works.length ? `<div class="rel">见 ${g.works.map(w => `<a href="${esc(w.url || '../works/#catalog')}"${w.url ? ' target="_blank" rel="noopener"' : ''}>${esc(w.name)}</a>`).join('')}</div>` : ''}
+      </div>`).join('')}</div></section>`);
+  }
+  $('cv').innerHTML = out.join('');
+}).catch(function (e) {
+  console.error(e);
+  document.getElementById('cv').innerHTML = '<p class="empty">履历数据加载失败，请刷新重试。</p>';
+});
+</script>
+</body>
+</html>

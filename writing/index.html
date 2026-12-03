@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1012">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230c0e10%22/><circle cx=%2250%22 cy=%2250%22 r=%2226%22 fill=%22%23c0563e%22/><circle cx=%2258%22 cy=%2242%22 r=%227%22 fill=%22%23e8e2d5%22 opacity=%220.55%22/></svg>">
+<title>文章 · Lx050</title>
+<meta name="description" content="梁博星写的长文：身边的人、一座城，以及和 AI 一起工作的两年。">
+<link rel="canonical" href="https://maniforld.com/writing/">
+<meta property="og:site_name" content="Lx050">
+<meta property="og:title" content="文章 · Lx050">
+<meta property="og:url" content="https://maniforld.com/writing/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<link rel="preload" href="../data/works.json" as="fetch" crossorigin>
+<link rel="preload" href="../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/portfolio/portfolio.css">
+<link rel="stylesheet" href="../assets/portfolio/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="seal">墨</span>Lx050</a>
+    <nav aria-label="站点导航">
+      <a href="../works/">作品集</a>
+      <a href="./" aria-current="page">文章</a>
+      <a href="../journey/">履历</a>
+      <a class="go" href="../world.html">入灯港</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="page-head">
+    <p class="kicker">文章 · WRITING</p>
+    <h1>写下身边的人</h1>
+    <p class="lead" id="lead"></p>
+  </section>
+  <section class="sec" style="padding-top:24px" aria-label="文章列表">
+    <div class="books" id="bookList"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><p>每篇文章都是一个独立的网页，点开在新标签页阅读。</p></div>
+    <div>
+      <p><a href="../">首页</a> · <a href="../works/">作品集</a> · <a href="../journey/">履历</a></p>
+      <div class="sign"><span class="seal sm">墨</span><span>© Lx050</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/portfolio/data.js"></script>
+<script>
+window.PORTFOLIO_READY.then(function (P) {
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DIG = '〇一二三四五六七八九';
+  const d = P.districts.find(x => x.id === 'writing');
+  const essays = P.works.filter(w => w.d === 'writing');
+  document.getElementById('lead').textContent = (d && d.blurb) || `${essays.length} 篇长文。`;
+  document.getElementById('bookList').innerHTML = essays.map((w, i) => `<a class="book" href="${esc(w.url)}" target="_blank" rel="noopener" style="--c:${d ? d.color : 'var(--seal)'}">
+      <span class="num">${i + 1 < 10 ? '〇' + DIG[i + 1] : '一〇'}</span><h4>${esc(w.name)}</h4><span class="sub">${esc(w.tag)}</span><p>${esc(w.desc)}</p><span class="arrow">读 ↗</span>
+    </a>`).join('');
+}).catch(function (e) {
+  console.error(e);
+  document.getElementById('bookList').innerHTML = '<p class="empty">文章数据加载失败，请刷新重试。</p>';
+});
+</script>
+</body>
+</html>

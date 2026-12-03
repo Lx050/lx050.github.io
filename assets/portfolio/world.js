@@ -14,7 +14,7 @@
   function fail(msg) {
     const d = document.createElement('div');
     d.className = 'fallback';
-    d.innerHTML = `<p>${msg}<br><br><a href="./">回到作品集</a></p>`;
+    d.innerHTML = `<p>${msg}<br><br><a href="works/">回到作品集</a></p>`;
     document.body.appendChild(d);
   }
   if (!T || !P) return fail('资源加载失败。');
@@ -1518,6 +1518,6 @@
   console.error(e);
   const d = document.createElement('div');
   d.className = 'fallback';
-  d.innerHTML = '<p>灯港数据加载失败，请刷新重试。<br><br><a href="./">回到作品集</a></p>';
+  d.innerHTML = '<p>灯港数据加载失败，请刷新重试。<br><br><a href="works/">回到作品集</a></p>';
   document.body.appendChild(d);
 });

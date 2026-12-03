@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1012">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230c0e10%22/><circle cx=%2250%22 cy=%2250%22 r=%2226%22 fill=%22%23c0563e%22/><circle cx=%2258%22 cy=%2242%22 r=%227%22 fill=%22%23e8e2d5%22 opacity=%220.55%22/></svg>">
+<title>Lx050 · 作品集</title>
+<meta name="description" content="Lx050 的作品集：用 AI 修复古画与拓片，做替人处理文书的工具、给家人的照护产品和网页游戏，也写下身边的人。附一座可以走进去的 3D 灯港。">
+<link rel="canonical" href="https://maniforld.com/works/">
+<meta property="og:site_name" content="Lx050">
+<meta property="og:title" content="Lx050 · 作品集">
+<meta property="og:description" content="修古画，造工具，也写下身边的人。附一座可以走进去的 3D 灯港。">
+<meta property="og:url" content="https://maniforld.com/works/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://maniforld.com/assets/portfolio/shots/huayun.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lx050 · 作品集">
+<meta name="twitter:description" content="修古画，造工具，也写下身边的人。附一座可以走进去的 3D 灯港。">
+<link rel="preload" href="../data/works.json" as="fetch" crossorigin>
+<link rel="preload" href="../data/media.json" as="fetch" crossorigin>
+<link rel="preload" href="../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/portfolio/portfolio.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="seal">墨</span>Lx050</a>
+    <nav aria-label="页面导航">
+      <a href="#featured">精选</a>
+      <a href="#catalog">目录</a>
+      <a href="#books">书目</a>
+      <a href="../journey/">履历</a>
+      <a class="go" href="../world.html">入灯港</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">LX050 · 作品集</p>
+      <h1>修古画，造工具，<br><span class="dim">也写下</span>身边的人。</h1>
+      <p class="lead">用模型修复古画、拓片与书法；做替人处理标书、专利和排版的工具，给长者与家人的照护产品，几款网页游戏；也写了十篇关于人的长文。这里是它们的目录。</p>
+      <ul class="tally" id="tally"></ul>
+    </div>
+    <a class="portal" href="../world.html" aria-label="进入 3D 灯港">
+      <canvas data-harbour="portal"></canvas>
+      <span class="v">灯港<small>夜游作品集</small></span>
+      <span class="go"><span>每件作品是一盏灯</span><span>提灯进入 →</span></span>
+    </a>
+  </section>
+
+  <section class="wrap sec" id="featured" aria-labelledby="h-featured">
+    <div class="sec-head"><span class="seal">精</span><h2 id="h-featured">精选</h2><span class="en">Selected Works</span><span class="rule"></span><span class="note" id="featuredNote"></span></div>
+    <div id="exhibits"></div>
+  </section>
+
+  <section class="wrap sec" id="catalog" aria-labelledby="h-catalog">
+    <div class="sec-head"><span class="seal">录</span><h2 id="h-catalog">目录</h2><span class="en">All Works</span><span class="rule"></span><span class="note" id="catalogNote"></span></div>
+    <div class="filters">
+      <div role="toolbar" aria-label="按方向筛选" id="chips"></div>
+      <input class="search" id="q" type="search" placeholder="搜索名称、技术或部署" aria-label="搜索作品">
+    </div>
+    <div id="groups"></div>
+  </section>
+
+  <section class="wrap sec" id="books" aria-labelledby="h-books">
+    <div class="sec-head"><span class="seal">书</span><h2 id="h-books">书目</h2><span class="en">Writing</span><span class="rule"></span><span class="note" id="booksNote"></span></div>
+    <div class="books" id="bookList"></div>
+  </section>
+
+  <section class="harbour" id="harbour" aria-labelledby="h-harbour">
+    <canvas data-harbour="band"></canvas>
+    <div class="wrap">
+      <div>
+        <h2 id="h-harbour">灯港</h2>
+        <p id="harbourText">把这份目录搬到水墨夜色里：六座岛，每件作品是一座亭子，亭中陈列它的雕塑，檐下挂一盏灯。提灯走近把它点亮，灯里飞出一个字，落在中央岛的碑上；三十六盏点齐，《灯港记》碑成，灯塔转金。</p>
+      </div>
+      <a class="enter" href="../world.html">提灯入港 →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h5>背后的基础设施</h5>
+      <ul id="infra"></ul>
+    </div>
+    <div>
+      <h5>关于这份目录</h5>
+      <p>作品清单整理自 maniforld.com 的 Cloudflare DNS、Workers 与 Pages，<span id="updated"></span> 逐一实测线上状态并截图。截图平时以墨与纸呈现，悬停时显出原貌。</p>
+      <p><a href="https://github.com/Lx050" rel="noopener">GitHub</a> · <a href="../world.html">灯港</a> · <a href="../island.html">旧庭院</a> · <a href="../garden.html">夜游小园</a></p>
+      <div class="sign"><span class="seal sm">墨</span><span>© Lx050</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/portfolio/data.js"></script>
+<script>
+window.PORTFOLIO_READY.then(function (P) {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const host = u => u ? u.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+  const STATUS = { live: '在线', login: '需登录', internal: '内测', code: '后端' };
+  const D = id => P.districts.find(d => d.id === id);
+  const DIG = '〇一二三四五六七八九';
+  const cn = n => n < 10 ? DIG[n] : n < 20 ? '十' + (n % 10 ? DIG[n % 10] : '') : DIG[Math.floor(n / 10)] + '十' + (n % 10 ? DIG[n % 10] : '');
+  const CAP = '壹贰叁肆伍陆柒捌玖拾';
+
+  const works = P.works, essays = works.filter(w => w.d === 'writing'), infra = works.filter(w => w.d === 'infra');
+  const catalog = works.filter(w => w.d !== 'writing' && w.d !== 'infra');
+  const featured = works.filter(w => w.featured).sort((a, b) => a.featured - b.featured);
+  const live = works.filter(w => w.status === 'live' && w.url).length;
+
+  $('tally').innerHTML = [[cn(works.length), '件作品'], [cn(P.districts.length), '个方向'], [cn(essays.length), '篇长文'], [cn(live), '个在线入口']]
+    .map(([n, t]) => `<li><b>${n}</b><span>${t}</span></li>`).join('');
+  $('updated').textContent = P.updated;
+  $('featuredNote').textContent = `${cn(featured.length)}件`;
+  $('booksNote').textContent = `${cn(essays.length)}篇`;
+
+  const shot = (w, small, alt) => {
+    const c = w.cover, v = c && (small && c.variants.thumb ? c.variants.thumb : c);
+    return v
+      ? `<span class="shot"><img src="${esc(v.url)}" alt="${esc(alt || c.alt || w.name)}" loading="lazy" decoding="async" width="${v.width}" height="${v.height}"></span>`
+      : `<span class="shot blank" aria-hidden="true">${esc(w.name.slice(0, 1))}</span>`;
+  };
+  const links = (w, full) => {
+    const a = [];
+    if (w.url) a.push(`<a href="${esc(w.url)}" target="_blank" rel="noopener">${full ? '访问作品 ↗' : '访问 ↗'}</a>`);
+    if (w.repo) a.push(`<a href="${esc(w.repo)}" target="_blank" rel="noopener">源码</a>`);
+    a.push(`<a class="quiet" href="../world.html#${esc(w.id)}" title="在 3D 灯港中找到这盏灯">${full ? '在灯港中寻找' : '灯港'}</a>`);
+    return `<span class="links">${a.join('')}</span>`;
+  };
+
+  // 精选
+  $('exhibits').innerHTML = featured.map((w, i) => {
+    const d = D(w.d);
+    return `<article class="exhibit reveal" style="--c:${d.color}">
+      <a class="frame" href="${esc(w.url || '../world.html#' + w.id)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <span class="tick a"></span><span class="tick b"></span>${shot(w)}
+      </a>
+      <div class="caption">
+        <div class="no"><span class="seal sm">${CAP[i]}</span><span class="pig">${esc(d.pigment)} · ${esc(d.name)}</span></div>
+        <h3><a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.name)}</a></h3>
+        <div class="tag">${esc(w.tag)}</div>
+        <p>${esc(w.desc)}</p>
+        <dl><dt>技术</dt><dd>${w.stack.map(esc).join(' · ')}</dd><dt>部署</dt><dd>${esc(w.host)}</dd><dt>状态</dt><dd><span class="state ${w.status}">${STATUS[w.status]}</span>　${esc(host(w.url))}</dd></dl>
+        ${links(w, true)}
+      </div>
+    </article>`;
+  }).join('');
+
+  // 目录
+  const groups = P.districts.filter(d => catalog.some(w => w.d === d.id));
+  let active = 'all', query = '';
+  $('catalogNote').textContent = `${cn(catalog.length)}件`;
+  $('chips').innerHTML = `<button class="chip" data-d="all" aria-pressed="true">全部</button>` +
+    groups.map(d => `<button class="chip" data-d="${d.id}" style="--c:${d.color}" aria-pressed="false"><i></i>${esc(d.name)}</button>`).join('');
+  $('chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    active = b.dataset.d;
+    $('chips').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+    renderCatalog();
+  });
+  $('q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); renderCatalog(); });
+  function renderCatalog() {
+    const match = w => !query || [w.name, w.tag, w.desc, w.host, w.stack.join(' '), w.url || '', D(w.d).name].join(' ').toLowerCase().includes(query);
+    const html = groups.filter(d => active === 'all' || active === d.id).map(d => {
+      const ws = catalog.filter(w => w.d === d.id && match(w));
+      if (!ws.length) return '';
+      return `<div class="group" style="--c:${d.color}">
+        <h3><i></i>${esc(d.name)}<small>${esc(d.pigment)} · ${esc(d.en)}</small><span class="n">${ws.length} 件</span></h3>
+        <ul class="rows">${ws.map(w => `<li class="row reveal">
+          ${shot(w, true)}
+          <div><h4><a href="${esc(w.url || '../world.html#' + w.id)}"${w.url ? ' target="_blank" rel="noopener"' : ''}>${esc(w.name)}</a><span class="tag">${esc(w.tag)}</span></h4><p>${esc(w.desc)}</p></div>
+          <div class="side"><span class="state ${w.status}">${STATUS[w.status]} · ${esc(w.url ? host(w.url) : w.host)}</span>${links(w)}</div>
+        </li>`).join('')}</ul>
+      </div>`;
+    }).join('');
+    $('groups').innerHTML = html || '<p class="empty">没有匹配的作品。</p>';
+    observe();
+  }
+
+  // 书目
+  const wd = D('writing');
+  $('bookList').innerHTML = essays.map((w, i) => `<a class="book" href="${esc(w.url)}" target="_blank" rel="noopener" style="--c:${wd.color}">
+      <span class="num">${i + 1 < 10 ? '〇' + DIG[i + 1] : '一〇'}</span><h4>${esc(w.name)}</h4><span class="sub">${esc(w.tag)}</span><p>${esc(w.desc)}</p><span class="arrow">读 ↗</span>
+    </a>`).join('');
+
+  // 基础设施
+  $('infra').innerHTML = infra.map(w => `<li><b>${esc(w.name)}</b>${esc(w.desc)}</li>`).join('');
+
+  // 触屏设备没有悬停：截图滑到视野中央时显出原色
+  const coarse = matchMedia('(hover: none)').matches;
+  let io = null;
+  function observe() {
+    if (!coarse || !('IntersectionObserver' in window)) return;
+    io = io || new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('awake', e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
+    document.querySelectorAll('.shot').forEach(s => io.observe(s));
+  }
+  renderCatalog();
+
+  // 灯港小景：墨色群岛，只有灯是暖的
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lamps = [];
+  P.districts.forEach((d, di) => {
+    const a = di / P.districts.length * Math.PI * 2 - Math.PI / 2, ws = works.filter(w => w.d === d.id);
+    ws.forEach((w, k) => {
+      const aa = a + (k - (ws.length - 1) / 2) * 0.1, r = 0.3 + (k % 2) * 0.06;
+      lamps.push({ x: Math.cos(aa) * r, y: Math.sin(aa) * r, p: Math.random() * 6.28, isl: { x: Math.cos(a) * 0.34, y: Math.sin(a) * 0.34 } });
+    });
+  });
+  const stars = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random() }));
+  document.querySelectorAll('canvas[data-harbour]').forEach(cv => {
+    const band = cv.dataset.harbour === 'band', ctx = cv.getContext('2d');
+    let W = 0, H = 0, on = true, running = false;
+    const kick = () => { if (!running && on && !reduce) { running = true; requestAnimationFrame(draw); } };
+    const size = () => { const dpr = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    addEventListener('resize', size); size();
+    if ('IntersectionObserver' in window) new IntersectionObserver(e => { on = e[0].isIntersecting; kick(); }).observe(cv);
+    function draw(now) {
+      const t = (now || 0) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      const g0 = ctx.createLinearGradient(0, 0, 0, H); g0.addColorStop(0, '#07080a'); g0.addColorStop(.55, '#0e1218'); g0.addColorStop(1, '#0a0c0f');
+      ctx.fillStyle = g0; ctx.fillRect(0, 0, W, H);
+      for (const s of stars) { ctx.fillStyle = `rgba(236,228,212,${.18 + .3 * Math.abs(Math.sin(t * .5 + s.s * 9))})`; ctx.fillRect(s.x * W, s.y * H * .45, 1.1, 1.1); }
+      // moon
+      const mx = band ? W * .46 : W * .22, my = H * .2;
+      const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 90); mg.addColorStop(0, 'rgba(220,226,240,.20)'); mg.addColorStop(1, 'rgba(220,226,240,0)');
+      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 90, 0, 7); ctx.fill();
+      ctx.fillStyle = '#e6e4dc'; ctx.beginPath(); ctx.arc(mx, my, 11, 0, 7); ctx.fill();
+      const cx = band ? (W > 900 ? W * .72 : W * .62) : W / 2, cy = band ? H * .6 : H * .64, R = band ? Math.min(W * .62, H * 1.9) : Math.min(W * 1.25, H);
+      const sy = band ? .34 : .5;
+      // haze lines on the water
+      ctx.strokeStyle = 'rgba(160,175,190,.07)'; ctx.lineWidth = 1;
+      for (let i = 0; i < 9; i++) { const yy = cy - R * .05 + i * R * .045 + ((t * 4) % (R * .045)); ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke(); }
+      // islands as ink silhouettes
+      ctx.fillStyle = '#16191c';
+      ctx.beginPath(); ctx.ellipse(cx, cy, R * .07, R * .07 * sy, 0, 0, 7); ctx.fill();
+      for (const d of P.districts.keys()) { const a = d / P.districts.length * Math.PI * 2 - Math.PI / 2; ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * R * .34, cy + Math.sin(a) * R * .34 * sy, R * .085, R * .085 * sy, 0, 0, 7); ctx.fill(); }
+      // lighthouse beam
+      const ba = t * .45, lx = cx, ly = cy - R * .05;
+      const bg = ctx.createRadialGradient(lx, ly, 0, lx, ly, R * .6); bg.addColorStop(0, 'rgba(255,207,138,.22)'); bg.addColorStop(1, 'rgba(255,207,138,0)');
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.ellipse(lx, ly, R * .6, R * .6 * sy, 0, ba - .1, ba + .1); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#d8d0c0'; ctx.fillRect(lx - 2, ly, 4, R * .045);
+      ctx.fillStyle = '#ffcf8a'; ctx.beginPath(); ctx.arc(lx, ly, 3, 0, 7); ctx.fill();
+      // lanterns: one warm colour, breathing
+      for (const l of lamps) {
+        const x = cx + l.x * R, y = cy + l.y * R * sy, f = .6 + .4 * Math.sin(t * 1.8 + l.p);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, 12); g.addColorStop(0, `rgba(255,190,110,${.45 * f})`); g.addColorStop(1, 'rgba(255,190,110,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.fill();
+        ctx.fillStyle = `rgba(255,214,160,${.7 + .3 * f})`; ctx.beginPath(); ctx.arc(x, y, 1.7, 0, 7); ctx.fill();
+        // reflection
+        ctx.fillStyle = `rgba(255,190,110,${.12 * f})`; ctx.fillRect(x - .6, y + 4, 1.2, 10);
+      }
+      if (on && !reduce) requestAnimationFrame(draw); else running = false;
+    }
+    draw(0); kick();
+  });
+}).catch(function (e) {
+  console.error(e);
+  const g = document.getElementById('groups');
+  if (g) g.innerHTML = '<p class="empty">作品数据加载失败，请刷新重试。</p>';
+});
+</script>
+</body>
+</html>
