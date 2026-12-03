@@ -172,6 +172,18 @@
         "zh-Hans": "深圳",
         "en": "Shenzhen"
       }
+    },
+    "org-xian-ai-pioneer": {
+      "name": {
+        "zh-Hans": "西安 AI 先锋社",
+        "en": "Xi'an AI Pioneers"
+      },
+      "kind": "association",
+      "country": "CN",
+      "city": {
+        "zh-Hans": "西安",
+        "en": "Xi'an"
+      }
     }
   },
   "records": [
@@ -685,6 +697,31 @@
       ]
     },
     {
+      "id": "exp-xian-ai-pioneer",
+      "type": "experience",
+      "kind": "activity",
+      "org": "org-xian-ai-pioneer",
+      "role": {
+        "zh-Hans": "成员",
+        "en": "Member"
+      },
+      "location": {
+        "country": "CN",
+        "city": {
+          "zh-Hans": "西安",
+          "en": "Xi'an"
+        }
+      },
+      "start": "2024-03",
+      "end": null,
+      "highlights": [
+        {
+          "zh-Hans": "参与 AI 社群运营，协助策划 AI 主题活动，连接校园用户",
+          "en": "Helps run the AI community, plan AI-themed events and connect it with campus users"
+        }
+      ]
+    },
+    {
       "id": "exp-xiaomi-campus-club",
       "type": "experience",
       "kind": "activity",
@@ -871,6 +908,26 @@
       "works": [
         "zhiyou"
       ]
+    },
+    {
+      "id": "award-2025-challenge-cup-nwu",
+      "type": "award",
+      "title": {
+        "zh-Hans": "西北大学第十二届“挑战杯”大学生课外学术科技作品竞赛",
+        "en": "12th “Challenge Cup” Extracurricular Academic Science and Technology Contest, Northwest University"
+      },
+      "rank": {
+        "zh-Hans": "校赛特等奖",
+        "en": "Special Prize (university round)"
+      },
+      "issuer": "org-nwu",
+      "date": "2025",
+      "level": "university",
+      "tier": "grand",
+      "summary": {
+        "zh-Hans": "作品《藏窟于民——基于 VR 的个性化体验与实践平台》，第一作者",
+        "en": "For “Caves for the People”, a personalised VR experience and practice platform for cave murals; first author"
+      }
     },
     {
       "id": "award-2025-ai-hackathon-xjtu",
