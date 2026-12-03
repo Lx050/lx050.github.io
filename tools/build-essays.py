@@ -233,6 +233,7 @@ def page(meta, body, prev, nxt):
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_CN">
+{share_tags(meta["title"], meta["summary"], f"essay-{meta['id']}", meta["title"] + " · 梁博星")}
 <link rel="preload" href="../../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/portfolio/portfolio.css">
 <link rel="stylesheet" href="../../assets/portfolio/site.css">
@@ -284,6 +285,25 @@ def page(meta, body, prev, nxt):
 '''
 
 
+def share_tags(title, desc, card, alt):
+    """Link-preview tags: Open Graph, Twitter and itemprop (QQ), all pointing at assets/share/<card>.jpg."""
+    e = html.escape
+    img = f'https://maniforld.com/assets/share/{card}.jpg'
+    return '\n'.join([
+        f'<meta property="og:image" content="{img}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{e(alt)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{e(title)}">',
+        f'<meta name="twitter:description" content="{e(desc)}">',
+        f'<meta name="twitter:image" content="{img}">',
+        f'<meta itemprop="name" content="{e(title)}">',
+        f'<meta itemprop="description" content="{e(desc)}">',
+        f'<meta itemprop="image" content="{img}">',
+    ])
+
+
 def head(meta, extra_css):
     e = html.escape
     url = f'https://maniforld.com/writing/{meta["id"]}/'
@@ -303,6 +323,7 @@ def head(meta, extra_css):
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_CN">
+{share_tags(meta["title"], meta["summary"], f"essay-{meta['id']}", meta["title"] + " · 梁博星")}
 <link rel="preload" href="../../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
 {extra_css}
 </head>'''

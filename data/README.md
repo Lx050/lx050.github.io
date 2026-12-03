@@ -84,3 +84,7 @@ Only processed images go into the repo: strangers' faces blurred, EXIF stripped,
 ## Asset versions
 
 CSS and JS under `assets/portfolio/` and `assets/essay/` are linked with `?v=<hash>`, because the host caches them for hours but HTML for minutes. After editing one of those files, run `python3 tools/stamp-assets.py` (`tools/build-essays.py` runs it too).
+
+## Share cards
+
+Link previews (WeChat, QQ, Feishu, Telegram, X and others) read the Open Graph, Twitter and `itemprop` tags in each page's head, all pointing at a 1200×630 image in `assets/share/`. `node tools/share-cards.js` renders those images with Playwright: one per essay (`essay-<id>.jpg`, in its cover scene with its title and ink drawing) plus `home`, `works`, `writing`, `journey` and `photos`. Re-run it after adding an essay or changing a title, then `python3 tools/build-essays.py` (or `tools/stamp-assets.py`) so the links carry the new version. Essay pages get their tags from `share_tags()` in `tools/build-essays.py`; the five main pages have them written in.
