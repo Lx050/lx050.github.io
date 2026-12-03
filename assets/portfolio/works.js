@@ -32,7 +32,7 @@
       url: 'https://mosheng.maniforld.com', repo: 'Lx050/mosheng-ios-public', host: 'Vercel', status: 'live', stack: ['iOS', 'Swift'] },
     { id: 'zhiyou', d: 'heritage', name: '智游文境', tag: '基于文化遗产的 AI 游戏工坊',
       desc: '上传文物、人物与场景素材建成知识库，AI 自动生成点击式解谜游戏：收集青铜器、甲骨文等文物线索，与豆包驱动的 NPC 自然对话。',
-      url: 'https://zhiyou.maniforld.com', host: 'GitHub Pages', status: 'live', stack: ['React', 'AI NPC', '知识库'] },
+      url: 'https://zhiyou.maniforld.com', repo: 'Lx050/zhiyou', host: 'GitHub Pages', status: 'live', stack: ['React', 'AI NPC', '知识库'] },
     { id: 'stele', d: 'heritage', name: '无名碑', tag: '《山河有迹》',
       desc: '一块只容百字的余石，一次关于“留下谁”的取舍。',
       url: 'https://stele.maniforld.com', repo: 'Lx050/nameless-stele', host: 'Vercel', status: 'live', stack: ['互动叙事'] },
