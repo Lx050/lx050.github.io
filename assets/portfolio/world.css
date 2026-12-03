@@ -1,10 +1,12 @@
+@font-face { font-family: "Lx Serif"; font-weight: 400; font-display: swap; src: url("fonts/lx-serif-400.woff2") format("woff2"); }
+@font-face { font-family: "Lx Serif"; font-weight: 600; font-display: swap; src: url("fonts/lx-serif-600.woff2") format("woff2"); }
 :root { --ink: #e8e2d5; --ink-2: #b4ad9f; --ink-3: #7d786e; --panel: rgba(14, 17, 21, .82); --line: rgba(232, 226, 213, .14); --accent: #c0563e; color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #07090c; color: var(--ink); font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; -webkit-font-smoothing: antialiased; }
 canvas#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
-.serif { font-family: "Noto Serif SC", "Songti SC", "STSong", serif; }
+.serif { font-family: "Lx Serif", "Noto Serif SC", "Songti SC", "STSong", serif; }
 .glass { background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 14px; }
 .hidden { display: none !important; }
 

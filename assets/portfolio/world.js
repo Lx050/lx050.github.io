@@ -343,16 +343,16 @@
       for (const [px, pz] of [[1.05, 1.05], [-1.05, 1.05], [1.05, -1.05], [-1.05, -1.05]]) {
         const post = new T.Mesh(new T.BoxGeometry(0.16, 2.2, 0.16), M.wood); post.position.set(px, 1.46, pz); g.add(post);
       }
-      const roof = roofFor(s.d.id, s.d.color); g.add(roof);
+      const roof = roofFor(s.d.id, (s.d.lamp || s.d.color)); g.add(roof);
       const cord = new T.Mesh(new T.CylinderGeometry(0.015, 0.015, 0.7, 4), M.dark); cord.position.y = 2.2; g.add(cord);
-      const lampMat = new T.MeshStandardMaterial({ color: col(0x2a2622), emissive: col(s.d.color), emissiveIntensity: 0.05, roughness: .5 });
+      const lampMat = new T.MeshStandardMaterial({ color: col(0x2a2622), emissive: col((s.d.lamp || s.d.color)), emissiveIntensity: 0.05, roughness: .5 });
       const lamp = new T.Mesh(new T.SphereGeometry(0.3, 16, 12), lampMat); lamp.position.y = 1.72; lamp.scale.y = 1.2; g.add(lamp);
       const cap = new T.Mesh(new T.CylinderGeometry(0.12, 0.2, 0.1, 10), M.dark); cap.position.y = 2.1; g.add(cap);
-      const glow = glowSprite(s.d.color, 3.4, 0); glow.position.y = 1.72; g.add(glow);
+      const glow = glowSprite((s.d.lamp || s.d.color), 3.4, 0); glow.position.y = 1.72; g.add(glow);
       // a small plaque at the foot, facing outward to the path
-      const plaque = new T.Mesh(new T.BoxGeometry(0.9, 0.5, 0.08), new T.MeshStandardMaterial({ color: col(s.d.color).lerp(col(0x111111), 0.5), roughness: .8 }));
+      const plaque = new T.Mesh(new T.BoxGeometry(0.9, 0.5, 0.08), new T.MeshStandardMaterial({ color: col((s.d.lamp || s.d.color)).lerp(col(0x111111), 0.5), roughness: .8 }));
       plaque.position.set(0, 0.62, 1.6); plaque.rotation.x = -0.25; g.add(plaque);
-      const label = labelSprite(w.name, w.tag, s.d.color); label.position.y = 5.3; label.material.opacity = 0; g.add(label);
+      const label = labelSprite(w.name, w.tag, (s.d.lamp || s.d.color)); label.position.y = 5.3; label.material.opacity = 0; g.add(label);
       g.traverse(o => { if (o.isMesh) o.userData.work = w; });
       scene.add(g);
       obstacles.push({ x, z, r: 1.45 });
@@ -363,12 +363,12 @@
     const b = new T.Group(); b.position.set(s.x, 0, s.z);
     const foot = new T.Mesh(new T.CylinderGeometry(0.9, 1.1, 0.5, 8), M.stone); foot.position.y = 0.25; b.add(foot);
     const pole = new T.Mesh(new T.CylinderGeometry(0.12, 0.18, 5, 8), M.dark); pole.position.y = 2.9; b.add(pole);
-    const orbMat = new T.MeshStandardMaterial({ color: col(0x1a1a1a), emissive: col(s.d.color), emissiveIntensity: 0.3 });
+    const orbMat = new T.MeshStandardMaterial({ color: col(0x1a1a1a), emissive: col((s.d.lamp || s.d.color)), emissiveIntensity: 0.3 });
     const orb = new T.Mesh(new T.SphereGeometry(0.55, 20, 14), orbMat); orb.position.y = 5.7; b.add(orb);
-    const orbGlow = glowSprite(s.d.color, 4, 0.25); orbGlow.position.y = 5.7; b.add(orbGlow);
-    const colMat = new T.MeshBasicMaterial({ color: col(s.d.color), transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, fog: false, side: T.DoubleSide });
+    const orbGlow = glowSprite((s.d.lamp || s.d.color), 4, 0.25); orbGlow.position.y = 5.7; b.add(orbGlow);
+    const colMat = new T.MeshBasicMaterial({ color: col((s.d.lamp || s.d.color)), transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, fog: false, side: T.DoubleSide });
     const column = new T.Mesh(new T.CylinderGeometry(0.7, 1.4, 80, 20, 1, true), colMat); column.position.y = 45; b.add(column);
-    const name = labelSprite(s.d.name, s.d.en, s.d.color, true); name.position.y = 8.6; b.add(name);
+    const name = labelSprite(s.d.name, s.d.en, (s.d.lamp || s.d.color), true); name.position.y = 8.6; b.add(name);
     scene.add(b);
     obstacles.push({ x: s.x, z: s.z, r: 1.2 });
     s.beacon = { orbMat, orbGlow, colMat, name, on: 0 };
@@ -584,7 +584,7 @@
   const TOUCH = matchMedia('(pointer: coarse)').matches;
   const STATUS = { live: '在线', login: '需登录', internal: '内测', code: '后端 / 代码' };
   $('litT').textContent = P.works.length;
-  $('dbars').innerHTML = islands.map(s => `<span title="${s.d.name}" style="--c:${s.d.color}"></span>`).join('');
+  $('dbars').innerHTML = islands.map(s => `<span title="${s.d.name}" style="--c:${(s.d.lamp || s.d.color)}"></span>`).join('');
   function hud() {
     $('litN').textContent = lit.size;
     const bars = $('dbars').children;
@@ -605,14 +605,14 @@
   let cardWork = null;
   function openCard(w) {
     const d = w.district, c = $('card');
-    c.style.setProperty('--c', d.color);
+    c.style.setProperty('--c', d.lamp || d.color);
     $('cardDistrict').textContent = d.name;
     $('cardName').textContent = w.name;
     $('cardTag').textContent = w.tag;
     $('cardDesc').textContent = w.desc;
     $('cardStack').innerHTML = w.stack.map(s => `<span>${s}</span>`).join('');
     const isLit = lit.has(w.id);
-    $('cardMeta').innerHTML = `<span class="lit-badge" style="--b:${isLit ? d.color : '#555'}">${isLit ? '已点亮' : '未点亮 · 走近即可点亮'}</span><span>${STATUS[w.status]}</span><span>${w.host}</span>`;
+    $('cardMeta').innerHTML = `<span class="lit-badge" style="--b:${isLit ? (d.lamp || d.color) : '#555'}">${isLit ? '已点亮' : '未点亮 · 走近即可点亮'}</span><span>${STATUS[w.status]}</span><span>${w.host}</span>`;
     const a = [];
     if (w.url) a.push(`<a class="primary" href="${w.url}" target="_blank" rel="noopener">打开作品 ↗</a>`);
     if (w.repo) a.push(`<a href="https://github.com/${w.repo}" target="_blank" rel="noopener">源码</a>`);
@@ -624,8 +624,8 @@
   function closeCard() { $('card').classList.add('hidden'); cardWork = null; if (uiOpen === 'card') uiOpen = null; }
   $('cardClose').addEventListener('click', closeCard);
 
-  $('dirList').innerHTML = islands.map(s => `<h3 data-d="${s.d.id}" style="--c:${s.d.color}">${s.d.name}<span></span></h3><ul>` +
-    s.works.map(w => `<li data-id="${w.id}" style="--c:${s.d.color}"><button><i></i>${w.name}<small>${w.tag.length > 12 ? w.tag.slice(0, 12) + '…' : w.tag}</small></button></li>`).join('') + '</ul>').join('');
+  $('dirList').innerHTML = islands.map(s => `<h3 data-d="${s.d.id}" style="--c:${(s.d.lamp || s.d.color)}">${s.d.name}<span></span></h3><ul>` +
+    s.works.map(w => `<li data-id="${w.id}" style="--c:${(s.d.lamp || s.d.color)}"><button><i></i>${w.name}<small>${w.tag.length > 12 ? w.tag.slice(0, 12) + '…' : w.tag}</small></button></li>`).join('') + '</ul>').join('');
   $('dirList').addEventListener('click', e => {
     const li = e.target.closest('li'); if (!li) return;
     const p = pavilions.find(p => p.w.id === li.dataset.id);
@@ -667,7 +667,7 @@
     if (lit.has(p.w.id)) return;
     lit.add(p.w.id); save();
     p.pulse = 1;
-    burst(p.x, 1.8, p.z, p.s.d.color, 36, 3.2, 1.4);
+    burst(p.x, 1.8, p.z, (p.s.d.lamp || p.s.d.color), 36, 3.2, 1.4);
     sfx.chime(p.s.works.indexOf(p.w));
     hud();
     const done = p.s.works.every(w => lit.has(w.id));
@@ -675,10 +675,10 @@
       allDone = true; finale = 9;
       setTimeout(() => { sfx.fanfare(); toast(`${P.works.length} 盏灯全部点亮`, '灯塔变成了金色。谢谢你走完整座灯港。', '#ffd27a'); }, 900);
     } else if (done) {
-      setTimeout(() => { sfx.chord(); toast(`${p.s.d.name} · 全部点亮`, `${p.s.works.length} 件作品，灯柱已升起`, p.s.d.color); }, 500);
-      burst(p.s.x, 6, p.s.z, p.s.d.color, 80, 6, 2.2);
+      setTimeout(() => { sfx.chord(); toast(`${p.s.d.name} · 全部点亮`, `${p.s.works.length} 件作品，灯柱已升起`, (p.s.d.lamp || p.s.d.color)); }, 500);
+      burst(p.s.x, 6, p.s.z, (p.s.d.lamp || p.s.d.color), 80, 6, 2.2);
     } else {
-      toast(`点亮「${p.w.name}」`, `${p.s.d.name} ${p.s.works.filter(w => lit.has(w.id)).length}/${p.s.works.length} · ${TOUCH ? '点“查看”' : '按 E 查看'}`, p.s.d.color);
+      toast(`点亮「${p.w.name}」`, `${p.s.d.name} ${p.s.works.filter(w => lit.has(w.id)).length}/${p.s.works.length} · ${TOUCH ? '点“查看”' : '按 E 查看'}`, (p.s.d.lamp || p.s.d.color));
     }
   }
   function interact() {
@@ -728,12 +728,12 @@
     mctx.beginPath(); mctx.arc(X(0), Z(0), R0 * k, 0, 7); mctx.fill();
     for (const s of islands) { mctx.beginPath(); mctx.arc(X(s.x), Z(s.z), s.r * k, 0, 7); mctx.fill(); }
     for (const s of islands) {
-      mctx.fillStyle = s.beacon.on > 0.5 ? s.d.color : 'rgba(255,255,255,.18)';
+      mctx.fillStyle = s.beacon.on > 0.5 ? (s.d.lamp || s.d.color) : 'rgba(255,255,255,.18)';
       mctx.beginPath(); mctx.arc(X(s.x), Z(s.z), 3.2, 0, 7); mctx.fill();
     }
     for (const p of pavilions) {
       const on = lit.has(p.w.id);
-      mctx.fillStyle = on ? p.s.d.color : '#5d5a55';
+      mctx.fillStyle = on ? (p.s.d.lamp || p.s.d.color) : '#5d5a55';
       mctx.beginPath(); mctx.arc(X(p.x), Z(p.z), on ? 4 : 3, 0, 7); mctx.fill();
     }
     mctx.fillStyle = allDone ? '#ffd27a' : '#e8e2d5'; mctx.beginPath(); mctx.arc(X(0), Z(0), 4, 0, 7); mctx.fill();
@@ -823,7 +823,7 @@
     if (started && near) lightUp(near);
     const pr = $('prompt');
     if (started && near && !cardWork) {
-      pr.classList.remove('hidden'); pr.style.setProperty('--c', near.s.d.color);
+      pr.classList.remove('hidden'); pr.style.setProperty('--c', (near.s.d.lamp || near.s.d.color));
       $('promptName').textContent = near.w.name; $('tAct').classList.remove('hidden');
     } else { pr.classList.add('hidden'); $('tAct').classList.add('hidden'); }
     if (cardWork && !near) {
@@ -872,7 +872,7 @@
       finale -= dt;
       if (Math.random() < dt * 2.2) {
         const a = Math.random() * 6.28, r = 8 + Math.random() * 30;
-        const c = P.districts[Math.floor(Math.random() * P.districts.length)].color;
+        const dd = P.districts[Math.floor(Math.random() * P.districts.length)], c = dd.lamp || dd.color;
         burst(Math.cos(a) * r, 22 + Math.random() * 14, Math.sin(a) * r, c, 70, 7, 2.4);
       }
     }

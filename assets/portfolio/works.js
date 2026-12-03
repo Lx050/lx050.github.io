@@ -4,36 +4,37 @@
  * 以及 2026-12-03 对每个公开入口的实测（标题、描述、可访问状态）。
  *
  * status: live = 公开可访问；login = 仅登录入口公开；internal = 内部/测试；code = 只有后端代码，没有公开页面
+ * featured: 首页精选的顺序；shot: 线上截图（assets/portfolio/shots/{id}.webp 与 {id}-s.webp）
  * host:   部署位置（GitHub Pages / Vercel / Cloudflare Pages / Cloudflare Worker / Cloudflare Tunnel）
  */
 (function () {
   const DISTRICTS = [
-    { id: 'heritage', name: '古艺新生', en: 'Heritage × AI', color: '#d9893d', blurb: '用模型修复古画、拓片与书法，让文物的细节被重新看见。' },
-    { id: 'tools', name: '工具与平台', en: 'Tools & Platforms', color: '#4fa3c7', blurb: '标书、专利、排版、企业协同：把重复的文书工作交给系统。' },
-    { id: 'care', name: '陪伴与照护', en: 'Care', color: '#7dbb7a', blurb: '面向长者和家人的守护产品，以及背后的实时中继服务。' },
-    { id: 'play', name: '游戏与互动', en: 'Play', color: '#d1607a', blurb: '网页里的 3D 小游戏、合成游戏和文旅互动 H5。' },
-    { id: 'writing', name: '人物与长文', en: 'Writing', color: '#a98ad6', blurb: '十篇长文：一座城、一群人，和与 AI 同行的两年。' },
-    { id: 'infra', name: '自托管与基础设施', en: 'Infrastructure', color: '#8a9399', blurb: '支撑以上作品的 Workers、隧道与自托管服务。' }
+    { id: 'heritage', name: '古艺新生', en: 'Heritage × AI', color: '#a8643f', pigment: '赭石', lamp: '#e39a5c', blurb: '用模型修复古画、拓片与书法，让文物的细节被重新看见。' },
+    { id: 'tools', name: '工具与平台', en: 'Tools & Platforms', color: '#3e6a8a', pigment: '石青', lamp: '#6fb3d9', blurb: '标书、专利、排版、企业协同：把重复的文书工作交给系统。' },
+    { id: 'care', name: '陪伴与照护', en: 'Care', color: '#5d8a6c', pigment: '石绿', lamp: '#8fcf9a', blurb: '面向长者和家人的守护产品，以及背后的实时中继服务。' },
+    { id: 'play', name: '游戏与互动', en: 'Play', color: '#b98d32', pigment: '藤黄', lamp: '#f0c050', blurb: '网页里的 3D 小游戏、合成游戏和文旅互动 H5。' },
+    { id: 'writing', name: '人物与长文', en: 'Writing', color: '#6a6290', pigment: '黛', lamp: '#b5a3e8', blurb: '十篇长文：一座城、一群人，和与 AI 同行的两年。' },
+    { id: 'infra', name: '自托管与基础设施', en: 'Infrastructure', color: '#77736b', pigment: '墨', lamp: '#a9a69e', blurb: '支撑以上作品的 Workers、隧道与自托管服务。' }
   ];
 
   const W = [
     // ── 古艺新生 ──────────────────────────────────────────
-    { id: 'huayun', d: 'heritage', name: '画韵新生', tag: 'AI 传统艺术修复与创作平台',
+    { id: 'huayun', featured: 1, d: 'heritage', name: '画韵新生', tag: 'AI 传统艺术修复与创作平台',
       desc: '用 SGRGAN、DCADif、Relic2Contour 等模型修复古画、壁画与碑刻，并生成书法作品；馆藏覆盖五类艺术媒介。',
       url: 'https://huayun.maniforld.com', alt: 'https://hyxs.art', host: 'Cloudflare Tunnel', status: 'live', stack: ['AI 修复', 'Web 平台'] },
-    { id: 'rubbing', d: 'heritage', name: '从拓片到知识网络', tag: '画韵新生 · 碑帖研究工作流',
+    { id: 'rubbing', featured: 3, d: 'heritage', name: '从拓片到知识网络', tag: '画韵新生 · 碑帖研究工作流',
       desc: '面向碑帖与拓片研究的可追溯工作流：原件冻结、外部比对、非生成式可读性增强，再到与来源关联的知识提案。',
       url: 'https://rubbing.maniforld.com', repo: 'Lx050/rubbing-to-knowledge', host: 'GitHub Pages', status: 'live', stack: ['研究', '知识图谱'] },
     { id: 'moxi', d: 'heritage', name: '墨息', tag: '书法交互系统',
       desc: '把书法生成、笔画/结构/语义标注与数据管理连成一条线：生成、标注、归档三段工作流。',
       url: 'https://moxi.maniforld.com', repo: 'Lx050/moxi', host: 'Vercel', status: 'live', stack: ['书法生成', '标注'] },
-    { id: 'mosheng', d: 'heritage', name: '墨生 Mosheng', tag: 'AI 古画修复 · 原生 iOS',
+    { id: 'mosheng', featured: 2, d: 'heritage', name: '墨生 Mosheng', tag: 'AI 古画修复 · 原生 iOS',
       desc: '原生 iOS 应用，修复过程分微吸、成像、补缺、润展四阶段；附 58 秒演示、应用实拍与比赛材料。',
       url: 'https://mosheng.maniforld.com', repo: 'Lx050/mosheng-ios-public', host: 'Vercel', status: 'live', stack: ['iOS', 'Swift'] },
-    { id: 'zhiyou', d: 'heritage', name: '智游文境', tag: '基于文化遗产的 AI 游戏工坊',
+    { id: 'zhiyou', featured: 5, d: 'heritage', name: '智游文境', tag: '基于文化遗产的 AI 游戏工坊',
       desc: '上传文物、人物与场景素材建成知识库，AI 自动生成点击式解谜游戏：收集青铜器、甲骨文等文物线索，与豆包驱动的 NPC 自然对话。',
       url: 'https://zhiyou.maniforld.com', repo: 'Lx050/zhiyou', host: 'GitHub Pages', status: 'live', stack: ['React', 'AI NPC', '知识库'] },
-    { id: 'stele', d: 'heritage', name: '无名碑', tag: '《山河有迹》',
+    { id: 'stele', featured: 4, d: 'heritage', name: '无名碑', tag: '《山河有迹》',
       desc: '一块只容百字的余石，一次关于“留下谁”的取舍。',
       url: 'https://stele.maniforld.com', repo: 'Lx050/nameless-stele', host: 'Vercel', status: 'live', stack: ['互动叙事'] },
 
@@ -44,7 +45,7 @@
     { id: 'skills', d: 'tools', name: '标书 Skills 分发站', tag: 'Cloudflare Access + Worker',
       desc: '投标资格、商务响应、报价、递交、业绩等 Skill 的目录与下载站；Access 白名单鉴权，配套审阅与缺口追踪页面。',
       url: 'https://skills.maniforld.com', host: 'Cloudflare Worker', status: 'login', stack: ['Workers', 'Access', 'R2'] },
-    { id: 'lianzhengrong', d: 'tools', name: '链证融', tag: '企业经营与产业协同 Agent',
+    { id: 'lianzhengrong', featured: 7, d: 'tools', name: '链证融', tag: '企业经营与产业协同 Agent',
       desc: '以真实企业资料为依据：理解企业、识别经营问题、匹配资源、推进任务并验收结果；企业资料按账号隔离。',
       url: 'https://lianzhengrong.maniforld.com', host: 'Vercel + Worker', status: 'live', stack: ['Agent', '多租户'] },
     { id: 'patent', d: 'tools', name: '金陵专利局', tag: 'Jinling Patent Bureau',
@@ -67,7 +68,7 @@
       url: 'https://aimap.maniforld.com', host: 'Cloudflare Tunnel', status: 'live', stack: ['大模型', '物流'] },
 
     // ── 陪伴与照护 ────────────────────────────────────────
-    { id: 'nuanling', d: 'care', name: '暖聆', tag: '家人守护台',
+    { id: 'nuanling', featured: 6, d: 'care', name: '暖聆', tag: '家人守护台',
       desc: '以设备状态、家人留言与回应为中心的家庭界面；面向长者的 App 演示提供看、听、说、聊四项大尺寸操作。',
       url: 'https://nuanling.maniforld.com', repo: 'Lx050/nuanling-web', host: 'GitHub Pages', status: 'live', stack: ['适老化', 'Web + App'] },
     { id: 'reme', d: 'care', name: 'Reme', tag: '家庭照护与实时中继',
@@ -75,7 +76,7 @@
       url: 'https://reme.maniforld.com', host: 'Tunnel + Workers', status: 'live', stack: ['WebSocket', 'Durable 中继', '多模态'] },
 
     // ── 游戏与互动 ────────────────────────────────────────
-    { id: 'games3d', d: 'play', name: '3D 游戏合集', tag: 'Three.js 网页游戏',
+    { id: 'games3d', featured: 8, d: 'play', name: '3D 游戏合集', tag: 'Three.js 网页游戏',
       desc: '三个纯前端 3D 网页游戏：鹈鹕骑自行车、运输船穿越火线、卡丁车竞速。',
       url: 'https://xiaomimimogames.maniforld.com', repo: 'Lx050/claude-opus-5-5-games', host: 'Cloudflare Pages', status: 'live', stack: ['Three.js', '游戏'] },
     { id: 'cowverse', d: 'play', name: 'COWVERSE 地球牛不牛', tag: 'Nature Designed It First',
@@ -138,6 +139,7 @@
       host: 'Cloudflare Worker', status: 'code', stack: ['Workers', 'KV', 'R2', 'Access'] }
   ];
 
-  W.forEach((w, i) => { w.i = i; w.district = DISTRICTS.find(x => x.id === w.d); });
+  const SHOTS = ['ai-two-years', 'aimap', 'biaoshu', 'bignaiwa', 'biographies', 'butterfly', 'causal-web', 'cowverse', 'crying-city', 'double-stars', 'editor', 'five-versions', 'games3d', 'huayun', 'inside-qingmei', 'lianzhengrong', 'longyuan', 'moon-snow', 'mosheng', 'moxi', 'naiwa', 'nuanling', 'patent', 'pd', 'qingyang', 'reme', 'rubbing', 'smarthub', 'stele', 'xika', 'zhiyou'];
+  W.forEach((w, i) => { w.i = i; w.district = DISTRICTS.find(x => x.id === w.d); if (SHOTS.includes(w.id)) w.shot = 'assets/portfolio/shots/' + w.id; });
   window.PORTFOLIO = { districts: DISTRICTS, works: W, updated: '2026-12-03' };
 })();
