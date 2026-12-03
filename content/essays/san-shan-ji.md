@@ -12,7 +12,7 @@ kicker: 照片札记
 range: 2026.10 — 三座山
 accent: 1
 art: mountains top
-lead: 可山不管这些，山只管自己高。
+lead: 十月的相册里，有三座山。
 ---
 ## 武当
 @scene temple

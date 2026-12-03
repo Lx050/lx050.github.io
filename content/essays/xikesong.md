@@ -11,7 +11,7 @@ kicker: 活动稿
 range: 2026.10 — 10 月 2—4 日
 accent: 9,10,11
 art: tables right
-lead: 照片没有记录他们说了什么，但留下了讨论发生时的距离。
+lead: 一间会场、一张桌子，和一个站到台前的人。
 ---
 ## 相册
 @scene paper

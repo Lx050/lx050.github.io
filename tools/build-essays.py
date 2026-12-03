@@ -335,6 +335,11 @@ def themed(meta, chs, no, prev, nxt):
     acc = {int(i) for i in meta.get('accent', '').split(',') if i.strip()}
     title = ''.join(f'<span class="acc">{e(c)}</span>' if i in acc else e(c) for i, c in enumerate(meta['title']))
     long_ = ' long' if len(meta['title']) > 5 else ' solo' if len(meta['title']) == 1 else ''
+    if long_ == ' long':   # 长标题在逗号、冒号、破折号后断行，不让单字落到下一行
+        for mark in ('，', '：', '——'):
+            if mark in title:
+                title = title.replace(mark, mark + '<br>', 1)
+                break
     art = ''
     if meta.get('art'):
         name, _, place = meta['art'].partition(' ')
@@ -388,7 +393,6 @@ def themed(meta, chs, no, prev, nxt):
     <div class="cover-bottom">
       <div>
         <span class="eyebrow">{e(GROUPS[meta["group"]])} · <time datetime="{meta["written"]}">{ym(meta["written"])}</time>{" · " + e(meta["subtitle"]) if meta.get("subtitle") else ""}</span>
-        <p class="lead">{e(meta.get("lead", ""))}</p>
         {tikuan(meta)}
         <a class="start" href="#ch-1">从第一章读起<span aria-hidden="true">↘</span></a>
       </div>
@@ -422,7 +426,7 @@ def tikuan(meta):
     if not cols:
         return f'<p class="lead-small">{e(meta["summary"])}</p>'
     cite = f'<cite>{e(meta["cite"])}</cite>' if meta.get('cite') else ''
-    return '<p class="tk">' + ''.join(f'<span>{e(c)}</span>' for c in cols) + cite + '</p>'
+    return '<p class="tk lg">' + ''.join(f'<span>{e(c)}</span>' for c in cols) + cite + '</p>'
 
 
 def photo_counts():

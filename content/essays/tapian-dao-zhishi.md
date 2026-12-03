@@ -12,7 +12,7 @@ kicker: 活动稿
 range: 2026.10 — 10 月 23 日
 accent: 1,2,4,5
 art: rubbing right
-lead: 把技术做通只是一半，另一半是让懂文史的人一起坐到桌边。
+lead: 当着评审和投资人的面，把一个碑文项目讲一遍。
 ---
 ## 会场
 @scene paper

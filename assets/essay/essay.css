@@ -52,13 +52,16 @@ a { color: inherit; }
 .cover .wrap { position: relative; z-index: 2; }
 .cover-top { display: flex; justify-content: space-between; gap: 24px; font-size: 11.5px; letter-spacing: .24em; color: var(--ink-2); padding: 18px 0; border-bottom: 1px solid var(--rule); text-transform: uppercase; }
 .cover-title { margin: 6vh 0 6vh; font: 600 clamp(72px, 13.5vw, 196px)/1.04 var(--display); letter-spacing: .04em; color: var(--ink); }
-.cover-title.long { font-size: clamp(44px, 5.8vw, 84px); line-height: 1.2; max-width: 60%; position: relative; }
+.cover-title.long { font-size: clamp(40px, 4.8vw, 72px); line-height: 1.25; max-width: 68%; position: relative; }
 .cover-title .acc { color: var(--accent); }
 .cover-title .dim { color: var(--soft); }
 .cover-art { position: absolute; z-index: 1; pointer-events: none; }
 .cover-art svg { display: block; width: 100%; height: auto; }
-.place-right { right: 0; top: 96px; width: min(44vw, 640px); }
-.place-right svg { max-height: 52vh; }
+.place-right { right: 0; top: 96px; width: min(34vw, 480px); }
+.place-right svg { max-height: 38vh; margin-left: auto; }
+/* 长标题的篇目：图收到右上角，不压字 */
+.cover:has(.cover-title.long) .place-right { width: min(28vw, 380px); }
+.cover:has(.cover-title.long) .place-right svg { max-height: 30vh; }
 .place-full { inset: 0; opacity: .8; }
 .place-full svg { height: 100%; }
 .place-top { right: 0; top: 24px; width: min(52vw, 720px); opacity: .5; -webkit-mask-image: linear-gradient(#000 50%, transparent 78%); mask-image: linear-gradient(#000 50%, transparent 78%); }
@@ -70,10 +73,11 @@ a { color: inherit; }
 /* 题款：竖写，自右而左；引句出处另起一行，字小、起首低 */
 .cover .tk { writing-mode: vertical-rl; margin: 0 0 32px; font: 400 17px/2 var(--text); letter-spacing: .26em; color: var(--ink-2); white-space: nowrap; }
 .cover .tk span { display: block; }
+.cover .tk.lg { font-size: clamp(19px, 1.8vw, 24px); letter-spacing: .3em; margin: 10px 0 40px; }
 .cover .tk cite { display: block; padding-top: 2.4em; margin-right: .35em; font: 400 12px/2 var(--text); font-style: normal; letter-spacing: .16em; color: var(--soft); }
 .cover .start { display: inline-flex; justify-content: space-between; align-items: center; gap: 48px; padding: 0 0 10px; border-bottom: 1px solid var(--accent); font-size: 13px; text-decoration: none; letter-spacing: .06em; }
 .cover .start span { color: var(--accent); font-size: 20px; line-height: 1; }
-.cover-panel { border-top: 1px solid var(--rule); padding-top: 16px; }
+.cover-panel { position: relative; border-top: 1px solid var(--rule); padding: 16px 0 0; background: linear-gradient(color-mix(in srgb, var(--bg) 88%, transparent), color-mix(in srgb, var(--bg) 88%, transparent)); box-shadow: 0 0 0 16px color-mix(in srgb, var(--bg) 88%, transparent); }
 .cover-panel .label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--soft); letter-spacing: .08em; margin-bottom: 18px; }
 .cover-panel ol { list-style: none; margin: 0; padding: 0; counter-reset: ch; }
 .cover-panel li { counter-increment: ch; border-bottom: 1px solid var(--rule); }
@@ -171,12 +175,12 @@ body.text-only .chapter-grid { grid-template-columns: minmax(0, 1fr); max-width:
   .chapter-prose { font-size: 17px; letter-spacing: .02em; line-height: 1.95; }
 }
 @media (max-width: 640px) {
-  .place-right { width: 92vw; right: -12vw; top: 150px; opacity: .4; }
+  .place-right { width: 80vw; right: -14vw; top: 140px; opacity: .2; }
   .place-right.art-rubbing { top: 96px; opacity: .22; }
   .place-top { width: 110vw; right: -10vw; top: 60px; opacity: .35; }
   .cover-title.solo { font-size: 56vw; }
   .cover-title { font-size: min(19vw, calc(84vw / var(--n, 4))); }
-  .cover-title.long { font-size: clamp(34px, 9.6vw, 52px); max-width: none; }
+  .cover-title.long { font-size: clamp(28px, 8.2vw, 48px); max-width: none; }
   .cover-top span + span { display: none; }
   .chapter-heading { grid-template-columns: auto minmax(0, 1fr); }
   .chapter-number { font-size: 64px; }

@@ -8,11 +8,11 @@ summary: 从陕西历史博物馆里半张残缺的脸说起：想做一名数�
 verse: 半面残妆，千年待补；以算为笔，敬而后举。
 note: 2026 年 11 月写于得到笔记，2026 年 12 月改定。
 theme: temple
-kicker: 我的职业理想
+kicker: 志向
 range: 2026.11 — 西安
 accent: 9,10
 art: cracks right
-lead: 他们大多没有留下名字，但他们守护过的作品，至今仍在被人凝视。
+lead: 想做一名数字时代的修复者。
 ---
 ## 壁画前
 @hint 半张脸

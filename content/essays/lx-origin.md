@@ -11,7 +11,7 @@ kicker: 这个网站名字的由来
 range: 2025.06 — 流形
 accent: 8,9
 art: manifold right
-lead: 我觉得这很重要，却证明不了。
+lead: 用形状，去定义别的量、别的过程。
 ---
 ## 形状
 @hint 以形定量
