@@ -42,7 +42,7 @@ FIELDS = ('id', 'title', 'written', 'group', 'summary')
 SCENES = ('paper', 'plum', 'blush', 'mist', 'night', 'ink', 'dusk', 'moss', 'temple', 'lights', 'stone', 'summer', 'snow')
 PLACES = ('right', 'top', 'full')
 ART = SRC / 'art'
-UI_TEXT = '从第一章读起目录章只读文字梁博星记全部文章作品集履历上一篇下一篇首页返回文章'
+UI_TEXT = '从第一章读起目录章只读文字梁博星记全部文章作品集轨迹照片上一篇下一篇首页返回文章'
 
 FAVICON = ("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>"
            "<rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230c0e10%22/>"
@@ -243,7 +243,7 @@ def page(meta, body, prev, nxt):
     <nav aria-label="站点导航">
       <a href="../../works/">作品集</a>
       <a href="../" aria-current="page">文章</a>
-      <a href="../../journey/">履历</a>
+      <a href="../../journey/">轨迹</a>
       <a href="../../photos/">照片</a>
       <a class="go" href="../../world.html">入灯港</a>
     </nav>
@@ -272,7 +272,7 @@ def page(meta, body, prev, nxt):
   <div class="wrap">
     <div><p>© 梁博星。转载请注明出处。</p></div>
     <div>
-      <p><a href="../../">首页</a> · <a href="../">全部文章</a> · <a href="../../journey/">履历</a></p>
+      <p><a href="../../">首页</a> · <a href="../">全部文章</a> · <a href="../../journey/">轨迹</a></p>
       <div class="sign"><span class="seal sm">墨</span><span>© Lx050</span></div>
     </div>
   </div>
@@ -350,7 +350,7 @@ def themed(meta, chs, no, prev, nxt):
 <header class="masthead" data-scene="{theme}">
   <a class="brand" href="../../">Lx050</a>
   <span class="series">文章 · {e(GROUPS[meta["group"]])} · {no:03d}</span>
-  <nav aria-label="站点导航"><a href="../">全部文章</a><a href="../../works/">作品集</a><a href="../../journey/">履历</a><a href="../../photos/">照片</a></nav>
+  <nav aria-label="站点导航"><a href="../">全部文章</a><a href="../../works/">作品集</a><a href="../../journey/">轨迹</a><a href="../../photos/">照片</a></nav>
   <span class="byline">梁博星 / 记</span>
 </header>
 
