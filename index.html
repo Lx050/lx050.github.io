@@ -62,7 +62,7 @@
     </a>
     <a class="door" href="writing/" style="--c:#7d8f6a">
       <div class="head"><span class="seal">文</span><h2>文章</h2><span class="en">Writing</span></div>
-      <p>写身边的人：同学、老师、一座城、一段和 AI 一起工作的日子。</p>
+      <p>早年的随笔，写给自己的志向，比赛之后的回看；也写身边的人和一座城。</p>
       <div class="foot-line"><span id="essayCount"></span><span class="arrow">阅读 →</span></div>
     </a>
     <a class="door" href="journey/" style="--c:#c39a4a">
@@ -111,6 +111,8 @@ window.PORTFOLIO_READY.then(function (P) {
   const works = P.works, essays = works.filter(w => w.d === 'writing');
   $('worksCount').innerHTML = `<b>${works.length}</b>件作品 · ${P.districts.length} 个方向`;
   $('essayCount').innerHTML = `<b>${essays.length}</b>篇长文`;
+  fetch(new URL('data/essays.json', window.PORTFOLIO_DATA.root)).then(r => r.json())
+    .then(E => { $('essayCount').innerHTML = `<b>${E.essays.length}</b>篇随笔 · ${essays.length} 篇长文`; }).catch(() => {});
   $('covers').innerHTML = works.filter(w => w.featured && w.cover).sort((a, b) => a.featured - b.featured).slice(0, 3).map(w => {
     const v = w.cover.variants && w.cover.variants.thumb || w.cover;
     return `<span class="shot"><img src="${esc(v.url)}" alt="" loading="lazy" decoding="async" width="${v.width}" height="${v.height}"></span>`;

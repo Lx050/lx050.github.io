@@ -6,13 +6,14 @@
 <meta name="theme-color" content="#0f1012">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230c0e10%22/><circle cx=%2250%22 cy=%2250%22 r=%2226%22 fill=%22%23c0563e%22/><circle cx=%2258%22 cy=%2242%22 r=%227%22 fill=%22%23e8e2d5%22 opacity=%220.55%22/></svg>">
 <title>文章 · Lx050</title>
-<meta name="description" content="梁博星写的长文：身边的人、一座城，以及和 AI 一起工作的两年。">
+<meta name="description" content="梁博星的文章：早年随笔、职业理想、比赛与活动回看，以及写身边人与事的长文。">
 <link rel="canonical" href="https://maniforld.com/writing/">
 <meta property="og:site_name" content="Lx050">
 <meta property="og:title" content="文章 · Lx050">
 <meta property="og:url" content="https://maniforld.com/writing/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
+<link rel="preload" href="../data/essays.json" as="fetch" crossorigin>
 <link rel="preload" href="../data/works.json" as="fetch" crossorigin>
 <link rel="preload" href="../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/portfolio/portfolio.css">
@@ -35,16 +36,22 @@
   <section class="page-head">
     <p class="kicker">文章 · WRITING</p>
     <h1>写下身边的人</h1>
-    <p class="lead" id="lead"></p>
+    <p class="lead">早年的随笔、写给自己的志向、比赛和活动之后的回看；还有十篇写身边人与事的长文，各自是一个独立的网页。</p>
   </section>
-  <section class="sec" style="padding-top:24px" aria-label="文章列表">
+  <section class="sec" style="padding-top:24px" aria-labelledby="h-essays">
+    <div class="sec-head"><span class="seal">随</span><h2 id="h-essays">随笔</h2><span class="en">Essays</span><span class="rule"></span><span class="note" id="essaysNote"></span></div>
+    <div id="essays"><p class="empty">正在载入……</p></div>
+  </section>
+  <section class="sec" aria-labelledby="h-books">
+    <div class="sec-head"><span class="seal">书</span><h2 id="h-books">长文</h2><span class="en">Long reads</span><span class="rule"></span><span class="note" id="booksNote"></span></div>
+    <p class="lead" id="lead" style="margin:-24px 0 24px;color:var(--ink-2)"></p>
     <div class="books" id="bookList"></div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <div><p>每篇文章都是一个独立的网页，点开在新标签页阅读。</p></div>
+    <div><p>随笔在本站阅读；长文是独立的网页，会在新标签页打开。</p></div>
     <div>
       <p><a href="../">首页</a> · <a href="../works/">作品集</a> · <a href="../journey/">履历</a></p>
       <div class="sign"><span class="seal sm">墨</span><span>© Lx050</span></div>
@@ -54,12 +61,26 @@
 
 <script src="../assets/portfolio/data.js"></script>
 <script>
+// 本站随笔：data/essays.json 由 tools/build-essays.py 生成
+fetch(new URL('data/essays.json', window.PORTFOLIO_DATA.root)).then(r => r.json()).then(function (E) {
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ym = s => s.replace('-', '.');
+  document.getElementById('essaysNote').textContent = `${E.essays.length} 篇`;
+  document.getElementById('essays').innerHTML = E.groups.map(g => {
+    const es = E.essays.filter(e => e.group === g.id);
+    return es.length ? `<div class="essays-group"><h3>${esc(g.name)}</h3><ul class="essay-list">${es.map(e => `<li><a href="${esc(e.id)}/">
+      <time datetime="${esc(e.written)}">${esc(ym(e.written))}</time><b>${esc(e.title)}</b><span>${esc(e.summary)}</span></a></li>`).join('')}</ul></div>` : '';
+  }).join('');
+}).catch(function (e) { console.error(e); document.getElementById('essays').innerHTML = '<p class="empty">随笔列表加载失败，请刷新重试。</p>'; });
+</script>
+<script>
 window.PORTFOLIO_READY.then(function (P) {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const DIG = '〇一二三四五六七八九';
   const d = P.districts.find(x => x.id === 'writing');
   const essays = P.works.filter(w => w.d === 'writing');
-  document.getElementById('lead').textContent = (d && d.blurb) || `${essays.length} 篇长文。`;
+  document.getElementById('lead').textContent = (d && d.blurb) || '';
+  document.getElementById('booksNote').textContent = `${essays.length} 篇`;
   document.getElementById('bookList').innerHTML = essays.map((w, i) => `<a class="book" href="${esc(w.url)}" target="_blank" rel="noopener" style="--c:${d ? d.color : 'var(--seal)'}">
       <span class="num">${i + 1 < 10 ? '〇' + DIG[i + 1] : '一〇'}</span><h4>${esc(w.name)}</h4><span class="sub">${esc(w.tag)}</span><p>${esc(w.desc)}</p><span class="arrow">读 ↗</span>
     </a>`).join('');

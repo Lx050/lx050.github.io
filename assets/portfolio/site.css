@@ -83,6 +83,37 @@ a.door:hover .arrow { transform: translateX(4px); color: var(--c); }
 .skill .rel a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-2); margin-right: 12px; }
 .skill .rel a:hover { color: var(--seal); border-color: var(--seal); }
 
+
+/* ── 文章正文：正文用系统宋体，标题用自托管子集字体 ── */
+.essay { max-width: 40em; margin: 0 auto; padding: 88px 0 40px; }
+.essay .kicker a { color: inherit; text-decoration: none; }
+.essay .kicker a:hover { color: var(--seal); }
+.essay h1 { font: 600 clamp(30px, 4.4vw, 46px)/1.3 var(--serif); letter-spacing: .06em; margin: 0 0 12px; }
+.essay .subtitle { margin: 0 0 12px; color: var(--ink-2); font: 400 18px/1.6 var(--serif); letter-spacing: .1em; }
+.essay .meta { margin: 0 0 48px; color: var(--ink-3); font-size: 13.5px; letter-spacing: .1em; }
+.essay-body { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif; font-size: 17.5px; line-height: 2.05; color: var(--ink); }
+.essay-body p { margin: 0 0 1.25em; text-align: justify; text-indent: 2em; }
+.essay-body h2 { font-weight: 600; font-size: 21px; line-height: 1.5; letter-spacing: .08em; margin: 2.2em 0 .9em; }
+.essay-body h2 + p { text-indent: 2em; }
+.essay-body blockquote { margin: 1.4em 0; padding: 0 0 0 1.2em; border-left: 2px solid var(--line-2); color: var(--ink-2); }
+.essay footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 20px; }
+.essay .note { color: var(--ink-3); font-size: 13.5px; line-height: 1.9; margin: 0 0 28px; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pager a { display: block; text-decoration: none; padding: 14px 0; color: var(--ink); font: 600 16px/1.5 var(--serif); }
+.pager a small { display: block; font: 400 12px/1.6 var(--sans); color: var(--ink-3); letter-spacing: .14em; }
+.pager a:hover { color: var(--seal); }
+.pager .next { grid-column: 2; text-align: right; }
+
+/* ── 文章列表 ── */
+.essays-group { margin-bottom: 40px; }
+.essays-group h3 { font: 600 15px/1.4 var(--serif); color: var(--ink-3); letter-spacing: .24em; margin: 0 0 4px; }
+.essay-list { list-style: none; margin: 0; padding: 0; }
+.essay-list a { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.essay-list time { color: var(--ink-3); font: 400 14px/1.7 var(--serif); letter-spacing: .06em; padding-top: 3px; }
+.essay-list b { font: 600 20px/1.5 var(--serif); letter-spacing: .04em; transition: color .3s; }
+.essay-list span { grid-column: 2; color: var(--ink-2); font-size: 14.5px; line-height: 1.8; }
+.essay-list a:hover b { color: var(--seal); }
+
 @media (max-width: 960px) {
   .gate-hero { grid-template-columns: 1fr; padding-top: 64px; padding-bottom: 40px; gap: 28px; }
   .gate-hero .facts { text-align: left; }
@@ -99,5 +130,9 @@ a.door:hover .arrow { transform: translateX(4px); color: var(--c); }
   .door .covers .shot:nth-child(3) { display: none; }
   .page-head { padding: 56px 0 24px; }
   .tl > li, .awards li { grid-template-columns: 1fr; gap: 6px; }
+  .essay { padding-top: 48px; }
+  .essay-body { font-size: 16.5px; }
+  .essay-list a { grid-template-columns: 1fr; }
+  .essay-list span { grid-column: 1; }
   .awards .by { text-align: left; }
 }
