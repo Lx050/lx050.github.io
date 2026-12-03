@@ -19,7 +19,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'content/essays'
-GROUPS = {'career': '志向', 'event': '活动', 'early': '早期随笔'}
+GROUPS = {'career': '志向', 'photo': '札记', 'event': '活动', 'early': '早期随笔'}
 FIELDS = ('id', 'title', 'written', 'group', 'summary')
 
 FAVICON = ("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>"
