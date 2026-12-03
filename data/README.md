@@ -4,7 +4,7 @@
 
 | 文件 | 内容 | 公开地址 |
 |---|---|---|
-| `works.json` | 作品目录：方向、标签词表、36 件作品 | `https://maniforld.com/data/works.json` |
+| `works.json` | 作品目录：方向、标签词表、37 件作品 | `https://maniforld.com/data/works.json` |
 | `media.json` | 媒体登记表：截图、模型、音频、视频，含尺寸、alt 文本、署名与许可 | `https://maniforld.com/data/media.json` |
 | `cv.json` | 履历：个人信息、机构、经历/教育/获奖/论文/专利/软著/证书、按用途的视图 | `https://maniforld.com/data/cv.json` |
 | `cv.example.json` | 虚构示例（张三），演示每类记录怎么写；页面不读取 | — |

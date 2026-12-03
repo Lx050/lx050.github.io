@@ -1109,6 +1109,34 @@
       }
     },
     {
+      "id": "moon-snow-book",
+      "district": "writing",
+      "name": {
+        "zh-Hans": "月色与雪色之外（小说）",
+        "en": "Beyond Moonlight and Snow (novel)"
+      },
+      "tagline": {
+        "zh-Hans": "半纪实小说 · 五部三十二章",
+        "en": "A semi-documentary novel in five parts"
+      },
+      "summary": {
+        "zh-Hans": "一个新生和一位学姐，从一张校园卡开始的两年。网页版按书的版式做成：月盘、叶影、深蓝竖带，每章一件线描物件。",
+        "en": "A freshman and an upperclassman, two years that start with a campus card. The web edition follows the book's layout: moon disc, leaf shadows, a navy band and one line-drawn object per chapter."
+      },
+      "links": {
+        "site": "https://moon-snow.maniforld.com/book/",
+        "repo": "https://github.com/Lx050/moon-snow"
+      },
+      "hosting": "GitHub Pages",
+      "status": "live",
+      "tags": [
+        "portrait"
+      ],
+      "media": {
+        "cover": "shot-moon-snow-book"
+      }
+    },
+    {
       "id": "qingyang",
       "district": "writing",
       "name": {

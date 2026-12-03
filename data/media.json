@@ -568,6 +568,26 @@
       "captured": "2026-12-03"
     },
     {
+      "id": "shot-moon-snow-book",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/moon-snow-book.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 27940,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/moon-snow-book-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "月色与雪色之外（小说） 的线上页面",
+        "en": "Live page of Beyond Moonlight and Snow (novel)"
+      },
+      "captured": "2026-12-03"
+    },
+    {
       "id": "shot-qingyang",
       "kind": "image",
       "src": "repo:assets/portfolio/shots/qingyang.webp",
