@@ -75,11 +75,11 @@
       <p>把作品集搬进水墨夜色：六座岛，每件作品一盏灯，提灯走近把它点亮。</p>
       <div class="foot-line"><span>需要 WebGL，手机可玩</span><span class="arrow">提灯入港 →</span></div>
     </a>
-    <div class="door half soon" aria-disabled="true">
+    <a class="door half" href="photos/" style="--c:#b0645a">
       <div class="head"><span class="seal">影</span><h2>照片</h2><span class="en">Photos</span></div>
-      <p>活动现场、旅途与日常。正在整理，暂未开放。</p>
-      <div class="foot-line"><span>整理中</span><span></span></div>
-    </div>
+      <p>城墙下的人，武当和骊山，四季里的校园，一盏灯笼的成形，还有两场黑客松。</p>
+      <div class="foot-line"><span id="photoCount"></span><span class="arrow">看照片 →</span></div>
+    </a>
   </nav>
 
   <section class="wrap recent" aria-labelledby="h-recent">
@@ -113,6 +113,8 @@ window.PORTFOLIO_READY.then(function (P) {
   $('essayCount').innerHTML = `<b>${essays.length}</b>篇长文`;
   fetch(new URL('data/essays.json', window.PORTFOLIO_DATA.root)).then(r => r.json())
     .then(E => { $('essayCount').innerHTML = `<b>${E.essays.length}</b>篇随笔 · ${essays.length} 篇长文`; }).catch(() => {});
+  fetch(new URL('data/photos.json', window.PORTFOLIO_DATA.root)).then(r => r.json())
+    .then(D => { $('photoCount').innerHTML = `<b>${D.photos.length}</b>张照片 · ${D.sets.length} 组`; }).catch(() => {});
   $('covers').innerHTML = works.filter(w => w.featured && w.cover).sort((a, b) => a.featured - b.featured).slice(0, 3).map(w => {
     const v = w.cover.variants && w.cover.variants.thumb || w.cover;
     return `<span class="shot"><img src="${esc(v.url)}" alt="" loading="lazy" decoding="async" width="${v.width}" height="${v.height}"></span>`;

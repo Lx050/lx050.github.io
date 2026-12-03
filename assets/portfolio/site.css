@@ -136,3 +136,41 @@ a.door:hover .arrow { transform: translateX(4px); color: var(--c); }
   .essay-list span { grid-column: 1; }
   .awards .by { text-align: left; }
 }
+
+/* ── 照片墙 ── */
+.photo-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.photo-filter button { border: 1px solid var(--line); background: transparent; color: var(--ink-2); font: 400 14px/1 var(--serif); letter-spacing: .08em; padding: 9px 14px; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+.photo-filter button small { color: var(--ink-3); font: 400 11.5px/1 var(--sans); margin-left: 4px; }
+.photo-filter button:hover { border-color: var(--ink-3); color: var(--ink); }
+.photo-filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.photo-filter button[aria-pressed="true"] small { color: inherit; opacity: .7; }
+.photo-count { color: var(--ink-3); font-size: 13px; letter-spacing: .08em; margin: 0 0 20px; }
+.photo-wall { columns: 4 240px; column-gap: 12px; padding-bottom: 24px; }
+.photo-wall .pic { position: relative; display: block; margin: 0 0 12px; break-inside: avoid; overflow: hidden; background: var(--bg-2); }
+.photo-wall img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, filter .4s; }
+.photo-wall .tag { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 9px; font-size: 12px; letter-spacing: .08em; color: #f2ede4; background: linear-gradient(transparent, rgba(0,0,0,.55)); opacity: 0; transition: opacity .3s; }
+.photo-wall .pic:hover img, .photo-wall .pic:focus-visible img { transform: scale(1.03); }
+.photo-wall .pic:hover .tag, .photo-wall .pic:focus-visible .tag { opacity: 1; }
+.photo-note { color: var(--ink-3); font-size: 13px; margin: 8px 0 72px; }
+.lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8,9,11,.94); color: #eee8dc; }
+.lightbox::backdrop { background: rgba(8,9,11,.6); }
+.lightbox figure { margin: 0; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; align-items: center; justify-items: center; padding: 56px 72px 24px; box-sizing: border-box; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lightbox figcaption { width: min(720px, 100%); padding-top: 16px; }
+.lightbox figcaption p { margin: 0; font: 400 15.5px/1.8 var(--serif); letter-spacing: .03em; }
+.lightbox .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 6px; font: 400 12.5px/1.6 var(--sans); color: #9a958c; letter-spacing: .06em; }
+.lightbox .meta a { color: #dfac78; text-decoration: none; }
+.lightbox .meta a:hover { text-decoration: underline; }
+.lb-btn { position: absolute; border: 0; background: transparent; color: #eee8dc; font: 300 40px/1 var(--sans); width: 56px; height: 56px; cursor: pointer; opacity: .7; }
+.lb-btn:hover, .lb-btn:focus-visible { opacity: 1; }
+.lb-close { top: 8px; right: 8px; font-size: 34px; }
+.lb-prev { left: 8px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 8px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 640px) {
+  .photo-wall { columns: 2; column-gap: 8px; }
+  .photo-wall .pic { margin-bottom: 8px; }
+  .photo-wall .tag { opacity: 1; font-size: 11px; padding: 18px 8px 6px; }
+  .lightbox figure { padding: 52px 8px 20px; }
+  .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; }
+  .lightbox figcaption { padding-bottom: 48px; }
+}

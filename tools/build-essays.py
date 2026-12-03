@@ -244,6 +244,7 @@ def page(meta, body, prev, nxt):
       <a href="../../works/">作品集</a>
       <a href="../" aria-current="page">文章</a>
       <a href="../../journey/">履历</a>
+      <a href="../../photos/">照片</a>
       <a class="go" href="../../world.html">入灯港</a>
     </nav>
   </div>
@@ -349,7 +350,7 @@ def themed(meta, chs, no, prev, nxt):
 <header class="masthead" data-scene="{theme}">
   <a class="brand" href="../../">Lx050</a>
   <span class="series">文章 · {e(GROUPS[meta["group"]])} · {no:03d}</span>
-  <nav aria-label="站点导航"><a href="../">全部文章</a><a href="../../works/">作品集</a><a href="../../journey/">履历</a></nav>
+  <nav aria-label="站点导航"><a href="../">全部文章</a><a href="../../works/">作品集</a><a href="../../journey/">履历</a><a href="../../photos/">照片</a></nav>
   <span class="byline">梁博星 / 记</span>
 </header>
 
