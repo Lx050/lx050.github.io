@@ -330,8 +330,52 @@ def tables():
     return svg(900, 600, body, '从上往下看的会场')
 
 
+def rubbing():
+    """从拓片到知识：左边一方墨拓，字格里白色笔画，有几格残损；右边几格连成一张关系网。"""
+    rnd = random.Random(37)
+    X0, Y0, CW, CH, COLS, ROWS = 40, 40, 64, 64, 6, 5
+    body = [f'<rect x="{X0 - 16}" y="{Y0 - 16}" width="{COLS * CW + 32}" height="{ROWS * CH + 32}" fill="var(--ink)" opacity=".9"/>']
+    for _ in range(140):                     # 拓墨的颗粒
+        body.append(f'<circle cx="{f(rnd.uniform(X0 - 14, X0 + COLS * CW + 14))}" cy="{f(rnd.uniform(Y0 - 14, Y0 + ROWS * CH + 14))}" r="{f(rnd.uniform(1, 4))}" fill="var(--bg)" opacity="{f(rnd.uniform(.04, .16))}"/>')
+    damaged = {(1, 2), (2, 2), (3, 4), (0, 3), (5, 1)}
+    linked = [(1, 0), (4, 2), (0, 4), (5, 3)]
+    for c in range(COLS):
+        for r in range(ROWS):
+            x, y = X0 + c * CW + 12, Y0 + r * CH + 12
+            if (c, r) in damaged:
+                pts = [(x + 21 + math.cos(a) * rnd.uniform(14, 28), y + 21 + math.sin(a) * rnd.uniform(14, 28)) for a in [k * .9 for k in range(7)]]
+                body.append('<polygon points="' + ' '.join(f'{f(px)},{f(py)}' for px, py in pts) + '" fill="var(--bg)" opacity=".18"/>')
+                continue
+            for _ in range(rnd.randint(3, 5)):   # 一个字：几笔横竖撇点
+                k = rnd.random()
+                if k < .4:
+                    a, b = rnd.uniform(0, 14), rnd.uniform(4, 38)
+                    body.append(f'<path d="M{f(x + a)} {f(y + b)} h{f(rnd.uniform(18, 42 - a))}" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>')
+                elif k < .75:
+                    a, b = rnd.uniform(6, 36), rnd.uniform(0, 12)
+                    body.append(f'<path d="M{f(x + a)} {f(y + b)} v{f(rnd.uniform(16, 42 - b))}" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>')
+                else:
+                    a, b = rnd.uniform(10, 34), rnd.uniform(6, 30)
+                    body.append(f'<path d="M{f(x + a)} {f(y + b)} l{f(rnd.uniform(-14, -6))} {f(rnd.uniform(8, 14))}" stroke="var(--bg)" stroke-width="3" stroke-linecap="round" opacity=".8"/>')
+    # 右边的知识网：节点和连线，几条线从字格引出
+    nodes = [(540, 110), (660, 150), (590, 240), (740, 270), (560, 350), (700, 390), (830, 180)]
+    for i, j in ((0, 1), (1, 2), (2, 3), (2, 4), (4, 5), (3, 5), (1, 6), (3, 6), (0, 2)):
+        (x1, y1), (x2, y2) = nodes[i], nodes[j]
+        body.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="var(--ink)" stroke-width="1.4" opacity=".45"/>')
+    for (c, r), n in zip(linked, (0, 2, 4, 5)):
+        x, y = X0 + c * CW + 33, Y0 + r * CH + 33
+        nx, ny = nodes[n]
+        body.append(f'<rect x="{x - 27}" y="{y - 27}" width="54" height="54" fill="none" stroke="var(--accent)" stroke-width="2"/>')
+        body.append(f'<path d="M{x + 27} {y} C{f((x + nx) / 2 + 20)} {y}, {f((x + nx) / 2 - 20)} {ny}, {nx - 12} {ny}" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".8"/>')
+    for i, (x, y) in enumerate(nodes):
+        hot = i == 2
+        body.append(f'<circle cx="{x}" cy="{y}" r="{16 if hot else 10}" fill="{"var(--accent)" if hot else "var(--bg)"}" stroke="var(--ink)" stroke-width="2"/>')
+    return svg(880, 420, body, '一方拓片，几个字连成关系网')
+
+
 ART = {'plum': plum, 'night': night, 'mountains': mountains, 'lantern': lantern, 'wall': wall, 'lamp': lamp, 'ring': ring,
-       'spiral': spiral, 'constellation': constellation, 'manifold': manifold, 'cracks': cracks, 'skeleton': skeleton, 'tables': tables}
+       'spiral': spiral, 'constellation': constellation, 'manifold': manifold, 'cracks': cracks, 'skeleton': skeleton, 'tables': tables,
+       'rubbing': rubbing}
 
 
 def main():

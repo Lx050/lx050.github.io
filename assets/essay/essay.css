@@ -129,6 +129,9 @@ a { color: inherit; }
 .essay-end { padding: 96px 0 72px; border-top: 1px solid var(--rule); }
 .essay-end .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
 .essay-end .note { color: var(--ink-2); font-size: 13.5px; line-height: 1.9; margin: 0; }
+.essay-end .photos-link { margin: 16px 0 0; font: 400 14px/1.6 var(--display); letter-spacing: .08em; }
+.essay-end .photos-link a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.essay-end .photos-link a:hover { border-bottom-width: 2px; }
 .essay-end .sign { margin-top: 24px; font: 600 16px/1 var(--display); letter-spacing: .1em; }
 .pager { display: grid; gap: 4px; }
 .pager a { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
@@ -165,6 +168,7 @@ body.text-only .chapter-grid { grid-template-columns: minmax(0, 1fr); max-width:
 }
 @media (max-width: 640px) {
   .place-right { width: 92vw; right: -12vw; top: 150px; opacity: .4; }
+  .place-right.art-rubbing { top: 96px; opacity: .22; }
   .place-top { width: 110vw; right: -10vw; top: 60px; opacity: .35; }
   .cover-title.solo { font-size: 56vw; }
   .cover-title { font-size: min(19vw, calc(84vw / var(--n, 4))); }

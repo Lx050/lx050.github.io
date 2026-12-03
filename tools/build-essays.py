@@ -42,7 +42,7 @@ FIELDS = ('id', 'title', 'written', 'group', 'summary')
 SCENES = ('paper', 'plum', 'blush', 'mist', 'night', 'ink', 'dusk', 'moss', 'temple', 'lights', 'stone', 'summer', 'snow')
 PLACES = ('right', 'top', 'full')
 ART = SRC / 'art'
-UI_TEXT = '从第一章读起目录章只读文字梁博星记全部文章作品集轨迹照片上一篇下一篇首页返回文章'
+UI_TEXT = '从第一章读起目录章只读文字梁博星记全部文章作品集轨迹照片看这篇的张上一篇下一篇首页返回文章'
 
 FAVICON = ("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>"
            "<rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230c0e10%22/>"
@@ -342,6 +342,9 @@ def themed(meta, chs, no, prev, nxt):
         pager.append(f'<a href="../{nxt["id"]}/"><small>下一篇</small><b>{e(nxt["title"])}</b></a>')
     pager.append('<a href="../"><small>返回</small><b>全部文章</b></a>')
     note = f'<p class="note">{e(meta["note"])}</p>' if meta.get('note') else ''
+    shots = photo_counts().get(meta['id'])
+    if shots:
+        note += f'<p class="photos-link"><a href="../../photos/#{meta["id"]}">看这篇的照片 · {shots} 张<span aria-hidden="true"> →</span></a></p>'
     return head(meta, '<link rel="stylesheet" href="../../assets/essay/text-font.css">\n<link rel="stylesheet" href="../../assets/essay/essay.css">') + f'''
 <body data-scene="{theme}">
 <!-- 由 tools/build-essays.py 从 content/essays/{meta["id"]}.md 生成，请改源文件 -->
@@ -387,6 +390,18 @@ def themed(meta, chs, no, prev, nxt):
 </body>
 </html>
 '''
+
+
+def photo_counts():
+    """Photos per essay, from data/photos.json (sets are keyed by essay id)."""
+    path = ROOT / 'data/photos.json'
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding='utf-8'))
+    counts = {}
+    for p in data['photos']:
+        counts[p['set']] = counts.get(p['set'], 0) + 1
+    return counts
 
 
 def main():
