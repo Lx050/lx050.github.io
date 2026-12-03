@@ -4,7 +4,7 @@
 
 :root {
   --display: "Lx Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
-  --text: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+  --text: "Lx Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
   --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --wide: 1240px;
 }
@@ -96,8 +96,11 @@ a { color: inherit; }
 .chapter-title { margin: 0; font: 600 clamp(38px, 5vw, 64px)/1.15 var(--display); letter-spacing: .06em; }
 .chapter-hint { grid-row: span 2; align-self: start; writing-mode: vertical-rl; font-size: 12px; letter-spacing: .3em; color: var(--soft); }
 .chapter-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 104px; align-items: start; }
-.chapter-prose { font: 400 18px/2.05 var(--text); color: var(--ink); max-width: 34em; }
-.chapter-prose p { margin: 0 0 1.25em; text-align: justify; }
+.chapter-prose { font: 400 18px/2 var(--text); letter-spacing: .04em; color: var(--ink); max-width: 34em; font-kerning: none; text-spacing-trim: space-first; }
+/* 中文散文：首行缩进两字，段距收小；引句、开篇句、结尾句不缩进 */
+.chapter-prose p { margin: 0 0 .7em; text-indent: 2em; text-align: justify; }
+.chapter-prose p.lead-line, .chapter-prose p.coda, .chapter-prose p.verse { text-indent: 0; }
+.chapter-prose p.lead-line { margin-bottom: 1em; }
 .chapter-prose p.lead-line { font: 400 clamp(22px, 2.2vw, 28px)/1.7 var(--display); letter-spacing: .03em; }
 .chapter-prose p.verse { padding-left: 1.6em; border-left: 2px solid var(--accent); color: var(--ink-2); }
 .chapter-prose p.coda { font: 600 clamp(22px, 2.4vw, 30px)/1.6 var(--display); letter-spacing: .04em; margin-top: 1.6em; }
@@ -135,7 +138,7 @@ a { color: inherit; }
 
 /* ── 只读文字 ── */
 body.text-only .cover-art, body.text-only .chapter-margin { display: none; }
-body.text-only .chapter-grid { grid-template-columns: minmax(0, 1fr); max-width: 40em; margin: 0 auto; }
+body.text-only .chapter-grid { grid-template-columns: minmax(0, 1fr); max-width: 38em; margin: 0 auto; }
 
 /* ── 动效（尊重减少动态效果） ── */
 @media (prefers-reduced-motion: no-preference) {
@@ -158,7 +161,7 @@ body.text-only .chapter-grid { grid-template-columns: minmax(0, 1fr); max-width:
   .chapter-heading { margin-bottom: 40px; }
   .chapter-hint { display: none; }
   .chapter-margin { position: static; gap: 40px; }
-  .chapter-prose { font-size: 17px; }
+  .chapter-prose { font-size: 17px; letter-spacing: .02em; line-height: 1.95; }
 }
 @media (max-width: 640px) {
   .place-right { width: 92vw; right: -12vw; top: 150px; opacity: .4; }

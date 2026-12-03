@@ -341,7 +341,7 @@ def themed(meta, chs, no, prev, nxt):
         pager.append(f'<a href="../{nxt["id"]}/"><small>下一篇</small><b>{e(nxt["title"])}</b></a>')
     pager.append('<a href="../"><small>返回</small><b>全部文章</b></a>')
     note = f'<p class="note">{e(meta["note"])}</p>' if meta.get('note') else ''
-    return head(meta, '<link rel="stylesheet" href="../../assets/essay/essay.css">') + f'''
+    return head(meta, '<link rel="stylesheet" href="../../assets/essay/text-font.css">\n<link rel="stylesheet" href="../../assets/essay/essay.css">') + f'''
 <body data-scene="{theme}">
 <!-- 由 tools/build-essays.py 从 content/essays/{meta["id"]}.md 生成，请改源文件 -->
 <a class="skip" href="#ch-1">跳到正文</a>
