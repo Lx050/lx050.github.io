@@ -138,7 +138,7 @@
         "grade": { "description": "GPA, ranking or classification as officially stated", "type": "string" },
         "advisor": { "$ref": "common.schema.json#/$defs/text" },
         "courses": { "$ref": "common.schema.json#/$defs/textList" },
-        "level": { "description": "Scope of an award", "enum": ["international", "national", "provincial", "municipal", "university", "other"] },
+        "level": { "description": "Scope of an award", "enum": ["international", "national", "regional", "provincial", "municipal", "university", "other"] },
         "tier": { "description": "Prize tier", "enum": ["grand", "gold", "silver", "bronze", "first", "second", "third", "honorable", "finalist", "winner", "other"] },
         "rank": { "description": "Placing as officially stated, if not captured by tier", "$ref": "common.schema.json#/$defs/text" },
         "team": { "type": "array", "items": { "$ref": "#/$defs/person" } },

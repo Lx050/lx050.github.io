@@ -11,8 +11,8 @@
       "en": "Intelligent Science and Technology undergraduate · AI product and full-stack development"
     },
     "summary": {
-      "zh-Hans": "西北大学智能科学与技术专业本科在读。从需求、方案到上线自己完成 AI 产品，作品集收录文化遗产数字化、办公工具、照护应用和小游戏等 36 件作品；也在校园和本地 AI 社区组织活动、推动工具落地。",
-      "en": "Undergraduate in Intelligent Science and Technology at Northwest University. Takes AI products from requirements and design through to launch; the portfolio holds 36 works spanning cultural-heritage digitisation, office tools, care apps and mini-games. Also organises events and drives tool adoption on campus and in the local AI community."
+      "zh-Hans": "西北大学智能科学与技术专业本科在读。把 AI 从“能生成”推进到“能交付”：拆解业务流程、设计人工复核与证据回源，再用 React / TypeScript / NestJS / FastAPI 落地。作品集收录文化遗产数字化、文档自动化、照护应用和小游戏等 36 件作品；在校园和本地 AI 社区组织活动、推动工具落地。",
+      "en": "Undergraduate in Intelligent Science and Technology at Northwest University. Moves AI from “it can generate” to “it can be delivered”: breaks business processes down, designs human review and evidence tracing, then builds it with React / TypeScript / NestJS / FastAPI. The portfolio holds 36 works spanning cultural-heritage digitisation, document automation, care apps and mini-games; also organises events and drives tool adoption on campus and in the local AI community."
     },
     "location": { "country": "CN", "city": { "zh-Hans": "西安", "en": "Xi'an" } },
     "languages": [{ "lang": "zh-Hans", "level": "native" }],
@@ -27,13 +27,30 @@
       "kind": "university", "country": "CN", "city": { "zh-Hans": "西安", "en": "Xi'an" }, "url": "https://www.nwu.edu.cn"
     },
     "org-nwu-youth-media": {
-      "name": { "zh-Hans": "青年媒体社团", "en": "Youth Media Society" },
-      "short": { "zh-Hans": "青媒", "en": "Youth Media" },
+      "name": { "zh-Hans": "西北大学团委青年媒体中心", "en": "Youth Media Centre, Northwest University Youth League Committee" },
+      "short": { "zh-Hans": "青媒", "en": "Youth Media Centre" },
       "kind": "association", "country": "CN", "parent": "org-nwu"
+    },
+    "org-xiaomi-nwu-club": {
+      "name": { "zh-Hans": "小米 × 西北大学校园俱乐部", "en": "Xiaomi × Northwest University Campus Club" },
+      "kind": "association", "country": "CN", "parent": "org-nwu"
+    },
+    "org-shaanxi-history-museum": {
+      "name": { "zh-Hans": "陕西历史博物馆", "en": "Shaanxi History Museum" },
+      "kind": "other", "country": "CN", "city": { "zh-Hans": "西安", "en": "Xi'an" }, "url": "https://www.sxhm.com"
     },
     "org-waytoagi": {
       "name": "WaytoAGI",
       "kind": "association", "country": "CN", "city": { "zh-Hans": "西安", "en": "Xi'an" }
+    },
+    "org-xiaomi": {
+      "name": { "zh-Hans": "小米集团", "en": "Xiaomi Corporation" },
+      "kind": "company", "country": "CN"
+    },
+    "org-douyin": {
+      "name": { "zh-Hans": "北京抖音科技有限公司", "en": "Beijing Douyin Technology Co., Ltd." },
+      "short": { "zh-Hans": "抖音", "en": "Douyin" },
+      "kind": "company", "country": "CN", "city": { "zh-Hans": "北京", "en": "Beijing" }
     },
     "org-4c": {
       "name": { "zh-Hans": "中国大学生计算机设计大赛", "en": "Chinese Collegiate Computing Competition" },
@@ -57,37 +74,71 @@
     },
 
     {
-      "id": "exp-nwu-youth-media", "type": "experience", "kind": "activity", "org": "org-nwu-youth-media",
-      "role": { "zh-Hans": "文案采编部部长", "en": "Head of Copywriting and Editing" },
-      "start": "2024-09", "end": null,
+      "id": "exp-nwu-research-mural", "type": "experience", "kind": "research", "org": "org-nwu",
+      "title": { "zh-Hans": "中国画与壁画的生成式编辑研究", "en": "Generative editing of Chinese paintings and murals" },
+      "role": { "zh-Hans": "本科科研（学年论文）", "en": "Undergraduate researcher (year theses)" },
+      "advisor": { "zh-Hans": "胡琦瑶", "en": "Hu Qiyao" },
+      "start": "2026-03", "end": null,
       "highlights": [
-        { "zh-Hans": "在社团推广 AI 写作与排版工具并培训成员，排版效率提升约 80%", "en": "Introduced AI writing and layout tools to the society and trained members, raising layout efficiency by about 80%" },
-        { "zh-Hans": "搭建并维护「青年媒体社团知识中心」Wiki，沉淀工作规范与素材库，降低新人上手成本", "en": "Built and maintains the society's knowledge-centre wiki of working guidelines and assets, shortening onboarding for new members" },
-        { "zh-Hans": "用飞书多维表格搭建来稿、编辑、审稿流程，实现全流程线上管理", "en": "Moved submission, editing and review onto a Feishu Base workflow, putting the whole pipeline online" },
-        { "zh-Hans": "带领部门完成校园新媒体内容的策划、采写与编辑，统筹活动文案与传播物料", "en": "Leads the team in planning, reporting and editing campus new-media content, and coordinates event copy and promotional material" }
+        { "zh-Hans": "学年论文 II《基于承托接触锁定的中国壁画背景替换研究》：在 FLUX.2 上提出免训练的承托接触锁定方法，替换背景时保留人物及其承托物", "en": "Year thesis II, “Support-contact locking for background replacement in Chinese murals”: a training-free method on FLUX.2 that keeps figures and what they stand or sit on when the background is replaced" },
+        { "zh-Hans": "自建 MuralBG 测试集（230 个任务）：人物缺乏承托的输出比例由 27.4% 降至 11.3%；随机 50 个任务中人物完整且承托合理的比例为 88%，高于四种通用编辑器", "en": "Built the MuralBG benchmark (230 tasks): outputs with an unsupported figure fell from 27.4% to 11.3%; on 50 random tasks, 88% kept every figure with plausible support, ahead of four general-purpose editors" },
+        { "zh-Hans": "学年论文 I《面向中国画编辑的 AR 模型一致性保持与自适应计算研究》", "en": "Year thesis I, “Consistency preservation and adaptive computation in autoregressive models for Chinese painting editing”" }
       ],
-      "works": ["editor", "inside-qingmei"]
+      "tags": ["research", "ai-restoration"]
     },
     {
-      "id": "exp-waytoagi-ai-events", "type": "experience", "kind": "activity", "org": "org-waytoagi",
-      "title": { "zh-Hans": "AI 切磋者大会 · 西安", "en": "AI Sparring Meetup · Xi'an" },
-      "role": { "zh-Hans": "核心组织成员", "en": "Core organiser" },
-      "location": { "country": "CN", "city": { "zh-Hans": "西安", "en": "Xi'an" } },
-      "start": "2024", "end": null,
+      "id": "exp-2026-dachuang-sentiment", "type": "experience", "kind": "research", "org": "org-nwu",
+      "title": { "zh-Hans": "基于多通道深度学习的粒度融合情感分析研究与实现", "en": "Multi-granularity sentiment analysis with multi-channel deep learning" },
+      "role": { "zh-Hans": "项目负责人 · 大学生创新训练计划", "en": "Project lead · Undergraduate Innovation Training Program" },
+      "advisor": { "zh-Hans": "彭进业 教授", "en": "Prof. Peng Jinye" },
+      "start": "2026-06", "end": null,
       "highlights": [
-        { "zh-Hans": "参与策划并落地 11 场 AI 主题活动，覆盖西安高校 AI 爱好者 500 余人", "en": "Helped plan and run 11 AI-themed events reaching more than 500 AI enthusiasts from Xi'an universities" },
-        { "zh-Hans": "负责议程梳理、AI 领域嘉宾对接和现场统筹，并完成活动复盘", "en": "Owned agendas, speaker liaison and on-site coordination, and wrote the post-event reviews" }
-      ]
+        { "zh-Hans": "带领 3 人团队，构建句子级多通道注意力模型 RAGCB 与方面级情感知识增强图卷积模型 SEMWGCN（进行中）", "en": "Leads a team of three building RAGCB, a sentence-level multi-channel attention model, and SEMWGCN, an aspect-level graph convolutional model enhanced with sentiment knowledge (in progress)" },
+        { "zh-Hans": "开发面向社交媒体的情感分析系统原型（Flask + MongoDB）", "en": "Developing a sentiment analysis prototype for social media (Flask + MongoDB)" }
+      ],
+      "tags": ["research", "llm"]
     },
 
+    {
+      "id": "exp-2026-biaoshu", "type": "experience", "kind": "project",
+      "title": { "zh-Hans": "知虾 AI 标书系统", "en": "Zhixia AI Bid Writer" },
+      "role": { "zh-Hans": "产品设计与全栈开发", "en": "Product design and full-stack development" },
+      "start": "2026-03", "end": null,
+      "summary": {
+        "zh-Hans": "面向招投标场景的 AI 文档自动化平台：招标文件解析、企业知识库、标书生成、官方表单、CMA/CNAS 资质核查、审核与导出。",
+        "en": "An AI document-automation platform for tenders: tender parsing, a company knowledge base, bid generation, official forms, CMA/CNAS qualification checks, review and export."
+      },
+      "highlights": [
+        { "zh-Hans": "参与 Agent Workbench 建模，把完整标书任务拆成任务、缺口、操作日志、提案和导出阻断项等可审阅对象", "en": "Co-designed the Agent Workbench, breaking a full bid into reviewable objects: tasks, gaps, action logs, proposals and export blockers" },
+        { "zh-Hans": "把“AI 直接填表”改为“候选证据 → 结构化审阅 → 暴露缺口 → 提案 → 应用 → 导出门禁”的可追溯流程", "en": "Replaced “AI fills the form” with a traceable flow: candidate evidence → structured review → exposed gaps → proposal → apply → export gate" },
+        { "zh-Hans": "主仓库 47 个 PR（39 个已合并），相关提交 1300 余次", "en": "47 pull requests in the main repository (39 merged) and more than 1,300 related commits" }
+      ],
+      "works": ["biaoshu"], "tags": ["ai-writing", "saas", "agent", "document-generation"]
+    },
+    {
+      "id": "exp-2026-rubbing", "type": "experience", "kind": "project",
+      "title": { "zh-Hans": "从拓片到知识", "en": "From Rubbings to Knowledge" },
+      "role": { "zh-Hans": "队长 · 哑舍小分队", "en": "Team lead · Yashe team" },
+      "start": "2026",
+      "summary": {
+        "zh-Hans": "面向碑刻文献研究的多智能体工作流，参加 2026 书生国智科探挑战赛赛道六（AI for Social Science · 古代碑帖与拓片）。",
+        "en": "A multi-agent workflow for stone-inscription research, entered in Track 6 (AI for Social Science · ancient steles and rubbings) of the 2026 Shusheng Guozhi Ketan Challenge."
+      },
+      "highlights": [
+        { "zh-Hans": "让图像修复、文字识读、文献考证和知识组织共用同一份研究案卷，原件、坐标、版本与人工裁决全程留痕", "en": "Image restoration, transcription, textual research and knowledge organisation share one research dossier that records originals, coordinates, versions and human rulings throughout" },
+        { "zh-Hans": "以史晨碑为样例跑通原型：由一张上传拓片找到 11 张相关图像，另存增强版本，生成可回到碑文片段的知识网络与中文报告", "en": "Ran the prototype end to end on the Shichen Stele: one uploaded rubbing retrieved 11 related images, saved an enhanced version alongside the original, and produced a knowledge network and Chinese report traceable to passages of the inscription" },
+        { "zh-Hans": "带领 6 人跨学科团队（含指导专家），覆盖计算机视觉、科研、金融与科技传播", "en": "Led a six-person interdisciplinary team (including an advisor) spanning computer vision, research, finance and science communication" }
+      ],
+      "works": ["rubbing"], "tags": ["agent", "knowledge-graph", "research"]
+    },
     {
       "id": "exp-2026-huayun", "type": "experience", "kind": "project",
       "title": { "zh-Hans": "画韵新生", "en": "Huayun Reborn" },
       "role": { "zh-Hans": "队长 · 方案设计与组织协调", "en": "Team lead · solution design and coordination" },
       "start": "2026",
       "summary": {
-        "zh-Hans": "面向中华文化遗产修复与活化的 AI 平台，以 2026 年中国大学生计算机设计大赛西北地区赛（人工智能应用 · 实践赛）参赛作品提交。",
-        "en": "An AI platform for restoring and revitalising Chinese cultural heritage, entered in the 2026 Chinese Collegiate Computing Competition, Northwest Regional (AI Applications · Practice track)."
+        "zh-Hans": "面向中华文化遗产修复与活化的 AI 平台，获 2026 年中国大学生计算机设计大赛西北地区赛（人工智能应用 · 实践赛）二等奖。",
+        "en": "An AI platform for restoring and revitalising Chinese cultural heritage; second prize, 2026 Chinese Collegiate Computing Competition, Northwest Regional (AI Applications · Practice track)."
       },
       "highlights": [
         { "zh-Hans": "带领 4 人团队，负责一半的方案设计与 40% 的组织协调", "en": "Led a team of four, owning half of the solution design and 40% of coordination" },
@@ -97,13 +148,58 @@
       "works": ["huayun"], "tags": ["ai-restoration", "web-platform", "react"]
     },
     {
+      "id": "exp-2026-reme-hackathon", "type": "experience", "kind": "project", "org": "org-xiaomi",
+      "title": "Reme",
+      "role": { "zh-Hans": "姿态识别与界面开发", "en": "Pose recognition and UI development" },
+      "start": "2026-07", "end": "2026-08",
+      "summary": {
+        "zh-Hans": "第七届小米集团黑客马拉松 · 高校赛道 · Xiaomi MiMo 单元参赛项目，4 人团队 48 小时开发。",
+        "en": "Entry in the 7th Xiaomi Hackathon, university track, Xiaomi MiMo unit; built by a team of four in 48 hours."
+      },
+      "highlights": [
+        { "zh-Hans": "以 MiMo 为认知中枢的隐私优先主动关怀系统：监控画面转为火柴人骨架，把老人未说出口的困难转成家属行动卡片", "en": "A privacy-first proactive care system with MiMo as its reasoning core: camera feeds become stick-figure skeletons, and an elder's unspoken difficulties become action cards for family" },
+        { "zh-Hans": "负责基于 MediaPipe 33 关键点的本地姿态识别与老人端、家属端界面", "en": "Owned on-device pose recognition with MediaPipe's 33 landmarks and the elder and family interfaces" }
+      ],
+      "works": ["reme"], "tags": ["multimodal", "age-friendly"]
+    },
+    {
+      "id": "exp-2026-lianzhengrong", "type": "experience", "kind": "project",
+      "title": { "zh-Hans": "链证融", "en": "Lianzhengrong" },
+      "role": { "zh-Hans": "产品设计与开发", "en": "Product design and development" },
+      "start": "2026",
+      "summary": {
+        "zh-Hans": "企业经营认知 Agent，参加第二届全国人工智能应用创新大赛。",
+        "en": "An agent for understanding how a business operates, entered in the 2nd National AI Application Innovation Competition."
+      },
+      "highlights": [
+        { "zh-Hans": "“一企一档”：把企业的隐含优势整理成可核验证据，每条结论按已核实、企业陈述、推断、假设四档标注并回链原件页码", "en": "“One file per company”: turns a company's hidden strengths into verifiable evidence, tagging every conclusion as verified, company-stated, inferred or assumed and linking it back to source pages" },
+        { "zh-Hans": "金额与日期交给确定性计算，模型只做归纳；校验器与人工确认拦截越界结论", "en": "Amounts and dates are computed deterministically while the model only summarises; validators and human sign-off stop out-of-scope conclusions" }
+      ],
+      "works": ["lianzhengrong"], "tags": ["agent", "llm"]
+    },
+    {
+      "id": "exp-2026-mosheng", "type": "experience", "kind": "project",
+      "title": { "zh-Hans": "墨生 Mosheng", "en": "Mosheng" },
+      "role": { "zh-Hans": "iOS 原生开发", "en": "Native iOS development" },
+      "start": "2026",
+      "summary": {
+        "zh-Hans": "AI 古画修复与国风创作 App，参加第十一届（2026）中国高校计算机大赛 · 移动应用创新赛启航赛道。",
+        "en": "An app for AI restoration of ancient paintings and Chinese-style creation, entered in the launch track of the 11th (2026) China Collegiate Computing Contest – Mobile Application Innovation Contest."
+      },
+      "highlights": [
+        { "zh-Hans": "用 Swift 6 / SwiftUI 把网页产品重构为原生 iOS 应用，覆盖古画、壁画、碑帖修复与书法、水墨创作等 9 项工作流", "en": "Rebuilt the web product as a native iOS app in Swift 6 / SwiftUI, covering nine workflows from painting, mural and rubbing restoration to calligraphy and ink-wash creation" },
+        { "zh-Hans": "适配深色模式、减少动态效果、VoiceOver 与大字体", "en": "Supports dark mode, Reduce Motion, VoiceOver and large text" }
+      ],
+      "works": ["mosheng"], "tags": ["ios", "swift"]
+    },
+    {
       "id": "exp-2026-petalk", "type": "experience", "kind": "project",
       "title": { "zh-Hans": "宠言 Petalk", "en": "Petalk" },
       "role": { "zh-Hans": "开发成员", "en": "Developer" },
       "start": "2026",
       "highlights": [
         { "zh-Hans": "参与开发宠物 AI 交流平台，支持宠物主人与爱宠的 AI 互动对话", "en": "Helped build a pet AI platform where owners hold AI-mediated conversations with their pets" },
-        { "zh-Hans": "项目登上央视频《赢在 AI》节目展示", "en": "Featured on the CCTV Video programme Winning with AI" }
+        { "zh-Hans": "项目登上央视频《赢在 AI+》节目展示", "en": "Featured on the CCTV Video programme Winning with AI+" }
       ],
       "tags": ["llm"]
     },
@@ -128,14 +224,63 @@
       "tags": ["llm"]
     },
     {
-      "id": "exp-2024-layout-tool", "type": "experience", "kind": "project",
-      "title": { "zh-Hans": "公众号排版工具站", "en": "WeChat article layout tool" },
+      "id": "exp-2025-layout-tool", "aliases": ["exp-2024-layout-tool"], "type": "experience", "kind": "project",
+      "title": { "zh-Hans": "公众号排版与文档解析工具", "en": "WeChat article layout and document parsing tool" },
       "role": { "zh-Hans": "独立开发者", "en": "Sole developer" },
-      "start": "2024", "end": null,
+      "start": "2025-03", "end": "2026-01",
       "highlights": [
-        { "zh-Hans": "为公众号排版开发 Web 工具并持续迭代，每篇文章节省约 20 分钟排版时间，已在团队内推广使用", "en": "Built and keeps improving a web tool for WeChat article layout; saves about 20 minutes per article and is used across the team" }
+        { "zh-Hans": "从青媒真实排版流程出发，把文档解析、样式装配、图片处理、预览审核和发布前检查做成网页工具", "en": "Turned the Youth Media Centre's real layout workflow into a web tool for document parsing, style assembly, image handling, preview review and pre-publish checks" },
+        { "zh-Hans": "完成原型、域名部署和真实用户试用，每篇文章节省约 20 分钟排版时间", "en": "Took it from prototype to a deployed domain with real users; saves about 20 minutes of layout per article" }
       ],
       "works": ["editor"], "tags": ["editor", "cf-workers"]
+    },
+
+    {
+      "id": "exp-nwu-youth-media", "type": "experience", "kind": "activity", "org": "org-nwu-youth-media",
+      "role": { "zh-Hans": "文案采编部部长", "en": "Head of Copywriting and Editing" },
+      "start": "2025-06", "end": "2026-07",
+      "highlights": [
+        { "zh-Hans": "在部门推广 AI 写作与排版工具并培训成员，排版效率提升约 80%，同时保留人工审校", "en": "Introduced AI writing and layout tools and trained members, raising layout efficiency by about 80% while keeping human proofreading" },
+        { "zh-Hans": "搭建并维护「青年媒体社团知识中心」Wiki，沉淀工作规范与素材库，降低新人上手成本", "en": "Built and maintained the knowledge-centre wiki of working guidelines and assets, shortening onboarding for new members" },
+        { "zh-Hans": "用飞书多维表格搭建来稿、编辑、审稿流程，实现全流程线上管理", "en": "Moved submission, editing and review onto a Feishu Base workflow, putting the whole pipeline online" },
+        { "zh-Hans": "负责新人培训、任务分发、稿件编辑、审核流转与截止时间管理；卸任时写下 15 节交接长文《置身青媒内》", "en": "Ran onboarding, task assignment, editing, review routing and deadlines; on stepping down, wrote Inside Qingmei, a 15-part handover account" }
+      ],
+      "works": ["editor", "inside-qingmei"]
+    },
+    {
+      "id": "exp-nwu-youth-media-member", "type": "experience", "kind": "activity", "org": "org-nwu-youth-media",
+      "role": { "zh-Hans": "文案采编部成员", "en": "Copywriting and Editing member" },
+      "start": "2024-09", "end": "2025-06",
+      "highlights": [
+        { "zh-Hans": "参与迎新晚会、运动会等 10 余篇推送的文字与编辑，《NWU 温度计爆表》阅读量 1200+", "en": "Wrote and edited more than 10 posts, including the welcome gala and sports day; “NWU's Thermometer Bursts” passed 1,200 reads" }
+      ]
+    },
+    {
+      "id": "exp-waytoagi-ai-events", "type": "experience", "kind": "activity", "org": "org-waytoagi",
+      "title": { "zh-Hans": "AI 切磋者大会 · 西安", "en": "AI Sparring Meetup · Xi'an" },
+      "role": { "zh-Hans": "核心组织成员", "en": "Core organiser" },
+      "location": { "country": "CN", "city": { "zh-Hans": "西安", "en": "Xi'an" } },
+      "start": "2024", "end": null,
+      "highlights": [
+        { "zh-Hans": "参与策划并落地 11 场 AI 主题活动，覆盖西安高校 AI 爱好者 500 余人", "en": "Helped plan and run 11 AI-themed events reaching more than 500 AI enthusiasts from Xi'an universities" },
+        { "zh-Hans": "负责议程梳理、AI 领域嘉宾对接和现场统筹，并完成活动复盘", "en": "Owned agendas, speaker liaison and on-site coordination, and wrote the post-event reviews" }
+      ]
+    },
+    {
+      "id": "exp-xiaomi-campus-club", "type": "experience", "kind": "activity", "org": "org-xiaomi-nwu-club",
+      "role": { "zh-Hans": "成员", "en": "Member" },
+      "start": "2025", "end": "2026",
+      "highlights": [
+        { "zh-Hans": "负责社群活跃与用户互动，通过内容运营提升群聊活跃度", "en": "Kept the community active and engaged users, using content to lift group-chat activity" }
+      ]
+    },
+    {
+      "id": "exp-shaanxi-history-museum-volunteer", "type": "experience", "kind": "volunteer", "org": "org-shaanxi-history-museum",
+      "role": { "zh-Hans": "志愿者", "en": "Volunteer" },
+      "start": "2025", "end": "2026",
+      "highlights": [
+        { "zh-Hans": "负责观众引导与讲解服务，累计服务时长超过 100 小时", "en": "Guided visitors and gave tours, volunteering more than 100 hours" }
+      ]
     },
 
     {
@@ -143,13 +288,34 @@
       "title": { "zh-Hans": "2026 书生国智科探挑战赛", "en": "2026 Shusheng Guozhi Ketan Challenge" },
       "rank": { "zh-Hans": "自由赛道 · 创新潜力奖", "en": "Innovation Potential Award, Open Track" },
       "issuer": "org-shailab", "date": "2026-10-23", "level": "other", "tier": "other",
+      "summary": { "zh-Hans": "作品《从拓片到知识》，队长", "en": "For From Rubbings to Knowledge, as team lead" },
+      "works": ["rubbing"],
       "evidence": [{ "note": { "zh-Hans": "上海人工智能实验室、壁仞科技联合颁发证书", "en": "Certificate issued jointly by Shanghai Artificial Intelligence Laboratory and Biren Technology" } }]
+    },
+    {
+      "id": "award-2026-4c-northwest", "type": "award",
+      "title": { "zh-Hans": "2026 年中国大学生计算机设计大赛 · 西北地区赛", "en": "2026 Chinese Collegiate Computing Competition · Northwest Regional" },
+      "rank": { "zh-Hans": "人工智能应用 · 实践赛 二等奖", "en": "Second prize, AI Applications · Practice track" },
+      "issuer": "org-4c", "date": "2026-05", "level": "regional", "tier": "second",
+      "credentialId": "XBS-26-4351",
+      "summary": { "zh-Hans": "作品《画韵新生》，第一作者", "en": "For Huayun Reborn, as first author" },
+      "works": ["huayun"]
+    },
+    {
+      "id": "award-2025-douyin-ai-creator", "type": "award",
+      "title": { "zh-Hans": "第一届抖音 AI 创变者计划", "en": "1st Douyin AI Creator Programme" },
+      "rank": { "zh-Hans": "决赛选手", "en": "Finalist" },
+      "issuer": "org-douyin", "date": "2025-09", "level": "national", "tier": "finalist",
+      "location": { "country": "CN", "city": { "zh-Hans": "北京", "en": "Beijing" } },
+      "summary": { "zh-Hans": "作品《智游文境》，晋级北京线下决赛（2025 年 9 月 13–17 日）", "en": "For Zhiyou Wenjing; advanced to the on-site final in Beijing (13–17 September 2025)" },
+      "works": ["zhiyou"]
     },
     {
       "id": "award-2025-ai-hackathon-xjtu", "type": "award",
       "title": { "zh-Hans": "AI Hackathon Tour 高校联赛", "en": "AI Hackathon Tour University League" },
       "rank": { "zh-Hans": "西安交通大学赛区第一名", "en": "1st place, Xi'an Jiaotong University division" },
-      "issuer": "org-ai-hackathon-tour", "date": "2025", "level": "other", "tier": "first"
+      "issuer": "org-ai-hackathon-tour", "date": "2025", "level": "other", "tier": "first",
+      "summary": { "zh-Hans": "作品灵愈 AI", "en": "For Lingyu AI" }
     },
     {
       "id": "award-2025-ai-practice-pioneer", "type": "award",
@@ -160,16 +326,28 @@
   ],
   "skills": [
     {
-      "id": "skill-frontend", "name": { "zh-Hans": "前端开发", "en": "Front-end development" },
-      "items": ["HTML", "CSS", "JavaScript", "Vue.js", "React"]
+      "id": "skill-product", "name": { "zh-Hans": "AI 产品", "en": "AI product" },
+      "items": [
+        { "zh-Hans": "业务拆解：用户角色、任务状态、异常分流、审核流、验收门禁", "en": "Process breakdown: user roles, task states, exception routing, review flows, acceptance gates" },
+        { "zh-Hans": "Agent 工作台、RAG、证据回源与人工复核", "en": "Agent workbenches, RAG, evidence tracing and human review" },
+        { "zh-Hans": "PRD、MVP、流程图", "en": "PRDs, MVPs, flow diagrams" }
+      ]
     },
     {
-      "id": "skill-ai-tools", "name": { "zh-Hans": "AI 与 AIGC 工具", "en": "AI and generative tools" },
-      "items": ["Coze", "n8n", "Midjourney", "Sora", { "zh-Hans": "即梦", "en": "Jimeng" }, { "zh-Hans": "悠船", "en": "Youchuan" }, { "zh-Hans": "Prompt 设计", "en": "Prompt design" }]
+      "id": "skill-frontend", "name": { "zh-Hans": "前端", "en": "Front end" },
+      "items": ["React", "Vite", "TypeScript", "Vue.js", "Ant Design", "Tailwind CSS", "Zustand", "Vitest", "Swift / SwiftUI"]
     },
     {
-      "id": "skill-automation", "name": { "zh-Hans": "自动化与效率", "en": "Automation" },
-      "items": [{ "zh-Hans": "n8n 工作流编排", "en": "n8n workflow orchestration" }, { "zh-Hans": "影刀 RPA", "en": "ShadowBot RPA" }, { "zh-Hans": "飞书多维表格", "en": "Feishu Base" }]
+      "id": "skill-backend", "name": { "zh-Hans": "后端与文档", "en": "Back end and documents" },
+      "items": ["NestJS", "TypeORM", "PostgreSQL", "Redis", "FastAPI", "Python", "python-docx", "ReportLab", "Jest", "pytest", "Cloudflare Workers"]
+    },
+    {
+      "id": "skill-ai-tools", "name": { "zh-Hans": "AI 与 Agent 工具", "en": "AI and agent tools" },
+      "items": ["Codex", "Claude Code", "Cursor", "Trae", "Qoder", "Manus", "Coze", "n8n", "Midjourney", { "zh-Hans": "即梦", "en": "Jimeng" }]
+    },
+    {
+      "id": "skill-automation", "name": { "zh-Hans": "自动化与协作", "en": "Automation and collaboration" },
+      "items": [{ "zh-Hans": "n8n 工作流编排", "en": "n8n workflow orchestration" }, { "zh-Hans": "影刀 RPA", "en": "ShadowBot RPA" }, { "zh-Hans": "飞书多维表格与知识库", "en": "Feishu Base and wiki" }]
     },
     {
       "id": "skill-content", "name": { "zh-Hans": "内容与社群", "en": "Content and community" },
@@ -180,12 +358,19 @@
     "default": {
       "title": { "zh-Hans": "履历", "en": "Curriculum Vitae" },
       "sections": ["education", "experience", "award", "publication", "patent", "software-copyright", "certificate"],
-      "highlight": ["exp-2026-huayun", "award-2026-intern-challenge"]
+      "highlight": ["exp-2026-biaoshu", "exp-2026-huayun", "award-2026-4c-northwest", "award-2026-intern-challenge"]
     },
     "job-pm": {
       "title": { "zh-Hans": "求职版 · AI 产品经理实习", "en": "Application · AI product management internship" },
       "sections": ["experience", "award", "education"],
-      "highlight": ["exp-2026-huayun", "exp-nwu-youth-media", "award-2026-intern-challenge"]
+      "exclude": ["exp-nwu-youth-media-member", "exp-2025-interview-review"],
+      "highlight": ["exp-2026-biaoshu", "exp-2026-huayun", "exp-nwu-youth-media", "award-2026-4c-northwest"]
+    },
+    "research": {
+      "title": { "zh-Hans": "科研版", "en": "Research" },
+      "sections": ["education", "experience", "award"],
+      "include": ["edu-*", "exp-nwu-research-*", "exp-2026-dachuang-*", "exp-2026-rubbing", "exp-2026-huayun", "award-*"],
+      "highlight": ["exp-nwu-research-mural", "award-2026-intern-challenge"]
     }
   }
 }
