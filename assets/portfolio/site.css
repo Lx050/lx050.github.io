@@ -7,6 +7,14 @@
 .gate-hero h1 { font: 600 clamp(48px, 7vw, 96px)/1.05 var(--serif); letter-spacing: .12em; margin: 0 0 24px; }
 .gate-hero h1 small { display: block; font: 400 clamp(15px, 1.6vw, 19px)/1.4 var(--serif); letter-spacing: .3em; color: var(--ink-3); margin-top: 18px; }
 .gate-hero .lead { font-size: 17px; line-height: 1.9; color: var(--ink-2); max-width: 32em; margin: 0; }
+/* 诗句：首页各入口的题辞；cite 为出处小字，自作无出处 */
+.verse { font-family: var(--serif); color: var(--ink-2); letter-spacing: .18em; line-height: 2.1; }
+.door p.verse { font-size: 16px; letter-spacing: .16em; line-height: 2.05; max-width: none; }
+.gate-hero .hero-verse { margin: 0; font-size: clamp(17px, 1.9vw, 21px); letter-spacing: .32em; line-height: 2.2; color: var(--ink-2); }
+.verse cite { display: block; margin-top: 6px; font: 400 12px/1.6 var(--serif); font-style: normal; letter-spacing: .14em; color: var(--ink-3); }
+.verse cite::before { content: "—— "; }
+.verse.small { font-size: 14.5px; margin: 0 0 18px; }
+.foot .verse.small { margin: 0 0 10px; }
 .gate-hero .facts { margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink-3); letter-spacing: .08em; line-height: 2.1; text-align: right; }
 .gate-hero .facts a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-2); }
 .gate-hero .facts a:hover { color: var(--seal); border-color: var(--seal); }
