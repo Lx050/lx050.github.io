@@ -110,6 +110,10 @@ def chapters(path, body):
         t = line.strip()
         if aside is not None:
             if t == ':::':
+                if aside['kind'] == 'photo':
+                    for pid in aside['lines']:
+                        if pid not in PHOTOS:
+                            raise SystemExit(f'{path}: no photo {pid} in data/photos.json')
                 ch['asides'].append(aside)
                 aside = None
             elif t:
@@ -128,9 +132,9 @@ def chapters(path, body):
         if t.startswith('::: '):
             flush()
             kind, _, rest = t[4:].partition(' ')
-            if kind not in ('quote', 'big', 'list', 'time', 'art'):
+            if kind not in ('quote', 'big', 'list', 'time', 'art', 'photo'):
                 raise SystemExit(f'{path}: unknown panel "{kind}"')
-            aside = {'kind': kind, 'label': rest.strip(), 'lines': []}
+            aside = {'kind': kind, 'label': rest.strip(), 'lines': [], 'at': len(ch['blocks'])}
             if kind == 'art':
                 name, _, label = rest.strip().partition(' ')
                 if not (ART / f'{name}.svg').exists():
@@ -178,6 +182,14 @@ def panel(a):
     if a['kind'] == 'time':
         q = '<br>'.join(inline(l) for l in lines[1:])
         return f'<figure class="panel panel-time reveal">{label}<span class="t">{re.sub(r"\^(.+?)\^", r"<sup>\1</sup>", e(lines[0]))}</span><span class="q">{q}</span></figure>'
+    if a['kind'] == 'photo':
+        imgs = []
+        for pid in a['lines']:
+            ph = PHOTOS[pid]
+            shape = 'p' if ph['h'] > ph['w'] * 1.1 else 'l'
+            imgs.append(f'<img class="{shape}" src="../../assets/photos/{pid}-s.webp" srcset="../../assets/photos/{pid}-s.webp 420w, ../../assets/photos/{pid}.webp 720w" sizes="(max-width: 960px) 92vw, 460px" width="{ph["w"]}" height="{ph["h"]}" loading="lazy" decoding="async" alt="{e(ph["caption"])}">')
+        by = f'<figcaption class="by">{e(a["label"])}</figcaption>' if a['label'] else ''
+        return f'<figure class="panel panel-photo reveal"><div class="ph">{"".join(imgs)}</div>{by}</figure>'
     art = (ART / f'{a["name"]}.svg').read_text(encoding='utf-8').strip()
     by = f'<span class="by">{e(a["label"])}</span>' if a['label'] else ''
     return f'<figure class="panel panel-art reveal" aria-hidden="true">{art}{by}</figure>'
@@ -351,15 +363,18 @@ def themed(meta, chs, no, prev, nxt):
         scene = c['scene'] or theme
         hint = f'<span class="chapter-hint" aria-hidden="true">{e(c["hint"])}</span>' if c['hint'] else ''
         date = f'<span class="chapter-date">{e(c["date"])}</span>' if c['date'] else '<span class="chapter-date"></span>'
-        margin = f'<aside class="chapter-margin">{"".join(panel(a) for a in c["asides"])}</aside>' if c['asides'] else '<div></div>'
+        flow = []
+        for k, b in enumerate(c['blocks'] + [None]):
+            flow += ['        ' + panel(a) for a in c['asides'] if a['at'] == k]
+            if b is not None:
+                flow.append('        ' + prose(b))
         body.append(f'''<section class="chapter" id="ch-{i}" data-scene="{scene}" aria-labelledby="ch-{i}-t">
   <div class="wrap">
     <header class="chapter-heading"><span class="chapter-number" aria-hidden="true">{i:02d}</span>{date}{hint}<h2 class="chapter-title" id="ch-{i}-t">{e(c["title"])}</h2></header>
     <div class="chapter-grid">
       <div class="chapter-prose">
-{chr(10).join("        " + prose(b) for b in c["blocks"])}
+{chr(10).join(flow)}
       </div>
-      {margin}
     </div>
   </div>
 </section>''')
@@ -427,6 +442,9 @@ def tikuan(meta):
         return f'<p class="lead-small">{e(meta["summary"])}</p>'
     cite = f'<cite>{e(meta["cite"])}</cite>' if meta.get('cite') else ''
     return '<p class="tk lg">' + ''.join(f'<span>{e(c)}</span>' for c in cols) + cite + '</p>'
+
+
+PHOTOS = {p['id']: p for p in json.loads((ROOT / 'data/photos.json').read_text(encoding='utf-8'))['photos']} if (ROOT / 'data/photos.json').exists() else {}
 
 
 def photo_counts():
