@@ -29,13 +29,14 @@
 </div>
 
 <div class="hud-tr">
+  <button id="btnStele" title="碑文 (C)">碑文</button>
   <button id="btnDir" title="作品目录 (Tab)">目录</button>
   <button id="btnMap" class="wide" aria-pressed="true" title="小地图 (M)">地图</button>
   <button id="btnSound" aria-pressed="true" title="声音">声音</button>
   <a href="./" title="返回作品集">作品集</a>
 </div>
 
-<div class="hint glass"><kbd>WASD</kbd> 移动 · <kbd>Shift</kbd> 跑 · <kbd>Space</kbd> 跳 · 拖动转视角 · <kbd>E</kbd> 查看 · <kbd>Tab</kbd> 目录</div>
+<div class="hint glass"><kbd>WASD</kbd> 移动 · <kbd>Shift</kbd> 跑 · <kbd>Space</kbd> 跳 · 拖动转视角 · <kbd>E</kbd> 查看 · <kbd>C</kbd> 碑文 · <kbd>Tab</kbd> 目录</div>
 <canvas id="minimap" width="336" height="336" aria-hidden="true"></canvas>
 
 <div class="prompt glass hidden" id="prompt"><span class="dot"></span><b id="promptName"></b><button id="promptBtn"><span class="k">E </span>查看</button></div>
@@ -55,9 +56,19 @@
   <header><h2 class="serif">作品目录</h2><button class="close" id="dirClose" style="border:0;background:none;color:var(--ink-3);font-size:18px" aria-label="关闭">×</button></header>
   <div class="scroll" id="dirList"></div>
   <footer><span>点击条目直接前往</span><button id="reset">重置点亮进度</button></footer>
+  <p class="credit">配乐：古琴《阳关三叠》《醉渔唱晚》，CharlieHuang 演奏，<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-SA 3.0</a></p>
+</aside>
+
+<aside class="stele glass hidden" id="stele" role="dialog" aria-modal="false" aria-labelledby="steleTitle">
+  <button class="close" id="steleClose" aria-label="关闭">×</button>
+  <header><h2 class="serif" id="steleTitle">灯港记</h2><span id="steleN"></span></header>
+  <p class="sub">每点亮一盏灯，拓得一字，飞到中央岛的碑上。三十六字集齐，碑文自成。</p>
+  <div class="rub serif" id="steleText"></div>
+  <p class="note" id="steleNote"></p>
 </aside>
 
 <div class="toast glass" id="toast"><b></b><span></span></div>
+<div class="now-playing" id="nowPlaying" aria-live="polite">♪ <b></b> · CharlieHuang 演奏 · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
 
 <div class="touch">
   <div class="joy" id="joy"><i></i></div>
@@ -69,11 +80,12 @@
   <div class="box">
     <p class="eyebrow">LX050 · PORTFOLIO WORLD</p>
     <h1 class="serif">灯港</h1>
-    <p>夜海上有六座岛，岛上的亭子里陈列着作品。<br>每座亭子檐下挂一盏灯，走近把它点亮；整座岛点亮后灯柱会升起，全部点亮后灯塔变成金色。</p>
+    <p>夜海上有六座岛，岛上的亭子里陈列着作品。<br>每座亭子檐下挂一盏灯，走近把它点亮，灯里会飞出一个字，落到中央岛的碑上。三十六盏灯点齐，碑文自成。</p>
     <div class="keys">
       <kbd>W A S D</kbd><span>移动（Shift 奔跑，Space 跳）</span>
       <kbd>拖动鼠标</kbd><span>转动视角，滚轮缩放</span>
       <kbd>E</kbd><span>查看身边的作品</span>
+      <kbd>C</kbd><span>碑文：已集到的字</span>
       <kbd>Tab</kbd><span>作品目录，可直接前往</span>
     </div>
     <p class="touch-keys">左下摇杆移动，拖动屏幕转视角，靠近灯时点“查看”。</p>

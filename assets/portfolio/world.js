@@ -51,6 +51,15 @@
   try { (JSON.parse(localStorage.getItem(KEY) || '[]') || []).forEach(id => { if (P.works.some(w => w.id === id)) lit.add(id); }); } catch (e) { /* private mode */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...lit])); } catch (e) { /* ignore */ } };
 
+  // ── 拓字集碑: every lantern yields one character of the harbour's inscription ──
+  // 《灯港记》, six lines of six, one line per direction in spirit; characters follow the catalogue order
+  const STELE_TITLE = '灯港记', STELE_SIGN = '丙午冬日 集于灯港';
+  const STELE_LINES = ['残卷旧拓重光', '案牍交付灵机', '灯下守候亲人', '掌上山海可游', '纸上故人长在', '暗处线路长明'];
+  const GLYPHS = [...STELE_LINES.join('')];
+  const glyphIndex = w => P.works.indexOf(w) % GLYPHS.length;
+  const glyphOf = w => GLYPHS[glyphIndex(w)];
+  const shown = new Set(lit);   // characters already on the stone (lit minus those still in flight)
+
   // ── ink-wash materials ──────────────────────────────────
   // three tones of light (toon gradient) + an inverted-hull ink line around each solid
   const GRAD = new T.DataTexture(new Uint8Array([72, 150, 255]), 3, 1, T.LuminanceFormat);
@@ -153,6 +162,7 @@
     const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.anisotropy = 4;
     const paint = () => { g.clearRect(0, 0, w, h); draw(g, w, h); tex.needsUpdate = true; };
     paint(); redraws.push(paint);
+    tex.paint = paint;
     return tex;
   }
   // 匾额: dark lacquer board, pigment frame, gilt lettering
@@ -380,6 +390,62 @@
     sign.position.set(0, 18.4, 0); scene.add(sign);
     lighthouse.userData.sign = sign;
   }
+
+  // the stele (碑) on the central island: dark stone, the inscription appears as a white rubbing
+  const stele = (() => {
+    const a = -1.0, r = 12.2, x = Math.cos(a) * r, z = Math.sin(a) * r;
+    const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = Math.atan2(-x, -z);   // face the pagoda
+    const pp = Parts();
+    pp.add(Box(3.1, 0.5, 1.6), 'base', 0, 0.25, 0);
+    pp.add(Box(2.7, 0.32, 1.25), 'base', 0, 0.66, 0);
+    pp.add(Box(2.3, 3.2, 0.42), 'slab', 0, 0.82 + 1.6, 0);
+    pp.add(Cyl(1.15, 1.15, 0.42, 28), 'slab', 0, 4.02, 0, Math.PI / 2);
+    pp.add(Box(0.9, 0.62, 0.05), 'base', 0, 4.48, 0.215);
+    buildParts(pp, { base: toon(0x55524b), slab: toon(0x2a2b2c) }, 0.04, g);
+    // canvas: 8 columns read right to left — title, six lines, signature
+    const W = 768, H = 1097, PITCH = 84, ROW0 = 130, ROWH = (H - 220) / 6;
+    const colX = c => W - 48 - 42 - c * PITCH;
+    const cell = i => [colX(1 + Math.floor(i / 6)), ROW0 + ROWH / 2 + (i % 6) * ROWH];
+    const bg = document.createElement('canvas'); bg.width = W; bg.height = H;
+    {
+      const b = bg.getContext('2d'); b.fillStyle = '#131415'; b.fillRect(0, 0, W, H);
+      let sd = 11; const rr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+      for (let k = 0; k < 900; k++) { b.fillStyle = `rgba(${rr() < 0.5 ? '40,41,42' : '8,8,9'},${0.25 + rr() * 0.35})`; b.beginPath(); b.arc(rr() * W, rr() * H, 2 + rr() * 22, 0, 7); b.fill(); }
+      b.strokeStyle = 'rgba(232,226,213,.32)'; b.lineWidth = 3; b.strokeRect(22, 22, W - 44, H - 44);
+      b.lineWidth = 1; b.strokeRect(34, 34, W - 68, H - 68);
+      for (let c = 1; c < 8; c++) { b.strokeStyle = 'rgba(232,226,213,.06)'; b.beginPath(); b.moveTo(colX(c) + PITCH / 2, 60); b.lineTo(colX(c) + PITCH / 2, H - 60); b.stroke(); }
+    }
+    const erode = (g2, cx, cy, i, size) => {   // mottled, like ink not quite reaching the paper
+      let sd = 97 + i * 31; const rr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+      g2.globalCompositeOperation = 'destination-out';
+      for (let k = 0; k < 26; k++) { g2.globalAlpha = 0.25 + rr() * 0.5; g2.beginPath(); g2.arc(cx + (rr() - 0.5) * size, cy + (rr() - 0.5) * size, 1 + rr() * 3.5, 0, 7); g2.fill(); }
+      g2.globalAlpha = 1; g2.globalCompositeOperation = 'source-over';
+    };
+    const tex = canvasTex(W, H, g2 => {
+      g2.drawImage(bg, 0, 0);
+      g2.textAlign = 'center'; g2.textBaseline = 'middle';
+      g2.fillStyle = '#ebe5d7'; g2.font = `600 58px ${SERIF}`;
+      [...STELE_TITLE].forEach((ch, k) => g2.fillText(ch, colX(0), 150 + k * 84));
+      g2.fillStyle = 'rgba(235,229,215,.7)'; g2.font = `400 26px ${SERIF}`;
+      [...STELE_SIGN].forEach((ch, k) => g2.fillText(ch, colX(7), H - 96 - (STELE_SIGN.length - 1 - k) * 32));
+      g2.fillStyle = '#a8432e'; g2.fillRect(colX(7) - 17, H - 82, 34, 34);
+      g2.fillStyle = '#ebe5d7'; g2.font = `600 74px ${SERIF}`;
+      P.works.forEach(w => {
+        const i = glyphIndex(w), [cx, cy] = cell(i);
+        if (shown.has(w.id)) { g2.fillText(GLYPHS[i], cx, cy); erode(g2, cx, cy, i, 70); }
+        else { g2.strokeStyle = 'rgba(232,226,213,.11)'; g2.lineWidth = 1.5; g2.strokeRect(cx - 20, cy - 20, 40, 40); }
+      });
+    });
+    const face = new T.Mesh(new T.PlaneGeometry(2.1, 3.0), new T.MeshBasicMaterial({ map: tex, color: new T.Color(0.82, 0.82, 0.82) }));
+    face.position.set(0, 2.42, 0.212); g.add(face);
+    const glow = glowSprite(0xf3e6c8, 5, 0); glow.position.set(0, 2.4, 0.6); g.add(glow);
+    scene.add(g);
+    obstacles.push({ x, z, r: 1.75 });
+    // world position of a character's cell on the face (for the flying characters)
+    const cellWorld = i => { const [cx, cy] = cell(i); return face.localToWorld(new T.Vector3((cx / W - 0.5) * 2.1, (0.5 - cy / H) * 3.0, 0.05)); };
+    g.updateMatrixWorld(true);
+    return { g, x, z, face, glow, cellWorld, paint: tex.paint, front: new T.Vector3(-x, 0, -z).normalize(), pulse: 0 };
+  })();
 
   // bridges
   const lanternSpots = [];   // stone lanterns (GLB), placed once the model has loaded
@@ -766,6 +832,28 @@
     return { pts, pos, base };
   })();
 
+  // characters flying from a lantern to their place on the stele
+  const flights = [];
+  function glyphSprite(ch) {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const g = c.getContext('2d');
+    const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,214,150,.55)'); gr.addColorStop(1, 'rgba(255,214,150,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    g.fillStyle = '#fff7e8'; g.font = `600 78px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ch, 64, 68);
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
+    const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false }));
+    sp.renderOrder = 12;
+    return sp;
+  }
+  function fly(p) {
+    const a = new T.Vector3(); p.glow.getWorldPosition(a);
+    const i = glyphIndex(p.w), b = stele.cellWorld(i);
+    const d = a.distanceTo(b);
+    const c = a.clone().add(b).multiplyScalar(0.5); c.y += 6 + d * 0.18;
+    const sp = glyphSprite(GLYPHS[i]); sp.position.copy(a); sp.scale.setScalar(0.8); scene.add(sp);
+    flights.push({ id: p.w.id, sp, a, b, c, t: -0.35, dur: 1.4 + d / 38 });
+  }
+
   // particle bursts
   const bursts = [];
   function burst(x, y, z, color, n, speed, life) {
@@ -896,7 +984,8 @@
   addEventListener('keydown', e => {
     if (!started) { if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); start(); } return; }
     if (e.code === 'Tab') { e.preventDefault(); toggleDir(); return; }
-    if (e.code === 'Escape') { closeCard(); closeDir(); return; }
+    if (e.code === 'Escape') { closeCard(); closeDir(); closeStele(); return; }
+    if (e.code === 'KeyC' && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { toggleStele(); return; }
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
     if (e.code === 'KeyE' || (e.code === 'Enter' && document.activeElement === canvas)) { interact(); return; }
     if (e.code === 'KeyM') { toggleMap(); return; }
@@ -967,7 +1056,7 @@
       for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.2; }
       const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
       const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
-      const g = ctx.createGain(); g.gain.value = 0.16;
+      const g = ctx.createGain(); g.gain.value = 0.09;
       const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 0.09; lg.gain.value = 0.08;
       lfo.connect(lg); lg.connect(g.gain); lfo.start();
       src.connect(lp); lp.connect(g); g.connect(master); src.start();
@@ -985,10 +1074,41 @@
       chime(i) { if (!ctx) return; const t = ctx.currentTime, f = PENTA[i % PENTA.length]; tone(f, t, 1.6, 0.18); tone(f * 2, t + 0.07, 1.1, 0.07); tone(f * 1.5, t + 0.16, 1.3, 0.06); },
       chord() { if (!ctx) return; const t = ctx.currentTime; [523.25, 659.25, 783.99, 1046.5].forEach((f, k) => tone(f, t + k * 0.12, 2.6, 0.12)); },
       fanfare() { if (!ctx) return; const t = ctx.currentTime; [392, 523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, k) => { tone(f, t + k * 0.16, 3.2, 0.11); tone(f / 2, t + k * 0.16, 3.2, 0.05, 'triangle'); }); },
+      knock() { if (!ctx) return; const t = ctx.currentTime; tone(196, t, 0.5, 0.07, 'triangle'); tone(392, t + 0.02, 0.35, 0.03); },
       hop() { if (!ctx) return; const t = ctx.currentTime; tone(330, t, 0.15, 0.04, 'triangle'); },
       resume() { if (ctx && ctx.state === 'suspended') ctx.resume(); }
     };
   })();
+
+  // guqin while you walk: two recordings from assets/audio/tracks, alternating, fading in on start
+  const music = (() => {
+    const LIST = [
+      { f: 'guqin-yangguan-sandie.mp3', n: '阳关三叠' },
+      { f: 'guqin-zuiyu-changwan.mp3', n: '醉渔唱晚' }
+    ];
+    let el = null, i = Math.floor(Math.random() * LIST.length), on = true, vol = 0;
+    const TARGET = 0.42;
+    function load() {
+      el.src = `assets/audio/tracks/${LIST[i].f}`;
+      const pl = $('nowPlaying');
+      pl.querySelector('b').textContent = `古琴《${LIST[i].n}》`;
+      pl.classList.add('show'); clearTimeout(load.t); load.t = setTimeout(() => pl.classList.remove('show'), 7000);
+    }
+    return {
+      start() {
+        if (!el) {
+          el = new Audio(); el.preload = 'auto';
+          el.addEventListener('ended', () => { i = (i + 1) % LIST.length; load(); if (on) el.play().catch(() => {}); });
+          load();
+        }
+        if (on && !document.hidden) el.play().catch(() => {});
+      },
+      set(v) { on = v; if (!el) return; if (on) el.play().catch(() => {}); else el.pause(); },
+      tick(dt) { if (!el) return; vol = damp(vol, on && !document.hidden ? TARGET : 0, 0.8, dt); el.volume = clamp(vol, 0, 1); },
+      visibility() { if (!el) return; if (document.hidden) el.pause(); else if (on && started) el.play().catch(() => {}); }
+    };
+  })();
+  document.addEventListener('visibilitychange', () => music.visibility());
 
   // ── HUD / UI ────────────────────────────────────────────
   const TOUCH = matchMedia('(pointer: coarse)').matches;
@@ -1048,7 +1168,8 @@
   $('dirClose').addEventListener('click', closeDir);
   $('reset').addEventListener('click', () => {
     if (!confirm('清空所有已点亮的灯？')) return;
-    lit.clear(); save();
+    lit.clear(); save(); shown.clear(); stele.paint();
+    flights.splice(0).forEach(f => scene.remove(f.sp));
     pavilions.forEach(p => { p.lightT = 0; });
     islands.forEach(s => { s.beacon.on = 0; });
     allDone = false; hud();
@@ -1056,7 +1177,34 @@
   let mapOn = true;
   function toggleMap() { mapOn = !mapOn; $('minimap').classList.toggle('hidden', !mapOn); $('btnMap').setAttribute('aria-pressed', mapOn); }
   $('btnMap').addEventListener('click', toggleMap);
-  $('btnSound').addEventListener('click', e => { e.currentTarget.setAttribute('aria-pressed', sfx.toggle()); });
+  $('btnSound').addEventListener('click', e => { const on = sfx.toggle(); music.set(on); e.currentTarget.setAttribute('aria-pressed', on); });
+
+  // 碑文 panel: the inscription in vertical columns, read right to left
+  const byGlyph = GLYPHS.map((ch, i) => P.works.find(w => glyphIndex(w) === i));
+  function renderStele() {
+    const n = P.works.filter(w => shown.has(w.id)).length;
+    $('steleN').textContent = `${n} / ${GLYPHS.length}`;
+    $('steleText').innerHTML = STELE_LINES.map((line, r) => '<div>' + [...line].map((ch, k) => {
+      const i = r * 6 + k, w = byGlyph[i];
+      if (!w) return `<span class="g">${ch}</span>`;
+      return shown.has(w.id)
+        ? `<button class="g" data-id="${w.id}" title="拓自「${w.name}」">${ch}</button>`
+        : `<button class="g blank" data-id="${w.id}" title="点亮「${w.name}」可拓得此字" aria-label="未拓：点亮「${w.name}」可拓得"></button>`;
+    }).join('') + '</div>').join('');
+    $('steleNote').textContent = n === GLYPHS.length
+      ? '碑成。残卷旧拓重光，案牍交付灵机；灯下守候亲人，掌上山海可游；纸上故人长在，暗处线路长明。'
+      : `还差 ${GLYPHS.length - n} 字。空格是还没点亮的灯，点一下就去那里。`;
+  }
+  function openStele() { closeCard(); closeDir(); renderStele(); $('stele').classList.remove('hidden'); uiOpen = 'stele'; }
+  function closeStele() { if ($('stele').classList.contains('hidden')) return; $('stele').classList.add('hidden'); if (uiOpen === 'stele') uiOpen = null; canvas.focus({ preventScroll: true }); }
+  function toggleStele() { $('stele').classList.contains('hidden') ? openStele() : closeStele(); }
+  $('btnStele').addEventListener('click', toggleStele);
+  $('steleClose').addEventListener('click', closeStele);
+  $('steleText').addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]'); if (!b) return;
+    const p = pavilions.find(p => p.w.id === b.dataset.id);
+    closeStele(); teleport(p); openCard(p.w);
+  });
   $('promptBtn').addEventListener('click', () => interact());
 
   function teleport(p) {
@@ -1079,21 +1227,25 @@
     p.pulse = 1;
     burst(p.x, 1.8, p.z, (p.s.d.lamp || p.s.d.color), 36, 3.2, 1.4);
     sfx.chime(p.s.works.indexOf(p.w));
+    fly(p);
     hud();
     const done = p.s.works.every(w => lit.has(w.id));
     if (lit.size === P.works.length) {
       allDone = true; finale = 9;
-      setTimeout(() => { sfx.fanfare(); toast(`${P.works.length} 盏灯全部点亮`, '灯塔变成了金色。谢谢你走完整座灯港。', '#ffd27a'); }, 900);
+      setTimeout(() => { sfx.fanfare(); toast(`${P.works.length} 盏灯全部点亮`, '灯塔变成了金色，《灯港记》碑成。', '#ffd27a'); }, 900);
+      setTimeout(() => { if (!uiOpen) openStele(); }, 5200);
     } else if (done) {
       setTimeout(() => { sfx.chord(); toast(`${p.s.d.name} · 全部点亮`, `${p.s.works.length} 件作品，灯柱已升起`, (p.s.d.lamp || p.s.d.color)); }, 500);
       burst(p.s.x, 6, p.s.z, (p.s.d.lamp || p.s.d.color), 80, 6, 2.2);
     } else {
-      toast(`点亮「${p.w.name}」`, `${p.s.d.name} ${p.s.works.filter(w => lit.has(w.id)).length}/${p.s.works.length} · ${TOUCH ? '点“查看”' : '按 E 查看'}`, (p.s.d.lamp || p.s.d.color));
+      toast(`点亮「${p.w.name}」`, `拓得「${glyphOf(p.w)}」字，飞往碑上 · 集碑 ${lit.size}/${GLYPHS.length} · ${TOUCH ? '点“查看”' : '按 E 查看'}`, (p.s.d.lamp || p.s.d.color));
     }
   }
+  let atStele = false;
   function interact() {
     if (cardWork) { closeCard(); return; }
-    if (near) openCard(near.w);
+    if (uiOpen === 'stele') { closeStele(); return; }
+    if (near) openCard(near.w); else if (atStele) openStele();
   }
 
   // ── intro / start ───────────────────────────────────────
@@ -1104,7 +1256,7 @@
     if (started) return;
     started = true;
     $('intro').classList.add('hidden');
-    sfx.init(); sfx.resume();
+    sfx.init(); sfx.resume(); music.start();
     if (hashPav) { teleport(hashPav); openCard(hashPav.w); } else snapCamera();
     canvas.focus({ preventScroll: true });
   }
@@ -1157,6 +1309,7 @@
       mctx.beginPath(); mctx.arc(X(p.x), Z(p.z), on ? 4 : 3, 0, 7); mctx.fill();
     }
     mctx.fillStyle = allDone ? '#ffd27a' : '#e8e2d5'; mctx.beginPath(); mctx.arc(X(0), Z(0), 4, 0, 7); mctx.fill();
+    mctx.fillStyle = '#ebe5d7'; mctx.fillRect(X(stele.x) - 3, Z(stele.z) - 4, 6, 8);
     // view wedge + player
     const px = X(S.x), pz = Z(S.z), va = Math.atan2(-Math.cos(S.yaw), -Math.sin(S.yaw));
     mctx.fillStyle = 'rgba(255,214,150,.14)'; mctx.beginPath(); mctx.moveTo(px, pz); mctx.arc(px, pz, 46, va - 0.5, va + 0.5); mctx.fill();
@@ -1242,10 +1395,12 @@
       p.label.material.opacity = started ? clamp((24 - cd) / 8, 0, 1) : 0;
     }
     if (started && near) lightUp(near);
+    atStele = !near && Math.hypot(stele.x - S.x, stele.z - S.z) < 3.9;
     const pr = $('prompt');
-    if (started && near && !cardWork) {
-      pr.classList.remove('hidden'); pr.style.setProperty('--c', (near.s.d.lamp || near.s.d.color));
-      $('promptName').textContent = near.w.name; $('tAct').classList.remove('hidden');
+    if (started && (near || atStele) && !cardWork && uiOpen !== 'stele') {
+      pr.classList.remove('hidden'); pr.style.setProperty('--c', near ? (near.s.d.lamp || near.s.d.color) : '#ebe5d7');
+      $('promptName').textContent = near ? near.w.name : `《${STELE_TITLE}》 集碑 ${shown.size}/${GLYPHS.length}`;
+      $('tAct').classList.remove('hidden');
     } else { pr.classList.add('hidden'); $('tAct').classList.add('hidden'); }
     if (cardWork && !near) {
       const cp = pavilions.find(p => p.w === cardWork);
@@ -1300,6 +1455,23 @@
         burst(Math.cos(a) * r, 22 + Math.random() * 14, Math.sin(a) * r, c, 70, 7, 2.4);
       }
     }
+    // flying characters: rise from the lantern, arc over the water, settle into the stone
+    for (let i = flights.length - 1; i >= 0; i--) {
+      const f = flights[i]; f.t += dt / f.dur;
+      const k = clamp(f.t, 0, 1), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, u = 1 - e;
+      if (f.t < 0) { f.sp.position.copy(f.a); f.sp.position.y += (f.t + 0.35) * 2.2; }
+      else f.sp.position.set(u * u * f.a.x + 2 * u * e * f.c.x + e * e * f.b.x, u * u * f.a.y + 2 * u * e * f.c.y + e * e * f.b.y, u * u * f.a.z + 2 * u * e * f.c.z + e * e * f.b.z);
+      f.sp.scale.setScalar(0.8 + Math.sin(k * Math.PI) * 1.4 - k * 0.45);
+      if (f.t >= 1) {
+        scene.remove(f.sp); f.sp.material.map.dispose(); f.sp.material.dispose(); flights.splice(i, 1);
+        shown.add(f.id); stele.paint(); stele.pulse = 1; sfx.knock();
+        if (!$('stele').classList.contains('hidden')) renderStele();
+      }
+    }
+    stele.pulse = Math.max(0, stele.pulse - dt * 0.9);
+    stele.glow.material.opacity = stele.pulse * 0.7 + (shown.size === GLYPHS.length ? 0.18 + Math.sin(t * 1.4) * 0.05 : 0);
+    music.tick(dt);
+
     // fireflies
     const fp = flies.pos;
     flies.base.forEach((b, i) => {
@@ -1335,5 +1507,5 @@
   requestAnimationFrame(loop);
 
   // debug / test hook
-  window.__harbour = { pavilions, lit, teleport, state: S, islands, walkable, start, renderer, models: () => modelsLeft, visitor: () => !!player.userData.visitor };
+  window.__harbour = { pavilions, lit, teleport, state: S, islands, walkable, start, renderer, stele, shown, flights, openStele, models: () => modelsLeft, visitor: () => !!player.userData.visitor };
 })();
