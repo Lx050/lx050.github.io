@@ -4,7 +4,8 @@
   "updated": "2026-12-03",
   "locales": { "required": ["zh-Hans", "en"] },
   "person": {
-    "name": { "zh-Hans": "梁博星", "en": "Liang Boxing" },
+    "name": { "zh-Hans": "梁博星", "en": "Boxing Liang" },
+    "email": { "zh-Hans": "2919221187@qq.com", "en": "lx1201203@gmail.com" },
     "handle": "Lx050",
     "headline": {
       "zh-Hans": "智能科学与技术本科生 · AI 产品与全栈开发",

@@ -18,7 +18,7 @@
         "headline": { "description": "One-line positioning", "$ref": "common.schema.json#/$defs/text" },
         "summary": { "$ref": "common.schema.json#/$defs/text" },
         "location": { "$ref": "#/$defs/place" },
-        "email": { "description": "Only if it is meant to be public", "type": "string" },
+        "email": { "description": "Public contact address. A string, or one address per locale (e.g. a domestic address for zh-Hans, an international one for en)", "$ref": "common.schema.json#/$defs/text" },
         "languages": {
           "type": "array",
           "items": {
