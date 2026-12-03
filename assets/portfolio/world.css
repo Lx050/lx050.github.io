@@ -103,6 +103,7 @@ a { color: inherit; }
 .intro .eyebrow { color: #ffb060; letter-spacing: .3em; font-size: 12px; margin: 0; }
 .intro h1 { font-size: clamp(44px, 10vw, 72px); margin: 6px 0 4px; font-weight: 600; letter-spacing: .14em; text-shadow: 0 0 40px rgba(255,176,96,.25); }
 .intro p { color: var(--ink-2); margin: 10px 0; }
+.intro p.verse { font-size: 17px; line-height: 2.1; letter-spacing: .28em; margin: 18px 0; }
 .intro .keys { display: grid; grid-template-columns: auto auto; gap: 6px 14px; justify-content: center; text-align: left; font-size: 13px; color: var(--ink-2); margin: 18px 0 22px; }
 .intro .keys kbd { font: 600 11px/1 ui-monospace, monospace; padding: 3px 6px; border-radius: 4px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--ink); }
 .intro .start { padding: 13px 34px; border-radius: 999px; border: 0; background: var(--accent); color: #fff4ec; font-size: 16px; font-weight: 600; box-shadow: 0 0 30px rgba(168,67,46,.45); }

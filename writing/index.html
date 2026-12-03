@@ -28,8 +28,8 @@
 <link rel="preload" href="../data/essays.json" as="fetch" crossorigin>
 <link rel="preload" href="../data/works.json" as="fetch" crossorigin>
 <link rel="preload" href="../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/portfolio/portfolio.css?v=9cd3cfcf">
-<link rel="stylesheet" href="../assets/portfolio/site.css?v=b7a36f41">
+<link rel="stylesheet" href="../assets/portfolio/portfolio.css?v=a8402845">
+<link rel="stylesheet" href="../assets/portfolio/site.css?v=559db387">
 </head>
 <body>
 <header class="top">
@@ -47,17 +47,18 @@
 
 <main class="wrap">
   <section class="page-head">
-    <p class="kicker">文章 · WRITING</p>
-    <h1>写下身边的人</h1>
-    <p class="lead">早年的随笔、写给自己的志向、比赛和活动之后的回看；还有十篇写身边人与事的长文，各自是一个独立的网页。</p>
+    <div class="hero-ink">
+      <h1>文章</h1>
+      <p class="tk lg"><span>笔下有人</span><span>人后有城</span><span>十年灯火</span><span>一纸平生</span><span class="sign">博星题<i class="yin">博星</i></span></p>
+    </div>
   </section>
   <section class="sec" style="padding-top:24px" aria-labelledby="h-essays">
-    <div class="sec-head"><span class="seal">随</span><h2 id="h-essays">随笔</h2><span class="en">Essays</span><span class="rule"></span><span class="note" id="essaysNote"></span></div>
+    <div class="sec-head"><h2 id="h-essays">随笔</h2><span class="rule"></span><span class="note" id="essaysNote"></span></div>
     <div id="essays"><p class="empty">正在载入……</p></div>
   </section>
   <section class="sec" aria-labelledby="h-books">
-    <div class="sec-head"><span class="seal">书</span><h2 id="h-books">长文</h2><span class="en">Long reads</span><span class="rule"></span><span class="note" id="booksNote"></span></div>
-    <p class="lead" id="lead" style="margin:-24px 0 24px;color:var(--ink-2)"></p>
+    <div class="sec-head"><h2 id="h-books">长文</h2><span class="rule"></span><span class="note" id="booksNote"></span></div>
+    <div id="lead" style="margin:-24px 0 24px"></div>
     <div class="books" id="bookList"></div>
   </section>
 </main>
@@ -72,7 +73,7 @@
   </div>
 </footer>
 
-<script src="../assets/portfolio/data.js?v=083256d4"></script>
+<script src="../assets/portfolio/data.js?v=b9e81241"></script>
 <script>
 // 本站随笔：data/essays.json 由 tools/build-essays.py 生成
 fetch(new URL('data/essays.json', window.PORTFOLIO_DATA.root)).then(r => r.json()).then(function (E) {
@@ -92,10 +93,10 @@ window.PORTFOLIO_READY.then(function (P) {
   const DIG = '〇一二三四五六七八九';
   const d = P.districts.find(x => x.id === 'writing');
   const essays = P.works.filter(w => w.d === 'writing');
-  document.getElementById('lead').textContent = (d && d.blurb) || '';
+  document.getElementById('lead').innerHTML = d ? tikuan(d.verse, { line: true }) : '';
   document.getElementById('booksNote').textContent = `${essays.length} 篇`;
   document.getElementById('bookList').innerHTML = essays.map((w, i) => `<a class="book" href="${esc(w.url)}" target="_blank" rel="noopener" style="--c:${d ? d.color : 'var(--seal)'}">
-      <span class="num">${i + 1 < 10 ? '〇' + DIG[i + 1] : '一〇'}</span><h4>${esc(w.name)}</h4><span class="sub">${esc(w.tag)}</span><p>${esc(w.desc)}</p><span class="arrow">读 ↗</span>
+      <span class="num">${String(i + 1).padStart(2, '0').split('').map(n => DIG[n]).join('')}</span><h4>${esc(w.name)}</h4><span class="sub">${esc(w.tag)}</span>${tikuan(w.verse, { line: true })}<span class="arrow">读 ↗</span>
     </a>`).join('');
 }).catch(function (e) {
   console.error(e);

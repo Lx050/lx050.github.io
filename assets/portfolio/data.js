@@ -11,6 +11,16 @@
  */
 (function () {
   'use strict';
+  // 题款：verse = {text, cite?}。竖写时按标点分行、去掉标点；横写时保留标点。
+  const escT = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  window.tikuan = function (v, o) {
+    if (!v || !v.text) return '';
+    o = o || {};
+    if (o.line) return `<p class="tk-line ${o.cls || ''}">${escT(v.text)}${v.cite ? `<cite>${escT(v.cite)}</cite>` : ''}</p>`;
+    const cols = v.text.split(/[，。；？！、,.;?!]+/).filter(Boolean).map(c => `<span>${escT(c)}</span>`).join('');
+    const tail = v.cite ? `<cite>${escT(v.cite)}</cite>` : o.sign ? `<span class="sign">${escT(o.sign)}${o.seal ? `<i class="yin">${escT(o.seal)}</i>` : ''}</span>` : '';
+    return `<p class="tk ${o.cls || ''}">${cols}${tail}</p>`;
+  };
   const script = document.currentScript;
   const ROOT = new URL('../../', script ? script.src : location.href);   // this file lives in assets/portfolio/
   const FALLBACK = ['zh-Hans', 'en'];
@@ -61,14 +71,14 @@
 
     // ── catalogue ──
     const districts = W.districts.map(d => ({
-      id: d.id, name: t(d.name), en: pick(d.name, 'en'), pigment: t(d.pigment), color: d.color, lamp: d.lamp, blurb: t(d.blurb), raw: d
+      id: d.id, name: t(d.name), en: pick(d.name, 'en'), pigment: t(d.pigment), color: d.color, lamp: d.lamp, blurb: t(d.blurb), verse: d.verse || null, raw: d
     }));
     const tagLabel = id => t(W.tags[id]) || id;
     const works = W.works.map((w, i) => {
       const L = w.links || {}, m = w.media || {};
       return {
         id: w.id, i, d: w.district, district: districts.find(x => x.id === w.district),
-        name: t(w.name), tag: t(w.tagline), desc: t(w.summary),
+        name: t(w.name), tag: t(w.tagline), desc: t(w.summary), verse: w.verse || null,
         url: L.site, alt: L.mirror, repo: L.repo, demo: L.demo,
         host: t(w.hosting), status: w.status, featured: w.featured,
         tags: w.tags || [], stack: (w.tags || []).map(tagLabel),

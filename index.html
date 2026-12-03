@@ -36,8 +36,8 @@
 <link rel="preload" href="data/works.json" as="fetch" crossorigin>
 <link rel="preload" href="data/cv.json" as="fetch" crossorigin>
 <link rel="preload" href="assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/portfolio/portfolio.css?v=9cd3cfcf">
-<link rel="stylesheet" href="assets/portfolio/site.css?v=b7a36f41">
+<link rel="stylesheet" href="assets/portfolio/portfolio.css?v=a8402845">
+<link rel="stylesheet" href="assets/portfolio/site.css?v=559db387">
 </head>
 <body>
 <header class="top">
@@ -55,9 +55,9 @@
 
 <main>
   <section class="wrap gate-hero">
-    <div>
+    <div class="hero-ink">
       <h1>梁博星</h1>
-      <p class="verse hero-verse">残缣犹有色，旧墨未曾干。<br>知也不知处，一灯照夜阑。</p>
+      <p class="tk lg"><span>残缣犹有色</span><span>旧墨未曾干</span><span>知也不知处</span><span>一灯照夜阑</span><span class="sign">博星题<i class="yin">博星</i></span></p>
     </div>
     <ul class="facts" id="facts"></ul>
   </section>
@@ -65,35 +65,35 @@
   <nav class="wrap doors" aria-label="入口">
     <a class="door wide reveal" href="works/" style="--c:#c0563e">
       <div class="head"><h2>作品集</h2></div>
-      <p class="verse">缣残补色，牍乱成章；<br>灯前扶老，局上为王。</p>
+      <p class="tk"><span>缣残补色</span><span>牍乱成章</span><span>灯前扶老</span><span>局上为王</span></p>
       <div class="covers" id="covers" aria-hidden="true"></div>
       <div class="foot-line"><span id="worksCount"></span><span class="arrow">→</span></div>
     </a>
     <a class="door" href="writing/" style="--c:#7d8f6a">
       <div class="head"><h2>文章</h2></div>
-      <p class="verse">少年言志，赛罢回眸；<br>故人入卷，长安入秋。</p>
+      <p class="tk"><span>少年言志</span><span>赛罢回眸</span><span>故人入卷</span><span>长安入秋</span></p>
       <div class="foot-line"><span id="essayCount"></span><span class="arrow">→</span></div>
     </a>
     <a class="door" href="journey/" style="--c:#c39a4a">
       <div class="head"><h2>轨迹</h2></div>
-      <p class="verse">泥上偶然留指爪，<br>鸿飞那复计东西。<cite>苏轼《和子由渑池怀旧》</cite></p>
+      <p class="tk"><span>泥上偶然留指爪</span><span>鸿飞那复计东西</span><cite>苏轼《和子由渑池怀旧》</cite></p>
       <div class="foot-line"><span id="cvCount"></span><span class="arrow">→</span></div>
     </a>
     <a class="door half" href="world.html" style="--c:#6c8fbf">
       <div class="head"><h2>灯港</h2></div>
-      <p class="verse">微微风簇浪，散作满河星。<cite>查慎行《舟夜书所见》</cite></p>
+      <p class="tk"><span>微微风簇浪</span><span>散作满河星</span><cite>查慎行《舟夜书所见》</cite></p>
       <div class="foot-line"><span>3D · 需 WebGL</span><span class="arrow">→</span></div>
     </a>
     <a class="door half" href="photos/" style="--c:#b0645a">
       <div class="head"><h2>照片</h2></div>
-      <p class="verse">城头落照残墙，山门钟磬斜阳，<br>骊山万户灯光。<br>四时流转，一灯篾骨初张。<cite>天净沙 · 影</cite></p>
+      <p class="tk"><span>城头落照残墙</span><span>山门钟磬斜阳</span><span>骊山万户灯光</span><span>四时流转</span><span>一灯篾骨初张</span><span class="sign">调寄天净沙</span></p>
       <div class="foot-line"><span id="photoCount"></span><span class="arrow">→</span></div>
     </a>
   </nav>
 
   <section class="wrap recent" aria-labelledby="h-recent">
     <div class="sec-head"><h2 id="h-recent">近况</h2><span class="rule"></span><a class="note" href="journey/">全部 →</a></div>
-    <p class="verse small">春风得意马蹄疾。<cite>孟郊《登科后》</cite></p>
+    <p class="tk-line">春风得意马蹄疾。<cite>孟郊《登科后》</cite></p>
     <ol id="recent"></ol>
   </section>
 </main>
@@ -102,7 +102,7 @@
   <div class="wrap">
     <div>
       <h5>联系</h5>
-      <p class="verse small">浮云一别后，流水十年间。<cite>韦应物《淮上喜会梁川故人》</cite></p>
+      <p class="tk-line">浮云一别后，流水十年间。<cite>韦应物《淮上喜会梁川故人》</cite></p>
       <p id="contact"></p>
     </div>
     <div>
@@ -113,7 +113,7 @@
   </div>
 </footer>
 
-<script src="assets/portfolio/data.js?v=083256d4"></script>
+<script src="assets/portfolio/data.js?v=b9e81241"></script>
 <script>
 window.PORTFOLIO_READY.then(function (P) {
   const $ = id => document.getElementById(id);

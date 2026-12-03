@@ -1145,7 +1145,7 @@
     $('cardDistrict').textContent = d.name;
     $('cardName').textContent = w.name;
     $('cardTag').textContent = w.tag;
-    $('cardDesc').textContent = w.desc;
+    $('cardDesc').textContent = w.verse ? w.verse.text + (w.verse.cite ? '　' + w.verse.cite : '') : w.desc;
     $('cardStack').innerHTML = w.stack.map(s => `<span>${s}</span>`).join('');
     const isLit = lit.has(w.id);
     $('cardMeta').innerHTML = `<span class="lit-badge" style="--b:${isLit ? (d.lamp || d.color) : '#555'}">${isLit ? '已点亮' : '未点亮 · 走近即可点亮'}</span><span>${STATUS[w.status]}</span><span>${w.host}</span>`;

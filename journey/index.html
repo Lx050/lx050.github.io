@@ -27,8 +27,8 @@
 <meta itemprop="image" content="https://maniforld.com/assets/share/journey.jpg?v=b6c85be0">
 <link rel="preload" href="../data/cv.json" as="fetch" crossorigin>
 <link rel="preload" href="../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/portfolio/portfolio.css?v=9cd3cfcf">
-<link rel="stylesheet" href="../assets/portfolio/site.css?v=b7a36f41">
+<link rel="stylesheet" href="../assets/portfolio/portfolio.css?v=a8402845">
+<link rel="stylesheet" href="../assets/portfolio/site.css?v=559db387">
 </head>
 <body>
 <header class="top">
@@ -46,9 +46,10 @@
 
 <main class="wrap">
   <section class="page-head">
-    <p class="kicker">轨迹 · JOURNEY</p>
-    <h1 id="name">梁博星</h1>
-    <p class="lead" id="summary"></p>
+    <div class="hero-ink">
+      <h1 id="name">梁博星</h1>
+      <p class="tk lg"><span>长风破浪会有时</span><span>直挂云帆济沧海</span><cite>李白《行路难》</cite></p>
+    </div>
     <ul class="contact" id="contact"></ul>
   </section>
   <div id="cv"><p class="empty">正在载入……</p></div>
@@ -64,7 +65,7 @@
   </div>
 </footer>
 
-<script src="../assets/portfolio/data.js?v=083256d4"></script>
+<script src="../assets/portfolio/data.js?v=b9e81241"></script>
 <script>
 window.PORTFOLIO_READY.then(function (P) {
   const $ = id => document.getElementById(id);
@@ -81,11 +82,10 @@ window.PORTFOLIO_READY.then(function (P) {
   const SEC = { education: ['教育', 'Education', '学'], experience: ['经历', 'Experience', '历'], award: ['获奖', 'Awards', '奖'],
     publication: ['论文', 'Publications', '文'], patent: ['专利', 'Patents', '专'], 'software-copyright': ['软件著作权', 'Software copyrights', '著'], certificate: ['证书', 'Certificates', '证'] };
   const workLinks = ws => ws.length ? `<div class="rel"><span>相关作品</span>${ws.map(w => `<a href="${esc(w.url || '../works/#catalog')}"${w.url ? ' target="_blank" rel="noopener"' : ''}>${esc(w.name)}</a>`).join('')}</div>` : '';
-  const head = (key, n) => { const [zh, en, s] = SEC[key] || [key, '', '·']; return `<div class="sec-head"><span class="seal">${s}</span><h2>${zh}</h2><span class="en">${en}</span><span class="rule"></span><span class="note">${n} 项</span></div>`; };
+  const head = (key, n) => { const [zh, en, s] = SEC[key] || [key, '', '·']; return `<div class="sec-head"><h2>${zh}</h2><span class="rule"></span><span class="note">${n} 项</span></div>`; };
 
   document.title = `轨迹 · ${p.name}`;
   $('name').textContent = p.name;
-  $('summary').textContent = p.summary || p.headline || '';
   const gh = (p.links || []).find(l => l.kind === 'github');
   $('contact').innerHTML = [p.headline && `<li>${esc(p.headline)}</li>`, p.city && `<li>${esc(p.city)}</li>`,
     p.email && `<li><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>`,
@@ -118,7 +118,7 @@ window.PORTFOLIO_READY.then(function (P) {
     return `<section class="cv-sec" id="${sec.type}">${head(sec.type, rs.length)}${body}</section>`;
   });
   if (cv.skills.length) {
-    out.push(`<section class="cv-sec" id="skills"><div class="sec-head"><span class="seal">能</span><h2>能力方向</h2><span class="en">Capabilities</span><span class="rule"></span></div>
+    out.push(`<section class="cv-sec" id="skills"><div class="sec-head"><h2>能力方向</h2><span class="rule"></span></div>
       <div class="skills">${cv.skills.map(g => `<div class="skill"><h3>${esc(g.name)}</h3>${g.summary ? `<p>${esc(g.summary)}</p>` : ''}
         <ul>${g.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
         ${g.works.length ? `<div class="rel">见 ${g.works.map(w => `<a href="${esc(w.url || '../works/#catalog')}"${w.url ? ' target="_blank" rel="noopener"' : ''}>${esc(w.name)}</a>`).join('')}</div>` : ''}

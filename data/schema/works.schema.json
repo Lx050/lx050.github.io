@@ -29,7 +29,8 @@
           "pigment": { "description": "Name of the mineral pigment the colour is taken from", "$ref": "common.schema.json#/$defs/text" },
           "color": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
           "lamp": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
-          "blurb": { "$ref": "common.schema.json#/$defs/text" }
+          "blurb": { "$ref": "common.schema.json#/$defs/text" },
+          "verse": { "$ref": "#/$defs/verse" }
         }
       }
     },
@@ -46,6 +47,11 @@
     }
   },
   "$defs": {
+    "verse": {
+      "description": "Inscription shown in place of prose: a verse, and its source when quoted (own compositions carry no cite)",
+      "type": "object", "additionalProperties": false, "required": ["text"],
+      "properties": { "text": { "type": "string" }, "cite": { "type": "string" } }
+    },
     "work": {
       "type": "object", "additionalProperties": false,
       "required": ["id", "district", "name", "tagline", "summary", "status"],
@@ -56,6 +62,7 @@
         "name": { "$ref": "common.schema.json#/$defs/text" },
         "tagline": { "$ref": "common.schema.json#/$defs/text" },
         "summary": { "$ref": "common.schema.json#/$defs/text" },
+        "verse": { "$ref": "#/$defs/verse" },
         "links": {
           "type": "object", "additionalProperties": false,
           "properties": {

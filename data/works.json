@@ -29,6 +29,9 @@
       "blurb": {
         "zh-Hans": "用模型修复古画、拓片与书法，让文物的细节被重新看见。",
         "en": "Using models to restore ancient paintings, rubbings and calligraphy, so that the details of artefacts can be seen again."
+      },
+      "verse": {
+        "text": "缣素千年损，丹青一笔还。"
       }
     },
     {
@@ -46,6 +49,10 @@
       "blurb": {
         "zh-Hans": "标书、专利、排版、企业协同：把重复的文书工作交给系统。",
         "en": "Bids, patents, layout and business collaboration: handing repetitive paperwork to systems."
+      },
+      "verse": {
+        "text": "工欲善其事，必先利其器。",
+        "cite": "《论语·卫灵公》"
       }
     },
     {
@@ -63,6 +70,10 @@
       "blurb": {
         "zh-Hans": "面向长者和家人的守护产品，以及背后的实时中继服务。",
         "en": "Products that look after elders and their families, and the real-time relay services behind them."
+      },
+      "verse": {
+        "text": "谁言寸草心，报得三春晖。",
+        "cite": "孟郊《游子吟》"
       }
     },
     {
@@ -80,6 +91,10 @@
       "blurb": {
         "zh-Hans": "网页里的 3D 小游戏、合成游戏和文旅互动 H5。",
         "en": "3D browser games, merge games and interactive cultural-tourism H5 pages."
+      },
+      "verse": {
+        "text": "儿童急走追黄蝶，飞入菜花无处寻。",
+        "cite": "杨万里《宿新市徐公店》"
       }
     },
     {
@@ -97,6 +112,10 @@
       "blurb": {
         "zh-Hans": "十篇长文：一座城、一群人，和与 AI 同行的两年。",
         "en": "Ten long-form pieces: a city, a group of people, and two years alongside AI."
+      },
+      "verse": {
+        "text": "文章千古事，得失寸心知。",
+        "cite": "杜甫《偶题》"
       }
     },
     {
@@ -114,6 +133,10 @@
       "blurb": {
         "zh-Hans": "支撑以上作品的 Workers、隧道与自托管服务。",
         "en": "The Workers, tunnels and self-hosted services that support everything above."
+      },
+      "verse": {
+        "text": "落红不是无情物，化作春泥更护花。",
+        "cite": "龚自珍《己亥杂诗》"
       }
     }
   ],
@@ -299,6 +322,9 @@
       "media": {
         "cover": "shot-huayun",
         "model": "model-lm02-huayun"
+      },
+      "verse": {
+        "text": "绢上青山老，灯前墨色新。"
       }
     },
     {
@@ -330,6 +356,9 @@
       "media": {
         "cover": "shot-rubbing",
         "model": "model-lm23-rubbing"
+      },
+      "verse": {
+        "text": "断碑留半字，拓纸见千秋。"
       }
     },
     {
@@ -360,6 +389,10 @@
       "media": {
         "cover": "shot-moxi",
         "model": "model-lm01-moxi"
+      },
+      "verse": {
+        "text": "挥毫落纸如云烟。",
+        "cite": "杜甫《饮中八仙歌》"
       }
     },
     {
@@ -391,6 +424,9 @@
       "media": {
         "cover": "shot-mosheng",
         "model": "model-lm04-mosheng"
+      },
+      "verse": {
+        "text": "微吸去尘，补缺还真；一方屏上，古画生春。"
       }
     },
     {
@@ -423,6 +459,9 @@
       "media": {
         "cover": "shot-zhiyou",
         "model": "model-lm27-konigsberg"
+      },
+      "verse": {
+        "text": "叩问青铜，拾取甲骨；一局游罢，三代如故。"
       }
     },
     {
@@ -452,6 +491,10 @@
       "featured": 4,
       "media": {
         "cover": "shot-stele"
+      },
+      "verse": {
+        "text": "前不见古人，后不见来者。",
+        "cite": "陈子昂《登幽州台歌》"
       }
     },
     {
@@ -481,6 +524,9 @@
       "media": {
         "cover": "shot-biaoshu",
         "model": "model-lm12-dossier"
+      },
+      "verse": {
+        "text": "千页标书一夜成，晨钟未动卷先呈。"
       }
     },
     {
@@ -507,6 +553,9 @@
       ],
       "media": {
         "model": "model-lm10-vault"
+      },
+      "verse": {
+        "text": "百般手艺，分作锦囊；有人来取，各自开张。"
       }
     },
     {
@@ -537,6 +586,9 @@
       "media": {
         "cover": "shot-lianzhengrong",
         "model": "model-lm29-toulouse"
+      },
+      "verse": {
+        "text": "以实为凭，以链为纬；问其所难，验而后归。"
       }
     },
     {
@@ -566,6 +618,9 @@
       "media": {
         "cover": "shot-patent",
         "model": "model-lm08-patent"
+      },
+      "verse": {
+        "text": "金陵新署，专掌奇思；检得千卷，鉴定一辞。"
       }
     },
     {
@@ -596,6 +651,9 @@
       "media": {
         "cover": "shot-editor",
         "model": "model-lm07-paiban"
+      },
+      "verse": {
+        "text": "字落方格，图归其位；一稿四样，满屏清气。"
       }
     },
     {
@@ -624,6 +682,9 @@
       ],
       "media": {
         "cover": "shot-pd"
+      },
+      "verse": {
+        "text": "一图化作千颗豆，粒粒排成旧日春。"
       }
     },
     {
@@ -653,6 +714,10 @@
       ],
       "media": {
         "cover": "shot-xika"
+      },
+      "verse": {
+        "text": "胜友如云，高朋满座。",
+        "cite": "王勃《滕王阁序》"
       }
     },
     {
@@ -677,6 +742,9 @@
       ],
       "media": {
         "cover": "shot-smarthub"
+      },
+      "verse": {
+        "text": "百川归一枢，夜半守孤灯。"
       }
     },
     {
@@ -702,6 +770,10 @@
       ],
       "media": {
         "cover": "shot-aimap"
+      },
+      "verse": {
+        "text": "一骑红尘妃子笑，无人知是荔枝来。",
+        "cite": "杜牧《过华清宫》"
       }
     },
     {
@@ -733,6 +805,9 @@
       "media": {
         "cover": "shot-nuanling",
         "model": "model-lm05-nuanling"
+      },
+      "verse": {
+        "text": "看听说聊，四事皆宽；儿女千里，一屏平安。"
       }
     },
     {
@@ -760,6 +835,9 @@
       "media": {
         "cover": "shot-reme",
         "model": "model-lm13-lighthouse"
+      },
+      "verse": {
+        "text": "千里看护，不窥其容；一声有险，夜半相通。"
       }
     },
     {
@@ -790,6 +868,9 @@
       "featured": 8,
       "media": {
         "cover": "shot-games3d"
+      },
+      "verse": {
+        "text": "鹈鹕踏单车，孤舟越火线；轮下起长风，一圈又一圈。"
       }
     },
     {
@@ -815,6 +896,10 @@
       ],
       "media": {
         "cover": "shot-cowverse"
+      },
+      "verse": {
+        "text": "牧童归去横牛背，短笛无腔信口吹。",
+        "cite": "雷震《村晚》"
       }
     },
     {
@@ -846,6 +931,9 @@
       ],
       "media": {
         "cover": "shot-naiwa"
+      },
+      "verse": {
+        "text": "农场矿洞，雪道神龙；六十二局，一蛙从容。"
       }
     },
     {
@@ -875,6 +963,9 @@
       ],
       "media": {
         "cover": "shot-bignaiwa"
+      },
+      "verse": {
+        "text": "两两相逢，合而为大；一投一撞，满屏欢哗。"
       }
     },
     {
@@ -903,6 +994,10 @@
       ],
       "media": {
         "cover": "shot-longyuan"
+      },
+      "verse": {
+        "text": "黄河远上白云间，一片孤城万仞山。",
+        "cite": "王之涣《凉州词》"
       }
     },
     {
@@ -932,6 +1027,9 @@
       "media": {
         "cover": "shot-ai-two-years",
         "model": "model-lm14-two-years"
+      },
+      "verse": {
+        "text": "悠悠尘路，所遇皆缘；知也不知，始终一念。"
       }
     },
     {
@@ -961,6 +1059,10 @@
       "media": {
         "cover": "shot-crying-city",
         "model": "model-lm17-crying-city"
+      },
+      "verse": {
+        "text": "江雨霏霏江草齐，六朝如梦鸟空啼。",
+        "cite": "韦庄《台城》"
       }
     },
     {
@@ -990,6 +1092,9 @@
       "media": {
         "cover": "shot-biographies",
         "model": "model-lm15-biography"
+      },
+      "verse": {
+        "text": "十二人来，各占一程；聚成此我，凝露为星。"
       }
     },
     {
@@ -1019,6 +1124,9 @@
       "media": {
         "cover": "shot-causal-web",
         "model": "model-lm16-causal-chain"
+      },
+      "verse": {
+        "text": "七线交三结，一枝先自折。"
       }
     },
     {
@@ -1048,6 +1156,9 @@
       "media": {
         "cover": "shot-five-versions",
         "model": "model-lm19-five-layers"
+      },
+      "verse": {
+        "text": "五易其稿，母题不移；败笔留存，以待来时。"
       }
     },
     {
@@ -1077,6 +1188,9 @@
       "media": {
         "cover": "shot-double-stars",
         "model": "model-lm18-double-stars"
+      },
+      "verse": {
+        "text": "两星相绕，各有其光；不争中心，同守一方。"
       }
     },
     {
@@ -1106,6 +1220,10 @@
       "media": {
         "cover": "shot-moon-snow",
         "model": "model-lm21-moon-snow"
+      },
+      "verse": {
+        "text": "江畔何人初见月？江月何年初照人？",
+        "cite": "张若虚《春江花月夜》"
       }
     },
     {
@@ -1134,6 +1252,10 @@
       ],
       "media": {
         "cover": "shot-moon-snow-book"
+      },
+      "verse": {
+        "text": "夜深知雪重，时闻折竹声。",
+        "cite": "白居易《夜雪》"
       }
     },
     {
@@ -1163,6 +1285,10 @@
       "media": {
         "cover": "shot-qingyang",
         "model": "model-lm22-proof-desk"
+      },
+      "verse": {
+        "text": "两句三年得，一吟双泪流。",
+        "cite": "贾岛《题诗后》"
       }
     },
     {
@@ -1192,6 +1318,10 @@
       "media": {
         "cover": "shot-inside-qingmei",
         "model": "model-lm20-newsroom"
+      },
+      "verse": {
+        "text": "海内存知己，天涯若比邻。",
+        "cite": "王勃《送杜少府之任蜀州》"
       }
     },
     {
@@ -1221,6 +1351,10 @@
       "media": {
         "cover": "shot-butterfly",
         "model": "model-lm24-butterfly"
+      },
+      "verse": {
+        "text": "庄生晓梦迷蝴蝶，望帝春心托杜鹃。",
+        "cite": "李商隐《锦瑟》"
       }
     },
     {
@@ -1243,7 +1377,11 @@
       "tags": [
         "cf-tunnel",
         "dns"
-      ]
+      ],
+      "verse": {
+        "text": "初极狭，才通人。复行数十步，豁然开朗。",
+        "cite": "陶渊明《桃花源记》"
+      }
     },
     {
       "id": "api",
@@ -1267,6 +1405,9 @@
       ],
       "media": {
         "model": "model-lm11-gateway"
+      },
+      "verse": {
+        "text": "百模同一门，一钥启千窗。"
       }
     },
     {
@@ -1289,6 +1430,9 @@
       ],
       "media": {
         "model": "model-lm09-rss"
+      },
+      "verse": {
+        "text": "千篇自来案上，一锁只在身边。"
       }
     },
     {
@@ -1316,6 +1460,10 @@
       ],
       "media": {
         "model": "model-lm26-git-hub"
+      },
+      "verse": {
+        "text": "随风潜入夜，润物细无声。",
+        "cite": "杜甫《春夜喜雨》"
       }
     }
   ]

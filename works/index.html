@@ -28,7 +28,7 @@
 <link rel="preload" href="../data/works.json" as="fetch" crossorigin>
 <link rel="preload" href="../data/media.json" as="fetch" crossorigin>
 <link rel="preload" href="../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/portfolio/portfolio.css?v=9cd3cfcf">
+<link rel="stylesheet" href="../assets/portfolio/portfolio.css?v=a8402845">
 </head>
 <body>
 <header class="top">
@@ -48,25 +48,26 @@
 <main>
   <section class="wrap hero">
     <div>
-      <p class="kicker">LX050 · 作品集</p>
-      <h1>修古画，造工具，<br><span class="dim">也写下</span>身边的人。</h1>
-      <p class="lead">用模型修复古画、拓片与书法；做替人处理标书、专利和排版的工具，给长者与家人的照护产品，几款网页游戏；也写了十篇关于人的长文。这里是它们的目录。</p>
+      <div class="hero-ink">
+        <h1>作品集</h1>
+        <p class="tk lg"><span>业精于勤</span><span>荒于嬉</span><span>行成于思</span><span>毁于随</span><cite>韩愈《进学解》</cite></p>
+      </div>
       <ul class="tally" id="tally"></ul>
     </div>
     <a class="portal" href="../world.html" aria-label="进入 3D 灯港">
       <canvas data-harbour="portal"></canvas>
-      <span class="v">灯港<small>夜游作品集</small></span>
-      <span class="go"><span>每件作品是一盏灯</span><span>提灯进入 →</span></span>
+      <span class="v">灯港</span>
+      <span class="go"><span>3D · 需 WebGL</span><span>→</span></span>
     </a>
   </section>
 
   <section class="wrap sec" id="featured" aria-labelledby="h-featured">
-    <div class="sec-head"><span class="seal">精</span><h2 id="h-featured">精选</h2><span class="en">Selected Works</span><span class="rule"></span><span class="note" id="featuredNote"></span></div>
+    <div class="sec-head"><h2 id="h-featured">精选</h2><span class="rule"></span><span class="note" id="featuredNote"></span></div>
     <div id="exhibits"></div>
   </section>
 
   <section class="wrap sec" id="catalog" aria-labelledby="h-catalog">
-    <div class="sec-head"><span class="seal">录</span><h2 id="h-catalog">目录</h2><span class="en">All Works</span><span class="rule"></span><span class="note" id="catalogNote"></span></div>
+    <div class="sec-head"><h2 id="h-catalog">目录</h2><span class="rule"></span><span class="note" id="catalogNote"></span></div>
     <div class="filters">
       <div role="toolbar" aria-label="按方向筛选" id="chips"></div>
       <input class="search" id="q" type="search" placeholder="搜索名称、技术或部署" aria-label="搜索作品">
@@ -75,7 +76,7 @@
   </section>
 
   <section class="wrap sec" id="books" aria-labelledby="h-books">
-    <div class="sec-head"><span class="seal">书</span><h2 id="h-books">书目</h2><span class="en">Writing</span><span class="rule"></span><span class="note" id="booksNote"></span></div>
+    <div class="sec-head"><h2 id="h-books">书目</h2><span class="rule"></span><span class="note" id="booksNote"></span></div>
     <div class="books" id="bookList"></div>
   </section>
 
@@ -84,9 +85,9 @@
     <div class="wrap">
       <div>
         <h2 id="h-harbour">灯港</h2>
-        <p id="harbourText">把这份目录搬到水墨夜色里：六座岛，每件作品是一座亭子，亭中陈列它的雕塑，檐下挂一盏灯。提灯走近把它点亮，灯里飞出一个字，落在中央岛的碑上；三十六盏点齐，《灯港记》碑成，灯塔转金。</p>
+        <p class="tk lg"><span>星垂平野阔</span><span>月涌大江流</span><cite>杜甫《旅夜书怀》</cite></p>
       </div>
-      <a class="enter" href="../world.html">提灯入港 →</a>
+      <a class="enter" href="../world.html">进入 →</a>
     </div>
   </section>
 </main>
@@ -106,7 +107,7 @@
   </div>
 </footer>
 
-<script src="../assets/portfolio/data.js?v=083256d4"></script>
+<script src="../assets/portfolio/data.js?v=b9e81241"></script>
 <script>
 window.PORTFOLIO_READY.then(function (P) {
   const $ = id => document.getElementById(id);
@@ -151,10 +152,10 @@ window.PORTFOLIO_READY.then(function (P) {
         <span class="tick a"></span><span class="tick b"></span>${shot(w)}
       </a>
       <div class="caption">
-        <div class="no"><span class="seal sm">${CAP[i]}</span><span class="pig">${esc(d.pigment)} · ${esc(d.name)}</span></div>
+        <div class="no"><b class="ord">${CAP[i]}</b><span class="pig">${esc(d.pigment)} · ${esc(d.name)}</span></div>
+        ${tikuan(w.verse)}
         <h3><a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.name)}</a></h3>
         <div class="tag">${esc(w.tag)}</div>
-        <p>${esc(w.desc)}</p>
         <dl><dt>技术</dt><dd>${w.stack.map(esc).join(' · ')}</dd><dt>部署</dt><dd>${esc(w.host)}</dd><dt>状态</dt><dd><span class="state ${w.status}">${STATUS[w.status]}</span>　${esc(host(w.url))}</dd></dl>
         ${links(w, true)}
       </div>
@@ -175,15 +176,16 @@ window.PORTFOLIO_READY.then(function (P) {
   });
   $('q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); renderCatalog(); });
   function renderCatalog() {
-    const match = w => !query || [w.name, w.tag, w.desc, w.host, w.stack.join(' '), w.url || '', D(w.d).name].join(' ').toLowerCase().includes(query);
+    const match = w => !query || [w.name, w.tag, w.desc, w.verse ? w.verse.text + (w.verse.cite || '') : '', w.host, w.stack.join(' '), w.url || '', D(w.d).name].join(' ').toLowerCase().includes(query);
     const html = groups.filter(d => active === 'all' || active === d.id).map(d => {
       const ws = catalog.filter(w => w.d === d.id && match(w));
       if (!ws.length) return '';
       return `<div class="group" style="--c:${d.color}">
-        <h3><i></i>${esc(d.name)}<small>${esc(d.pigment)} · ${esc(d.en)}</small><span class="n">${ws.length} 件</span></h3>
+        <h3><i></i>${esc(d.name)}<small>${esc(d.pigment)}</small><span class="n">${ws.length} 件</span></h3>
+        ${tikuan(d.verse, { line: true, cls: 'dv' })}
         <ul class="rows">${ws.map(w => `<li class="row reveal">
           ${shot(w, true)}
-          <div><h4><a href="${esc(w.url || '../world.html#' + w.id)}"${w.url ? ' target="_blank" rel="noopener"' : ''}>${esc(w.name)}</a><span class="tag">${esc(w.tag)}</span></h4><p>${esc(w.desc)}</p></div>
+          <div><h4><a href="${esc(w.url || '../world.html#' + w.id)}"${w.url ? ' target="_blank" rel="noopener"' : ''}>${esc(w.name)}</a><span class="tag">${esc(w.tag)}</span></h4>${tikuan(w.verse, { line: true })}</div>
           <div class="side"><span class="state ${w.status}">${STATUS[w.status]} · ${esc(w.url ? host(w.url) : w.host)}</span>${links(w)}</div>
         </li>`).join('')}</ul>
       </div>`;
@@ -195,11 +197,11 @@ window.PORTFOLIO_READY.then(function (P) {
   // 书目
   const wd = D('writing');
   $('bookList').innerHTML = essays.map((w, i) => `<a class="book" href="${esc(w.url)}" target="_blank" rel="noopener" style="--c:${wd.color}">
-      <span class="num">${String(i + 1).padStart(2, '0').split('').map(d => DIG[d]).join('')}</span><h4>${esc(w.name)}</h4><span class="sub">${esc(w.tag)}</span><p>${esc(w.desc)}</p><span class="arrow">读 ↗</span>
+      <span class="num">${String(i + 1).padStart(2, '0').split('').map(d => DIG[d]).join('')}</span><h4>${esc(w.name)}</h4><span class="sub">${esc(w.tag)}</span>${tikuan(w.verse, { line: true })}<span class="arrow">读 ↗</span>
     </a>`).join('');
 
   // 基础设施
-  $('infra').innerHTML = infra.map(w => `<li><b>${esc(w.name)}</b>${esc(w.desc)}</li>`).join('');
+  $('infra').innerHTML = infra.map(w => `<li><b>${esc(w.name)}</b>${tikuan(w.verse, { line: true })}</li>`).join('');
 
   // 触屏设备没有悬停：截图滑到视野中央时显出原色
   const coarse = matchMedia('(hover: none)').matches;

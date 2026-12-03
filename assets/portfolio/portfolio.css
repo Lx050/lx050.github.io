@@ -50,6 +50,27 @@ a { color: inherit; }
 /* 印 */
 .seal { display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--seal); color: var(--seal-ink); font: 600 15px/1 var(--serif); border-radius: 3px; letter-spacing: 0; flex: none; box-shadow: inset 0 0 0 2px var(--seal), inset 0 0 0 3px rgba(255,255,255,.25); }
 .seal.sm { width: 22px; height: 22px; font-size: 12px; }
+/* 题款：诗竖写，自右而左，落在留白处；落款或出处另起一行，字小、起首低两字；只在自署处钤一方名印 */
+.tk.tk { writing-mode: vertical-rl; margin: 0; font: 400 16px/2 var(--serif); letter-spacing: .26em; color: var(--ink-2); white-space: nowrap; max-width: none; }
+.tk > span { display: block; }
+.tk cite, .tk .sign { display: block; padding-top: 2.4em; margin-right: .35em; font: 400 .72em/2 var(--serif); font-style: normal; letter-spacing: .16em; color: var(--ink-3); }
+.tk .yin { display: inline-block; margin-top: .8em; padding: 4px 2px; background: var(--seal); color: var(--seal-ink, #fff); font: 600 10px/1.15 var(--serif); letter-spacing: .1em; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+.tk.tk.lg { font-size: clamp(18px, 1.9vw, 22px); letter-spacing: .3em; }
+.tk.tk.sm { font-size: 14px; }
+/* 横写：密排的列表里没有留白，只写一行 */
+.tk-line.tk-line { margin: 0; max-width: none; font: 400 15px/1.85 var(--serif); letter-spacing: .14em; color: var(--ink-2); }
+.tk-line cite { font-style: normal; font-size: 12px; letter-spacing: .1em; color: var(--ink-3); margin-left: .9em; white-space: nowrap; }
+.hero-ink { display: flex; align-items: flex-start; gap: clamp(28px, 4vw, 56px); margin: 0 0 36px; }
+.hero-ink h1 { margin: 0 !important; white-space: nowrap; }
+.hero-ink .tk { padding-top: .5em; }
+.caption > .tk { float: right; margin: 0 0 16px 28px; }
+.caption .no .ord { font: 600 15px/1 var(--serif); color: var(--c); letter-spacing: 0; }
+.group .dv { margin: 12px 0 6px; font-size: 14px; color: var(--ink-3); }
+.row .tk-line { margin-top: 4px; font-size: 14.5px; }
+.book .tk-line { grid-column: 2; margin-top: 8px; }
+.harbour .tk { color: #d9d1c1; }
+.harbour .tk cite { color: #9b9384; }
+.foot #infra .tk-line { display: inline; font-size: 13px; margin-left: .6em; }
 
 /* header */
 .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
