@@ -4,9 +4,27 @@
 Each source file starts with a small front matter block (key: value lines between ---),
 followed by the text: blank-line separated paragraphs, '## ' headings and '> ' quotes.
 
+An essay with `theme:` in its front matter gets the full layout (assets/essay/): a cover
+with big title and ink art, then one scene per '## ' chapter, prose on the left and
+margin panels on the right. Extra front matter for it:
+    theme   cover scene (paper, plum, blush, mist, night, ink, dusk, moss, temple, lights, stone, summer, snow)
+    kicker  small caps line above the title          range  text at the top right
+    lead    one big sentence under the title
+    art     <name> [right|top|full]: content/essays/art/<name>.svg and where it sits on the cover
+    accent  title character positions in red, e.g. 1 or 0,2
+Inside a chapter:
+    @scene night / @hint 问道 / @date 2025.03     lines right after the '## ' heading
+    {lead} text   a larger opening line             {coda} text   a closing line
+    ::: quote 标签   lines (*word* in red; a last line starting with — is the source) :::
+    ::: big 标签     one glyph, then an optional caption :::
+    ::: list 标签    one item per line :::
+    ::: time 标签    a big figure (^-35^ for a superscript), then a line or two :::
+    ::: art name 标签                                (an SVG from content/essays/art/) :::
+
 Writes:
-    writing/<id>/index.html   one page per essay
-    data/essays.json          index used by writing/index.html (titles, dates, summaries)
+    writing/<id>/index.html     one page per essay
+    data/essays.json            index used by writing/index.html (titles, dates, summaries)
+    assets/essay/display.txt    display-type text, read by the font subset tool
 
 Usage:
     python3 tools/build-essays.py
@@ -21,6 +39,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'content/essays'
 GROUPS = {'career': '志向', 'photo': '札记', 'event': '活动', 'early': '早期随笔'}
 FIELDS = ('id', 'title', 'written', 'group', 'summary')
+SCENES = ('paper', 'plum', 'blush', 'mist', 'night', 'ink', 'dusk', 'moss', 'temple', 'lights', 'stone', 'summer', 'snow')
+PLACES = ('right', 'top', 'full')
+ART = SRC / 'art'
+UI_TEXT = '从第一章读起目录章只读文字梁博星记全部文章作品集履历上一篇下一篇首页返回文章'
 
 FAVICON = ("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>"
            "<rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230c0e10%22/>"
@@ -46,6 +68,14 @@ def parse(path):
         raise SystemExit(f'{path}: group must be one of {", ".join(GROUPS)}')
     if not re.fullmatch(r'\d{4}-\d{2}', meta['written']):
         raise SystemExit(f'{path}: written must be YYYY-MM')
+    if meta.get('theme') and meta['theme'] not in SCENES:
+        raise SystemExit(f'{path}: theme must be one of {", ".join(SCENES)}')
+    if meta.get('art'):
+        name, _, place = meta['art'].partition(' ')
+        if not (ART / f'{name}.svg').exists():
+            raise SystemExit(f'{path}: no content/essays/art/{name}.svg (run tools/essay-art.py)')
+        if (place or 'right') not in PLACES:
+            raise SystemExit(f'{path}: art placement must be one of {", ".join(PLACES)}')
     return meta, m.group(2).strip()
 
 
@@ -63,6 +93,112 @@ def render(body):
         else:
             out.append(f'<p>{html.escape(" ".join(l.strip() for l in block.splitlines()))}</p>')
     return '\n'.join(out)
+
+
+def chapters(path, body):
+    """Split a themed essay into chapters: {title, scene, hint, date, blocks, asides}."""
+    out, ch, para, aside = [], None, [], None
+
+    def flush():
+        if para:
+            ch['blocks'].append(' '.join(para) if not para[0].startswith('>') else '> ' + ' '.join(l.lstrip('> ').strip() for l in para))
+            para.clear()
+
+    for line in body.splitlines():
+        t = line.strip()
+        if aside is not None:
+            if t == ':::':
+                ch['asides'].append(aside)
+                aside = None
+            elif t:
+                aside['lines'].append(t)
+            continue
+        if t.startswith('## '):
+            if ch:
+                flush()
+            ch = {'title': t[3:].strip(), 'scene': None, 'hint': '', 'date': '', 'blocks': [], 'asides': []}
+            out.append(ch)
+            continue
+        if ch is None:
+            if t:
+                raise SystemExit(f'{path}: a themed essay starts with a "## " chapter')
+            continue
+        if t.startswith('::: '):
+            flush()
+            kind, _, rest = t[4:].partition(' ')
+            if kind not in ('quote', 'big', 'list', 'time', 'art'):
+                raise SystemExit(f'{path}: unknown panel "{kind}"')
+            aside = {'kind': kind, 'label': rest.strip(), 'lines': []}
+            if kind == 'art':
+                name, _, label = rest.strip().partition(' ')
+                if not (ART / f'{name}.svg').exists():
+                    raise SystemExit(f'{path}: no content/essays/art/{name}.svg')
+                aside.update(name=name, label=label.strip())
+            continue
+        m = re.match(r'@(scene|hint|date)\s+(.+)', t)
+        if m and not ch['blocks'] and not para:
+            ch[m.group(1)] = m.group(2).strip()
+            if m.group(1) == 'scene' and ch['scene'] not in SCENES:
+                raise SystemExit(f'{path}: scene must be one of {", ".join(SCENES)}')
+            continue
+        if t:
+            para.append(t)
+        else:
+            flush()
+    if aside is not None:
+        raise SystemExit(f'{path}: a ::: panel is not closed')
+    if ch:
+        flush()
+    if not out:
+        raise SystemExit(f'{path}: a themed essay needs at least one "## " chapter')
+    return out
+
+
+def inline(text):
+    return re.sub(r'\*(.+?)\*', r'<em>\1</em>', html.escape(text))
+
+
+def panel(a):
+    e = html.escape
+    label = f'<span class="label">{e(a["label"])}</span>' if a['label'] else ''
+    lines = a['lines']
+    if a['kind'] == 'quote':
+        by = lines[-1] if lines and lines[-1].startswith('—') else ''
+        body = lines[:-1] if by else lines
+        by = f'<span class="by">{e(by)}</span>' if by else ''
+        return f'<figure class="panel panel-quote reveal">{label}<p class="q">{"<br>".join(inline(l) for l in body)}</p>{by}</figure>'
+    if a['kind'] == 'big':
+        by = f'<span class="by">{e(lines[1])}</span>' if len(lines) > 1 else ''
+        return f'<figure class="panel panel-big reveal" aria-label="{e(lines[0])}">{label}<span class="g">{e(lines[0])}</span>{by}</figure>'
+    if a['kind'] == 'list':
+        items = ''.join(f'<li data-n="{i:02d}"><span>{inline(l)}</span></li>' for i, l in enumerate(lines, 1))
+        return f'<figure class="panel panel-list reveal">{label}<ol>{items}</ol></figure>'
+    if a['kind'] == 'time':
+        q = '<br>'.join(inline(l) for l in lines[1:])
+        return f'<figure class="panel panel-time reveal">{label}<span class="t">{re.sub(r"\^(.+?)\^", r"<sup>\1</sup>", e(lines[0]))}</span><span class="q">{q}</span></figure>'
+    art = (ART / f'{a["name"]}.svg').read_text(encoding='utf-8').strip()
+    by = f'<span class="by">{e(a["label"])}</span>' if a['label'] else ''
+    return f'<figure class="panel panel-art reveal" aria-hidden="true">{art}{by}</figure>'
+
+
+def prose(block):
+    if block.startswith('> '):
+        return f'<p class="verse">{inline(block[2:])}</p>'
+    for tag, cls in (('{lead} ', 'lead-line'), ('{coda} ', 'coda')):
+        if block.startswith(tag):
+            return f'<p class="{cls}">{inline(block[len(tag):])}</p>'
+    return f'<p>{inline(block)}</p>'
+
+
+def display_text(meta, chs):
+    """Text set in the display serif: it must be in the font subset."""
+    parts = [meta['title'], meta.get('kicker', ''), meta.get('range', ''), meta.get('lead', ''), meta.get('subtitle', ''), GROUPS[meta['group']]]
+    for c in chs:
+        parts += [c['title'], c['hint'], c['date']]
+        parts += [b for b in c['blocks'] if b.startswith(('{lead} ', '{coda} '))]
+        for a in c['asides']:
+            parts += [a['label'], *a['lines']]
+    return ''.join(parts)
 
 
 def ym(s):
@@ -145,15 +281,132 @@ def page(meta, body, prev, nxt):
 '''
 
 
+def head(meta, extra_css):
+    e = html.escape
+    url = f'https://maniforld.com/writing/{meta["id"]}/'
+    return f'''<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1012">
+<link rel="icon" href="{FAVICON}">
+<title>{e(meta["title"])} · 梁博星</title>
+<meta name="description" content="{e(meta["summary"])}">
+<link rel="canonical" href="{url}">
+<meta property="og:site_name" content="Lx050">
+<meta property="og:title" content="{e(meta["title"])}">
+<meta property="og:description" content="{e(meta["summary"])}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<link rel="preload" href="../../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
+{extra_css}
+</head>'''
+
+
+def themed(meta, chs, no, prev, nxt):
+    e = html.escape
+    theme = meta['theme']
+    acc = {int(i) for i in meta.get('accent', '').split(',') if i.strip()}
+    title = ''.join(f'<span class="acc">{e(c)}</span>' if i in acc else e(c) for i, c in enumerate(meta['title']))
+    long_ = ' long' if len(meta['title']) > 5 else ' solo' if len(meta['title']) == 1 else ''
+    art = ''
+    if meta.get('art'):
+        name, _, place = meta['art'].partition(' ')
+        art = f'<div class="cover-art place-{place or "right"} art-{name}" aria-hidden="true">{(ART / (name + ".svg")).read_text(encoding="utf-8").strip()}</div>'
+    toc = ''.join(f'<li><a href="#ch-{i}"><b>{e(c["title"])}</b><span>{e(c["hint"] or c["date"])}</span></a></li>' for i, c in enumerate(chs, 1))
+    tabs = ''.join(f'<a href="#ch-{i}"><small>{i:02d}</small>{e(c["title"])}</a>' for i, c in enumerate(chs, 1))
+    body = []
+    for i, c in enumerate(chs, 1):
+        scene = c['scene'] or theme
+        hint = f'<span class="chapter-hint" aria-hidden="true">{e(c["hint"])}</span>' if c['hint'] else ''
+        date = f'<span class="chapter-date">{e(c["date"])}</span>' if c['date'] else '<span class="chapter-date"></span>'
+        margin = f'<aside class="chapter-margin">{"".join(panel(a) for a in c["asides"])}</aside>' if c['asides'] else '<div></div>'
+        body.append(f'''<section class="chapter" id="ch-{i}" data-scene="{scene}" aria-labelledby="ch-{i}-t">
+  <div class="wrap">
+    <header class="chapter-heading"><span class="chapter-number" aria-hidden="true">{i:02d}</span>{date}{hint}<h2 class="chapter-title" id="ch-{i}-t">{e(c["title"])}</h2></header>
+    <div class="chapter-grid">
+      <div class="chapter-prose">
+{chr(10).join("        " + prose(b) for b in c["blocks"])}
+      </div>
+      {margin}
+    </div>
+  </div>
+</section>''')
+    pager = []
+    if prev:
+        pager.append(f'<a href="../{prev["id"]}/"><small>上一篇</small><b>{e(prev["title"])}</b></a>')
+    if nxt:
+        pager.append(f'<a href="../{nxt["id"]}/"><small>下一篇</small><b>{e(nxt["title"])}</b></a>')
+    pager.append('<a href="../"><small>返回</small><b>全部文章</b></a>')
+    note = f'<p class="note">{e(meta["note"])}</p>' if meta.get('note') else ''
+    return head(meta, '<link rel="stylesheet" href="../../assets/essay/essay.css">') + f'''
+<body data-scene="{theme}">
+<!-- 由 tools/build-essays.py 从 content/essays/{meta["id"]}.md 生成，请改源文件 -->
+<a class="skip" href="#ch-1">跳到正文</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="masthead" data-scene="{theme}">
+  <a class="brand" href="../../">Lx050</a>
+  <span class="series">文章 · {e(GROUPS[meta["group"]])} · {no:03d}</span>
+  <nav aria-label="站点导航"><a href="../">全部文章</a><a href="../../works/">作品集</a><a href="../../journey/">履历</a></nav>
+  <span class="byline">梁博星 / 记</span>
+</header>
+
+<section class="cover" data-scene="{theme}">
+  {art}
+  <div class="wrap">
+    <div class="cover-top"><span>{e(meta.get("kicker", ""))}</span><span>{e(meta.get("range", ym(meta["written"])))}</span></div>
+    <h1 class="cover-title{long_}" style="--n:{len(meta["title"])}">{title}</h1>
+    <div class="cover-bottom">
+      <div>
+        <span class="eyebrow">{e(GROUPS[meta["group"]])} · <time datetime="{meta["written"]}">{ym(meta["written"])}</time>{" · " + e(meta["subtitle"]) if meta.get("subtitle") else ""}</span>
+        <p class="lead">{e(meta.get("lead", ""))}</p>
+        <p class="lead-small">{e(meta["summary"])}</p>
+        <a class="start" href="#ch-1">从第一章读起<span aria-hidden="true">↘</span></a>
+      </div>
+      <nav class="cover-panel" aria-label="目录"><div class="label"><span>目录</span><span>{len(chs)} 章</span></div><ol>{toc}</ol></nav>
+    </div>
+  </div>
+</section>
+
+<nav class="chapter-nav" data-scene="{theme}" aria-label="章节"><div class="wrap">{tabs}<button class="mode" type="button" aria-pressed="false">只读文字</button></div></nav>
+
+<main>
+{chr(10).join(body)}
+</main>
+
+<footer class="essay-end" data-scene="{theme}">
+  <div class="wrap">
+    <div>{note}<p class="sign">梁博星 / 记</p></div>
+    <nav class="pager" aria-label="翻页">{"".join(pager)}</nav>
+  </div>
+</footer>
+<script src="../../assets/essay/essay.js" defer></script>
+</body>
+</html>
+'''
+
+
 def main():
     items = [parse(p) for p in sorted(SRC.glob('*.md'))]
     order = list(GROUPS)
     items.sort(key=lambda it: (order.index(it[0]['group']), [-int(x) for x in it[0]['written'].split('-')]))
     metas = [m for m, _ in items]
+    display = [UI_TEXT]
     for i, (meta, body) in enumerate(items):
         out = ROOT / 'writing' / meta['id'] / 'index.html'
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(meta, body, metas[i - 1] if i else None, metas[i + 1] if i + 1 < len(metas) else None), encoding='utf-8')
+        prev, nxt = (metas[i - 1] if i else None), (metas[i + 1] if i + 1 < len(metas) else None)
+        if meta.get('theme'):
+            chs = chapters(SRC / f'{meta["id"]}.md', body)
+            display.append(display_text(meta, chs))
+            out.write_text(themed(meta, chs, i + 1, prev, nxt), encoding='utf-8')
+        else:
+            out.write_text(page(meta, body, prev, nxt), encoding='utf-8')
+    chars = ''.join(sorted(set(''.join(display)) - set(' \n')))
+    (ROOT / 'assets/essay/display.txt').write_text(
+        '# Generated by tools/build-essays.py: characters set in the display serif on themed essay pages.\n' + chars + '\n', encoding='utf-8')
     index = {
         'note': 'Generated by tools/build-essays.py from content/essays/*.md. Edit the sources, not this file.',
         'groups': [{'id': g, 'name': GROUPS[g]} for g in order],

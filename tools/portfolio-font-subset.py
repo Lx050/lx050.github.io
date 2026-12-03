@@ -16,7 +16,7 @@ import sys
 from fontTools import subset
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SOURCES = [ROOT / 'index.html', ROOT / 'world.html', *(ROOT / d / 'index.html' for d in ('works', 'writing', 'journey')), *sorted((ROOT / 'assets/portfolio').glob('*.js')), *sorted(p for p in (ROOT / 'data').glob('*.json') if p.name != 'cv.private.json')]
+SOURCES = [ROOT / 'index.html', ROOT / 'world.html', *(ROOT / d / 'index.html' for d in ('works', 'writing', 'journey')), *sorted((ROOT / 'assets/portfolio').glob('*.js')), ROOT / 'assets/essay/display.txt', *sorted(p for p in (ROOT / 'data').glob('*.json') if p.name != 'cv.private.json')]
 EXTRA = (
     ''.join(chr(c) for c in range(0x20, 0x7F))
     + '〇一二三四五六七八九十百千壹贰叁肆伍陆柒捌玖拾'
