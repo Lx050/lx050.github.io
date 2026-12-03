@@ -16,8 +16,8 @@
 <link rel="preload" href="../data/essays.json" as="fetch" crossorigin>
 <link rel="preload" href="../data/works.json" as="fetch" crossorigin>
 <link rel="preload" href="../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/portfolio/portfolio.css">
-<link rel="stylesheet" href="../assets/portfolio/site.css">
+<link rel="stylesheet" href="../assets/portfolio/portfolio.css?v=9cd3cfcf">
+<link rel="stylesheet" href="../assets/portfolio/site.css?v=6c5824bb">
 </head>
 <body>
 <header class="top">
@@ -60,7 +60,7 @@
   </div>
 </footer>
 
-<script src="../assets/portfolio/data.js"></script>
+<script src="../assets/portfolio/data.js?v=083256d4"></script>
 <script>
 // 本站随笔：data/essays.json 由 tools/build-essays.py 生成
 fetch(new URL('data/essays.json', window.PORTFOLIO_DATA.root)).then(r => r.json()).then(function (E) {

@@ -77,4 +77,10 @@ Each essay has its own layout: front matter picks a cover scene, title accent an
 
 `data/photos.json` drives `photos/`. `sets` lists the photo groups, each tied to the essay it came from (`essay` is the essay title, `id` its `writing/<id>/` slug). `photos` is ordered newest first; each entry has `id`, `set`, `place`, `date` (YYYY-MM-DD), `caption`, and the full image's `w`/`h`. Images live in `assets/photos/<id>.webp` (full, about 720px wide) and `<id>-s.webp` (thumbnail, 420px).
 
+The wall is laid out by script: photos go into the shortest column, twelve at a time, and the next batch loads as you near the bottom. Each photo gets one of six frames (print, tape, stamp, film, mount, seal), chosen from a hash of its id so it keeps the same frame under every filter.
+
 Only processed images go into the repo: strangers' faces blurred, EXIF stripped, re-encoded as WebP. Unblurred originals stay out of git.
+
+## Asset versions
+
+CSS and JS under `assets/portfolio/` and `assets/essay/` are linked with `?v=<hash>`, because the host caches them for hours but HTML for minutes. After editing one of those files, run `python3 tools/stamp-assets.py` (`tools/build-essays.py` runs it too).

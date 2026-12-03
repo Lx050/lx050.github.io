@@ -15,8 +15,8 @@
 <meta property="og:locale" content="zh_CN">
 <link rel="preload" href="../data/photos.json" as="fetch" crossorigin>
 <link rel="preload" href="../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/portfolio/portfolio.css">
-<link rel="stylesheet" href="../assets/portfolio/site.css">
+<link rel="stylesheet" href="../assets/portfolio/portfolio.css?v=9cd3cfcf">
+<link rel="stylesheet" href="../assets/portfolio/site.css?v=6c5824bb">
 </head>
 <body>
 <header class="top">
@@ -41,6 +41,7 @@
   <nav class="photo-filter" id="filter" aria-label="按组筛选"></nav>
   <p class="photo-count" id="count" aria-live="polite"></p>
   <div class="photo-wall" id="wall"><p class="empty">正在载入……</p></div>
+  <p class="photo-more" id="more" hidden>往下还有</p>
   <p class="photo-note">路人的脸已做模糊处理。照片版权归作者所有，请勿转载。</p>
 </main>
 
@@ -92,14 +93,65 @@
     if (btn) btn.click(); else render('');
   }).catch(() => { $('wall').innerHTML = '<p class="empty">照片没有载入，请刷新再试。</p>'; });
 
+  // 瀑布流：照片按顺序放进当前最短的一列；接近底部时再放下一批，可以一直往下滚
+  const wall = $('wall'), moreEl = $('more'), BATCH = 12;
+  const VARIANTS = ['print', 'tape', 'stamp', 'film', 'mount', 'seal'];
+  let cols = [], next = 0;
+  const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const ncols = () => { const w = wall.clientWidth; return w >= 1000 ? 4 : w >= 700 ? 3 : 2; };
+  const dot = d => d.replace('-', '.');
+
+  function setup() {
+    wall.innerHTML = '';
+    cols = Array.from({ length: ncols() }, () => wall.appendChild(Object.assign(document.createElement('div'), { className: 'col' })));
+  }
+
+  function card(p, i) {
+    const h = hash(p.id), v = VARIANTS[h % VARIANTS.length];
+    const a = document.createElement('a');
+    a.className = `pic v-${v}`;
+    a.href = `../assets/photos/${p.id}.webp`;
+    a.dataset.i = i;
+    if (v === 'print' || v === 'tape') a.style.setProperty('--r', `${((h >> 4) % 7 - 3) * .55}deg`);
+    const img = `<img src="../assets/photos/${p.id}-s.webp" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="${esc(p.caption)}">`;
+    const no = String(i + 1).padStart(2, '0');
+    let extra = '', cap;
+    if (v === 'film') cap = `<b>${esc(p.place)}</b><i>${dot(p.date)} · ${no}A</i>`;
+    else if (v === 'mount') cap = `<b>${esc(p.place)}</b><i>${dot(p.date)}</i>`;
+    else cap = `<b>${esc(p.place)}</b><span>${esc(p.caption)}</span><i>${dot(p.date)}</i>`;
+    if (v === 'stamp') extra = `<span class="post" aria-hidden="true">${esc(p.place.slice(0, 2))}<small>${dot(p.date)}</small></span>`;
+    if (v === 'seal') extra = `<span class="mark" aria-hidden="true">${esc(p.place[0])}</span>`;
+    a.innerHTML = `<span class="ph-img">${img}${extra}</span><span class="cap">${cap}</span>`;
+    return a;
+  }
+
+  const shortest = () => cols.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a));
+  function more(animate = true) {
+    const end = Math.min(next + BATCH, shown.length);
+    for (; next < end; next++) {
+      const el = card(shown[next], next);
+      el.style.animationDelay = animate ? `${(next % BATCH) * 45}ms` : '0s';
+      if (!animate) el.style.animation = 'none';
+      shortest().appendChild(el);
+    }
+    moreEl.hidden = next >= shown.length;
+  }
+  // 哨兵进入视口就接着铺；一批铺完若哨兵仍在视口里，继续铺
+  const near = () => !moreEl.hidden && moreEl.getBoundingClientRect().top < innerHeight + 800;
+  const fill = () => { let guard = 20; while (near() && guard--) more(); };
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (es[0].isIntersecting) fill(); }, { rootMargin: '0px 0px 800px 0px' }).observe(moreEl);
+  else addEventListener('scroll', fill, { passive: true });
+
   function render(set) {
     shown = set ? all.filter(p => p.set === set) : all;
     $('count').textContent = set ? `${sets[set].name} · ${shown.length} 张，出自《${sets[set].essay}》` : `${shown.length} 张，按时间从近到远`;
-    $('wall').innerHTML = shown.map((p, i) =>
-      `<a class="pic" href="../assets/photos/${p.id}.webp" data-i="${i}" style="aspect-ratio:${p.w}/${p.h}">` +
-      `<img src="../assets/photos/${p.id}-s.webp" width="${p.w}" height="${p.h}" loading="${i < 8 ? 'eager' : 'lazy'}" decoding="async" alt="${esc(p.caption)}">` +
-      `<span class="tag">${esc(p.place)} · ${ym(p.date)}</span></a>`).join('');
+    next = 0; setup(); more(); requestAnimationFrame(fill);
   }
+  addEventListener('resize', () => {
+    if (!cols.length || ncols() === cols.length) return;
+    const n = next; next = 0; setup();
+    while (next < n) more(false);
+  });
 
   $('wall').addEventListener('click', e => {
     const a = e.target.closest('a.pic'); if (!a) return;

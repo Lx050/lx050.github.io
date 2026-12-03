@@ -29,11 +29,13 @@ Writes:
 Usage:
     python3 tools/build-essays.py
 Run tools/portfolio-font-subset.py afterwards so new title characters are covered.
+The script ends by running tools/stamp-assets.py, which versions CSS/JS links in every page.
 """
 import html
 import json
 import pathlib
 import re
+import runpy
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'content/essays'
@@ -430,6 +432,7 @@ def main():
     }
     (ROOT / 'data/essays.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'{len(metas)} essays → writing/*/index.html, data/essays.json')
+    runpy.run_path(str(ROOT / 'tools/stamp-assets.py'), run_name='__main__')  # 给 CSS/JS 链接加版本号
 
 
 if __name__ == '__main__':

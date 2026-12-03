@@ -145,12 +145,67 @@ a.door:hover .arrow { transform: translateX(4px); color: var(--c); }
 .photo-filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .photo-filter button[aria-pressed="true"] small { color: inherit; opacity: .7; }
 .photo-count { color: var(--ink-3); font-size: 13px; letter-spacing: .08em; margin: 0 0 20px; }
-.photo-wall { columns: 4 240px; column-gap: 12px; padding-bottom: 24px; }
-.photo-wall .pic { position: relative; display: block; margin: 0 0 12px; break-inside: avoid; overflow: hidden; background: var(--bg-2); }
-.photo-wall img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, filter .4s; }
-.photo-wall .tag { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 9px; font-size: 12px; letter-spacing: .08em; color: #f2ede4; background: linear-gradient(transparent, rgba(0,0,0,.55)); opacity: 0; transition: opacity .3s; }
-.photo-wall .pic:hover img, .photo-wall .pic:focus-visible img { transform: scale(1.03); }
-.photo-wall .pic:hover .tag, .photo-wall .pic:focus-visible .tag { opacity: 1; }
+/* 瀑布流：脚本把照片一张张放进最短的那一列，滚到底再接着放下一批 */
+.photo-wall { display: flex; gap: 28px; align-items: flex-start; padding: 8px 0 24px; }
+.photo-wall .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 34px; }
+.photo-wall > .empty { flex: 1; }
+.photo-more { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 64px; color: var(--ink-3); font-size: 13px; letter-spacing: .12em; }
+.photo-more::before, .photo-more::after { content: ""; width: 48px; height: 1px; background: var(--line); }
+.photo-more[hidden] { display: none; }
+
+/* 每张照片一个相框。共用：纸色、投影、轻微倾斜，悬停时摆正 */
+.pic { --paper: #f7f2e7; --paper-ink: #3a342b; --r: 0deg; position: relative; display: block; color: var(--paper-ink); text-decoration: none; transform: rotate(var(--r)); transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; animation: pic-in .7s cubic-bezier(.2,.7,.2,1) both; }
+.pic .ph-img { position: relative; display: block; overflow: hidden; background: #d9d2c4; }
+.pic img { display: block; width: 100%; height: auto; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.pic .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 400 12px/1.5 var(--serif); letter-spacing: .06em; }
+.pic .cap b { font-weight: 600; white-space: nowrap; }
+.pic .cap i { font: 400 11px/1.5 var(--sans); font-style: normal; letter-spacing: .08em; opacity: .7; white-space: nowrap; }
+.pic .cap span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; opacity: .85; }
+.pic:hover, .pic:focus-visible { transform: rotate(0deg) translateY(-4px); z-index: 2; }
+.pic:hover img, .pic:focus-visible img { transform: scale(1.035); }
+.pic:focus-visible { outline: 2px solid var(--seal); outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .pic { animation: none; } }
+@keyframes pic-in { from { opacity: 0; transform: rotate(var(--r)) translateY(18px); } }
+
+/* 相纸：白边，下边宽，手写一样的一行说明 */
+.v-print { background: var(--paper); padding: 10px 10px 0; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 10px 24px -8px rgba(40,30,20,.35); }
+.v-print .cap { padding: 12px 2px 14px; }
+.v-print .cap span { font-size: 13px; }
+
+/* 胶带：细白边，上角两条半透明胶带 */
+.v-tape { background: var(--paper); padding: 7px; box-shadow: 0 6px 18px -8px rgba(40,30,20,.4); }
+.v-tape::before, .v-tape::after { content: ""; position: absolute; z-index: 1; top: -11px; width: 78px; height: 24px; background: rgba(226,214,180,.72); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.v-tape::before { left: -14px; transform: rotate(-32deg); }
+.v-tape::after { right: -14px; transform: rotate(32deg); }
+.v-tape .cap { padding: 9px 2px 2px; }
+
+/* 邮票：齿孔边，右下角盖一个圆邮戳 */
+.v-stamp { background: radial-gradient(circle, transparent 3.2px, var(--paper) 3.8px) -6px -6px / 12px 12px; padding: 12px; filter: drop-shadow(0 6px 10px rgba(40,30,20,.25)); }
+.v-stamp .ph-img { outline: 1px solid rgba(58,52,43,.25); outline-offset: 3px; }
+.v-stamp .cap { background: var(--paper); padding: 9px 3px 1px; }
+.v-stamp .post { position: absolute; right: 8px; bottom: 8px; z-index: 1; width: 74px; height: 74px; border: 1.5px solid rgba(165,62,38,.75); border-radius: 50%; display: grid; place-items: center; text-align: center; color: rgba(165,62,38,.85); font: 600 13px/1.2 var(--serif); letter-spacing: .1em; transform: rotate(-14deg); pointer-events: none; }
+.v-stamp .post small { display: block; font: 400 9px/1.3 var(--sans); letter-spacing: .06em; }
+
+/* 底片：深色片基，上下齿孔，琥珀色片号 */
+.v-film { background: #15120e; padding: 20px 8px 38px; color: #d9a85c; box-shadow: 0 10px 22px -10px rgba(0,0,0,.6); }
+.v-film::before, .v-film::after { content: ""; position: absolute; left: 6px; right: 6px; height: 8px; background: repeating-linear-gradient(90deg, #e9e2d2 0 9px, transparent 9px 18px); opacity: .85; border-radius: 1px; }
+.v-film::before { top: 6px; }
+.v-film::after { bottom: 6px; }
+.v-film .cap { position: absolute; left: 12px; right: 12px; bottom: 19px; font: 400 10.5px/1 var(--sans); letter-spacing: .16em; color: #e0a654; }
+.v-film .cap b { font-weight: 500; }
+.v-film .cap span { display: none; }
+
+/* 册页：宽衬边，里面一道细线，说明居中 */
+.v-mount { background: var(--bg-2); padding: 18px 18px 0; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
+.v-mount .ph-img { outline: 1px solid var(--ink-3); outline-offset: 5px; }
+.v-mount .cap { justify-content: center; padding: 16px 0 14px; letter-spacing: .3em; }
+.v-mount .cap span { display: none; }
+
+/* 印章：无边，角上一方朱印，说明在图下 */
+.v-seal { color: var(--ink); }
+.v-seal .ph-img { box-shadow: 0 8px 20px -10px rgba(0,0,0,.45); }
+.v-seal .mark { position: absolute; right: 10px; bottom: 10px; z-index: 1; width: 34px; height: 34px; display: grid; place-items: center; background: #b8432b; color: #f7efe2; font: 600 17px/1 var(--serif); border-radius: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.25); pointer-events: none; }
+.v-seal .cap { padding: 10px 0 0; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
 .photo-note { color: var(--ink-3); font-size: 13px; margin: 8px 0 72px; }
 .lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8,9,11,.94); color: #eee8dc; }
 .lightbox::backdrop { background: rgba(8,9,11,.6); }
@@ -167,9 +222,16 @@ a.door:hover .arrow { transform: translateX(4px); color: var(--c); }
 .lb-prev { left: 8px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 8px; top: 50%; transform: translateY(-50%); }
 @media (max-width: 640px) {
-  .photo-wall { columns: 2; column-gap: 8px; }
-  .photo-wall .pic { margin-bottom: 8px; }
-  .photo-wall .tag { opacity: 1; font-size: 11px; padding: 18px 8px 6px; }
+  .photo-wall { gap: 14px; }
+  .photo-wall .col { gap: 20px; }
+  .v-print { padding: 6px 6px 0; } .v-print .cap { padding: 8px 0 9px; } .v-print .cap span { display: none; }
+  .v-tape { padding: 5px; } .v-tape::before, .v-tape::after { width: 50px; height: 16px; top: -7px; }
+  .v-stamp { padding: 9px; } .v-stamp .post { width: 46px; height: 46px; font-size: 10px; right: 5px; bottom: 5px; } .v-stamp .post small { display: none; }
+  .v-film { padding: 15px 5px 30px; } .v-film::before, .v-film::after { height: 6px; left: 4px; right: 4px; background-size: 12px 6px; background-image: repeating-linear-gradient(90deg, #e9e2d2 0 6px, transparent 6px 12px); }
+  .v-film .cap { bottom: 14px; left: 8px; right: 8px; font-size: 9px; letter-spacing: .08em; }
+  .v-mount { padding: 10px 10px 0; } .v-mount .ph-img { outline-offset: 3px; } .v-mount .cap { padding: 10px 0 9px; letter-spacing: .12em; }
+  .v-seal .mark { width: 26px; height: 26px; font-size: 13px; right: 6px; bottom: 6px; }
+  .pic .cap { font-size: 11px; } .pic .cap i { font-size: 10px; }
   .lightbox figure { padding: 52px 8px 20px; }
   .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; }
   .lightbox figcaption { padding-bottom: 48px; }
