@@ -195,7 +195,7 @@ window.PORTFOLIO_READY.then(function (P) {
   // 书目
   const wd = D('writing');
   $('bookList').innerHTML = essays.map((w, i) => `<a class="book" href="${esc(w.url)}" target="_blank" rel="noopener" style="--c:${wd.color}">
-      <span class="num">${i + 1 < 10 ? '〇' + DIG[i + 1] : '一〇'}</span><h4>${esc(w.name)}</h4><span class="sub">${esc(w.tag)}</span><p>${esc(w.desc)}</p><span class="arrow">读 ↗</span>
+      <span class="num">${String(i + 1).padStart(2, '0').split('').map(d => DIG[d]).join('')}</span><h4>${esc(w.name)}</h4><span class="sub">${esc(w.tag)}</span><p>${esc(w.desc)}</p><span class="arrow">读 ↗</span>
     </a>`).join('');
 
   // 基础设施
