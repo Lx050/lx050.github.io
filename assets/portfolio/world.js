@@ -52,9 +52,9 @@
 
   // ── 拓字集碑: every lantern yields one character of the harbour's inscription ──
   // 《灯港记》, six lines of six, one line per direction in spirit; characters follow the catalogue order
-  const STELE_TITLE = '灯港记', STELE_SIGN = '丙午冬日 集于灯港';
+  const STELE_TITLE = '灯港记', STELE_SIGN = '丙午冬日 集于灯港', STELE_SEAL = '星';
   const STELE_LINES = ['残卷旧拓重光', '案牍交付灵机', '灯下守候亲人', '掌上山海可游', '纸上故人长在', '暗处线路长明'];
-  const GLYPHS = [...STELE_LINES.join('')];
+  const GLYPHS = [...STELE_LINES.join(''), STELE_SEAL];   // six lines of six, then the seal: one per work
   const glyphIndex = w => P.works.indexOf(w) % GLYPHS.length;
   const glyphOf = w => GLYPHS[glyphIndex(w)];
   const shown = new Set(lit);   // characters already on the stone (lit minus those still in flight)
@@ -404,7 +404,8 @@
     // canvas: 8 columns read right to left — title, six lines, signature
     const W = 768, H = 1097, PITCH = 84, ROW0 = 130, ROWH = (H - 220) / 6;
     const colX = c => W - 48 - 42 - c * PITCH;
-    const cell = i => [colX(1 + Math.floor(i / 6)), ROW0 + ROWH / 2 + (i % 6) * ROWH];
+    const SEAL_I = GLYPHS.length - 1;
+    const cell = i => i === SEAL_I ? [colX(7), H - 65] : [colX(1 + Math.floor(i / 6)), ROW0 + ROWH / 2 + (i % 6) * ROWH];
     const bg = document.createElement('canvas'); bg.width = W; bg.height = H;
     {
       const b = bg.getContext('2d'); b.fillStyle = '#131415'; b.fillRect(0, 0, W, H);
@@ -431,6 +432,7 @@
       g2.fillStyle = '#ebe5d7'; g2.font = `600 74px ${SERIF}`;
       P.works.forEach(w => {
         const i = glyphIndex(w), [cx, cy] = cell(i);
+        if (i === SEAL_I) { if (shown.has(w.id)) { g2.font = `600 26px ${SERIF}`; g2.fillText(GLYPHS[i], cx, cy + 1); g2.font = `600 74px ${SERIF}`; } return; }
         if (shown.has(w.id)) { g2.fillText(GLYPHS[i], cx, cy); erode(g2, cx, cy, i, 70); }
         else { g2.strokeStyle = 'rgba(232,226,213,.11)'; g2.lineWidth = 1.5; g2.strokeRect(cx - 20, cy - 20, 40, 40); }
       });
@@ -1196,7 +1198,13 @@
       return shown.has(w.id)
         ? `<button class="g" data-id="${w.id}" title="拓自「${w.name}」">${ch}</button>`
         : `<button class="g blank" data-id="${w.id}" title="点亮「${w.name}」可拓得此字" aria-label="未拓：点亮「${w.name}」可拓得"></button>`;
-    }).join('') + '</div>').join('');
+    }).join('') + '</div>').join('') + (() => {
+      const w = byGlyph[GLYPHS.length - 1];
+      if (!w) return '';
+      return `<div class="seal-col">` + (shown.has(w.id)
+        ? `<button class="g seal" data-id="${w.id}" title="拓自「${w.name}」">${STELE_SEAL}</button>`
+        : `<button class="g seal blank" data-id="${w.id}" title="点亮「${w.name}」可得此印" aria-label="未得：点亮「${w.name}」可得此印"></button>`) + '</div>';
+    })();
     $('steleNote').textContent = n === GLYPHS.length
       ? '碑成。残卷旧拓重光，案牍交付灵机；灯下守候亲人，掌上山海可游；纸上故人长在，暗处线路长明。'
       : `还差 ${GLYPHS.length - n} 字。空格是还没点亮的灯，点一下就去那里。`;

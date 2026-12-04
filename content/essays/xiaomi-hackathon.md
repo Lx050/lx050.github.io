@@ -3,7 +3,7 @@ id: xiaomi-hackathon
 title: 从一枚奖牌，看见 AI 走进生活的路
 written: 2026-09
 group: event
-summary: 2026 小米黑客马拉松回看：需求、分寸和落地，以及一位想拔掉摄像头电源的老人。
+summary: 2026 小米集团黑客马拉松，Reme 小米 AI 关怀助手。那位老人的电源插头，还在等一个回答。
 verse: 四十八时，一枚奖牌；老翁拔线，分寸方来。
 note: 2026 年 9 月写于得到笔记，原为小米黑客马拉松活动稿，2026 年 12 月改定。
 works: reme
@@ -16,7 +16,7 @@ lead: 一位老人，想拔掉家里摄像头的电源。
 ---
 ## 奖牌
 @scene paper
-@hint 照片里看不见的
+@hint 从这道缝里长出来
 @date 9 月 22 日
 
 ::: photo
@@ -36,7 +36,7 @@ lead: 一位老人，想拔掉家里摄像头的电源。
 Reme 就从这道缝里长出来。
 
 ## 需求
-@hint 有没有用
+@hint 将近十个小时
 @date 48 小时
 
 ::: photo
@@ -53,7 +53,7 @@ Reme 就从这道缝里长出来。
 
 ## 分寸
 @scene ink
-@hint 不打扰
+@hint 只传姿态，不传画面
 @date 隐私
 
 ::: art skeleton
@@ -69,7 +69,7 @@ Reme 接进家里已有的摄像头，平日里只传火柴人似的骨架，只
 
 ## 落地
 @scene paper
-@hint 再来一次
+@hint 四个人，三所学校
 @date 第一天晚上
 
 ::: photo
@@ -86,7 +86,7 @@ Reme 接进家里已有的摄像头，平日里只传火柴人似的骨架，只
 
 ## 继续
 @scene dusk
-@hint 具体的人
+@hint 电源插头
 @date 以后
 
 ::: photo

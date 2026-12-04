@@ -3,7 +3,7 @@ id: chengqiang-xia-de-renmen
 title: 城墙下的人们
 written: 2026-09
 group: photo
-summary: 墙太大了，大到人站在它跟前便成了背景。砖石不言，替所有路过的人站着。
+summary: 砖石不言，替所有路过的人站着。
 verse: 城高人自小，砖老日常新。
 note: 据 2026 年 9 月整理的城墙照片札记重写，2026 年 12 月改定。
 theme: stone
@@ -14,7 +14,7 @@ art: wall top
 lead: 墙太大了，大到人站在它跟前，便成了背景。
 ---
 ## 和平门
-@hint 明朝的砖
+@hint 六百年
 @date 门洞旁
 
 ::: photo
@@ -31,7 +31,7 @@ lead: 墙太大了，大到人站在它跟前，便成了背景。
 
 ## 墙根下
 @scene paper
-@hint 日子照常
+@hint 扫城的人还在
 @date 理发与扫城
 
 ::: photo
@@ -42,7 +42,7 @@ lead: 墙太大了，大到人站在它跟前，便成了背景。
 
 ## 合影
 @scene mist
-@hint 人与人近了
+@hint 红白扇面
 @date 城头
 
 ::: photo
@@ -53,7 +53,7 @@ lead: 墙太大了，大到人站在它跟前，便成了背景。
 
 ## 午觉
 @scene moss
-@hint 冬日的太阳
+@hint 一个午觉
 @date 石沿上
 
 ::: photo
@@ -64,7 +64,7 @@ lead: 墙太大了，大到人站在它跟前，便成了背景。
 
 ## 砖石不言
 @scene ink
-@hint 替所有路过的人站着
+@hint 如风过城头
 @date 下一次
 
 ::: photo

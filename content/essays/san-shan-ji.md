@@ -3,7 +3,7 @@ id: san-shan-ji
 title: 三山记
 written: 2026-10
 group: photo
-summary: 武当问道，骊山怀古，最后一座山，只是坐着看。
+summary: 先是武当。过几日，是骊山。第三座山没有名字。
 verse: 相看两不厌，只有敬亭山。
 cite: 李白《独坐敬亭山》
 note: 据 2026 年 10 月的三篇照片札记（武当山、骊山、山前一把椅子）合并重写，2026 年 12 月改定。
@@ -16,7 +16,7 @@ lead: 十月的相册里，有三座山。
 ---
 ## 武当
 @scene temple
-@hint 问道
+@hint 七十二峰朝大顶
 @date 第一座山
 
 ::: photo
@@ -35,7 +35,7 @@ lead: 十月的相册里，有三座山。
 
 ## 骊山
 @scene lights
-@hint 怀古
+@hint 春寒赐浴华清池
 @date 第二座山
 
 ::: photo
@@ -52,7 +52,7 @@ lead: 十月的相册里，有三座山。
 
 ## 无名
 @scene moss
-@hint 坐看
+@hint 相看两不厌
 @date 第三座山
 
 ::: photo

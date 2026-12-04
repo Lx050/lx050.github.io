@@ -373,9 +373,23 @@ def rubbing():
     return svg(880, 420, body, '一方拓片，几个字连成关系网')
 
 
+def gnomon():
+    """立：立一根表，地上一道影；四周是被风吹斜的草。"""
+    rnd = random.Random(23)
+    body = ['<path d="M40 470 H860" stroke="var(--ink)" stroke-width="1" opacity=".3"/>']
+    body.append('<path d="M443 470 L446 200 Q452 192 458 200 L461 470 Z" fill="var(--ink)" opacity=".9"/>')
+    body.append('<path d="M446 470 L842 486 L842 474 Z" fill="var(--ink)" opacity=".18"/>')
+    body.append(''.join(f'<path d="M{f(470 + k * 36)} 470 v{-10 if k % 5 else -22}" stroke="var(--ink)" stroke-width="1.4" opacity=".45"/>' for k in range(11)))
+    for _ in range(46):
+        x = rnd.uniform(40, 400); h = rnd.uniform(18, 70); lean = rnd.uniform(14, 36)
+        body.append(brush([(x + lean * t * t, 470 - h * t) for t in (0, .25, .5, .75, 1)], rnd.uniform(2, 4.5), opacity=rnd.uniform(.25, .6)))
+    body.append('<circle cx="452" cy="178" r="7" fill="var(--accent)"/>')
+    return svg(900, 540, body, '立表与影')
+
+
 ART = {'plum': plum, 'night': night, 'mountains': mountains, 'lantern': lantern, 'wall': wall, 'lamp': lamp, 'ring': ring,
        'spiral': spiral, 'constellation': constellation, 'manifold': manifold, 'cracks': cracks, 'skeleton': skeleton, 'tables': tables,
-       'rubbing': rubbing}
+       'rubbing': rubbing, 'gnomon': gnomon}
 
 
 def main():

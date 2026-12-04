@@ -81,6 +81,9 @@ a { color: inherit; }
 .stele .sub { color: var(--ink-2); font-size: 13px; margin: 6px 0 14px; }
 .stele .rub { writing-mode: vertical-rl; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 18px 12px; border-radius: 6px; background: #121314; box-shadow: inset 0 0 0 1px rgba(232,226,213,.22), inset 0 0 0 7px #121314, inset 0 0 0 8px rgba(232,226,213,.1); height: 330px; }
 .stele .rub div { display: flex; gap: 6px; }
+.stele .rub .seal-col { justify-content: flex-end; }
+.stele .rub .g.seal { background: #a8432e; color: #ebe5d7; font-size: .72em; border-radius: 2px; }
+.stele .rub .g.seal.blank { background: rgba(168,67,46,.35); }
 .stele .g { width: 46px; height: 46px; display: grid; place-items: center; font-size: 30px; font-weight: 600; color: #ece6d8; border: 0; background: none; padding: 0; border-radius: 4px; writing-mode: horizontal-tb; }
 .stele button.g:hover, .stele button.g:focus-visible { background: rgba(232,226,213,.08); outline: none; }
 .stele .g.blank { box-shadow: inset 0 0 0 1px rgba(232,226,213,.13); transform: scale(.62); }
