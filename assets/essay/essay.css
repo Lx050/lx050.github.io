@@ -100,9 +100,9 @@ a { color: inherit; }
 .chapter { padding: 120px 0 104px; scroll-margin-top: 120px; transition: background .4s; }
 .chapter-heading { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 28px; align-items: end; padding-bottom: 32px; margin-bottom: 64px; border-bottom: 1px solid var(--rule); }
 .chapter-number { grid-row: span 2; font: italic 400 clamp(72px, 9vw, 120px)/.8 var(--display); color: var(--soft); opacity: .55; letter-spacing: -.04em; }
-.chapter-date { font-size: 11.5px; color: var(--ink-2); letter-spacing: .08em; }
-.chapter-title { margin: 0; font: 600 clamp(38px, 5vw, 64px)/1.15 var(--display); letter-spacing: .06em; }
-.chapter-hint { grid-row: span 2; align-self: start; writing-mode: vertical-rl; white-space: nowrap; font: 400 13px/1.4 var(--display); letter-spacing: .3em; color: var(--soft); }
+.chapter-date { grid-column: 2; font-size: 11.5px; color: var(--ink-2); letter-spacing: .08em; }
+.chapter-title { grid-column: 2; margin: 0; font: 600 clamp(38px, 5vw, 64px)/1.15 var(--display); letter-spacing: .06em; }
+.chapter-hint { grid-column: 3; grid-row: 1 / span 2; align-self: start; writing-mode: vertical-rl; white-space: nowrap; font: 400 13px/1.4 var(--display); letter-spacing: .3em; color: var(--soft); }
 .chapter-grid { container-type: inline-size; }
 /* 图文兼排：图跟着它旁边那一段，浮在正文右侧的留白里 */
 .chapter-prose::after { content: ""; display: block; clear: both; }
