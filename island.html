@@ -183,6 +183,37 @@ const TRACKS=[
 
 </style>
 <link rel="stylesheet" href="assets/exploration-world.css?v=6014e6dbcef2cbd2">
+<style id="thumb-zone">
+/* Thumb zone: on phones the stick and the right-hand buttons sit where thumbs rest, not on the bezel. */
+@media(pointer:coarse){
+ :root,.touch{--joy-left:calc(clamp(36px,10vw,56px) + env(safe-area-inset-left,0px));--joy-bottom:calc(clamp(72px,12vh,110px) + env(safe-area-inset-bottom,0px));--sprint-right:calc(clamp(32px,9vw,56px) + env(safe-area-inset-right,0px));--gutter:max(22px,calc(14px + env(safe-area-inset-left,0px)))}
+ #joystick{left:var(--joy-left)}
+ #sprint,#explore-flight-controls{bottom:var(--joy-bottom)}
+ #jump{bottom:var(--joy-bottom)}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:540px){
+ :root,.touch{--joy-size:116px;--joy-left:calc(clamp(48px,8vw,90px) + env(safe-area-inset-left,0px));--joy-bottom:calc(clamp(40px,14vh,72px) + env(safe-area-inset-bottom,0px));--sprint-right:calc(clamp(48px,8vw,90px) + env(safe-area-inset-right,0px))}
+ .exploring{--explore-bottom:var(--joy-bottom);--explore-left:calc(var(--joy-left) + var(--joy-size) + 14px);--explore-right:calc(var(--sprint-right) + 186px)}
+ .exploring #joystick{width:var(--joy-size);height:var(--joy-size);bottom:var(--joy-bottom)}
+ .topbar,.exploring .topbar{left:var(--gutter);right:var(--gutter)}
+ .viewpad,.exploring .viewpad{right:var(--gutter)}
+ .explore-map{left:var(--gutter)}
+}
+@media(pointer:coarse) and (max-width:760px) and (orientation:portrait){
+ .topbar,.exploring .topbar{left:var(--gutter);right:var(--gutter)}
+ .viewpad,.exploring .viewpad{right:var(--gutter)}
+ .explore-map{left:var(--gutter)}
+ .explore-context,.explore-transports,#explore-level,#explore-guidance{left:var(--gutter);right:var(--gutter)}
+ #explore-notice{width:calc(100% - 2*var(--gutter))}
+ .explore-transports{bottom:calc(var(--joy-bottom) + var(--joy-size) + 14px)}
+ #explore-notice{bottom:calc(var(--joy-bottom) + var(--joy-size) + 76px)}
+ #explore-level[data-expanded=true]{bottom:calc(var(--joy-bottom) + var(--joy-size) + 76px)}
+ #interaction{bottom:calc(var(--joy-bottom) + var(--joy-size) + 76px)}
+}
+@media(pointer:coarse) and (max-width:384px){
+ #jump,.exploring #jump,body:not(.world-active) #jump{right:var(--sprint-right);bottom:calc(var(--joy-bottom) + 90px)}
+}
+</style>
 </head>
 <body>
 <main id="world" tabindex="-1" aria-label="可探索的三维数字庭院。使用 WASD 或方向键行走；靠近建筑后按回车翻阅建筑中的碑文。"></main>
@@ -2341,9 +2372,9 @@ document.addEventListener('pointerdown',e=>{
   clearTimeout(joyReturnTimer);joystick.classList.remove('returning');
   if(floatingJoystick()){
     const r=joystick.getBoundingClientRect().width/2,css=getComputedStyle(joystick);
-    const left=r+12+(parseFloat(css.getPropertyValue('--safe-left'))||0),bottom=r+12+(parseFloat(css.getPropertyValue('--safe-bottom'))||0);
+    const left=r+28+(parseFloat(css.getPropertyValue('--safe-left'))||0),bottom=r+40+(parseFloat(css.getPropertyValue('--safe-bottom'))||0);
     // In the scroll, keep the entire floating base inside its left-hand hot zone.
-    const worldZone=worldActive(),right=(worldZone?innerWidth*.52:innerWidth)-r-12;
+    const worldZone=worldActive(),right=(worldZone?innerWidth*.52:innerWidth)-r-28;
     const x=Math.max(left,Math.min(right,e.clientX));
     let y=Math.max((worldZone?joystickZoneTop():96)+r,Math.min(innerHeight-bottom,e.clientY));
     const card=$('interaction').getBoundingClientRect();

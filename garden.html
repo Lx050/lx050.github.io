@@ -19,6 +19,17 @@
 @media(max-width:700px){#garden{min-height:620px}header{top:24px;left:24px;right:24px}.brand{font-size:17px;gap:11px}.brand small{font-size:9px;padding-left:11px;letter-spacing:2px}.night{display:none}.list-toggle{font-size:11px}.list-toggle span{margin-left:7px}.intro-copy{left:29px;top:19%}h1{font-size:86px;margin:20px 0 15px}.poem{font-size:20px;letter-spacing:2px}.intro-note{font-size:11px;margin:15px 0 24px}.eyebrow{font-size:9px}.intro-index{right:25px;bottom:105px;font-size:10px}#intro{background:linear-gradient(180deg,rgba(12,14,16,.92),rgba(12,14,16,.8) 31%,transparent 63%)}.enter{padding:13px 19px}.start-hint{font-size:9px}.edge-note{left:25px;bottom:23px;font-size:9px;letter-spacing:1px}.coordinate{right:25px;bottom:23px;font-size:9px}.view-label{left:25px;top:95px;font-size:12px}.districts{right:25px;top:101px;gap:10px;font-size:9px;letter-spacing:1px}#card{bottom:175px;width:calc(100% - 48px);padding:15px 17px}#card-desc{font-size:10px}#card-title{font-size:14px}.key-help{bottom:80px;font-size:9px}#directory{padding:55px 26px}.link-grid{grid-template-columns:1fr;gap:35px}.directory-head h2{font-size:26px}.link-group a{font-size:13px}.link-group a span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
+<style id="thumb-zone">
+/* Thumb zone: lift the stick off the bezel and give it a little more travel. */
+@media(pointer:coarse){
+ #joystick{left:calc(clamp(36px,10vw,56px) + env(safe-area-inset-left,0px));bottom:calc(clamp(60px,10vh,96px) + env(safe-area-inset-bottom,0px));width:118px;height:118px}
+ #joystick:before{width:80px;left:19px;top:58px}#joystick:after{height:80px;top:19px;left:58px}
+ #stick{top:39px;left:39px}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:540px){
+ #joystick{left:calc(clamp(48px,8vw,90px) + env(safe-area-inset-left,0px));bottom:calc(clamp(40px,14vh,72px) + env(safe-area-inset-bottom,0px))}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#directory">跳过漫游，查看全部链接</a>
@@ -217,7 +228,7 @@ window.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||listMod
 window.addEventListener('keyup',e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));window.addEventListener('blur',clearInput);
 canvas.addEventListener('pointermove',e=>{if(!started||e.pointerType==='touch')return;const r=canvas.getBoundingClientRect();hover=hit(e.clientX-r.left,e.clientY-r.top)||null;canvas.style.cursor=hover?'pointer':'default';});canvas.addEventListener('pointerleave',()=>{hover=null;canvas.style.cursor='default';});
 canvas.addEventListener('pointerdown',e=>{pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId};});canvas.addEventListener('pointerup',e=>{if(!pointerStart||pointerStart.id!==e.pointerId)return;const distance=Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y);pointerStart=null;if(distance>9)return;if(!started){start();return;}const r=canvas.getBoundingClientRect();openEntry(hit(e.clientX-r.left,e.clientY-r.top));});canvas.addEventListener('pointercancel',()=>pointerStart=null);
-const joystick=$('joystick');function moveJoystick(e){if(e.pointerId!==joystickId)return;const r=joystick.getBoundingClientRect();let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;const len=Math.hypot(x,y),max=35;if(len>max){x=x/len*max;y=y/len*max;}joy.x=Math.abs(x)<3?0:x/max;joy.y=Math.abs(y)<3?0:y/max;$('stick').style.transform=`translate(${x}px,${y}px)`;}
+const joystick=$('joystick');function moveJoystick(e){if(e.pointerId!==joystickId)return;const r=joystick.getBoundingClientRect();let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;const len=Math.hypot(x,y),max=r.width*.33;if(len>max){x=x/len*max;y=y/len*max;}joy.x=Math.abs(x)<3?0:x/max;joy.y=Math.abs(y)<3?0:y/max;$('stick').style.transform=`translate(${x}px,${y}px)`;}
 joystick.addEventListener('pointerdown',e=>{if(joystickId!==null)return;e.preventDefault();joystickId=e.pointerId;joystick.setPointerCapture(e.pointerId);moveJoystick(e);});joystick.addEventListener('pointermove',moveJoystick);['pointerup','pointercancel','lostpointercapture'].forEach(event=>joystick.addEventListener(event,e=>{if(e.pointerId===joystickId)clearInput();}));
 window.addEventListener('resize',resize);reduced.addEventListener('change',e=>{calm=e.matches;time=0;render();});document.addEventListener('visibilitychange',()=>{hidden=document.hidden;clearInput();if(hidden){cancelAnimationFrame(raf);raf=0;}else run();});
 resize();run();

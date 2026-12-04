@@ -19,6 +19,25 @@
 @media(max-height:540px){.intro-inner{padding-left:8vw}.intro-kicker,.intro-line,.intro-description,.intro-footer{display:none}h1{font-size:56px;margin-top:0}.intro-poem{font-size:16px}.start{margin-top:5px}.intro-controls{margin-top:12px}.mapbox{bottom:10px}.touch #joystick{bottom:30px;width:100px;height:100px}.touch #stick{left:29px;top:29px}.touch .bottom-note{display:none}.viewpad{top:98px}.topbar{top:15px}.districts{order:initial}.margin-note{display:none}#interaction{max-width:390px;bottom:18px}.mapbox canvas{width:96px;height:96px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
+<style id="thumb-zone">
+/* Thumb zone: keep the stick and HUD off the bezel on phones. */
+@media(pointer:coarse),(max-width:760px){
+ .touch #joystick{left:calc(clamp(36px,10vw,56px) + env(safe-area-inset-left,0px));width:124px;height:124px}
+ .touch #stick{left:41px;top:41px}
+}
+@media(max-width:760px){
+ .topbar{left:max(24px,calc(14px + env(safe-area-inset-left)));right:max(24px,calc(14px + env(safe-area-inset-right)))}
+ .viewpad{right:max(24px,calc(14px + env(safe-area-inset-right)))}
+ .mapbox{right:max(24px,calc(14px + env(safe-area-inset-right)))}
+}
+@media(max-height:540px){
+ .touch #joystick{left:calc(clamp(48px,8vw,90px) + env(safe-area-inset-left,0px));bottom:calc(clamp(40px,14vh,72px) + env(safe-area-inset-bottom,0px));width:112px;height:112px}
+ .touch #stick{left:35px;top:35px}
+ .topbar{left:max(28px,calc(14px + env(safe-area-inset-left)));right:max(28px,calc(14px + env(safe-area-inset-right)))}
+ .viewpad{right:max(28px,calc(14px + env(safe-area-inset-right)))}
+ .mapbox{right:max(32px,calc(14px + env(safe-area-inset-right)));bottom:max(24px,env(safe-area-inset-bottom))}
+}
+</style>
 </head>
 <body>
 <main id="world" tabindex="-1" aria-label="可探索的三维数字庭院。使用 WASD 或方向键行走；靠近建筑后按回车访问。"></main>
