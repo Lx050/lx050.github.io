@@ -302,7 +302,7 @@ const TRACKS=[
 <script src="assets/garden-weather.js?v=3ada6dfb318d1b2c"></script>
 <script src="assets/building-actions.js?v=8c96ad3133fecd14"></script>
 <script src="assets/courtyard-runtime.js?v=b38226026c57f636"></script>
-<script src="assets/road-surface.js?v=4a4536c49952a6d2"></script>
+<script src="assets/road-surface.js?v=db4a099e166db67f"></script>
 <script src="assets/road-scenery.js?v=392d39cc34c28d4d"></script>
 <script src="assets/courtyard-roads.js?v=974ba2682ebc22af"></script>
 <script src="assets/courtyard-masterplan.js?v=ca5318aa97c26874"></script>
@@ -698,7 +698,7 @@ for(let i=0;i<terrainPos.count;i++)terrainPos.setY(i,islandGroundHeight(terrainP
 const terrainIndices=[];const src=terrainGeometry.index.array;
 for(let i=0;i<src.length;i+=3){if([src[i],src[i+1],src[i+2]].every(v=>Math.hypot(terrainPos.getX(v),terrainPos.getZ(v))<=WORLD.ISLAND_RADIUS+1))terrainIndices.push(src[i],src[i+1],src[i+2]);}
 terrainGeometry.setIndex(terrainIndices);terrainGeometry.computeVertexNormals();
-const roadSurface=CourtyardRoadSurface.create({THREE,geometry:terrainGeometry,radius:WORLD.ISLAND_RADIUS});
+const roadSurface=CourtyardRoadSurface.create({THREE,geometry:terrainGeometry,radius:WORLD.ISLAND_RADIUS,lazy:true});
 const renderedTerrainHeight=(x,z)=>roadSurface.heightAt(x,z);
 mesh(terrainGeometry,M.ground,scene,0,0,0).castShadow=false;
 // Retain the original 96-sided cliff everywhere. Only subdivide the two
@@ -2278,14 +2278,16 @@ Object.keys(glbPerEntry).forEach(k=>{
   setupCraftedLandmark(lm);
 });
 flushInstances();
-const courtyardMasterplan=window.CourtyardMasterplan?.build({THREE,entries:LINKS,sites:terraceSites,terrainHeight:renderedTerrainHeight,surface:roadSurface,surfaceHeight,buildings:architecturalRecords,butterflySea,scenery:[...glbTrees,...glbRingLanterns]});
-const courtyardRoadHierarchy=window.CourtyardRoadHierarchy?.build({THREE,surface:roadSurface,pockets:courtyardMasterplan?.pockets||[],islandRoads});
+// The flat courtyard's district plan, road hierarchy and road scenery belong to ?courtyard=1 only; the
+// exploration world never shows that scene, so skipping them also leaves its deferred paving unbuilt.
+const courtyardMasterplan=explorationEnabled&&!window.__buildCourtyardExtras?null:window.CourtyardMasterplan?.build({THREE,entries:LINKS,sites:terraceSites,terrainHeight:renderedTerrainHeight,surface:roadSurface,surfaceHeight,buildings:architecturalRecords,butterflySea,scenery:[...glbTrees,...glbRingLanterns]});
+const courtyardRoadHierarchy=explorationEnabled&&!window.__buildCourtyardExtras?null:window.CourtyardRoadHierarchy?.build({THREE,surface:roadSurface,pockets:courtyardMasterplan?.pockets||[],islandRoads});
 if(courtyardRoadHierarchy)scene.add(courtyardRoadHierarchy.root);
 if(courtyardMasterplan){
  scene.add(courtyardMasterplan.root);
  for(const b of courtyardMasterplan.obstacles){CourtyardRuntime.register(THREE,b,b.root,99,'庭间歇脚');architecturalObstacles.push(b);craftedNavigation(b);}
 }
-const courtyardRoadScenery=window.CourtyardRoadScenery?.apply({THREE,trees:glbTrees,lanterns:glbRingLanterns,nodes:islandRoads.nodes,corridors:[...islandRoads.corridors,...(courtyardRoadHierarchy?.corridors||[])],sites:terraceSites,buildings:architecturalRecords,pockets:courtyardMasterplan?.pockets||[],forecourts:courtyardMasterplan?.forecourts||[],height:renderedTerrainHeight,approachLength:WORLD.APPROACH_LENGTH,lanternHeight:WORLD.LANTERN_HEIGHT,islandRadius:WORLD.ISLAND_RADIUS,obstacles:architecturalObstacles,masterplanRoot:courtyardMasterplan?.root,scene});
+const courtyardRoadScenery=explorationEnabled&&!window.__buildCourtyardExtras?null:window.CourtyardRoadScenery?.apply({THREE,trees:glbTrees,lanterns:glbRingLanterns,nodes:islandRoads.nodes,corridors:[...islandRoads.corridors,...(courtyardRoadHierarchy?.corridors||[])],sites:terraceSites,buildings:architecturalRecords,pockets:courtyardMasterplan?.pockets||[],forecourts:courtyardMasterplan?.forecourts||[],height:renderedTerrainHeight,approachLength:WORLD.APPROACH_LENGTH,lanternHeight:WORLD.LANTERN_HEIGHT,islandRadius:WORLD.ISLAND_RADIUS,obstacles:architecturalObstacles,masterplanRoot:courtyardMasterplan?.root,scene});
 const particleCount=lightQuality?16:80,particlePositions=new Float32Array(particleCount*3),particleBase=[];
 for(let i=0;i<particleCount;i++){const a=random()*Math.PI*2,r=Math.sqrt(random())*WORLD.ISLAND_RADIUS;particleBase.push([Math.cos(a)*r,terrainHeight(Math.cos(a)*r,Math.sin(a)*r)+.7+random()*4,Math.sin(a)*r,random()*6]);particlePositions.set(particleBase[i].slice(0,3),i*3);}
 const particleGeometry=new THREE.BufferGeometry();particleGeometry.setAttribute('position',new THREE.BufferAttribute(particlePositions,3));

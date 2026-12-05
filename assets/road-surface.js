@@ -6,7 +6,10 @@
  */
 (function(global){
   'use strict';
-  function create({THREE:T,geometry,radius=150,fallback=()=>0}){
+  // lazy:true defers the paving work. addPolygon only records its arguments and buildMesh hands back a
+  // mesh with an empty geometry; the first height query (roadHeightAt/inspect/build()) replays every recorded
+  // call in order and fills those meshes. A page that never asks for road heights never pays for paving.
+  function create({THREE:T,geometry,radius=150,fallback=()=>0,lazy=false}){
     const CELL=2,EPS=1e-8,groundBins=new Map(),roadBins=new Map(),footprintBins=new Map(),layers=new Map(),triangles=[];
     let polygonCount=0,walkTriangleCount=0;
     const key=(x,z)=>Math.floor(x/CELL)+','+Math.floor(z/CELL);
@@ -22,7 +25,7 @@
     const positions=geometry.attributes.position,indices=geometry.index.array;
     for(let i=0;i<indices.length;i+=3){const v=[indices[i],indices[i+1],indices[i+2]].map(j=>({x:positions.getX(j),y:positions.getY(j),z:positions.getZ(j)})),f=face(...v);if(f){triangles.push(f);insert(groundBins,f);}}
     function heightAt(x,z){for(const f of groundBins.get(key(x,z))||[])if(contains(f,x,z))return at(f,x,z);return fallback(x,z);}
-    function roadHeightAt(x,z){let y=null;for(const f of roadBins.get(key(x,z))||[])if(contains(f,x,z)){const v=at(f,x,z);y=y===null?v:Math.max(y,v);}return y;}
+    function roadHeightAt(x,z){settle();let y=null;for(const f of roadBins.get(key(x,z))||[])if(contains(f,x,z)){const v=at(f,x,z);y=y===null?v:Math.max(y,v);}return y;}
     function clip(poly,a,b,sign){const result=[];for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length],dp=cross(a,b,p)*sign,dq=cross(a,b,q)*sign,insideP=dp>=-EPS,insideQ=dq>=-EPS;if(insideP)result.push(p);if(insideP!==insideQ){const t=dp/(dp-dq);result.push({x:p.x+(q.x-p.x)*t,z:p.z+(q.z-p.z)*t});}}
       return result.filter((p,i)=>!i||Math.hypot(p.x-result[i-1].x,p.z-result[i-1].z)>1e-8);}
     function layerFor(name){let layer=layers.get(name);if(!layer){layer={positions:[],colors:[],uv:[],indices:[],polygons:0,topTriangles:0,sideTriangles:0,mesh:null,walkable:false};layers.set(name,layer);}if(layer.mesh)throw Error('Road layer already built: '+name);return layer;}
@@ -51,7 +54,15 @@
       for(const [a,b] of edges){const outside=clip(remainder,a,b,-sign);if(outside.length>=3&&Math.abs(signedArea(outside))>1e-9)result.push(outside);remainder=clip(remainder,a,b,sign);if(remainder.length<3)break;}
       return result;
     }
-    function addPolygon(points,{offset=.035,color=null,layer='stone',walkable=true,depth=0,overlapGroup=null}={}){
+    let deferred=lazy;const queue=[],pendingMeshes=[],builtNames=new Set();
+    function settle(){if(!deferred)return;deferred=false;for(const q of queue)q.mesh?fill(q.mesh,q.name):livePolygon(q.points,q.options);queue.length=0;}
+    function fill(mesh,name){const layer=layers.get(name);if(!layer||!layer.indices.length){mesh.visible=false;return;}
+      const geo=mesh.geometry;geo.setAttribute('position',new T.Float32BufferAttribute(layer.positions,3));geo.setAttribute('color',new T.Float32BufferAttribute(layer.colors,3));geo.setAttribute('uv',new T.Float32BufferAttribute(layer.uv,2));geo.setIndex(layer.indices);geo.computeVertexNormals();geo.computeBoundingSphere();mesh.userData.roadSurface=layer.walkable;mesh.frustumCulled=true;layer.mesh=mesh;}
+    function addPolygon(points,options={}){
+      if(!deferred)return livePolygon(points,options);
+      if(builtNames.has(options.layer||'stone'))throw Error('Road layer already built: '+(options.layer||'stone'));
+      queue.push({points,options});return null;}
+    function livePolygon(points,{offset=.035,color=null,layer='stone',walkable=true,depth=0,overlapGroup=null}={}){
       const poly=points.map(p=>({x:Array.isArray(p)?p[0]:p.x,z:Array.isArray(p)?p[1]:p.z}));if(poly.length<3)return;
       const target=layerFor(layer),c=color?.isColor?color:Array.isArray(color)?new T.Color().setRGB(...color):new T.Color(color===null?0xffffff:color),bbox=bounds(poly),candidates=new Set();
       let footprints=[poly];
@@ -77,12 +88,15 @@
     }
     function addSlab(x,z,w,l,angle,options){const ux=Math.sin(angle),uz=Math.cos(angle),vx=Math.cos(angle),vz=-Math.sin(angle);return addPolygon([[-w/2,-l/2],[-w/2,l/2],[w/2,l/2],[w/2,-l/2]].map(([s,d])=>[x+vx*s+ux*d,z+vz*s+uz*d]),options);}
     function buildMesh(material,name='stone'){
+      if(deferred){if(builtNames.has(name))return pendingMeshes.find(m=>m.name===name)||null;if(!queue.some(q=>!q.mesh&&(q.options.layer||'stone')===name))return null;
+        builtNames.add(name);material.vertexColors=true;const mesh=new T.Mesh(new T.BufferGeometry(),material);mesh.name=name;mesh.castShadow=false;mesh.receiveShadow=true;mesh.userData.roadLayer=name;mesh.userData.roadSurface=queue.some(q=>!q.mesh&&(q.options.layer||'stone')===name&&q.options.walkable!==false);mesh.frustumCulled=false;mesh.userData.deferredRoad=true;
+        pendingMeshes.push(mesh);queue.push({mesh,name});return mesh;}
       const layer=layers.get(name);if(!layer||!layer.indices.length)return null;if(layer.mesh)return layer.mesh;
       const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(layer.positions,3));geo.setAttribute('color',new T.Float32BufferAttribute(layer.colors,3));geo.setAttribute('uv',new T.Float32BufferAttribute(layer.uv,2));geo.setIndex(layer.indices);geo.computeVertexNormals();geo.computeBoundingSphere();material.vertexColors=true;
       const mesh=new T.Mesh(geo,material);mesh.name=name;mesh.castShadow=false;mesh.receiveShadow=true;mesh.userData.roadSurface=layer.walkable;mesh.userData.roadLayer=name;layer.mesh=mesh;return mesh;
     }
-    function inspect(){return {terrainTriangles:triangles.length,polygons:polygonCount,walkTriangles:walkTriangleCount,layers:[...layers].map(([name,l])=>({name,polygons:l.polygons,topTriangles:l.topTriangles,sideTriangles:l.sideTriangles,vertices:l.positions.length/3,draws:Number(!!l.mesh),walkable:l.walkable}))};}
-    return {heightAt,roadHeightAt,addPolygon,addSlab,buildMesh,inspect};
+    function inspect(){settle();return {terrainTriangles:triangles.length,polygons:polygonCount,walkTriangles:walkTriangleCount,layers:[...layers].map(([name,l])=>({name,polygons:l.polygons,topTriangles:l.topTriangles,sideTriangles:l.sideTriangles,vertices:l.positions.length/3,draws:Number(!!l.mesh),walkable:l.walkable}))};}
+    return {heightAt,roadHeightAt,addPolygon,addSlab,buildMesh,inspect,settle,get deferred(){return deferred;}};
   }
   global.CourtyardRoadSurface=Object.freeze({create});
 })(typeof window!=='undefined'?window:globalThis);
