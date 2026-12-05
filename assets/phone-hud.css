@@ -91,3 +91,8 @@ body.touch.exploring .explore-transports button[aria-pressed=true]{background:#d
   body.touch.exploring #explore-level,body.touch.exploring #explore-guidance{left:var(--g);right:var(--gr);top:calc(var(--row1) + 54px)}
   body.touch.exploring #explore-notice{top:calc(var(--row1) + 112px)}
 }
+
+/* quest progress: under the minimap on desktop, first row of the menu on touch */
+.explore-map #explore-quests{margin:0;padding:6px 12px 8px;font-size:10px;line-height:1.5;letter-spacing:.5px;color:#c9ccbd;border-top:1px solid #c7b88a30}
+body.touch.exploring .explore-map #explore-quests{display:none}
+body.touch.exploring.hud-menu-open .topbar .tools>#explore-quests{color:var(--ink-2)!important;font-size:12px!important;letter-spacing:.5px;border-bottom:1px solid var(--panel-line)!important;border-radius:0;margin-bottom:4px;pointer-events:none}
