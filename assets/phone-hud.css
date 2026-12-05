@@ -1,0 +1,93 @@
+/* 旧庭院 · touch HUD for the exploration world.
+   One grid instead of ten floating panels:
+   row 1  seal · place/map pill · settings menu
+   row 2  one context card (nearby building, active level or waypoint)
+   row 3  a short status line that fades by itself
+   bottom transport switch, then the two thumb zones.
+   Keyboard letters and the keyboard help line are hidden on touch screens. */
+#explore-ui kbd,#explore-map-button i{font:inherit;font-style:normal}
+body.touch.exploring #explore-map-button i{display:none}
+#hud-menu-button{display:none}
+
+body.touch.exploring{
+  --g:max(18px,calc(10px + env(safe-area-inset-left,0px)));
+  --gr:max(18px,calc(10px + env(safe-area-inset-right,0px)));
+  --row1:max(12px,calc(6px + env(safe-area-inset-top,0px)));
+  --row2:calc(var(--row1) + 54px);
+  --panel:#13252ae8;--panel-line:#c7b88a40;--ink-2:#c9ccbd;
+}
+/* things that are keyboard-only, duplicated, or decoration on a phone */
+body.touch.exploring #explore-ui kbd,
+body.touch.exploring .explore-context,
+body.touch.exploring .explore-mode,
+body.touch.exploring .viewpad,
+body.touch.exploring .margin-note,
+body.touch.exploring .bottom-note,
+body.touch.exploring .districts,
+body.touch.exploring .identity .wordmark,
+body.touch.exploring .identity .subtitle,
+body.touch.exploring #explore-mini,
+body.touch.exploring #joystick small,
+body.touch.exploring .explore-atlas-inner footer span{display:none!important}
+
+/* row 1 */
+body.touch.exploring .topbar{position:absolute;left:var(--g);right:var(--gr);top:var(--row1);height:44px;display:block;margin:0;padding:0}
+body.touch.exploring .identity{position:absolute;left:0;top:7px;display:block}
+body.touch.exploring .identity .seal{width:26px;height:30px;font-size:15px}
+body.touch.exploring #hud-menu-button{display:grid;place-items:center;position:absolute;right:0;top:0;width:44px;height:44px;border-radius:12px;border:1px solid var(--panel-line);background:var(--panel);color:var(--paper);font:20px/1 var(--serif);letter-spacing:1px;pointer-events:auto}
+body.touch.exploring #hud-menu-button[aria-expanded=true]{border-color:#e0c690aa}
+body.touch.exploring .explore-map{position:absolute;left:calc(var(--g) + 40px);right:calc(var(--gr) + 54px);top:var(--row1);width:auto;height:44px;display:flex;align-items:center;gap:0;padding:0;margin:0;border:1px solid var(--panel-line);border-radius:12px;background:var(--panel);overflow:hidden;max-width:300px}
+body.touch.exploring .explore-map p,body.touch.exploring #explore-location{order:-1;flex:1;min-width:0;margin:0;padding:0 12px;font-size:12px;line-height:44px;max-height:none;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.touch.exploring #explore-map-button{flex:0 0 auto;width:auto!important;height:44px;min-height:44px;margin:0;padding:0 14px;border:0;border-left:1px solid var(--panel-line);border-radius:0;background:transparent;display:flex;align-items:center}
+body.touch.exploring #explore-map-button span{padding:0;font-size:12px;letter-spacing:1px;background:none}
+
+/* settings menu: the topbar tools, folded */
+body.touch.exploring .topbar .tools{display:none!important}
+body.touch.exploring.hud-menu-open .topbar .tools{display:flex!important;flex-direction:column;align-items:stretch;gap:2px;position:absolute;right:0;top:52px;width:min(240px,calc(100vw - var(--g) - var(--gr)));padding:6px;border:1px solid var(--panel-line);border-radius:14px;background:#10201fee;box-shadow:0 18px 40px #0007;z-index:30;pointer-events:auto}
+body.touch.exploring.hud-menu-open .topbar .tools>*{display:flex!important;height:auto!important;min-width:0!important;font-size:13px!important;border:0!important;background:transparent!important;box-shadow:none!important;align-items:center;justify-content:space-between;width:100%;min-height:46px;margin:0;padding:0 12px;border-radius:9px;font-size:13px;color:var(--paper);text-align:left;box-sizing:border-box}
+body.touch.exploring.hud-menu-open .topbar .tools>button:active{background:#ffffff10}
+body.touch.exploring.hud-menu-open .topbar .tools #bridge-count,body.touch.exploring.hud-menu-open .topbar .tools #visited{display:none!important}
+body.touch.exploring.hud-menu-open .topbar .tools #bgm-button{justify-content:flex-start;gap:10px}
+body.touch.exploring.hud-menu-open .topbar .tools #bgm-button::after{content:"背景音乐";white-space:nowrap}
+body.touch.exploring.hud-menu-open .topbar .tools #bgm-button svg{width:18px;height:18px}
+body.touch.exploring .weather-label{gap:10px}
+body.touch.exploring #weather-select{min-height:36px;max-width:none;padding:2px 8px;border-radius:8px;background:#21372f;font-size:13px}
+
+/* row 2: one context card */
+body.touch.exploring #explore-level,body.touch.exploring #explore-guidance{left:var(--g);right:var(--gr);top:var(--row2);bottom:auto;width:auto;max-width:none;transform:none;margin:0;border:1px solid var(--panel-line);border-radius:12px;background:var(--panel);box-shadow:none}
+body.touch.exploring #explore-level{height:auto;min-height:52px;padding:7px 104px 7px 12px;overflow:hidden}
+body.touch.exploring #explore-level-label{display:block;font-size:9px;line-height:13px;letter-spacing:1px;padding:0;color:var(--ink-2)}
+body.touch.exploring #explore-level-title{margin:1px 0 0;padding:0;font-size:16px;line-height:22px;max-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.touch.exploring #explore-task-toggle{display:block;position:absolute;right:6px;top:6px;width:auto;min-width:88px;height:40px;margin:0;padding:0 12px!important;border-radius:9px;font-size:12px!important}
+body.touch.exploring #explore-task-body{display:none}
+body.touch.exploring #explore-level[data-expanded=true]{bottom:calc(var(--joy-bottom) + var(--joy-size) + 70px);display:flex;flex-direction:column;padding:10px 12px 12px;overflow:hidden;z-index:6}
+body.touch.exploring #explore-level[data-expanded=true] #explore-task-body{display:block;flex:1;overflow:auto;margin-top:8px}
+body.touch.exploring #explore-level[data-expanded=true] #explore-level-title{padding-right:96px}
+body.touch.exploring .explore-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+body.touch.exploring .explore-actions button{min-height:44px;margin:0}
+body.touch.exploring #explore-guidance{padding:8px 50px 8px 12px;max-height:72px;overflow:hidden}
+body.touch.exploring #explore-guidance small{display:none}
+
+/* row 3: status line, never a wall of text */
+body.touch.exploring #explore-notice{top:calc(var(--row2) + 62px);bottom:auto;left:var(--g);right:var(--gr);width:auto;max-width:none;transform:none;margin:0;padding:7px 12px;border-radius:10px;background:#0f1f22d6;font-size:11px;line-height:1.6;text-align:center;max-height:44px;overflow:hidden;pointer-events:none}
+body.touch.exploring:has(#explore-level:not([hidden])) #explore-guidance{display:none}
+
+/* bottom: transport switch sits right above the thumb zones */
+body.touch.exploring .explore-transports{left:var(--g);right:var(--gr);bottom:calc(var(--joy-bottom) + var(--joy-size) + 14px);transform:none;width:auto;height:46px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border:1px solid var(--panel-line);border-radius:12px;background:var(--panel)}
+body.touch.exploring .explore-transports button{min-width:0;min-height:36px!important;padding:0!important;font-size:12px!important;border-radius:8px;border:0}
+body.touch.exploring .explore-transports button[aria-pressed=true]{background:#d9c38b;color:#14231f}
+
+/* short landscape phones: row 2 and the transport switch share the middle column between the thumbs */
+@media (orientation:landscape) and (max-height:540px){
+  body.touch.exploring{--row2:var(--row1)}
+  body.touch.exploring .explore-map{max-width:250px}
+  body.touch.exploring #explore-level,body.touch.exploring #explore-guidance{left:calc(var(--g) + 310px);right:calc(var(--gr) + 54px);top:var(--row1)}
+  body.touch.exploring #explore-level[data-expanded=true]{bottom:calc(var(--joy-bottom) + var(--joy-size) + 8px)}
+  body.touch.exploring .explore-atlas-inner>p{display:none}
+  body.touch.exploring #explore-notice{top:calc(var(--row1) + 54px);left:calc(var(--joy-left) + var(--joy-size) + 14px);right:calc(var(--sprint-right) + 186px)}
+  body.touch.exploring .explore-transports{left:calc(var(--joy-left) + var(--joy-size) + 14px);right:calc(var(--sprint-right) + 186px);bottom:var(--joy-bottom)}
+}
+@media (orientation:landscape) and (max-height:540px) and (max-width:700px){
+  body.touch.exploring #explore-level,body.touch.exploring #explore-guidance{left:var(--g);right:var(--gr);top:calc(var(--row1) + 54px)}
+  body.touch.exploring #explore-notice{top:calc(var(--row1) + 112px)}
+}
