@@ -72,7 +72,7 @@ const RETIRED=Object.fromEntries([
     "exploration-render-export","masterplan-render-export","roads-render-export"),
   ...of("expects every detail script as its own <script> tag; written before assets/detail-loader.js deferred ten of them",
     "detail-lod-check"),
-  ...of("asserts a 16 mm bronze inlay clearance on the flat-courtyard masterplan; already failing on main at f86dfd6",
+  ...of("asserts a 16 mm bronze inlay clearance on the flat-courtyard masterplan; already failing on main at 04310b9",
     "masterplan-check"),
   ...of("drives the masterplan host, whose inert DOM has no dispatchEvent for the current input code",
     "roads-check"),

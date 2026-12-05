@@ -64,7 +64,7 @@ PLAYWRIGHT_PATH=/path/to/installed/playwright node docs/wave1-check.cjs http://1
 
 ## Wave 1.5 · 治过曝、退后观赏、建筑夜色化
 
-本波任务书为 `WAVE1_5_POLISH.md`，在 Wave 1 提交 `2b62069` 上实施。仍使用现有本地 Three.js r128、34 个 GLB 和音频，未编辑模型二进制。下列条目更新了上文 Wave 1 的灯光、仰拍、标签和主体碰撞说明。
+本波任务书为 `WAVE1_5_POLISH.md`，在 Wave 1 提交 `2cec4db` 上实施。仍使用现有本地 Three.js r128、34 个 GLB 和音频，未编辑模型二进制。下列条目更新了上文 Wave 1 的灯光、仰拍、标签和主体碰撞说明。
 
 ### 参数与实现
 

@@ -1,11 +1,11 @@
 /* Exact additive B8, B9 and B11 hook allowances; never rewrites any original snapshot pin. */
 'use strict';
 const assert=require('assert/strict'),cp=require('child_process'),path=require('path');
-const root=path.resolve(__dirname,'..'),baseline='fc5775a2f5237ccd0f29450702716bf7ec0fcc2d';
+const root=path.resolve(__dirname,'..'),baseline='86e011216da47b4165cd99f4493bc64098ef92b9';
 const hook='      global.CourtyardRSSDetail.attach(b);\n';
-const vaultBaseline='3582ae56650a925bd16c6a4b7a4b4288736393a6';
+const vaultBaseline='ef70f1e3eda6bf021cdc7380f130ae5c38762031';
 const vaultHook='      global.CourtyardVaultDetail.attach(b);\n';
-const dossierBaseline='e531f775926dc5d24e3b2d063e542d872b655481';
+const dossierBaseline='f81d64966ec2752f9d3ec01f6bc5faf0963a78f2';
 const dossierHook='      global.CourtyardDossierDetail.attach(b);\n';
 function restoreDossierSource(input){
  const source=Buffer.isBuffer(input)?input.toString():input;

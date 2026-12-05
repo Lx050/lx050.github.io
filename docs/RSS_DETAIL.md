@@ -1,6 +1,6 @@
 # RSS：八角门亭的叠檐与放射构架
 
-本轮仅细化 building8，基于已发布的 `fc5775a2f5237ccd0f29450702716bf7ec0fcc2d`。最终生产路径仍使用 `assets/architecture.js` 的八角开敞亭，服务内容脚本没有覆盖此馆。
+本轮仅细化 building8，基于已发布的 `86e011216da47b4165cd99f4493bc64098ef92b9`。最终生产路径仍使用 `assets/architecture.js` 的八角开敞亭，服务内容脚本没有覆盖此馆。
 
 ## 已知内容与设计边界
 

@@ -9,7 +9,7 @@
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const cp = require('node:child_process'), crypto = require('node:crypto'), assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
-const baseline = 'd09bdecd0ccb15ad0877c49c48704cd0f6a257d0';
+const baseline = '82f0de3bee68cd1ee47c9ec130115804d7a5aa6f';
 const out = path.join(root, 'qa-results/current-release');
 fs.mkdirSync(out, {recursive: true});
 const hash = data => crypto.createHash('sha256').update(data).digest('hex');
@@ -24,8 +24,8 @@ const afterGuide = [
   "      } else returnedPath(b, s, 3.55, -6.7, 6.8, 'ceramic');"
 ].join('\n');
 const baselineRepairs = [
-  ['editor', '1ea616745a1eb7c1d9bf1d4051dce15e35785e0b', '386c2b123a5a30e785714aec22a354f998af03d9', 'ef87ae85ed90cfe2752d7c47727fb5bb12709dc7', 'EDITOR_DETAIL.md'],
-  ['nuanling-app', '3ffb1a60f3e3f887180e80cb39923154da73b23d', '9f2743e5e095da869a5594e8c266fe3de7709c76', 'bc4edb9ebca38cf22b4fb5f6fac54cfbd5644546', 'NUANLING_APP_DETAIL.md']
+  ['editor', '1ea616745a1eb7c1d9bf1d4051dce15e35785e0b', 'd4dd956425a4fed1b6a78b7fc44f02823aaa7683', '95db0a112bfd86e94fd55c65727c48119257f707', 'EDITOR_DETAIL.md'],
+  ['nuanling-app', '3ffb1a60f3e3f887180e80cb39923154da73b23d', 'd5d774022f729b430a4aeed0bbdc53c1758f1295', '6a6e1b9ad565f6d4db6dd0f6be48abf3d5d314f6', 'NUANLING_APP_DETAIL.md']
 ];
 function verifyGuideDelta(candidate) {
   const original = old('assets/content-services.js').toString();

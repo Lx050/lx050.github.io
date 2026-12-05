@@ -1,6 +1,6 @@
 # 知虾标书：展开册页式入口构架
 
-本轮仅细化 building11，基于已发布的 `e531f775926dc5d24e3b2d063e542d872b655481`。最终生产路径仍是 `assets/architecture.js` 的双坡文档馆，服务内容脚本没有覆盖此馆。
+本轮仅细化 building11，基于已发布的 `f81d64966ec2752f9d3ec01f6bc5faf0963a78f2`。最终生产路径仍是 `assets/architecture.js` 的双坡文档馆，服务内容脚本没有覆盖此馆。
 
 ## 内容与边界
 

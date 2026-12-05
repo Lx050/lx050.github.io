@@ -2,7 +2,7 @@
  * retained functionality, and exact unmodified predecessor acceptance. */
 'use strict';
 const fs=require('fs'),path=require('path'),cp=require('child_process'),crypto=require('crypto'),assert=require('assert/strict');
-const root=path.resolve(__dirname,'..'),out=path.join(root,'qa-results/roads/release'),base='b9975f4128f1de2df4276aab83772a06aef6c74f';fs.mkdirSync(out,{recursive:true});
+const root=path.resolve(__dirname,'..'),out=path.join(root,'qa-results/roads/release'),base='6804656d1c3f88bd7aee6d885378f40d71015cc3';fs.mkdirSync(out,{recursive:true});
 const tracked=cp.execFileSync('git',['ls-tree','-r','--name-only',base],{cwd:root,encoding:'utf8'}).trim().split('\n');
 const historicalExact=new Set(['detail-lod','gateway-detail','shield-detail','reme-detail','mindcare-detail','alternate-detail','dossier-detail','rss-detail','vault-detail','inscription-sightline','masterplan','current-release','masterplan-release','masterplan-layout','wave1','wave1-source-contract'].map(f=>'docs/'+f+'-check.cjs'));
 const excluded=new Set(['docs/masterplan-render-export.cjs','docs/wave1-source-contract.cjs']);

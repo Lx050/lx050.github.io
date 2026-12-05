@@ -1,6 +1,6 @@
 # WAVE 1.5 POLISH — 宏伟之后的"去白盒 / 治过曝 / 不怼墙"
 
-> 执行者：GPT-6（Codex）。Wave 1（commit 2b62069）已把世界放大到人视宏伟尺度，数据/性能/可达性验收通过。
+> 执行者：GPT-6（Codex）。Wave 1（commit 2cec4db）已把世界放大到人视宏伟尺度，数据/性能/可达性验收通过。
 > 本波只做**视觉抛光**，基于人工对 `/tmp/wave1-qa` 截图的复核。仍是**单文件、零外部依赖、不编辑 GLB 二进制**。
 > 先读 `docs/WORLD_SCALE_BRIEF.md`、`docs/WAVE1_NOTES.md`、`docs/wave1-check.cjs`，再通读当前 `index.html`。
 > 完成后提交一个**新 commit**（不要 push），并同步 `island.html`、更新 `docs/WAVE1_NOTES.md`（追加 Wave 1.5 小节）。

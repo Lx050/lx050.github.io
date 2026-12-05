@@ -1,11 +1,11 @@
 /* Independent CPU audit of actual building 19: unequal receiving bays, continuous handover spine,
    shared work court and an intentionally empty successor station. Baseline:
-   62e4317998f330c1adcc4f94a70395a1427e7681. Verifies actual runtime solids and all retained content.
+   0d6ffb00a851a5c22acd1990a0f7550fcf53796b. Verifies actual runtime solids and all retained content.
    This does not run a browser, navigation controls, GPU frames or structural analysis. */
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),out=root+'/qa-results/handover';fs.mkdirSync(out,{recursive:true});
-const baseline='62e4317998f330c1adcc4f94a70395a1427e7681';
+const baseline='0d6ffb00a851a5c22acd1990a0f7550fcf53796b';
 function load(old){
  const c={console,document:{createElement(){const canvas={width:0,height:0,operations:[]};canvas.getContext=()=>new Proxy({measureText:t=>({width:String(t).length*10}),createLinearGradient:()=>({addColorStop(...args){canvas.operations.push(['addColorStop',...args]);}})},{get:(o,k)=>o[k]||((...args)=>canvas.operations.push([k,...args])),set:(o,k,v)=>{canvas.operations.push(['set',k,v]);o[k]=v;return true;}});return canvas;}}};c.window=c;vm.createContext(c);
  for(const n of [...(!old?['dossier-detail','vault-detail','rss-detail']:[]),'architecture','content-core',...(!old&&fs.existsSync(root+'/assets/handover-detail.js')?['handover-detail']:[]),'content-literary','reading-catalog','reading-panels']){const file='assets/'+n+'.js',source=old?cp.execFileSync('git',['-C',root,'show',baseline+':'+file],{encoding:'utf8',maxBuffer:32*1024*1024}):fs.readFileSync(root+'/'+file,'utf8');vm.runInContext(source,c,{filename:file});}return c;

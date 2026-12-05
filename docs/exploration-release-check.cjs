@@ -1,11 +1,11 @@
 /* Source-bound navigation, modal input and checkpoint recovery release. Not browser, WebGL, touch or FPS QA. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'),out=process.env.EXPLORATION_RELEASE_OUT?path.resolve(process.env.EXPLORATION_RELEASE_OUT):path.join(root,'qa-results/exploration/release'),base='7bf71adc9fb3e80cc86ad01fbe9e207f26aa37c6';fs.mkdirSync(out,{recursive:true});
+const root=path.resolve(__dirname,'..'),out=process.env.EXPLORATION_RELEASE_OUT?path.resolve(process.env.EXPLORATION_RELEASE_OUT):path.join(root,'qa-results/exploration/release'),base='83b4559de8c7b8f077738143740287f1cad9b34d';fs.mkdirSync(out,{recursive:true});
 const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex');
 const files=['index.html','island.html','assets/exploration-geography.js','assets/exploration-guidance.js','assets/exploration-levels.js','assets/exploration-transport.js','assets/exploration-surfaces.js','assets/exploration-journeys.js','assets/exploration-world.js','assets/exploration-world.css','docs/deployment-verify.html'];
 const snapshot=()=>Object.fromEntries(files.map(f=>[f,hash(f)]));
-const report={generatedAt:new Date().toISOString(),baseline:'a0be360ccd86130800ee32fdc9f6f5434a58ee96',originalContentBaseline:base,passed:false,before:snapshot(),checks:[],limits:['Real bundled scene geometry and original motors execute with an inert DOM/renderer.','No production browser, WebGL shader, GPU/FPS, Safari, physical touch or mobile viewport acceptance.','All original buildings stay in memory; distance visibility and bounded update/collision ranges are not full streaming.']};
+const report={generatedAt:new Date().toISOString(),baseline:'2ae22de00d96ba71b2de2f81dc6e03959c3c4874',originalContentBaseline:base,passed:false,before:snapshot(),checks:[],limits:['Real bundled scene geometry and original motors execute with an inert DOM/renderer.','No production browser, WebGL shader, GPU/FPS, Safari, physical touch or mobile viewport acceptance.','All original buildings stay in memory; distance visibility and bounded update/collision ranges are not full streaming.']};
 try{
  assert.equal(cp.execFileSync('git',['diff','--name-only','--diff-filter=MDR',base,'--','assets','vendor','worlds'],{cwd:root,encoding:'utf8'}).trim(),'','all baseline modules/assets are retained byte-for-byte');
  const html=require('./island-source.cjs')(root),verify=fs.readFileSync(root+'/docs/deployment-verify.html','utf8'),expected=JSON.parse(verify.match(/const expected=(\{.*?\});/s)[1]);

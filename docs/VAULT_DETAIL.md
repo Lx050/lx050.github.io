@@ -1,6 +1,6 @@
 # Vaultwarden：开敞通道与分层拱廊
 
-本轮仅细化 building9，基于已发布的 `3582ae56650a925bd16c6a4b7a4b4288736393a6`。最终生产路径是 `assets/architecture.js` 中的原桶拱建筑，服务内容脚本没有覆盖此馆。
+本轮仅细化 building9，基于已发布的 `ef70f1e3eda6bf021cdc7380f130ae5c38762031`。最终生产路径是 `assets/architecture.js` 中的原桶拱建筑，服务内容脚本没有覆盖此馆。
 
 ## 内容边界
 

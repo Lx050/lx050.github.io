@@ -1,6 +1,6 @@
 # Ground access and two-stage architectural wings
 
-Local change based on deployed commit `61f73927ce6c1d28dca3ca97bb554217d6ff6f77`. `index.html` and `island.html` remain byte-identical. No biological GLB, texture, attribution, source model, or interior scroll geometry is changed.
+Local change based on deployed commit `045d8d238796941e587592a1eaaecc9efd940168`. `index.html` and `island.html` remain byte-identical. No biological GLB, texture, attribution, source model, or interior scroll geometry is changed.
 
 ## Ground access and movement
 

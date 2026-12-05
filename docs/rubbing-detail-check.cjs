@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),out=root+'/qa-results/rubbing';fs.mkdirSync(out,{recursive:true});
-const baseline='7910ab80772cbe494be7d2b5dd3e055aa91056ee';
+const baseline='31bba4e985c73f9a0a9b6275163f82f6ceadddeb';
 function load(old){
   const c={console};c.window=c;vm.createContext(c);
   for(const name of [...(!old?['dossier-detail','vault-detail','rss-detail']:[]),'architecture','content-core',...(!old?['rubbing-detail']:[]),...(!old?['proof-detail']:[]),...(!old?['workshop-detail']:[]),...(!old?['handover-detail']:[]),'content-literary']){

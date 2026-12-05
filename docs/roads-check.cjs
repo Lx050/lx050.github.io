@@ -14,7 +14,7 @@ const hash=x=>crypto.createHash('sha256').update(x).digest('hex'),round=x=>Numbe
 const harnessSha256=hash(fs.readFileSync(__filename));
 const sourceFiles=['index.html','island.html',...fs.readdirSync(path.join(root,'assets')).filter(f=>f.endsWith('.js')).map(f=>'assets/'+f)];
 const sourceHashes=Object.fromEntries(sourceFiles.map(f=>[f,hash(fs.readFileSync(path.join(root,f)))]));
-const baselineCommit='b9975f4',failures=[];
+const baselineCommit='6804656',failures=[];
 function fail(kind,data){failures.push({kind,...data});}
 function digestBuilding(b){const objects=[];b.root.updateMatrixWorld(true);b.root.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position,i=o.geometry.index;objects.push({name:o.name,geometry:hash(Buffer.from(p.array.buffer,p.array.byteOffset,p.array.byteLength)),index:i?hash(Buffer.from(i.array.buffer,i.array.byteOffset,i.array.byteLength)):null,matrix:Array.from(o.matrixWorld.elements),instances:o.isInstancedMesh?Array.from(o.instanceMatrix.array):null,materials:(Array.isArray(o.material)?o.material:[o.material]).map(m=>({color:m.color?.toArray(),opacity:m.opacity,roughness:m.roughness,metalness:m.metalness}))});});return {index:b.index,meshes:objects.length,origin:b.origin.toArray(),width:b.width,depth:b.depth,trianglesAndTransforms:hash(JSON.stringify(objects))};}
 function stableInvariants(g,html){

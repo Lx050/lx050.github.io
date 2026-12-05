@@ -22,7 +22,7 @@ For offline geometry evidence, run `EXPORT_BUTTERFLY=1 node docs/butterfly-fligh
 
 The candidate builds on `7c3bfdba2b61d463af7334f639dc31a255b1f500` (the accumulated hall, app, and editor candidate). The 55-file deployment manifest includes the accumulated hall, app and editor geometry as well as the flight and crown modules. Input handler snapshots remain unchanged; the header snapshot was updated only after reviewing the butterfly runtime changes.
 
-Regression note: the historical browser runner `wave1-check.cjs` stops before browser launch on a stale LINKS snapshot. The same mismatch exists on published `16ec697`; LINKS is byte-identical here. It was not changed or retried. The modern source/geometry suites were run separately.
+Regression note: the historical browser runner `wave1-check.cjs` stops before browser launch on a stale LINKS snapshot. The same mismatch exists on published `e94ce1a`; LINKS is byte-identical here. It was not changed or retried. The modern source/geometry suites were run separately.
 
 For Blender CPU reference with the exported standard material colours, metalness, roughness and emissive values, run `BFLY_MATERIALS=1 blender -b -t 2 --python tools/render-butterfly.py`. The custom WebGL vein shader and planar reflection are not reproduced by this offline reference, and the reference lights differ from the browser. The views are not browser QA.
 

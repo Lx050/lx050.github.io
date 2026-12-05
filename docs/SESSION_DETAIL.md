@@ -1,6 +1,6 @@
 # AI 两年：连续的人与断续的工具层
 
-本轮只细化 building13「与 AI 同行的两年：一份 session log」，基于已发布的 `84b26b5b79f14eb0f390ac3f9b38fc519ef72141`。依据仓库既有、经过隐私处理的 `assets/readings/13.json`，保留十段session及原卷首、来源说明。建筑解读不添加个人判断、对话或未经原文支持的身份结论。
+本轮只细化 building13「与 AI 同行的两年：一份 session log」，基于已发布的 `1a085f77944d6f0f3fa354ca068ae33df90fcb16`。依据仓库既有、经过隐私处理的 `assets/readings/13.json`，保留十段session及原卷首、来源说明。建筑解读不添加个人判断、对话或未经原文支持的身份结论。
 
 ## 内容与构造
 

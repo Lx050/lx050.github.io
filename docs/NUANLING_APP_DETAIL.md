@@ -1,6 +1,6 @@
 # 暖聆 App 馆：四项可达操作湾
 
-建筑编号为 5；主入口仍指向 https://nuanling.maniforld.com/app/ ，并保留与编号4家庭端的关系。生产基线包含 main `9f2743e5e095da869a5594e8c266fe3de7709c76` 的机械蝶自动飞行。
+建筑编号为 5；主入口仍指向 https://nuanling.maniforld.com/app/ ，并保留与编号4家庭端的关系。生产基线包含 main `d5d774022f729b430a4aeed0bbdc53c1758f1295` 的机械蝶自动飞行。
 
 ## 内容决定建筑
 

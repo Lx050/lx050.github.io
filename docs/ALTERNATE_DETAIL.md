@@ -1,6 +1,6 @@
 # 画韵另一入口：双重门廊与共同长卷
 
-本轮仅细化 building2，基于已发布的 `c253173019253961ea94f5b25b1bc7c8f6914266`。实际内容由最终生产加载顺序中的 `assets/content-creation-care.js` 提供；`assets/readings/2.json` 的三个阅读章节说明，它是画韵新生的另一处公开入口，没有独立历史馆藏的证据。原导航标题、URL与全部正文不变。
+本轮仅细化 building2，基于已发布的 `7ea3d1aebe9a0ef014c87a528417a9c9f8539db8`。实际内容由最终生产加载顺序中的 `assets/content-creation-care.js` 提供；`assets/readings/2.json` 的三个阅读章节说明，它是画韵新生的另一处公开入口，没有独立历史馆藏的证据。原导航标题、URL与全部正文不变。
 
 ## 内容与构造
 

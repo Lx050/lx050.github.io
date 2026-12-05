@@ -1,6 +1,6 @@
 /* Road-release masterplan regression. Derived from the preserved masterplan
  * acceptance, changing only the expected rendered-terrain sampler for inlays.
- * The original acceptance file remains unmodified and runs on b9975f4. */
+ * The original acceptance file remains unmodified and runs on 6804656. */
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {loadHost}=require('./masterplan-render-export.cjs');

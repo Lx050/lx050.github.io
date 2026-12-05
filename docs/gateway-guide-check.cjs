@@ -1,7 +1,7 @@
 /* CURRENT production regression for building 10's painted east return.
  *
  * Builds the actual modules twice, with the real reading rest attached:
- *   - exact pre-fix main d09bdecd0ccb15ad0877c49c48704cd0f6a257d0
+ *   - exact pre-fix main 82f0de3bee68cd1ee47c9ec130115804d7a5aa6f
  *   - current working-tree production assets
  *
  * The production pathLine helper and beam generator execute unchanged. A temporary
@@ -23,7 +23,7 @@ const crypto = require('crypto');
 const assert = require('assert/strict');
 const root = path.resolve(__dirname, '..');
 const T = require(path.join(root, 'vendor/three.min.js'));
-const baseline = 'd09bdecd0ccb15ad0877c49c48704cd0f6a257d0';
+const baseline = '82f0de3bee68cd1ee47c9ec130115804d7a5aa6f';
 const output = path.join(root, 'qa-results/gateway-guide');
 const expectedEast = [[0, -6.9], [2.1, -6.9], [2.1, -4.7], [3.55, -4.7], [3.55, 6.8], [0, 6.8]];
 const expectedOldEast = [[0, -6.7], [3.55, -6.7], [3.55, 6.8], [0, 6.8]];

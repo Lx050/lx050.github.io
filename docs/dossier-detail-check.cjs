@@ -4,7 +4,7 @@
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),out=root+'/qa-results/dossier';fs.mkdirSync(out,{recursive:true});
-const baseline='e531f775926dc5d24e3b2d063e542d872b655481';
+const baseline='f81d64966ec2752f9d3ec01f6bc5faf0963a78f2';
 const baselineSource=file=>cp.execFileSync('git',['-C',root,'show',baseline+':'+file],{maxBuffer:64*1024*1024});
 function productionScripts(old){const html=old?baselineSource('index.html').toString():require('./island-source.cjs')(root);return [...html.matchAll(/<script\s+src="([^"?]+)[^"]*"/g)].map(m=>m[1]).filter(f=>/^assets\/(architecture|content-(core|creation-care|services|narratives|literary|butterfly)|moon-snow-garden|reading-catalog|reading-panels|[a-z-]+-detail)\.js$/.test(f));}
 function load(old){

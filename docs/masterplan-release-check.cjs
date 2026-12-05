@@ -1,12 +1,12 @@
 /* Current masterplan CPU acceptance. No source normalization, frozen test edits,
  * browser emulation, or rendered-pixel claims. The previous release is tested in
- * an immutable 01c264f3 fixture and is explicitly historical-only evidence.
+ * an immutable bddd36c2 fixture and is explicitly historical-only evidence.
  * Run: node docs/masterplan-release-check.cjs [--current-only | --source-only]
  */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),vm=require('node:vm');
 const cp=require('node:child_process'),crypto=require('node:crypto'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'),baseline='01c264f3b7de9d8ad8471ed700d05b940d8eb96f';
+const root=path.resolve(__dirname,'..'),baseline='bddd36c279affa26fbb01833bcdeb8d8d1080fef';
 const out=path.join(root,'qa-results/masterplan-regression');fs.mkdirSync(out,{recursive:true});
 const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
 const git=args=>cp.execFileSync('git',['-C',root,...args],{maxBuffer:128*1024*1024});
@@ -74,7 +74,7 @@ function verifyPublication(){
  const oldManifest=JSON.parse(prior.match(/const expected=(\{.*?\});/)[1]);
  assert.deepEqual(Object.keys(manifest).sort(),[...Object.keys(oldManifest),'assets/courtyard-masterplan.js'].sort(),'publication manifest retains every previous item and includes masterplan');
  for(const[file,digest]of Object.entries(manifest))assert.equal(hash(current(file)),digest,'publication hash '+file);
- assert.equal(page,prior.replace(/const expected=(\{.*?\});/,'const expected='+JSON.stringify(manifest)+';').replace('dossier-detail release','courtyard-masterplan release').replace("baselineCommit:'e531f775926dc5d24e3b2d063e542d872b655481'","baselineCommit:'"+baseline+"'").replace("buildLabel:'dossier-detail-2026-10-20'","buildLabel:'courtyard-masterplan-2026-10-20'"),'manifest template changes only the exact release identity and hashes');
+ assert.equal(page,prior.replace(/const expected=(\{.*?\});/,'const expected='+JSON.stringify(manifest)+';').replace('dossier-detail release','courtyard-masterplan release').replace("baselineCommit:'f81d64966ec2752f9d3ec01f6bc5faf0963a78f2'","baselineCommit:'"+baseline+"'").replace("buildLabel:'dossier-detail-2026-10-20'","buildLabel:'courtyard-masterplan-2026-10-20'"),'manifest template changes only the exact release identity and hashes');
  const pages=git(['ls-files','--cached','--others','--exclude-standard']).toString().trim().split('\n').filter(f=>f.endsWith('.html')&&!f.startsWith('qa-results/'));
  let references=0;
  for(const file of pages)for(const m of current(file).toString().matchAll(/(?:src|href)="([^"?]+)\?v=([a-f0-9]{16})"/g)){

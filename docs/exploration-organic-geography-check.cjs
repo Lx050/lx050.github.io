@@ -2,7 +2,7 @@
  * browser/WebGL, collision, road conformance, vehicle movement or FPS proof. */
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),cp=require('node:child_process'),crypto=require('node:crypto');
-const root=path.resolve(__dirname,'..'),file=path.join(root,'assets/exploration-geography.js'),source=fs.readFileSync(file,'utf8'),G=require(file),baseline='a6b94448';
+const root=path.resolve(__dirname,'..'),file=path.join(root,'assets/exploration-geography.js'),source=fs.readFileSync(file,'utf8'),G=require(file),baseline='c6303942';
 const previousSource=cp.execFileSync('git',['show',baseline+':assets/exploration-geography.js'],{cwd:root,encoding:'utf8'}),priorContext={module:{exports:{}}};vm.runInNewContext(previousSource,priorContext);const previous=priorContext.module.exports;
 const failures=[],check=(value,message)=>{if(!value)failures.push(message);},near=(a,b,e=1e-7)=>Math.abs(a-b)<=e,TAU=Math.PI*2;
 const report={passed:false,createdAt:new Date().toISOString(),baseline,sourceSha256:crypto.createHash('sha256').update(source).digest('hex'),fullPads:[],coasts:[],docks:[],checks:{padSamples:0,coreSamples:0,coastSamples:0,waterHullSamples:0,undersideSamples:0},failures,scope:'Analytic shared geography contract and deterministic sampled checks only. Island-envelope separation is a whole-shape proof because every authored boundary is contained by that envelope. Actual rendered Float32 faces and movement require separate production integration acceptance.'};

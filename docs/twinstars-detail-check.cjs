@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),out=root+'/qa-results/twinstars';fs.mkdirSync(out,{recursive:true});
-const baseline='f284106f4c7cba7e4bd7d8fa7befa641865c80ec';
+const baseline='8520ab9cf676887c063d9248bcf914924f20f84d';
 function load(old,withoutOldRoofs=false){
   const c={console};c.window=c;vm.createContext(c);
   for(const name of [...(!old?['dossier-detail','vault-detail','rss-detail']:[]),'architecture','content-core',...(!old?['twinstars-detail','causal-detail']:[]),...(!old?['versions-detail']:[]),...(!old?['city-detail','portraits-detail']:[]),...(!old?['session-detail']:[]),'content-narratives']){

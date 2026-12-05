@@ -1,6 +1,6 @@
 # Courtyard roads · 2026-10-21
 
-Baseline: `b9975f4128f1de2df4276aab83772a06aef6c74f`.
+Baseline: `6804656d1c3f88bd7aee6d885378f40d71015cc3`.
 
 ## What changed
 
@@ -28,7 +28,7 @@ The creative route layer has 3,106 triangles in three pooled draw batches and th
 ## Reproduction
 
 ```sh
-git worktree add ../courtyard-roads-baseline-20261021 b9975f4128f1de2df4276aab83772a06aef6c74f
+git worktree add ../courtyard-roads-baseline-20261021 6804656d1c3f88bd7aee6d885378f40d71015cc3
 ROADS_ROOT=../courtyard-roads-baseline-20261021 node docs/roads-check.cjs --baseline
 node docs/roads-preservation-check.cjs
 node docs/roads-masterplan-check.cjs

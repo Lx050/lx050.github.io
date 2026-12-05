@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),out=root+'/qa-results/city';fs.mkdirSync(out,{recursive:true});
-const baseline='8f0019ef17669f3277a8b99c675b7cf4f2cfbf52';
+const baseline='029c4b8c374cab1adcef145f843cc5dbcf7b71d8';
 function load(old){
  const c={console,document:{createElement(){return{width:0,height:0,getContext(){return new Proxy({measureText:text=>({width:String(text).length*10}),createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>o[k]||(()=>{})});}};}}};c.window=c;vm.createContext(c);
  for(const name of [...(!old?['dossier-detail','vault-detail','rss-detail']:[]),'architecture','content-core','twinstars-detail','causal-detail','versions-detail',...(!old?['city-detail','portraits-detail']:[]),...(!old?['session-detail']:[]),'content-narratives','reading-catalog','reading-panels']){const file='assets/'+name+'.js',source=old?cp.execFileSync('git',['-C',root,'show',baseline+':'+file],{encoding:'utf8',maxBuffer:32*1024*1024}):fs.readFileSync(root+'/'+file,'utf8');vm.runInContext(source,c,{filename:file});}return c;

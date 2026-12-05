@@ -1,8 +1,8 @@
 /* Pin every unrelated production file and stable behavior to the approved
- * pre-road main b9975f4. Old source/geometry fixtures remain untouched. */
+ * pre-road main 6804656. Old source/geometry fixtures remain untouched. */
 'use strict';
 const fs=require('fs'),path=require('path'),cp=require('child_process'),assert=require('assert/strict'),vm=require('vm'),crypto=require('crypto');
-const root=path.resolve(__dirname,'..'),base='b9975f4128f1de2df4276aab83772a06aef6c74f';
+const root=path.resolve(__dirname,'..'),base='6804656d1c3f88bd7aee6d885378f40d71015cc3';
 const git=(...args)=>cp.execFileSync('git',['-C',root,...args],{maxBuffer:128*1024*1024});
 const old=f=>git('show',base+':'+f),now=f=>fs.readFileSync(path.join(root,f));
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');

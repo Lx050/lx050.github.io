@@ -2,7 +2,7 @@
  * CPU-only geometry and source checks; no browser, sockets or navigation runner. */
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),crypto=require('crypto'),assert=require('assert/strict'),path=require('path');
-const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),baseline='e531f775926dc5d24e3b2d063e542d872b655481';
+const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),baseline='f81d64966ec2752f9d3ec01f6bc5faf0963a78f2';
 const source=(file,old=false)=>old?cp.execFileSync('git',['-C',root,'show',baseline+':'+file],{maxBuffer:64*1024*1024}):fs.readFileSync(root+'/'+file);
 const hash=data=>crypto.createHash('sha256').update(typeof data==='string'||Buffer.isBuffer(data)?data:JSON.stringify(data)).digest('hex');
 function scripts(old){return [...source('index.html',old).toString().matchAll(/<script\s+src="([^"?]+)[^"]*"/g)].map(m=>m[1]).filter(f=>/^assets\/(architecture|content-(core|creation-care|services|narratives|literary)|moon-snow-garden|infrastructure|[a-z-]+-detail)\.js$/.test(f));}

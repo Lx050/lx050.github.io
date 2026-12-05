@@ -1,6 +1,6 @@
 # MindCare：有长短节奏的静观庭廊
 
-本轮仅细化 building24「MindCareAI · 灵愈AI」，基于已发布的 `212c7e4fce41e22c88ce694fff49c53b7c95d2df`。内容依据仓库现有 `docs/content-map.json`、`assets/content-services.js` 与 `assets/readings/24.json` 的公开界面观察，保留六个阅读章节及全部事实边界。
+本轮仅细化 building24「MindCareAI · 灵愈AI」，基于已发布的 `dfdb5eb021dc901e148ded1b48c3429f38d7fe7a`。内容依据仓库现有 `docs/content-map.json`、`assets/content-services.js` 与 `assets/readings/24.json` 的公开界面观察，保留六个阅读章节及全部事实边界。
 
 ## 内容与构造
 

@@ -1,10 +1,10 @@
 /* Independent CPU audit of actual production building 20: the published reading garden. Baseline:
-   7be2e7b9fcba939ebc9c70a5e363a6bd84ee59a7. Verifies actual runtime solids and all retained content.
+   3f0b3b8cbb65b0116af7234998a74c95f3e08d30. Verifies actual runtime solids and all retained content.
    This does not run a browser, navigation controls, GPU frames or structural analysis. */
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),out=root+'/qa-results/moonsnow';fs.mkdirSync(out,{recursive:true});
-const baseline='7be2e7b9fcba939ebc9c70a5e363a6bd84ee59a7';
+const baseline='3f0b3b8cbb65b0116af7234998a74c95f3e08d30';
 function load(old){
  const c={console,document:{createElement(){const canvas={width:0,height:0,operations:[]};canvas.getContext=()=>new Proxy({measureText:t=>({width:String(t).length*10}),createLinearGradient:()=>({addColorStop(...args){canvas.operations.push(['addColorStop',...args]);}})},{get:(o,k)=>o[k]||((...args)=>canvas.operations.push([k,...args])),set:(o,k,v)=>{canvas.operations.push(['set',k,v]);o[k]=v;return true;}});return canvas;}}};c.window=c;vm.createContext(c);
  for(const n of [...(!old?['dossier-detail','vault-detail','rss-detail']:[]),'architecture','content-core',...(!old&&fs.existsSync(root+'/assets/moonsnow-detail.js')?['moonsnow-detail']:[]),'content-literary','moon-snow-garden','reading-catalog','reading-panels']){const file='assets/'+n+'.js',source=old?cp.execFileSync('git',['-C',root,'show',baseline+':'+file],{encoding:'utf8',maxBuffer:32*1024*1024}):fs.readFileSync(root+'/'+file,'utf8');vm.runInContext(source,c,{filename:file});}return c;

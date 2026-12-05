@@ -2,7 +2,7 @@
  * CPU-only geometry and source checks; no browser, sockets or navigation runner. */
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),crypto=require('crypto'),assert=require('assert/strict'),path=require('path');
-const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),baseline='fc5775a2f5237ccd0f29450702716bf7ec0fcc2d';
+const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),baseline='86e011216da47b4165cd99f4493bc64098ef92b9';
 const source=(file,old=false)=>old?cp.execFileSync('git',['-C',root,'show',baseline+':'+file],{maxBuffer:64*1024*1024}):fs.readFileSync(root+'/'+file);
 const hash=data=>crypto.createHash('sha256').update(typeof data==='string'||Buffer.isBuffer(data)?data:JSON.stringify(data)).digest('hex');
 function dossierAddition(b,o){if(b.metadata?.index!==11)return false;for(let p=o;p;p=p.parent)if(p.name==='dossier-blender-static')return true;return false;}

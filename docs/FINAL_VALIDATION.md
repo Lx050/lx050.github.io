@@ -1,6 +1,6 @@
 # 内容与建筑优化：验证记录
 
-状态：未发布预览。基于 f2c296016f413c47da684326e6e8e1313de57af4；未推送或部署。
+状态：未发布预览。基于 9ef30ea465f2d4bdf17f4597f80f1c7cc75a9da6；未推送或部署。
 
 ## 内容覆盖
 - 实读 26 个入口及必要公开子页；逐项证据见 CONTENT_ARCHITECTURE_RATIONALE.md 和 content-map.json

@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert/strict'),zlib=require('zlib'),cp=require('child_process'),crypto=require('crypto');
 const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js');
-const baseline='e531f775926dc5d24e3b2d063e542d872b655481';
+const baseline='f81d64966ec2752f9d3ec01f6bc5faf0963a78f2';
 const DOSSIER_TRIANGLES=188,DOSSIER_BATCHES=2; // Pinned to the final production mesh, not generated part metadata.
 const details=['nuanling','nuanling-app','editor','ink','twinstars','causal','versions','rubbing','restoration','city','portraits','shield','huayun','gateway','proof','reme','workshop','session','handover','mindcare','moonsnow','alternate','rss','vault','dossier'];
 const names=new Set(['editor-blender-drawer','twinstars-blender-screen','causal-blender-vent','versions-blender-screen','rubbing-blender-overlay','ink-blender-carriage','restoration-blender-light']);

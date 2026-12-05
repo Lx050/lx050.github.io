@@ -1,6 +1,6 @@
 # Courtyard masterplan · 2026-10-20
 
-Baseline: `01c264f3b7de9d8ad8471ed700d05b940d8eb96f`.
+Baseline: `bddd36c279affa26fbb01833bcdeb8d8d1080fef`.
 
 This is an additive site-planning layer, not a replacement of the 26 buildings. Island radius 150 m, building rings 70/124 m, the four sectors, exact building transforms, all destination links, reading text, anonymity edits, source-section order, teleports, resume and the original movement/camera code are preserved. The walking rings remain at their existing 34/88 m radii.
 
