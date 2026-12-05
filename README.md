@@ -1,5 +1,7 @@
 # maniforld.com
 
+站点品牌为 maniforld；页面标题统一为「页名 · maniforld」，文章页为「文章名 · maniforld」。GitHub 账号仍是 Lx050。
+
 个人站点，GitHub Pages 发布（Jekyll 构建，Cloudflare 代理），域名见 `CNAME`。纯静态，无打包步骤：仓库里的 HTML、`assets/`、`vendor/`、`data/` 就是线上文件。
 
 ## 页面
@@ -9,9 +11,11 @@
 | `index.html` | 作品集首页；带 `?read=`、`?courtyard=`、`?chapter=`、`?architectureQA=` 的旧链接跳转到 `island.html` |
 | `works/` `writing/` `journey/` `photos/` | 作品、文章、经历、照片 |
 | `writing/<id>/` | 文章页，由 `content/essays/<id>.md` 生成，不要手改 |
-| `world.html` | 灯港（3D） |
+| `world.html` | 灯港：按作品分区的 3D 港口，作品集的 3D 入口 |
 | `island.html` | 旧庭院：默认是海陆空探索世界，`?courtyard=1` 是原平面庭院；主脚本在 `assets/island-main.js`，检查脚本经 `docs/island-source.cjs` 把它拼回页面再读 |
-| `courtyard-2025.html` `garden.html` `editorial.html` | 早期版本，保留访问 |
+| `courtyard-2025.html` | 数字庭院：早期的平面庭院 |
+| `garden.html` | 夜游小园：早期的二维园林 |
+| `editorial.html` | 旧主页：2026-09-21 前的首页 |
 
 数据只在 `data/` 里改，说明见 [data/README.md](data/README.md)。`data/cv.private.json` 已 gitignore，不提交。
 

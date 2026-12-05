@@ -1,5 +1,5 @@
 /*
- * 灯港 · Lx050 作品集的 3D 场景
+ * 灯港 · maniforld 作品集的 3D 场景
  * 数据来自 data/*.json（经 assets/portfolio/data.js 加载）：作品、媒体登记表里的雕塑模型与配乐。
  * three.js r128（vendor/three.min.js，全局 THREE；vendor/three/GLTFLoader.js 加载 GLB）。
  * 画风「宋人夜游」：分段明暗 + 墨线描边，远山薄雾；每件作品是一座亭子，亭中陈列它的雕塑，

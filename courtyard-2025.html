@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c0e10">
-<meta name="description" content="Lx050 的数字庭院。提一盏灯，走近作品、服务与故事。">
-<title>Lx050 · 夜游数字庭院</title>
+<meta name="description" content="maniforld 的数字庭院。提一盏灯，走近作品、服务与故事。">
+<title>数字庭院 · maniforld</title>
 <style>
 :root{color-scheme:dark;--ink:#0c0e10;--paper:#e8e2d5;--muted:#aaa69b;--red:#c0563e;--line:rgba(232,226,213,.16);--serif:"Songti SC","Noto Serif CJK SC","STSong",serif}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--paper)}body{font:13px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:5px}button{border:0;background:none}a{color:inherit}button:disabled{cursor:wait}#world{position:fixed;inset:0;outline:none;touch-action:none}#world canvas{display:block;width:100%;height:100%}.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 42%,rgba(7,9,11,.48) 100%)}
@@ -44,7 +44,7 @@
 <div class="vignette" aria-hidden="true"></div>
 <div class="hud" id="hud" inert>
   <header class="topbar">
-    <div class="identity"><span class="seal" aria-hidden="true">游</span><div><div class="wordmark">Lx050</div><div class="subtitle">数字庭院 · 夜游</div></div></div>
+    <div class="identity"><span class="seal" aria-hidden="true">游</span><div><div class="wordmark">maniforld</div><div class="subtitle">数字庭院 · 夜游</div></div></div>
     <nav class="districts" aria-label="前往分区">
       <button data-zone="0" title="前往作品区">作品<span>08</span></button><button data-zone="1" title="前往服务区">服务<span>05</span></button><button data-zone="2" title="前往项目区">项目<span>11</span></button><button data-zone="3" title="前往连接区">连接<span>02</span></button>
     </nav>
@@ -62,8 +62,8 @@
   </section>
 </div>
 <section id="intro" aria-label="进入数字庭院">
-  <div class="intro-inner"><div class="intro-kicker">A SMALL ISLAND OF THOUGHTS</div><h1>Lx050<span style="color:var(--red)">.</span></h1><div class="intro-poem">在数字之间，留一点人间</div><div class="intro-line"></div><p class="intro-description">一些作品，一些故事，一些仍在生长的念头。<br>借一盏灯，随意走走。</p><button class="start" id="start" disabled>正在点灯<span class="arrow">↗</span></button><div class="intro-controls" id="intro-controls">WASD / 方向键行走 · 拖动环顾 · 回车访问<br>点击或按任意键，开始夜游</div></div>
-  <div class="intro-footer"><span>作品 / 服务 / 项目 / 连接</span><span>慢一点，也没有关系。 &nbsp; © Lx050</span></div>
+  <div class="intro-inner"><div class="intro-kicker">A SMALL ISLAND OF THOUGHTS</div><h1>maniforld<span style="color:var(--red)">.</span></h1><div class="intro-poem">在数字之间，留一点人间</div><div class="intro-line"></div><p class="intro-description">一些作品，一些故事，一些仍在生长的念头。<br>借一盏灯，随意走走。</p><button class="start" id="start" disabled>正在点灯<span class="arrow">↗</span></button><div class="intro-controls" id="intro-controls">WASD / 方向键行走 · 拖动环顾 · 回车访问<br>点击或按任意键，开始夜游</div></div>
+  <div class="intro-footer"><span>作品 / 服务 / 项目 / 连接</span><span>慢一点，也没有关系。 &nbsp; © maniforld</span></div>
 </section>
 <section id="directory" role="dialog" aria-modal="true" aria-labelledby="directory-title" hidden><div class="directory-inner"><div class="directory-head"><h2 id="directory-title">庭院目录</h2><button id="close-directory" aria-label="关闭目录">×</button></div><p class="directory-sub">二十六个入口，也可以直接抵达。所有链接在新标签页打开。</p><div id="directory-grid" class="directory-grid"></div></div></section>
 <div id="error" role="alert" hidden><h2 style="font-family:var(--serif);font-weight:400">灯还没有亮起来</h2><p id="error-message">三维场景暂时无法加载，请刷新重试。也可以从目录直接访问全部入口。</p><button id="fallback-list">打开庭院目录 ↗</button></div>
@@ -99,7 +99,7 @@ const LINKS = [
   {zone:2,title:'拓片',desc:'走近《拓片》，触碰文字的纹理。',url:'https://rubbing.maniforld.com',x:7,z:-3},
   {zone:2,title:'未上色的蝴蝶',desc:'为尚未上色的故事，留一点想象。',url:'https://uncolored-butterfly.maniforld.com',x:14,z:-3},
   {zone:3,title:'MindCareAI',desc:'心理健康平台，给心事一个落脚处。',url:'https://k.playe.top',x:10,z:12},
-  {zone:3,title:'GitHub',desc:'@Lx050 · 代码与想法生长的地方。',url:'https://github.com/Lx050',x:19,z:12}
+  {zone:3,title:'GitHub',desc:'@maniforld · 代码与想法生长的地方。',url:'https://github.com/Lx050',x:19,z:12}
 ];
 const ZONES = [
   {name:'作品',note:'造物之庭',x:-14,z:-13,color:0xc0563e,spawn:[-14,-3]},

@@ -236,16 +236,16 @@ def page(meta, body, prev, nxt):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f1012">
 <link rel="icon" href="{FAVICON}">
-<title>{e(meta["title"])} · 梁博星</title>
+<title>{e(meta["title"])} · maniforld</title>
 <meta name="description" content="{e(meta["summary"])}">
 <link rel="canonical" href="{url}">
-<meta property="og:site_name" content="Lx050">
+<meta property="og:site_name" content="maniforld">
 <meta property="og:title" content="{e(meta["title"])}">
 <meta property="og:description" content="{e(meta["summary"])}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_CN">
-{share_tags(meta["title"], meta["summary"], f"essay-{meta['id']}", meta["title"] + " · 梁博星")}
+{share_tags(meta["title"], meta["summary"], f"essay-{meta['id']}", meta["title"] + " · maniforld")}
 <link rel="preload" href="../../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/portfolio/portfolio.css">
 <link rel="stylesheet" href="../../assets/portfolio/site.css">
@@ -254,7 +254,7 @@ def page(meta, body, prev, nxt):
 <!-- 由 tools/build-essays.py 从 content/essays/{meta["id"]}.md 生成，请改源文件 -->
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../"><span class="seal">墨</span>Lx050</a>
+    <a class="brand" href="../../"><span class="seal">墨</span>maniforld</a>
     <nav aria-label="站点导航">
       <a href="../../works/">作品集</a>
       <a href="../" aria-current="page">文章</a>
@@ -288,7 +288,7 @@ def page(meta, body, prev, nxt):
     <div><p>© 梁博星。转载请注明出处。</p></div>
     <div>
       <p><a href="../../">首页</a> · <a href="../">全部文章</a> · <a href="../../journey/">轨迹</a></p>
-      <div class="sign"><span class="seal sm">墨</span><span>© Lx050</span></div>
+      <div class="sign"><span class="seal sm">墨</span><span>© maniforld</span></div>
     </div>
   </div>
 </footer>
@@ -326,16 +326,16 @@ def head(meta, extra_css):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f1012">
 <link rel="icon" href="{FAVICON}">
-<title>{e(meta["title"])} · 梁博星</title>
+<title>{e(meta["title"])} · maniforld</title>
 <meta name="description" content="{e(meta["summary"])}">
 <link rel="canonical" href="{url}">
-<meta property="og:site_name" content="Lx050">
+<meta property="og:site_name" content="maniforld">
 <meta property="og:title" content="{e(meta["title"])}">
 <meta property="og:description" content="{e(meta["summary"])}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_CN">
-{share_tags(meta["title"], meta["summary"], f"essay-{meta['id']}", meta["title"] + " · 梁博星")}
+{share_tags(meta["title"], meta["summary"], f"essay-{meta['id']}", meta["title"] + " · maniforld")}
 <link rel="preload" href="../../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
 {extra_css}
 </head>'''
@@ -394,7 +394,7 @@ def themed(meta, chs, no, prev, nxt):
 <a class="skip" href="#ch-1">跳到正文</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="masthead" data-scene="{theme}">
-  <a class="brand" href="../../">Lx050</a>
+  <a class="brand" href="../../">maniforld</a>
   <span class="series">文章 · {e(GROUPS[meta["group"]])} · {no:03d}</span>
   <nav aria-label="站点导航"><a href="../">全部文章</a><a href="../../works/">作品集</a><a href="../../journey/">轨迹</a><a href="../../photos/">照片</a></nav>
   <span class="byline">梁博星 / 记</span>

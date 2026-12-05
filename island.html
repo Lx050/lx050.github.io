@@ -6,17 +6,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c0e10">
 <link rel="canonical" href="https://maniforld.com/">
-<meta property="og:site_name" content="Lx050 · 夜游数字庭院">
-<meta property="og:title" content="Lx050 · 夜游数字庭院">
-<meta property="og:description" content="Lx050 的数字庭院。海陆空之间，三十二处作品与故事，提灯远行。">
+<meta property="og:site_name" content="maniforld">
+<meta property="og:title" content="旧庭院 · maniforld">
+<meta property="og:description" content="maniforld 的数字庭院。海陆空之间，三十二处作品与故事，提灯远行。">
 <meta property="og:url" content="https://maniforld.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Lx050 · 夜游数字庭院">
-<meta name="twitter:description" content="Lx050 的数字庭院。海陆空之间，三十二处作品与故事，提灯远行。">
-<meta name="description" content="Lx050 的数字庭院。海陆空之间，三十二处作品与故事，提灯远行。">
-<title>Lx050 · 夜游数字庭院</title>
+<meta name="twitter:title" content="旧庭院 · maniforld">
+<meta name="twitter:description" content="maniforld 的数字庭院。海陆空之间，三十二处作品与故事，提灯远行。">
+<meta name="description" content="maniforld 的数字庭院。海陆空之间，三十二处作品与故事，提灯远行。">
+<title>旧庭院 · maniforld</title>
 <script>
 // 夜间随机播放曲目（东方古曲/乐器 + 西方古典与夏夜氛围），本站自托管、按需加载；播完自动随机下一首。
 const TRACKS=[
@@ -221,7 +221,7 @@ const TRACKS=[
 <div class="vignette" aria-hidden="true"></div>
 <div class="hud" id="hud" inert>
   <header class="topbar">
-    <div class="identity"><span class="seal" aria-hidden="true">游</span><div><div class="wordmark">Lx050</div><div class="subtitle">数字庭院 · 夜游</div></div></div>
+    <div class="identity"><span class="seal" aria-hidden="true">游</span><div><div class="wordmark">maniforld</div><div class="subtitle">数字庭院 · 夜游</div></div></div>
     <nav class="districts" aria-label="前往分区">
       <button data-zone="0" title="前往作品区">作品<span>11</span></button><button data-zone="1" title="前往服务区">服务<span>07</span></button><button data-zone="2" title="前往项目区">项目<span>12</span></button><button data-zone="3" title="前往连接区">连接<span>02</span></button>
     </nav>
@@ -252,8 +252,8 @@ const TRACKS=[
 <div id="world-scroll" hidden aria-hidden="true"><div class="scroll-silk"><div class="scroll-ink"></div><div class="scroll-inscription"><span id="scroll-title">未上色的蝴蝶</span><small id="scroll-verse">一灯入卷 · 万象未生</small></div></div><i class="scroll-rod left"></i><i class="scroll-rod right"></i></div>
 <div id="world-notice" role="status"></div>
 <section id="intro" aria-label="进入数字庭院">
-  <div class="intro-inner"><div class="intro-kicker">A SMALL ISLAND OF THOUGHTS</div><h1>Lx050<span style="color:var(--red)">.</span></h1><div class="intro-poem">在数字之间，留一点人间</div><div class="intro-line"></div><p class="intro-description">一些作品，一些故事，一些仍在生长的念头。<br>借一盏灯，随意走走。</p><button class="start" id="start" disabled>正在点灯<span class="arrow">↗</span></button><div class="intro-controls" id="intro-controls">WASD / 方向键行走 · Shift 跑步 · 空格跳跃 · 回车翻碑<br>点击或按任意键，开始夜游</div></div>
-  <div class="intro-footer"><span>作品 / 服务 / 项目 / 连接</span><span>慢一点，也没有关系。 &nbsp; © Lx050</span></div>
+  <div class="intro-inner"><div class="intro-kicker">A SMALL ISLAND OF THOUGHTS</div><h1>maniforld<span style="color:var(--red)">.</span></h1><div class="intro-poem">在数字之间，留一点人间</div><div class="intro-line"></div><p class="intro-description">一些作品，一些故事，一些仍在生长的念头。<br>借一盏灯，随意走走。</p><button class="start" id="start" disabled>正在点灯<span class="arrow">↗</span></button><div class="intro-controls" id="intro-controls">WASD / 方向键行走 · Shift 跑步 · 空格跳跃 · 回车翻碑<br>点击或按任意键，开始夜游</div></div>
+  <div class="intro-footer"><span>作品 / 服务 / 项目 / 连接</span><span>慢一点，也没有关系。 &nbsp; © maniforld</span></div>
 </section>
 <section id="atlas" role="dialog" aria-modal="true" aria-labelledby="atlas-title" hidden><div class="atlas-inner"><header class="atlas-head"><h2 id="atlas-title">一岛 · 三十二盏灯</h2><button id="close-atlas" aria-label="关闭大地图">×</button></header><div class="atlas-tools"><button id="atlas-minus" aria-label="缩小地图">−</button><output id="atlas-scale" aria-live="polite"></output><button id="atlas-plus" aria-label="放大地图">+</button><button id="atlas-home">归庭</button><small>拖动地图 · 点名录定位</small></div><div class="atlas-route" aria-label="可选游线"><button id="route-pilot" aria-pressed="false">庭门 → 庭心 → 蝴蝶</button><button id="route-first" aria-pressed="false">墨息 → 蝴蝶 → 月雪</button><button id="route-clear" hidden>不显示游线</button><small id="route-status" role="status">游线可选，不会自动移动；随时继续自由漫游。</small></div><div class="atlas-body"><div class="atlas-chart"><canvas id="atlas-map" aria-label="北向上全岛地图，完整名称亦可在下方或右侧名录查找"></canvas></div><nav id="atlas-list" aria-label="四区地标名录"></nav></div><div id="atlas-legend" class="atlas-legend"></div></div></section>
 <section id="directory" role="dialog" aria-modal="true" aria-labelledby="directory-title" hidden><div class="directory-inner"><div class="directory-head"><h2 id="directory-title">庭院目录</h2><button id="close-directory" aria-label="关闭目录">×</button></div><p class="directory-sub">三十二处内容，可在庭院里阅读。原站链接另开标签页；登录与远端服务仍由原站提供。</p><div id="directory-grid" class="directory-grid"></div><div class="music-credits" id="music-credits"></div></div></section>
