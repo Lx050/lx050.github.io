@@ -3,7 +3,7 @@
  * The separate masterplan-layout-check.cjs is the real-browser fixture. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'),html=fs.readFileSync(root+'/island.html','utf8');
+const root=path.resolve(__dirname,'..'),html=require('./island-source.cjs')(root);
 const sourceChecks=[
  ['whole dock scrolls with conventional forward flow','#nearby-controls{display:block;max-height:calc(100dvh - var(--joy-bottom) - var(--joy-size) - 320px);overflow-y:auto;overscroll-behavior:contain;pointer-events:auto}'],
  ['empty dock cannot intercept movement','#nearby-controls:not(:has(#craft-controls:not([hidden]),#interaction.visible)),.world-active #nearby-controls{display:none!important}'],

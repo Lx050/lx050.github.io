@@ -81,7 +81,7 @@ for(let z=-10;z<=10;z+=.2)for(const x of [-1.3,0,1.3]){headroomRays++;assert.equ
 for(const [material,side]of sides)material.side=side;
 // Two instances reuse geometry; the original overlay pivot remains per-building.
 const second=make(c);for(const name of ['rubbing-blender-static','rubbing-blender-overlay']){const a=b.root.getObjectByName(name),other=second.root.getObjectByName(name);assert.notEqual(a,other);for(let i=0;i<a.children.length;i++)assert.equal(a.children[i].geometry,other.children[i].geometry,'cached Blender geometry');}
-assert.equal(fs.readFileSync(root+'/island.html','utf8'),fs.readFileSync(root+'/island.html','utf8'));
+assert.equal(require('./island-source.cjs')(root),require('./island-source.cjs')(root));
 // Export exact runtime positions including original instanced meshes, at phase 1.
 const meshes=[];b.root.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position,idx=o.geometry.index,material=Array.isArray(o.material)?o.material[0]:o.material;
   for(let i=0;i<(o.isInstancedMesh?o.count:1);i++){const matrix=o.matrixWorld.clone();if(o.isInstancedMesh){const im=new T.Matrix4();o.getMatrixAt(i,im);matrix.multiply(im);}const verts=[];

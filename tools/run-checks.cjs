@@ -79,6 +79,8 @@ const RETIRED=Object.fromEntries([
   ...of("expects 26 masterplan entries; the plan has 32",
     "roads-masterplan-check"),
 ]);
+// shared modules the checks require, not checks themselves
+const HELPERS=['exploration-host.cjs','island-source.cjs'];
 const STATIC=[
   ['data', 'python3', ['tools/data-check.py']],
   ['asset stamps', 'python3', ['tools/stamp-assets.py', '--check']],
@@ -90,7 +92,7 @@ function run(name,cmd,argv){return new Promise(resolve=>{const t0=Date.now();let
   p.on('close',code=>{clearTimeout(timer);const s=((Date.now()-t0)/1000).toFixed(0)+'s';
     console.log((code===0?'pass':'FAIL')+'  '+name.padEnd(40)+s);if(code!==0)console.log(out.split('\n').slice(-25).map(l=>'      '+l.slice(0,240)).join('\n'));resolve(code===0);});});}
 (async()=>{
-  const present=fs.readdirSync(path.join(ROOT,'docs')).filter(f=>f.endsWith('.cjs')&&f!=='exploration-host.cjs').map(f=>f.slice(0,-4));
+  const present=fs.readdirSync(path.join(ROOT,'docs')).filter(f=>f.endsWith('.cjs')&&!HELPERS.includes(f)).map(f=>f.slice(0,-4));
   const unlisted=present.filter(n=>!MAINTAINED.includes(n)&&!(n in RETIRED)),gone=MAINTAINED.filter(n=>!present.includes(n));
   if(unlisted.length||gone.length){console.error('list docs checks in tools/run-checks.cjs; unlisted: '+unlisted.join(', ')+(gone.length?'; missing: '+gone.join(', '):''));process.exit(1);}
   const named=args.filter(a=>!a.startsWith('--')),onlyStatic=args.includes('--static');let ok=true;

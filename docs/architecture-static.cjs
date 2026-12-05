@@ -17,6 +17,6 @@ for(let i=0;i<29;i++){
  for(const target of [0,1,.5,1,0,1])for(const m of b.mechanisms||[])if(m.update)m.update(target,1);else if(m.articulate)m.articulate(target);
  rows.push({index:i,meshes,instances,triangles,boxes:b.collisionBoxes.length,bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},metadata:b.metadata});
 }
-const html=fs.readFileSync(path.join(root,'island.html'),'utf8');assert.equal(html,fs.readFileSync(path.join(root,'island.html'),'utf8'),'entry files identical');
+const html=require('./island-source.cjs')(root);assert.equal(html,require('./island-source.cjs')(root),'entry files identical');
 const scripts=[...html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g)].map(m=>m[1]);scripts.forEach((src,i)=>new vm.Script(src,{filename:'inline-'+i}));
 fs.mkdirSync(path.join(root,'qa-results'),{recursive:true});fs.writeFileSync(path.join(root,'qa-results/static-report.json'),JSON.stringify({passed:true,rows},null,2));console.log(JSON.stringify({passed:true,buildings:rows.length,meshes:rows.reduce((s,r)=>s+r.meshes,0),triangles:rows.reduce((s,r)=>s+r.triangles,0)},null,2));

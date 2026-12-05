@@ -55,7 +55,7 @@ function inertElement(tag='div'){
  return e;
 }
 let nodes=new Map(),document={baseURI:'https://offline.invalid/',body:inertElement('body'),documentElement:inertElement('html'),hidden:false,activeElement:inertElement(),createElement:inertElement,createElementNS:(ns,t)=>inertElement(t),createTextNode:t=>({textContent:t}),getElementById:id=>{if(!nodes.has(id))nodes.set(id,inertElement());return nodes.get(id)},querySelectorAll:()=>[],querySelector:()=>inertElement(),addEventListener:noop,removeEventListener:noop};
-const dom=options.events?eventDOM(context2d):null;const element=dom?dom.element:inertElement;if(dom){document=dom.document;nodes=dom.nodes;const body=fs.readFileSync(root+'/island.html','utf8').match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1]||'';dom.parse(body,document.body);}
+const dom=options.events?eventDOM(context2d):null;const element=dom?dom.element:inertElement;if(dom){document=dom.document;nodes=dom.nodes;const body=require('./island-source.cjs')(root).match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1]||'';dom.parse(body,document.body);}
 class Renderer{constructor(){this.domElement=element('canvas');this.capabilities={isWebGL2:true,getMaxAnisotropy:()=>4};this.extensions={has:()=>true};this.info={autoReset:false,render:{calls:0,triangles:0,frame:0},reset:noop};this.shadowMap={};this.xr={enabled:false};this.ratio=1;this.autoClear=true;}setPixelRatio(r){this.ratio=r;}getPixelRatio(){return this.ratio}setSize(){}getSize(v){return v.set(1600,1000)}getDrawingBufferSize(v){return v.set(1600,1000)}getRenderTarget(){return null}setRenderTarget(){}render(){}clear(){}clearDepth(){}getClearAlpha(){return 1}getClearColor(c){return c.set(0)}setClearColor(){}setViewport(){}setScissor(){}setScissorTest(){}}
 THREE.WebGLRenderer=Renderer;
 THREE.EffectComposer=class{constructor(){this.passes=[];}setPixelRatio(){}setSize(){}addPass(p){this.passes.push(p)}render(){}};
@@ -71,7 +71,7 @@ const parse=THREE.GLTFLoader.prototype.parse;
 THREE.GLTFLoader.prototype.load=function(url,onLoad,onProgress,onError){
  const p=new Promise(resolve=>{try{const b=fs.readFileSync(path.join(root,url.split('?')[0]));parse.call(this,b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'',g=>{onLoad(g);resolve()},e=>{onError?.(e);resolve()})}catch(e){onError?.(e);resolve()}});pending.push(p);
 };
-const html=fs.readFileSync(root+'/island.html','utf8');
+const html=require('./island-source.cjs')(root);
 for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){
  const src=match[1].match(/src=["']([^"']+)/)?.[1]?.split('?')[0];
  if(src?.startsWith('vendor/'))continue;

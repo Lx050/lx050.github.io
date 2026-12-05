@@ -1,8 +1,8 @@
 /* GPU-free production action-layout lifecycle checks. No browser rendering claims. */
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'island.html'),'utf8');
-assert.equal(html,fs.readFileSync(path.join(root,'island.html'),'utf8'),'Entry aliases stay identical');
+const root=path.resolve(__dirname,'..'),html=require('./island-source.cjs')(root);
+assert.equal(html,require('./island-source.cjs')(root),'Entry aliases stay identical');
 const markup=html.match(/<section id="craft-controls"[\s\S]*?<\/section>/)[0];
 assert(markup.includes('<details id="craft-more"><summary id="craft-more-summary"'));
 assert(!markup.includes('<details id="craft-more" open'));

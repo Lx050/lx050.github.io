@@ -1,6 +1,6 @@
 /* Exercise the actual palace geometry and runtime update, without a browser/GPU. */
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
-const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),html=fs.readFileSync(root+'/island.html','utf8');
+const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),html=require('./island-source.cjs')(root);
 const noop=()=>{},canvasContext=new Proxy({createLinearGradient:()=>({addColorStop:noop}),measureText:()=>({width:1})},{get:(o,k)=>o[k]||noop});
 const c={renderer:{capabilities:{getMaxAnisotropy:()=>1}},THREE:T,console,document:{createElement:()=>({getContext:()=>canvasContext}),querySelectorAll:()=>[]},$:()=>null,started:false,reduced:false,elapsed:0,skyState:{},worldActive:()=>false,player:{position:new T.Vector3()},scene:new T.Scene(),G:{box:new T.BoxGeometry(1,1,1),cone:new T.ConeGeometry(1,1,8),ring:new T.RingGeometry(.9,1,64)},M:{},WORLD:{WATER_Y:-18},BUTTERFLY:{idlePeriod:12,activePeriod:8},CourtyardButterflyContent:{update:noop},butterflySea:null};
 c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync(root+'/assets/butterfly-flight.js','utf8'),c);vm.runInContext(fs.readFileSync(root+'/assets/butterfly-crown.js','utf8'),c);
@@ -32,7 +32,7 @@ c.setRoofState('closed');const height=b.creature.position.y;for(let i=0;i<300;i+
 b.flight.enabled=true;for(let i=0;i<240;i++)c.updateButterflySea(1/60,lm);assert.notEqual(rig.progress,1);
 const flight=f.create();for(let i=0;i<100000;i++)f.step(flight,.1,false);assert(flight.time>=0&&flight.time<f.period);assert(flight.height>=f.minHeight&&flight.height<=f.maxHeight);
 for(const dt of [NaN,Infinity,-1]){const t=flight.time;f.step(flight,dt,false);assert.equal(flight.time,t)}
-assert(html.includes('b.reflectionClone.matrix.copy(b.creature.matrixWorld)'),'reflection tracks body');assert(html.includes('p.y+c.h+CourtyardButterflyFlight.maxHeight'),'camera collision vertical envelope');assert.equal(html,fs.readFileSync(root+'/island.html','utf8'));
+assert(html.includes('b.reflectionClone.matrix.copy(b.creature.matrixWorld)'),'reflection tracks body');assert(html.includes('p.y+c.h+CourtyardButterflyFlight.maxHeight'),'camera collision vertical envelope');assert.equal(html,require('./island-source.cjs')(root));
 const out=root+'/qa-results/butterfly';fs.mkdirSync(out,{recursive:true});
 const crown=b.crown.root,triangleCount=o=>(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);
 assert.equal(crown.children.length,3,'three added crown draws');const crownTriangles=crown.children.reduce((n,o)=>n+triangleCount(o),0);assert.equal(crownTriangles,2064);assert(crown.children.every(o=>!o.isLight&&!o.castShadow));

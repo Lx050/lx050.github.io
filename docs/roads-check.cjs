@@ -23,7 +23,7 @@ function stableInvariants(g,html){
  const protectedFiles=files.filter(f=>f.startsWith('vendor/')||f.startsWith('assets/')&&f!=='assets/courtyard-masterplan.js'||f.startsWith('docs/')&&f.endsWith('.cjs')||['CNAME','garden.html','editorial.html'].includes(f));
  const modified=protectedFiles.filter(f=>hash(fs.readFileSync(path.join(root,f)))!==hash(cp.execFileSync('git',['-C',repo,'show',baselineCommit+':'+f],{maxBuffer:64*1024*1024})));
  if(modified.length)fail('protected asset/test changed',{files:modified});
- if(html!==fs.readFileSync(path.join(root,'island.html'),'utf8'))fail('entry aliases differ',{});
+ if(html!==require('./island-source.cjs')(root))fail('entry aliases differ',{});
  const prior=git('show',baselineCommit+':index.html');
  const seaLiteral='{x:ux*330,z:uz*330,ux,uz,radius:56,y:-14.4,start:139,end:276,startY:old.groundY,cameraBoxes:[],collisions:[]}',seaHelper='function butterflySeaLayout(old){const {ux,uz}=old;return '+seaLiteral+';}';
  // Permit this one verified, value-identical initializer extraction only in the

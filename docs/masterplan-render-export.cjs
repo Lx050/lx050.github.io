@@ -30,7 +30,7 @@ const parse=THREE.GLTFLoader.prototype.parse;
 THREE.GLTFLoader.prototype.load=function(url,onLoad,onProgress,onError){
  const p=new Promise(resolve=>{try{const b=fs.readFileSync(path.join(root,url.split('?')[0]));parse.call(this,b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'',g=>{onLoad(g);resolve()},e=>{onError?.(e);resolve()})}catch(e){onError?.(e);resolve()}});pending.push(p);
 };
-const html=fs.readFileSync(root+'/island.html','utf8');
+const html=require('./island-source.cjs')(root);
 for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){
  const src=match[1].match(/src=["']([^"']+)/)?.[1]?.split('?')[0];
  if(src?.startsWith('vendor/'))continue;

@@ -3,7 +3,7 @@
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),THREE=require(path.join(root,'vendor/three.min.js'));
-const html=fs.readFileSync(path.join(root,'island.html'),'utf8');
+const html=require('./island-source.cjs')(root);
 const code=html.slice(html.indexOf('const avatarMeshes='),html.indexOf('// ===== GLB 精建模型'));
 assert(code.includes('function avatarBlocksInscription()'));
 let count=0;const checks=[],check=(name,fn)=>{fn();checks.push(name);count++;};

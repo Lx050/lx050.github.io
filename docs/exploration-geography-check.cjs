@@ -6,7 +6,7 @@ const check=(value,message)=>{try{assert(value,message);}catch(e){failures.push(
 const near=(a,b,e=1e-7)=>Math.abs(a-b)<=e;
 check(G.boundary.maxX-G.boundary.minX===2800&&G.boundary.maxZ-G.boundary.minZ===2400,'world is 2.8 by 2.4 km');check(G.SEA_Y===0,'sea level is zero');
 check(G.places.length===26&&new Set(G.places.map(p=>p.id)).size===26,'26 unique stable locations');check(G.islands.length===12,'12 independently bounded landmasses');
-const html=fs.readFileSync(path.join(root,'island.html'),'utf8'),literal=html.match(/const LINKS = (\[[\s\S]*?\n\]);/);assert(literal,'source LINKS literal');const links=vm.runInNewContext(literal[1]);
+const html=require('./island-source.cjs')(root),literal=html.match(/const LINKS = (\[[\s\S]*?\n\]);/);assert(literal,'source LINKS literal');const links=vm.runInNewContext(literal[1]);
 const margins=[],padProof=[];let minSpacing=Infinity;
 for(const p of G.places){
  check(p.index===p.sourceId&&p.id==='source-'+p.index,'stable source identity '+p.index);check(p.title===links[p.index].title&&p.url===links[p.index].url,'source title/url retained '+p.index);
