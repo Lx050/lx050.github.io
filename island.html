@@ -214,7 +214,7 @@ const TRACKS=[
  #jump,.exploring #jump,body:not(.world-active) #jump{right:var(--sprint-right);bottom:calc(var(--joy-bottom) + 90px)}
 }
 </style>
-<link rel="stylesheet" href="assets/phone-hud.css?v=87975d95a5283966">
+<link rel="stylesheet" href="assets/phone-hud.css?v=96db5817f9ef7a48">
 </head>
 <body>
 <main id="world" tabindex="-1" aria-label="可探索的三维数字庭院。使用 WASD 或方向键行走；靠近建筑后按回车翻阅建筑中的碑文。"></main>
@@ -325,7 +325,7 @@ const TRACKS=[
 <script src="assets/world-detail.js?v=8de00e37a88bdb8d"></script>
 <script src="assets/world-quests.js?v=05987b73a4ad72a9"></script>
 <script src="assets/visitor-rig.js?v=d76ba607f3f6ae4c"></script>
-<script src="assets/exploration-world.js?v=033875bb74b4bfeb"></script>
+<script src="assets/exploration-world.js?v=b5290c7dd6fe829e"></script>
 <script>
 (() => {
 'use strict';
@@ -2382,7 +2382,7 @@ function resetJoystick(immediate=false){
 function updateJoystick(e){interruptWorldReveal();const rect=joystick.getBoundingClientRect();let x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;const max=rect.width*.34,length=Math.hypot(x,y);if(length>max){x*=max/length;y*=max/length;}joy.x=x/max;joy.y=y/max;$('stick').style.transform=`translate(${x}px,${y}px)`;}
 function joystickZoneTop(){return Math.max(96,innerHeight*.28,worldActive()?$('world-hud').querySelector('.world-title').getBoundingClientRect().bottom+14:0);}
 function inJoystickZone(e){
-  if(e.target.closest('#viewpad,#interaction,#craft-controls,.mapbox,#sprint,button,a,input,summary,#directory,#atlas,#intro'))return false;
+  if(e.target.closest('#touch-hud,#viewpad,#interaction,#craft-controls,.mapbox,#sprint,button,a,input,summary,#directory,#atlas,#intro'))return false;
   return e.target.closest('#joystick')||floatingJoystick()&&e.clientX<=innerWidth*.52&&e.clientY>=joystickZoneTop();
 }
 // Capture before the canvas look/pick handlers, only for our owned pointer.
@@ -2411,8 +2411,8 @@ for(const type of ['pointermove','pointerup','pointercancel','lostpointercapture
   if(e.pointerId!==joyPointer)return;e.stopPropagation();if(e.cancelable)e.preventDefault();
   if(type==='pointermove')updateJoystick(e);else resetJoystick();
 },{capture:true,passive:false});
-function releaseSprint(){const id=sprintPointer;sprintPointer=null;sprintButton.classList.remove('active');sprintButton.setAttribute('aria-pressed','false');if(id!==null&&sprintButton.hasPointerCapture(id))sprintButton.releasePointerCapture(id);}
-sprintButton.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!started||worldInputBlocked()||sprintPointer!==null||e.button!==0)return;sprintPointer=e.pointerId;sprintButton.classList.add('active');sprintButton.setAttribute('aria-pressed','true');try{sprintButton.setPointerCapture(e.pointerId);}catch(error){/* Synthetic pointer. */}});
+function releaseSprint(){const id=sprintPointer;sprintPointer=null;sprintButton.classList.remove('active');sprintButton.setAttribute('aria-pressed','false');if(typeof id==='number'&&sprintButton.hasPointerCapture(id))sprintButton.releasePointerCapture(id);}
+sprintButton.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!started||worldInputBlocked()||e.button!==0)return;if(document.body.classList.contains('touch')){if(sprintPointer==='latch')releaseSprint();else if(sprintPointer===null){sprintPointer='latch';sprintButton.classList.add('active');sprintButton.setAttribute('aria-pressed','true');}return;}if(sprintPointer!==null)return;sprintPointer=e.pointerId;sprintButton.classList.add('active');sprintButton.setAttribute('aria-pressed','true');try{sprintButton.setPointerCapture(e.pointerId);}catch(error){/* Synthetic pointer. */}});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,e=>{if(e.pointerId===sprintPointer){e.stopPropagation();releaseSprint();}},true);
 window.addEventListener('resize',()=>{resetJoystick(true);releaseSprint();});
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
@@ -3553,7 +3553,7 @@ if(new URLSearchParams(location.search).has('architectureQA'))window.__garden.ar
 };
 
 if(explorationEnabled){
- try{explorationWorld=window.CourtyardExplorationWorld.create({THREE,scene,player,body,camera,cameraLook,cameraState,motor,keys,joy,records:architecturalRecords,landmarks,navigation:navigationBuildings,
+ try{explorationWorld=window.CourtyardExplorationWorld.create({sprintHeld:()=>sprintPointer!==null,THREE,scene,player,body,camera,cameraLook,cameraState,motor,keys,joy,records:architecturalRecords,landmarks,navigation:navigationBuildings,
   environment:[hemi,moon,moon.target,sun,sun.target,fill,skyDome,stars,sunOrb,sunHalo,sunCorona,moonOrb,moonHalo,moonGlow,...clouds],renderPass:mainRenderPass,
   skyTick,stepWalker,stepOrbit,clear:clearInput,cancelLook(){for(const el of [renderer.domElement,$('viewpad')])el.dispatchEvent(new Event('pointercancel'));},modalOpen,reader:readingRoom,actions:buildingActions,updateButterfly:dt=>updateButterflySea(dt,landmarks[23]),updateButterflyReflection:updateButterflySeaReflection,lightQuality:()=>lightQuality,reduced:()=>reduced});}catch(error){console.warn('Exploration initialization failed',error);fail('探索世界暂时无法完整加载。请刷新重试，或从目录直接阅读全部 32 处内容。');return;}
  $('world').setAttribute('aria-label','可探索的海陆空世界。WASD 或摇杆移动，M 地图与自由传送，E 进入建筑关卡，F 飞行，V 载具，B 登船。');$('home').textContent='回起点';$('home').title='安全返回起航岛（R）';document.querySelector('.subtitle').textContent='数字庭院 · 远行';
@@ -3565,6 +3565,6 @@ ready=true;$('start').disabled=false;$('start').innerHTML=(explorationEnabled?'�
 drawMap();requestAnimationFrame(frame);
 })();
 </script>
-<script src="assets/phone-hud.js?v=c84317e3ced06b04"></script>
+<script src="assets/phone-hud.js?v=27ec38f6d7e2e4e6"></script>
 </body>
 </html>

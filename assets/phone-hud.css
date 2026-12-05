@@ -1,22 +1,27 @@
-/* 旧庭院 · touch HUD for the exploration world.
-   One grid instead of ten floating panels:
-   row 1  seal · place/map pill · settings menu
-   row 2  one context card (nearby building, active level or waypoint)
-   row 3  a short status line that fades by itself
-   bottom transport switch, then the two thumb zones.
-   Keyboard letters and the keyboard help line are hidden on touch screens. */
+/* 旧庭院 · touch layout for the exploration world.
+   top     place name (opens the map) ············· ⋯ menu
+           level / waypoint chip, only while one is active
+           status toast
+   bottom  stick ······························· context button
+                                          [boost] [vehicle]
+                                          [second][primary]
+   Every control is a 44 px+ target, keyboard letters are hidden, and nothing floats mid-screen. */
 #explore-ui kbd,#explore-map-button i{font:inherit;font-style:normal}
-body.touch.exploring #explore-map-button i{display:none}
-#hud-menu-button{display:none}
+#hud-menu-button,#touch-hud{display:none}
 
 body.touch.exploring{
-  --g:max(18px,calc(10px + env(safe-area-inset-left,0px)));
-  --gr:max(18px,calc(10px + env(safe-area-inset-right,0px)));
-  --row1:max(12px,calc(6px + env(safe-area-inset-top,0px)));
-  --row2:calc(var(--row1) + 54px);
-  --panel:#13252ae8;--panel-line:#c7b88a40;--ink-2:#c9ccbd;
+  --g:max(16px,calc(8px + env(safe-area-inset-left,0px)));
+  --gr:max(16px,calc(8px + env(safe-area-inset-right,0px)));
+  --top:max(10px,calc(4px + env(safe-area-inset-top,0px)));
+  --bot:max(22px,calc(10px + env(safe-area-inset-bottom,0px)));
+  --joy-size:128px;--knob-size:52px;
+  --joy-bottom:calc(var(--bot) + 8px);--joy-left:calc(var(--g) + 4px);
+  --a:72px;--b:56px;--gap:14px;
+  --a-bottom:calc(var(--joy-bottom) + (var(--joy-size) - var(--a)) / 2);
+  --row2-bottom:calc(var(--a-bottom) + var(--a) + var(--gap));
+  --panel:#13252aeb;--panel-line:#c7b88a45;--ink-2:#c9ccbd;--accent:#d9c38b;
 }
-/* things that are keyboard-only, duplicated, or decoration on a phone */
+/* keyboard-only, duplicated, or decoration on a phone */
 body.touch.exploring #explore-ui kbd,
 body.touch.exploring .explore-context,
 body.touch.exploring .explore-mode,
@@ -24,75 +29,117 @@ body.touch.exploring .viewpad,
 body.touch.exploring .margin-note,
 body.touch.exploring .bottom-note,
 body.touch.exploring .districts,
-body.touch.exploring .identity .wordmark,
-body.touch.exploring .identity .subtitle,
+body.touch.exploring .identity,
 body.touch.exploring #explore-mini,
 body.touch.exploring #joystick small,
+body.touch.exploring #explore-map-button b,
+body.touch.exploring .explore-transports,
 body.touch.exploring .explore-atlas-inner footer span{display:none!important}
 
-/* row 1 */
-body.touch.exploring .topbar{position:absolute;left:var(--g);right:var(--gr);top:var(--row1);height:44px;display:block;margin:0;padding:0}
-body.touch.exploring .identity{position:absolute;left:0;top:7px;display:block}
-body.touch.exploring .identity .seal{width:26px;height:30px;font-size:15px}
-body.touch.exploring #hud-menu-button{display:grid;place-items:center;position:absolute;right:0;top:0;width:44px;height:44px;border-radius:12px;border:1px solid var(--panel-line);background:var(--panel);color:var(--paper);font:20px/1 var(--serif);letter-spacing:1px;pointer-events:auto}
-body.touch.exploring #hud-menu-button[aria-expanded=true]{border-color:#e0c690aa}
-body.touch.exploring .explore-map{position:absolute;left:calc(var(--g) + 40px);right:calc(var(--gr) + 54px);top:var(--row1);width:auto;height:44px;display:flex;align-items:center;gap:0;padding:0;margin:0;border:1px solid var(--panel-line);border-radius:12px;background:var(--panel);overflow:hidden;max-width:300px}
-body.touch.exploring .explore-map p,body.touch.exploring #explore-location{order:-1;flex:1;min-width:0;margin:0;padding:0 12px;font-size:12px;line-height:44px;max-height:none;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.touch.exploring #explore-map-button{flex:0 0 auto;width:auto!important;height:44px;min-height:44px;margin:0;padding:0 14px;border:0;border-left:1px solid var(--panel-line);border-radius:0;background:transparent;display:flex;align-items:center}
-body.touch.exploring #explore-map-button span{padding:0;font-size:12px;letter-spacing:1px;background:none}
+/* ── top ── */
+body.touch.exploring .topbar{position:absolute;left:var(--g);right:var(--gr);top:var(--top);height:44px;display:block;margin:0;padding:0}
+body.touch.exploring #hud-menu-button{display:grid;place-items:center;position:absolute;right:0;top:0;width:44px;height:44px;border-radius:22px;border:1px solid var(--panel-line);background:var(--panel);color:var(--paper);font:20px/1 var(--serif);pointer-events:auto}
+body.touch.exploring #hud-menu-button[aria-expanded=true]{border-color:var(--accent)}
+body.touch.exploring .explore-map{position:absolute;left:var(--g);top:var(--top);right:auto;width:auto;max-width:calc(100vw - var(--g) - var(--gr) - 56px);height:44px;display:flex;align-items:center;padding:0;margin:0;border:1px solid var(--panel-line);border-radius:22px;background:var(--panel);overflow:hidden;pointer-events:auto}
+body.touch.exploring .explore-map p,body.touch.exploring #explore-location{order:-1;flex:0 1 auto;min-width:0;margin:0;padding:0 4px 0 16px;font-size:14px;line-height:44px;max-height:none;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+body.touch.exploring #explore-map-button{flex:0 0 auto;width:auto!important;height:44px;min-height:44px;margin:0;padding:0 16px 0 10px;border:0;border-radius:0;background:transparent;display:flex;align-items:center}
+body.touch.exploring #explore-map-button span{padding:0;font-size:12px;letter-spacing:1px;color:var(--accent);background:none}
+body.touch.exploring #explore-map-button span::before{content:"";display:inline-block;width:1px;height:14px;margin-right:10px;vertical-align:-2px;background:var(--panel-line)}
 
-/* settings menu: the topbar tools, folded */
+/* ⋯ menu: progress and the topbar tools */
 body.touch.exploring .topbar .tools{display:none!important}
-body.touch.exploring.hud-menu-open .topbar .tools{display:flex!important;flex-direction:column;align-items:stretch;gap:2px;position:absolute;right:0;top:52px;width:min(240px,calc(100vw - var(--g) - var(--gr)));padding:6px;border:1px solid var(--panel-line);border-radius:14px;background:#10201fee;box-shadow:0 18px 40px #0007;z-index:30;pointer-events:auto}
-body.touch.exploring.hud-menu-open .topbar .tools>*{display:flex!important;height:auto!important;min-width:0!important;font-size:13px!important;border:0!important;background:transparent!important;box-shadow:none!important;align-items:center;justify-content:space-between;width:100%;min-height:46px;margin:0;padding:0 12px;border-radius:9px;font-size:13px;color:var(--paper);text-align:left;box-sizing:border-box}
-body.touch.exploring.hud-menu-open .topbar .tools>button:active{background:#ffffff10}
+body.touch.exploring.hud-menu-open .topbar .tools{display:flex!important;flex-direction:column;align-items:stretch;gap:2px;position:absolute;right:0;top:52px;width:min(250px,calc(100vw - var(--g) - var(--gr)));padding:6px;border:1px solid var(--panel-line);border-radius:16px;background:#10201ff2;box-shadow:0 18px 40px #0007;z-index:30;pointer-events:auto}
+body.touch.exploring.hud-menu-open .topbar .tools>*{display:flex!important;height:auto!important;min-width:0!important;font-size:14px!important;border:0!important;background:transparent!important;box-shadow:none!important;align-items:center;justify-content:space-between;width:100%;min-height:46px;margin:0;padding:0 12px;border-radius:10px;color:var(--paper);text-align:left;box-sizing:border-box;letter-spacing:.5px}
+body.touch.exploring.hud-menu-open .topbar .tools>button:active{background:#ffffff12!important}
 body.touch.exploring.hud-menu-open .topbar .tools #bridge-count,body.touch.exploring.hud-menu-open .topbar .tools #visited{display:none!important}
 body.touch.exploring.hud-menu-open .topbar .tools #bgm-button{justify-content:flex-start;gap:10px}
 body.touch.exploring.hud-menu-open .topbar .tools #bgm-button::after{content:"背景音乐";white-space:nowrap}
 body.touch.exploring.hud-menu-open .topbar .tools #bgm-button svg{width:18px;height:18px}
-body.touch.exploring .weather-label{gap:10px}
-body.touch.exploring #weather-select{min-height:36px;max-width:none;padding:2px 8px;border-radius:8px;background:#21372f;font-size:13px}
+body.touch.exploring #weather-select{min-height:36px;max-width:none;padding:2px 8px;border-radius:8px;background:#21372f;font-size:14px}
 
-/* row 2: one context card */
-body.touch.exploring #explore-level,body.touch.exploring #explore-guidance{left:var(--g);right:var(--gr);top:var(--row2);bottom:auto;width:auto;max-width:none;transform:none;margin:0;border:1px solid var(--panel-line);border-radius:12px;background:var(--panel);box-shadow:none}
-body.touch.exploring #explore-level{height:auto;min-height:52px;padding:7px 104px 7px 12px;overflow:hidden}
-body.touch.exploring #explore-level-label{display:block;font-size:9px;line-height:13px;letter-spacing:1px;padding:0;color:var(--ink-2)}
+/* level / waypoint chip: only while a level runs or a waypoint is tracked */
+body.touch.exploring:not(.hud-level) #explore-level{display:none!important}
+body.touch.exploring #explore-level,body.touch.exploring #explore-guidance{left:var(--g);right:var(--gr);top:calc(var(--top) + 54px);bottom:auto;width:auto;max-width:none;transform:none;margin:0;border:1px solid var(--panel-line);border-radius:14px;background:var(--panel);box-shadow:none}
+body.touch.exploring #explore-level{height:auto;min-height:52px;padding:7px 88px 7px 14px;overflow:hidden}
+body.touch.exploring #explore-level-label{display:block;font-size:10px;line-height:14px;letter-spacing:1px;padding:0;color:var(--ink-2)}
 body.touch.exploring #explore-level-title{margin:1px 0 0;padding:0;font-size:16px;line-height:22px;max-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.touch.exploring #explore-task-toggle{display:block;position:absolute;right:6px;top:6px;width:auto;min-width:88px;height:40px;margin:0;padding:0 12px!important;border-radius:9px;font-size:12px!important}
+body.touch.exploring #explore-task-toggle{display:block;position:absolute;right:6px;top:6px;width:auto;min-width:72px;height:40px;margin:0;padding:0 12px!important;border-radius:10px;font-size:13px!important}
 body.touch.exploring #explore-task-body{display:none}
-body.touch.exploring #explore-level[data-expanded=true]{bottom:calc(var(--joy-bottom) + var(--joy-size) + 70px);display:flex;flex-direction:column;padding:10px 12px 12px;overflow:hidden;z-index:6}
-body.touch.exploring #explore-level[data-expanded=true] #explore-task-body{display:block;flex:1;overflow:auto;margin-top:8px}
-body.touch.exploring #explore-level[data-expanded=true] #explore-level-title{padding-right:96px}
-body.touch.exploring .explore-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-body.touch.exploring .explore-actions button{min-height:44px;margin:0}
-body.touch.exploring #explore-guidance{padding:8px 50px 8px 12px;max-height:72px;overflow:hidden}
+body.touch.exploring #explore-guidance{padding:8px 14px;max-height:66px;overflow:hidden}
 body.touch.exploring #explore-guidance small{display:none}
+/* expanded task: a bottom sheet over the controls, not a box over the view */
+body.touch.exploring #explore-level[data-expanded=true]{position:fixed;top:auto;left:0;right:0;bottom:0;max-height:62vh;display:flex;flex-direction:column;padding:14px var(--gr) calc(var(--bot) + 6px) var(--g);border-radius:18px 18px 0 0;border-width:1px 0 0;background:#10201ff7;box-shadow:0 -18px 40px #0008;z-index:28}
+body.touch.exploring #explore-level[data-expanded=true] #explore-task-toggle{top:10px;right:var(--gr)}
+body.touch.exploring #explore-level[data-expanded=true] #explore-level-title{padding-right:90px}
+body.touch.exploring #explore-level[data-expanded=true] #explore-task-body{display:block;flex:1;overflow:auto;margin-top:10px;font-size:14px;line-height:1.6}
+body.touch.exploring .explore-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.touch.exploring .explore-actions button,body.touch.exploring #explore-phases button{min-height:46px;margin:0;font-size:14px!important;letter-spacing:1px}
+body.touch.exploring.hud-sheet #touch-hud,body.touch.exploring.hud-sheet #joystick,body.touch.exploring.hud-sheet #jump,body.touch.exploring.hud-sheet #sprint,body.touch.exploring.hud-sheet #explore-flight-controls,body.touch.exploring.hud-sheet #explore-notice{display:none!important}
 
-/* row 3: status line, never a wall of text */
-body.touch.exploring #explore-notice{top:calc(var(--row2) + 62px);bottom:auto;left:var(--g);right:var(--gr);width:auto;max-width:none;transform:none;margin:0;padding:7px 12px;border-radius:10px;background:#0f1f22d6;font-size:11px;line-height:1.6;text-align:center;max-height:44px;overflow:hidden;pointer-events:none}
-body.touch.exploring:has(#explore-level:not([hidden])) #explore-guidance{display:none}
+/* status toast under whatever is at the top */
+body.touch.exploring #explore-notice{top:calc(var(--top) + 54px);bottom:auto;left:var(--g);right:var(--gr);width:auto;max-width:none;transform:none;margin:0 auto;padding:8px 14px;border-radius:12px;background:#0f1f22d9;font-size:12px;line-height:1.55;text-align:center;max-height:46px;overflow:hidden;pointer-events:none}
+body.touch.exploring #explore-notice:empty{display:none}
+body.touch.exploring.hud-level #explore-notice,body.touch.exploring.hud-guide #explore-notice{top:calc(var(--top) + 116px)}
 
-/* bottom: transport switch sits right above the thumb zones */
-body.touch.exploring .explore-transports{left:var(--g);right:var(--gr);bottom:calc(var(--joy-bottom) + var(--joy-size) + 14px);transform:none;width:auto;height:46px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border:1px solid var(--panel-line);border-radius:12px;background:var(--panel)}
-body.touch.exploring .explore-transports button{min-width:0;min-height:36px!important;padding:0!important;font-size:12px!important;border-radius:8px;border:0}
-body.touch.exploring .explore-transports button[aria-pressed=true]{background:#d9c38b;color:#14231f}
+/* ── bottom left: the stick, always visible ── */
+body.touch.exploring #joystick{left:var(--joy-left);bottom:var(--joy-bottom);width:var(--joy-size);height:var(--joy-size);opacity:.6;border-color:#e8e2d570;background:radial-gradient(circle,#e8e2d50d 0 55%,#e8e2d51c 56% 100%)}
+body.touch.exploring #joystick::before,body.touch.exploring #joystick::after{display:none}
+body.touch.exploring #joystick.active{opacity:1}
+body.touch.exploring #stick{background:#e8e2d566;border-color:#e8e2d5cc;box-shadow:0 2px 10px #0005}
 
-/* short landscape phones: row 2 and the transport switch share the middle column between the thumbs */
+/* ── bottom right: 2 × 2 thumb cluster ── */
+body.touch.exploring #touch-hud{display:block;position:absolute;inset:0;pointer-events:none;z-index:4}
+body.touch.exploring #touch-hud>*,body.touch.exploring #jump,body.touch.exploring #sprint,body.touch.exploring #explore-up,body.touch.exploring #explore-down{pointer-events:auto}
+body.touch.exploring #jump,body.touch.exploring #sprint,body.touch.exploring #explore-up,body.touch.exploring #explore-down,body.touch.exploring #hud-mode{position:fixed;display:grid;place-items:center;margin:0;padding:0;border-radius:50%;border:1px solid #e8e2d566;background:#141c1dc2;color:var(--paper);font:13px/1.1 var(--sans,inherit);letter-spacing:1px;box-shadow:0 4px 14px #0004;touch-action:none;user-select:none;-webkit-user-select:none;transform:none;z-index:4}
+body.touch.exploring #jump:active,body.touch.exploring #explore-up:active,body.touch.exploring #explore-down:active,body.touch.exploring #hud-mode:active{background:#2a3a36e6}
+/* primary slot */
+body.touch.exploring #jump,body.touch.exploring #explore-up,body.touch.exploring:not([data-hud-mode=WALK]):not([data-hud-mode=FLY]) #sprint{right:var(--gr);bottom:var(--a-bottom);width:var(--a);height:var(--a);font-size:14px}
+/* second slot: left of primary */
+body.touch.exploring[data-hud-mode=WALK] #sprint,body.touch.exploring #explore-down{right:calc(var(--gr) + var(--a) + var(--gap));bottom:var(--joy-bottom);width:var(--b);height:var(--b)}
+/* vehicle slot: above primary */
+body.touch.exploring #hud-mode{right:calc(var(--gr) + (var(--a) - var(--b)) / 2);bottom:var(--row2-bottom);width:var(--b);height:var(--b);gap:0;align-content:center}
+body.touch.exploring #hud-mode small{font-size:9px;letter-spacing:1px;color:var(--ink-2);margin-top:2px}
+body.touch.exploring #hud-mode[aria-expanded=true]{border-color:var(--accent)}
+/* boost slot in flight: left of the vehicle button */
+body.touch.exploring[data-hud-mode=FLY] #sprint{right:calc(var(--gr) + var(--a) + var(--gap));bottom:var(--row2-bottom);width:var(--b);height:var(--b)}
+body.touch.exploring #sprint.active{background:#c0563ed0;border-color:var(--paper)}
+body.touch.exploring #explore-flight-controls:not([hidden]){display:contents}
+body.touch.exploring #explore-flight-controls[hidden]{display:none!important}
+body.touch.exploring #jump[hidden]{display:none!important}
+/* vehicle picker: a row opening leftwards from the vehicle button */
+body.touch.exploring #hud-modes{position:fixed;right:calc(var(--gr) + (var(--a) - var(--b)) / 2 + var(--b) + 10px);bottom:var(--row2-bottom);height:var(--b);display:flex;gap:6px;padding:5px;border:1px solid var(--panel-line);border-radius:30px;background:#10201ff2;box-shadow:0 10px 30px #0007;box-sizing:border-box}
+body.touch.exploring #hud-modes[hidden]{display:none}
+body.touch.exploring #hud-modes button{min-width:52px;height:100%;margin:0;padding:0 10px;border:0;border-radius:24px;background:transparent;color:var(--paper);font-size:14px;letter-spacing:1px}
+body.touch.exploring #hud-modes button[aria-pressed=true]{background:var(--accent);color:#14231f}
+body.touch.exploring.hud-modes-open[data-hud-mode=FLY] #sprint{visibility:hidden}
+
+/* context button: above the cluster, only when there is something to do here */
+body.touch.exploring #hud-context{position:fixed;right:var(--gr);bottom:calc(var(--row2-bottom) + var(--b) + 16px);max-width:calc(100vw - var(--g) - var(--gr));display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+body.touch.exploring #hud-context[hidden]{display:none}
+body.touch.exploring #hud-context-label{max-width:100%;padding:3px 10px;border-radius:10px;background:#0f1f22c0;font-size:11px;letter-spacing:1px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.touch.exploring #hud-context-actions{display:flex;gap:8px}
+body.touch.exploring #hud-context button{height:48px;margin:0;padding:0 18px;border-radius:24px;border:1px solid var(--panel-line);background:var(--panel);color:var(--paper);font-size:14px;letter-spacing:1px;box-shadow:0 6px 18px #0005}
+body.touch.exploring #hud-context button[hidden]{display:none}
+body.touch.exploring #hud-context-main{background:var(--accent)!important;color:#14231f!important;border-color:transparent!important;font-weight:600}
+body.touch.exploring.hud-menu-open #hud-context,body.touch.exploring.hud-modes-open #hud-context{visibility:hidden}
+
+/* short landscape phones: same corners, chips stay narrow so the view stays open */
 @media (orientation:landscape) and (max-height:540px){
-  body.touch.exploring{--row2:var(--row1)}
-  body.touch.exploring .explore-map{max-width:250px}
-  body.touch.exploring #explore-level,body.touch.exploring #explore-guidance{left:calc(var(--g) + 310px);right:calc(var(--gr) + 54px);top:var(--row1)}
-  body.touch.exploring #explore-level[data-expanded=true]{bottom:calc(var(--joy-bottom) + var(--joy-size) + 8px)}
+  body.touch.exploring{--joy-size:112px;--a:64px;--b:50px;--gap:12px;--bot:max(16px,calc(6px + env(safe-area-inset-bottom,0px)))}
+  body.touch.exploring #explore-level,body.touch.exploring #explore-guidance{left:50%;right:auto;transform:translateX(-50%);width:min(380px,calc(100vw - 480px));top:var(--top)}
+  body.touch.exploring #explore-level[data-expanded=true]{transform:none}
+  body.touch.exploring #explore-notice{left:25vw;right:25vw}
+  body.touch.exploring.hud-level #explore-notice,body.touch.exploring.hud-guide #explore-notice{top:calc(var(--top) + 64px)}
+  body.touch.exploring #explore-level[data-expanded=true]{left:auto;right:0;top:0;bottom:0;width:min(420px,60vw);max-height:none;border-radius:18px 0 0 18px;border-width:0 0 0 1px;padding-top:max(14px,env(safe-area-inset-top))}
   body.touch.exploring .explore-atlas-inner>p{display:none}
-  body.touch.exploring #explore-notice{top:calc(var(--row1) + 54px);left:calc(var(--joy-left) + var(--joy-size) + 14px);right:calc(var(--sprint-right) + 186px)}
-  body.touch.exploring .explore-transports{left:calc(var(--joy-left) + var(--joy-size) + 14px);right:calc(var(--sprint-right) + 186px);bottom:var(--joy-bottom)}
-}
-@media (orientation:landscape) and (max-height:540px) and (max-width:700px){
-  body.touch.exploring #explore-level,body.touch.exploring #explore-guidance{left:var(--g);right:var(--gr);top:calc(var(--row1) + 54px)}
-  body.touch.exploring #explore-notice{top:calc(var(--row1) + 112px)}
+  body.touch.exploring .explore-atlas-inner header small,body.touch.exploring .explore-map-legend{display:none}
+  body.touch.exploring .explore-atlas-inner header h2{font-size:16px;margin:0}
+  body.touch.exploring .explore-atlas-inner footer{margin-top:6px}
+  body.touch.exploring .explore-atlas-inner footer button{min-height:38px}
 }
 
 /* quest progress: under the minimap on desktop, first row of the menu on touch */
 .explore-map #explore-quests{margin:0;padding:6px 12px 8px;font-size:10px;line-height:1.5;letter-spacing:.5px;color:#c9ccbd;border-top:1px solid #c7b88a30}
 body.touch.exploring .explore-map #explore-quests{display:none}
 body.touch.exploring.hud-menu-open .topbar .tools>#explore-quests{color:var(--ink-2)!important;font-size:12px!important;letter-spacing:.5px;border-bottom:1px solid var(--panel-line)!important;border-radius:0;margin-bottom:4px;pointer-events:none}
+body.touch.exploring.hud-menu-open #touch-hud,body.touch.exploring.hud-menu-open #jump,body.touch.exploring.hud-menu-open #sprint,body.touch.exploring.hud-menu-open #explore-flight-controls{visibility:hidden}
