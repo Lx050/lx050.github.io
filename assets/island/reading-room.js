@@ -1,4 +1,4 @@
-/* CourtyardReading: isolated, lazy, text-only reading room. No dependencies. */
+/* IslandReading: isolated, lazy, text-only reading room. No dependencies. */
 (function (global) {
   'use strict';
   let installed = null;
@@ -176,7 +176,7 @@
     function notify(name) {
       if (typeof options[name] === 'function') {
         try { options[name].apply(null, Array.prototype.slice.call(arguments, 1)); }
-        catch (error) { console.error('CourtyardReading ' + name + ' callback:', error); }
+        catch (error) { console.error('IslandReading ' + name + ' callback:', error); }
       }
     }
     function setStatus(message, busy) {
@@ -256,7 +256,7 @@
         }
         if (request !== token || !opened) return false;
         data = reading; title.textContent = reading.title;
-        if (index === 6 && global.CourtyardTypography) { workshop.hidden = false; cleanupWorkshop = global.CourtyardTypography.mount(workshop); }
+        if (index === 6 && global.IslandTypography) { workshop.hidden = false; cleanupWorkshop = global.IslandTypography.mount(workshop); }
         renderMetadata(); renderChapters();
         toolbar.hidden = !data.sections.length;
         const resume = !sectionId ? savedPosition(index) : null;
@@ -456,5 +456,5 @@
     installed = Object.freeze({ open, close: () => close(), get isOpen() { return opened; }, get currentIndex() { return index; } });
     return installed;
   }
-  global.CourtyardReading = Object.freeze({ install });
+  global.IslandReading = Object.freeze({ install });
 })(window);

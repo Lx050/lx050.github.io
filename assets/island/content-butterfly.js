@@ -1,6 +1,6 @@
 /* Two readings of one blank: added ground-level viewpoints, not a new butterfly. */
 (function(global){'use strict';
- global.CourtyardButterflyContent={build(THREE,b,material){
+ global.IslandButterflyContent={build(THREE,b,material){
   const root=new THREE.Group();root.name='two-readings-shared-blank';b.root.add(root);
   const pale=material(0xc3c5b6,{roughness:.94}),ink=material(0x465552,{roughness:.85}),wood=material(0x8a806b,{roughness:.92});
   const box=new THREE.BoxGeometry(1,1,1),floorRows=[],frameRows=[],woodRows=[],dummy=new THREE.Object3D();

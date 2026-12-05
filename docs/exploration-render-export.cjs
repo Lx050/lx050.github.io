@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'qa-results/exploration/renders');
 const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
 async function main(){
-const {garden:g,context:ctx,html,logs}=await require('./exploration-host.cjs').loadHost(),T=ctx.THREE,w=g.exploration,G=ctx.CourtyardExplorationGeography;
+const {garden:g,context:ctx,html,logs}=await require('./exploration-host.cjs').loadHost(),T=ctx.THREE,w=g.exploration,G=ctx.IslandExplorationGeography;
 g.start();w.travel(0);w.tick(.016);
 const p=w.places[0],front=p.point(25,-38),target=p.point(0,0),c=v=>[v.x,-v.z,v.y];
 const views=[{name:'whole-world',title:'01 / SEA, LAND AND SKY',position:[320,-3100,2300],target:[0,30,60],scale:3250,ratio:[1400,1000],note:'2.8 x 2.4 km | 26 building-levels | 12 landmasses | Sky islands: 180-280m'},

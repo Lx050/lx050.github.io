@@ -80,5 +80,5 @@
   }
   return{relocations,unresolved,counts:{trees:trees.length,lanterns:lanterns.length,obstructing:obstructing.length,relocated:relocations.length},limits:LIMITS,footprints:FOOTPRINTS,inspect:()=>({relocated:relocations.length,unresolved:unresolved.length,candidates,maximumMove:Math.max(0,...relocations.map(r=>r.distance)),roads:routes.length,nodes:nodes.length,smallScenery:smallScenery.length,draws:0,triangles:0,materials:0,lights:0,particles:0})};
  }
- global.CourtyardRoadScenery=Object.freeze({apply,footprints:FOOTPRINTS,limits:LIMITS});
+ global.IslandRoadScenery=Object.freeze({apply,footprints:FOOTPRINTS,limits:LIMITS});
 })(window);

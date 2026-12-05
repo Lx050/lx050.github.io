@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Release-level isolation from the exact published Gateway baseline. No browser. */
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),crypto=require('crypto'),assert=require('assert/strict'),path=require('path');
@@ -5,44 +6,44 @@ const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),b
 const source=(file,old=false)=>old?cp.execFileSync('git',['-C',root,'show',baseline+':'+String(file).replace('assets/island/','assets/')],{maxBuffer:64*1024*1024}):fs.readFileSync(root+'/'+file);
 const hash=data=>crypto.createHash('sha256').update(typeof data==='string'||Buffer.isBuffer(data)?data:JSON.stringify(data)).digest('hex');
 const moonsnowPaving=require('./moonsnow-paving-normalizer.js');
-const rssHook='      global.CourtyardRSSDetail.attach(b);\n',rssArchitecture=require('./rss-source-normalizer.js').restoreVaultSource(fs.readFileSync(root+'/assets/island/architecture.js','utf8'));
+const rssHook='      global.IslandRSSDetail.attach(b);\n',rssArchitecture=require('./rss-source-normalizer.js').restoreVaultSource(fs.readFileSync(root+'/assets/island/architecture.js','utf8'));
 assert.equal(rssArchitecture.split(rssHook).length,2,'one exact building8 RSS integration');
 const restoredRSSArchitecture=rssArchitecture.replace(rssHook,'');
 assert.equal(restoredRSSArchitecture,cp.execFileSync('git',['-C',root,'show','86e011216da47b4165cd99f4493bc64098ef92b9:assets/architecture.js'],{encoding:'utf8'}),'architecture differs only by the exact RSS hook from preceding release');
 function dossierAddition(b,o){if(b.metadata?.index!==11)return false;for(let p=o;p;p=p.parent)if(p.name==='dossier-blender-static')return true;return false;}
 function vaultAddition(b,o){if(b.metadata?.index!==9)return false;for(let p=o;p;p=p.parent)if(p.name==='vault-blender-static')return true;return false;}
 function rssAddition(b,o){if(b.metadata?.index!==8)return false;for(let p=o;p;p=p.parent)if(p.name==='rss-blender-static')return true;return false;}
-const alternateHook='    global.CourtyardAlternateDetail.attach(b);\n',alternateCare=fs.readFileSync(root+'/assets/island/content-creation-care.js','utf8');
+const alternateHook='    global.IslandAlternateDetail.attach(b);\n',alternateCare=fs.readFileSync(root+'/assets/island/content-creation-care.js','utf8');
 assert.equal(alternateCare.split(alternateHook).length,2,'one exact building2 alternate integration');
 const restoredAlternateCare=alternateCare.replace(alternateHook,'');
 assert.equal(restoredAlternateCare,cp.execFileSync('git',['-C',root,'show','7ea3d1aebe9a0ef014c87a528417a9c9f8539db8:assets/content-creation-care.js'],{encoding:'utf8'}),'creation-care differs only by the exact alternate hook from preceding release');
 function alternateAddition(b,o){if(b.metadata?.index!==2)return false;for(let p=o;p;p=p.parent)if(p.name==='alternate-blender-static')return true;return false;}
-const moonsnowHook='    global.CourtyardMoonsnowDetail.attach(b);\n',moonsnowGarden=fs.readFileSync(root+'/assets/island/moon-snow-garden.js','utf8');
+const moonsnowHook='    global.IslandMoonsnowDetail.attach(b);\n',moonsnowGarden=fs.readFileSync(root+'/assets/island/moon-snow-garden.js','utf8');
 assert.equal(moonsnowGarden.split(moonsnowHook).length,2,'one exact building20 moonsnow integration');
 const restoredMoonsnowGarden=moonsnowPaving.restoreSource(moonsnowGarden.replace(moonsnowHook,''));
 assert.equal(restoredMoonsnowGarden,cp.execFileSync('git',['-C',root,'show','3f0b3b8cbb65b0116af7234998a74c95f3e08d30:assets/moon-snow-garden.js'],{encoding:'utf8'}),'garden differs only by the exact moonsnow hook from preceding release');
 function moonsnowAddition(b,o){if(b.metadata?.index!==20)return false;for(let p=o;p;p=p.parent)if(p.name==='moonsnow-blender-static')return true;return false;}
-const mindcareHook='    global.CourtyardMindcareDetail.attach(b);\n',mindcareServices=fs.readFileSync(root+'/assets/island/content-services.js','utf8');
+const mindcareHook='    global.IslandMindcareDetail.attach(b);\n',mindcareServices=fs.readFileSync(root+'/assets/island/content-services.js','utf8');
 assert.equal(mindcareServices.split(mindcareHook).length,2,'one exact building24 mindcare integration');
 const restoredMindcareServices=mindcareServices.replace(mindcareHook,'');
 assert.equal(restoredMindcareServices,cp.execFileSync('git',['-C',root,'show','dfdb5eb021dc901e148ded1b48c3429f38d7fe7a:assets/content-services.js'],{encoding:'utf8'}),'services differs only by the exact mindcare hook from preceding release');
 function mindcareAddition(b,o){if(b.metadata?.index!==24)return false;for(let p=o;p;p=p.parent)if(p.name==='mindcare-blender-static')return true;return false;}
-const handoverHook='    global.CourtyardHandoverDetail.attach(b);\n',handoverLiterary=fs.readFileSync(root+'/assets/island/content-literary.js','utf8');
+const handoverHook='    global.IslandHandoverDetail.attach(b);\n',handoverLiterary=fs.readFileSync(root+'/assets/island/content-literary.js','utf8');
 assert.equal(handoverLiterary.split(handoverHook).length,2,'one exact building19 handover integration');
 const restoredHandoverLiterary=handoverLiterary.replace(handoverHook,'');
 assert.equal(restoredHandoverLiterary,cp.execFileSync('git',['-C',root,'show','0d6ffb00a851a5c22acd1990a0f7550fcf53796b:assets/content-literary.js'],{encoding:'utf8'}),'literary differs only by the exact handover hook from preceding release');
 function handoverAddition(b,o){if(b.metadata?.index!==19)return false;for(let p=o;p;p=p.parent)if(p.name==='handover-blender-static')return true;return false;}
-const sessionHook='    global.CourtyardSessionDetail.attach(b);\n',sessionNarrative=fs.readFileSync(root+'/assets/island/content-narratives.js','utf8');
+const sessionHook='    global.IslandSessionDetail.attach(b);\n',sessionNarrative=fs.readFileSync(root+'/assets/island/content-narratives.js','utf8');
 assert.equal(sessionNarrative.split(sessionHook).length,2,'one exact building13 session integration');
 const restoredSessionNarrative=sessionNarrative.replace(sessionHook,'');
 assert.equal(restoredSessionNarrative,cp.execFileSync('git',['-C',root,'show','1a085f77944d6f0f3fa354ca068ae33df90fcb16:assets/content-narratives.js'],{encoding:'utf8'}),'narratives differs only by the exact session hook from preceding release');
 function sessionAddition(b,o){if(b.metadata?.index!==13)return false;for(let p=o;p;p=p.parent)if(p.name==='session-blender-static')return true;return false;}
-const workshopHook='    global.CourtyardWorkshopDetail.attach(b);\n',workshopLiterary=restoredHandoverLiterary;
+const workshopHook='    global.IslandWorkshopDetail.attach(b);\n',workshopLiterary=restoredHandoverLiterary;
 assert.equal(workshopLiterary.split(workshopHook).length,2,'one exact building25 workshop integration');
 const restoredWorkshopLiterary=workshopLiterary.replace(workshopHook,'');
 assert.equal(restoredWorkshopLiterary,cp.execFileSync('git',['-C',root,'show','f36856623a45734b4339de092028ae3710e4c33d:assets/content-literary.js'],{encoding:'utf8'}),'literary differs only by the exact workshop hook from preceding release');
 function workshopAddition(b,o){if(b.metadata?.index!==25)return false;for(let p=o;p;p=p.parent)if(p.name==='workshop-blender-static')return true;return false;}
-const remeHook='    global.CourtyardRemeDetail.attach(b);\n',remeServices=restoredMindcareServices;
+const remeHook='    global.IslandRemeDetail.attach(b);\n',remeServices=restoredMindcareServices;
 assert.equal(remeServices.split(remeHook).length,2,'one exact building12 reme integration');
 const restoredRemeServices=remeServices.replace(remeHook,'');
 assert.equal(restoredRemeServices,cp.execFileSync('git',['-C',root,'show','c02047ef69d5e40a3aa3167214c97214a9ae5e3a:assets/content-services.js'],{encoding:'utf8'}),'services differs only by the exact reme hook from preceding release');
@@ -52,8 +53,8 @@ function isAddition(b,o){if(b.metadata.index!==21)return false;for(let p=o;p;p=p
 function state(b){b.root.updateMatrixWorld(true);const rows=[];b.root.traverse(o=>{if(dossierAddition(b,o)||vaultAddition(b,o)||rssAddition(b,o)||alternateAddition(b,o)||moonsnowAddition(b,o)||mindcareAddition(b,o)||handoverAddition(b,o)||sessionAddition(b,o)||workshopAddition(b,o)||remeAddition(b,o)||!o.isMesh||isAddition(b,o))return;rows.push({name:o.name,attributes:Object.fromEntries(Object.entries(o.geometry.attributes).map(([k,v])=>[k,[v.itemSize,v.normalized,Array.from(v.array)]])),indices:o.geometry.index?Array.from(o.geometry.index.array):null,groups:o.geometry.groups,matrix:o.matrixWorld.toArray(),instances:o.isInstancedMesh?moonsnowPaving.instances(b,o):null,visibility:o.visible,castShadow:o.castShadow,receiveShadow:o.receiveShadow,materials:(Array.isArray(o.material)?o.material:[o.material]).map(m=>[m.type,m.color?.toArray(),m.emissive?.toArray(),m.emissiveIntensity,m.opacity,m.metalness,m.roughness,m.side,m.transparent,m.depthTest,m.depthWrite,m.blending,m.alphaTest,m.vertexColors])});});return hash(rows);}
 const boxes=b=>hash(b.collisionBoxes.map(x=>[x.min.toArray(),x.max.toArray(),x.userData]));
 const before=load(true),now=load(false),phases=[0,.25,.5,.75,1,.4,0,1];let unchangedBuildings=0,unchangedInfrastructure=0,mechanisms=0;
-for(let i=0;i<29;i++){if(i===23)continue;const build=c=>i<26?c.CourtyardArchitecture.build({THREE:T,index:i,title:'audit',zone:0}):c.CourtyardInfrastructure.buildMath({THREE:T,index:i-26}),a=build(before),b=build(now);assert.equal(JSON.stringify((a.mechanisms||[]).map(m=>m.name)),JSON.stringify((b.mechanisms||[]).map(m=>m.name)));mechanisms+=(a.mechanisms||[]).length;for(const phase of phases){for(const q of[a,b])for(const m of q.mechanisms||[]){if(m.articulate)m.articulate(phase);else m.update?.(phase,1);}assert.equal(state(a),state(b),'all pre-existing geometry/materials/transforms building '+i+' phase '+phase);assert.equal(boxes(a),boxes(b),'collision footprints '+i);}if(i!==21){if(i<26)unchangedBuildings++;else unchangedInfrastructure++;}}
-const hook='    global.CourtyardProofDetail.attach(b);\n',services=restoredWorkshopLiterary;assert.equal(services.split(hook).length,2,'exactly one additive literary hook');assert.equal(services.replace(hook,''),source('assets/island/content-literary.js',true).toString(),'all other literary bytes intact');
+for(let i=0;i<29;i++){if(i===23)continue;const build=c=>i<26?c.IslandArchitecture.build({THREE:T,index:i,title:'audit',zone:0}):c.IslandInfrastructure.buildMath({THREE:T,index:i-26}),a=build(before),b=build(now);assert.equal(JSON.stringify((a.mechanisms||[]).map(m=>m.name)),JSON.stringify((b.mechanisms||[]).map(m=>m.name)));mechanisms+=(a.mechanisms||[]).length;for(const phase of phases){for(const q of[a,b])for(const m of q.mechanisms||[]){if(m.articulate)m.articulate(phase);else m.update?.(phase,1);}assert.equal(state(a),state(b),'all pre-existing geometry/materials/transforms building '+i+' phase '+phase);assert.equal(boxes(a),boxes(b),'collision footprints '+i);}if(i!==21){if(i<26)unchangedBuildings++;else unchangedInfrastructure++;}}
+const hook='    global.IslandProofDetail.attach(b);\n',services=restoredWorkshopLiterary;assert.equal(services.split(hook).length,2,'exactly one additive literary hook');assert.equal(services.replace(hook,''),source('assets/island/content-literary.js',true).toString(),'all other literary bytes intact');
 const assets=cp.execFileSync('git',['-C',root,'ls-tree','-r','--name-only',baseline,'assets'],{encoding:'utf8'}).trim().split('\n');for(const file of assets){if(file==='assets/island/content-literary.js')continue;assert.equal(hash(file==='assets/island/architecture.js'?restoredRSSArchitecture:file==='assets/island/content-creation-care.js'?restoredAlternateCare:file==='assets/island/moon-snow-garden.js'?restoredMoonsnowGarden:file==='assets/island/content-services.js'?restoredRemeServices:(file==='assets/island/content-narratives.js'?restoredSessionNarrative:source(file))),hash(source(file,true)),'unchanged asset '+file);}assert.equal(hash(source('garden.html')),hash(source('garden.html',true)));
 const html=source('index.html').toString(),oldHTML=source('index.html',true).toString();assert.equal(html,source('island.html').toString());for(const pattern of[/const LINKS = (\[[\s\S]*?\n\]);/,/const TRACKS=(\[[\s\S]*?\n\]);/])assert.equal(html.match(pattern)[1],oldHTML.match(pattern)[1],'original URLs and music exact');
 const normalize=s=>s.replace(/<script src="assets\/dossier-detail\.js\?v=[a-f0-9]{16}"><\/script>\n/,'').replace(/<script src="assets\/vault-detail\.js\?v=[a-f0-9]{16}"><\/script>\n/,'').replace(/<script src="assets\/rss-detail\.js\?v=[a-f0-9]{16}"><\/script>\n/,'').replace(/<script src="assets\/alternate-detail\.js\?v=[a-f0-9]{16}"><\/script>\n/,'').replace(/<script src="assets\/moonsnow-detail\.js\?v=[a-f0-9]{16}"><\/script>\n/,'').replace(/<script src="assets\/mindcare-detail\.js\?v=[a-f0-9]{16}"><\/script>\n/,'').replace(/<script src="assets\/handover-detail\.js\?v=[a-f0-9]{16}"><\/script>\n/,'').replace(/<script src="assets\/session-detail\.js\?v=[a-f0-9]{16}"><\/script>\n/,'').replace(/<script src="assets\/workshop-detail\.js\?v=[a-f0-9]{16}"><\/script>\n/,'').replace(/<script src="assets\/reme-detail\.js\?v=[a-f0-9]{16}"><\/script>\n/,'').replace(/<script src="assets\/proof-detail\.js\?v=[a-f0-9]{16}"><\/script>\n/,'').replace(/\?v=[a-f0-9]{16}/g,'?v=ASSET_VERSION');assert.equal(normalize(html),normalize(oldHTML),'only additive loader and cache tokens');assert.equal((html.match(/src="assets\/proof-detail\.js/g)||[]).length,1);assert(html.indexOf('src="assets/island/proof-detail.js?')<html.indexOf('src="assets/island/content-literary.js?'));

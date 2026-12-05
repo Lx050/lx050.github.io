@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.resolve(__dirname, '../../assets/island/reading-room.js'), 'utf8');
 const sandbox = { window: { location: { origin: 'https://courtyard.test' } }, URL, console };
-vm.runInNewContext(source.replace('global.CourtyardReading = Object.freeze({ install });', 'global.test = { externalURL, staticURL, normalizeReading, manifestPath };'), sandbox);
+vm.runInNewContext(source.replace('global.IslandReading = Object.freeze({ install });', 'global.test = { externalURL, staticURL, normalizeReading, manifestPath };'), sandbox);
 const { externalURL, staticURL, normalizeReading, manifestPath } = sandbox.window.test;
 const base = 'https://courtyard.test/assets/readings/index.json';
 for (const unsafe of ['javascript:alert(1)', 'data:text/html,test', '//example.com', 'http://example.com', 'https://user:pass@example.com/', 'file:///a']) assert.equal(externalURL(unsafe), null);

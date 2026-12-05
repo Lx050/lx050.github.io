@@ -79,5 +79,5 @@ function create(o){
     ffGeo.attributes.position.needsUpdate=true;fireflies.material.opacity=reduced?.5:.55+Math.sin(clock*2.3)*.3;}
   return {update,grass,flowers,flocks,fish,fireflies};
 }
-global.CourtyardWorldDetail={create};
+global.IslandWorldDetail={create};
 })(window);

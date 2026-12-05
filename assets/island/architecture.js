@@ -511,13 +511,13 @@
 
   function build(options) {
     const T = options.THREE || global.THREE, i = Number(options.index);
-    if (!T) throw new Error('CourtyardArchitecture requires THREE r128');
+    if (!T) throw new Error('IslandArchitecture requires THREE r128');
     if (!Object.prototype.hasOwnProperty.call(ROLES, i)) throw new Error('No architectural pavilion for index ' + i);
     const b = makeBuilder(T, i, options.title || '', options.zone);
     const { box, cyl, sphere, beam, ring, column, deck, frame, screenSide, endPanels, gutter,
       gable, lean, barrel, hip, lantern, table, bench, books, cabinet, paper, scroll,
       plant, display, artwork, monitor, plaque, hingeLeaf, skylight } = b;
-    const contentBuild=global.CourtyardContent?.build({index:i,b,options,T});if(contentBuild)return contentBuild;
+    const contentBuild=global.IslandContent?.build({index:i,b,options,T});if(contentBuild)return contentBuild;
     let w = 16, d = 14, signY = 4.5, description = '';
 
     if (i === 0) {
@@ -653,7 +653,7 @@
         table(s * 3.8, -3.7, 2.2, 1.5, .9); paper(s * 3.8, 1, -3.7, 1.3, .85, true); plant(s * 5.6, -4.7);
       }
       skylight(0, -.55, 9.9, 1.45, 1.2); description = 'Open octagonal reading room with radial rafters, an illuminated roof lantern and low bookshelves'; signY = 4.6;
-      global.CourtyardRSSDetail.attach(b);
+      global.IslandRSSDetail.attach(b);
     } else if (i === 9) {
       w = 17; d = 16; deck(w, d); frame(14, 14, 5.7, { bays: 4, material: 'steel', post: .42 });
       barrel(0, 0, 16.8, 17.4, 5.8, 4, 'copper');
@@ -673,7 +673,7 @@
       ring('bronze', -4.6, 3.1, -7.72, .62, .07, null, true);
       for (let n = 0; n < 8; n++) { const a = n * TAU / 8; beam('bronze', [-4.6, 3.1, -7.74], [-4.6 + Math.cos(a) * .62, 3.1 + Math.sin(a) * .62, -7.74], .048, .048, true); }
       skylight(0, 3, 10.04, 1.4, 2); description = 'Copper barrel-vault archive with stone buttresses, secure drawers and a monumental wheel door parked clear of the entrance'; signY = 5.4;
-      global.CourtyardVaultDetail.attach(b);
+      global.IslandVaultDetail.attach(b);
     } else if (i === 10) {
       w = 18; d = 15; deck(w, d);
       for (const s of [-1, 1]) {
@@ -703,7 +703,7 @@
       }
       hingeLeaf('document-hall-shutter', -6.8, 4, -6.9, 1.4, 1.6, 'shutter');
       description = 'Butterfly-roof document hall with a bronze rain spine and long bid-review tables'; signY = 5.2;
-      global.CourtyardDossierDetail.attach(b);
+      global.IslandDossierDetail.attach(b);
     } else if (i === 12) {
       w = 18; d = 15; deck(w, d);
       // Lighthouse occupies the west edge, leaving a full ground-floor arcade.
@@ -927,5 +927,5 @@
     result.metadata.materials = 'limestone, cedar, dark steel, patinated copper, bronze, ceramic, glass';
     return result;
   }
-  global.CourtyardArchitecture = Object.freeze({ build, bounds, roles: Object.freeze(ROLES), version: '1.0.0' });
+  global.IslandArchitecture = Object.freeze({ build, bounds, roles: Object.freeze(ROLES), version: '1.0.0' });
 })(typeof window !== 'undefined' ? window : globalThis);

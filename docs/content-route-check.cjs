@@ -73,7 +73,7 @@ function navigationMeshes(building) {
 
 let clinicianBuilding;
 for (const index of [19, 20, 21, 22, 25, 24]) {
-  const building = context.CourtyardArchitecture.build({THREE, index, title: 'Route audit', zone: 0});
+  const building = context.IslandArchitecture.build({THREE, index, title: 'Route audit', zone: 0});
   if (index === 24) clinicianBuilding = building;
   const routes = index === 24 ? [{
     name: 'clinician-side-passage', points: [[8.75, -9.5], [8.75, 9.5]], bodyRadius

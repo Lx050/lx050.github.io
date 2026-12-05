@@ -166,8 +166,8 @@ function create(o){
   }
   function reset(){saved={lit:[],views:[],ringBest:null,ringRuns:0};save();quests.lanterns.forEach(l=>{l.lit=false;showLantern(l);});quests.spots.forEach(s=>{s.taken=false;s.beam.visible=true;});run=null;paintRings();syncStrip();}
   const api={update,reset,quests,get run(){return run;},state:()=>JSON.parse(JSON.stringify(saved))};
-  global.CourtyardWorldQuests.last=api;
+  global.IslandWorldQuests.last=api;
   return api;
 }
-global.CourtyardWorldQuests={create};
+global.IslandWorldQuests={create};
 })(window);

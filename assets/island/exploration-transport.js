@@ -292,6 +292,6 @@
     return Object.freeze({ setMode, move, stop, recover, land, boardBoat, disembark, snapshot });
   }
   const api = Object.freeze({ create, MODES, BODY, MAX_DT, MAX_STEP });
-  global.CourtyardExplorationTransport = api;
+  global.IslandExplorationTransport = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

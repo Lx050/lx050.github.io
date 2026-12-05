@@ -16,7 +16,7 @@ for (const file of ['dossier-detail','vault-detail','rss-detail','architecture',
   'twinstars-detail','causal-detail','versions-detail','city-detail','portraits-detail','session-detail','content-narratives', 'rubbing-detail','proof-detail','workshop-detail','handover-detail','content-literary', 'courtyard-runtime', 'reading-panels'])
   new vm.Script(fs.readFileSync(path.join(root,'assets/island', file + '.js'), 'utf8'), {filename: file}).runInContext(context);
 
-const api = context.CourtyardReadingPanels, rows = [], records = [];
+const api = context.IslandReadingPanels, rows = [], records = [];
 const preview = {title: '同一条河旁，仍可继续修订的工作室', summary: '万物流变中，同一个我凭何成立。旧稿仍在，修订持续。', coverage: '完整正文',
   sections: [{id: 'opening', title: '母题：一条河', excerpt: '所有版本都回到同一个问题。'},
     {id: 'middle', title: '他是自己的审稿人', excerpt: '保留论点，在旧稿上继续深化。'},
@@ -39,7 +39,7 @@ function exactBounds(mesh, parent) {
 }
 for (let index = 0; index < 26; index++) {
   if (index === 23) continue;
-  const b = context.CourtyardArchitecture.build({THREE, index, title: '读馆 ' + index, zone: 0});
+  const b = context.IslandArchitecture.build({THREE, index, title: '读馆 ' + index, zone: 0});
   const before = b.collisionBoxes.slice(), phases = b.mechanisms.map(m => m.openness);
   // Registration happens after attachment; rotated and translated roots must work too.
   b.root.position.set(index * 80, 2, index * 13); b.root.rotation.y = index * .23;
@@ -109,7 +109,7 @@ for (let index = 0; index < 26; index++) {
         for (const z of [box.min.z - .38, box.max.z + .38]) assert(Math.hypot(x, z) <= 14.75, 'On terrace');
     }
   }
-  context.CourtyardRuntime.register(THREE, b, b.root, index, 'Read'); records.push(b);
+  context.IslandRuntime.register(THREE, b, b.root, index, 'Read'); records.push(b);
   rows.push({index, count: c.panels.length, placement: b.metadata.readingPanels.placement, mode: b.metadata.readingPanels.mode});
 }
 
@@ -131,10 +131,10 @@ for (const b of records) {b.root.position.set(0, 0, 0); b.root.rotation.y = 0; b
 api.update(records, new THREE.Vector3(0, 0, -9));
 assert.equal(records.flatMap(b => b.readingPanels.panels).filter(p => p.texture).length, 18, 'Crowded-scene texture cap');
 api.update(records, new THREE.Vector3(-1000, 0, -1000));
-const one = context.CourtyardArchitecture.build({THREE, index: 14, title: 'One', zone: 0});
+const one = context.IslandArchitecture.build({THREE, index: 14, title: 'One', zone: 0});
 const oneController = api.attach({THREE, building: one, index: 14, preview: {...preview, sections: preview.sections.slice(0, 1)}});
 assert(oneController.panels.filter(p => p.section).length <= 1, 'No repeated chapter when only one exists');
-const unknown = context.CourtyardArchitecture.build({THREE, index: 8, title: 'Unknown', zone: 0});
+const unknown = context.IslandArchitecture.build({THREE, index: 8, title: 'Unknown', zone: 0});
 const unknownController = api.attach({THREE, building: unknown, index: 8,
   preview: {...preview, coverage: 'entrance-only', summary: ''}});
 assert.equal(unknownController.panels.length, 1, 'Unknown content stays entrance-only');
@@ -142,7 +142,7 @@ assert(unknownController.content.unavailable);
 api.update([unknown], new THREE.Vector3(unknownController.panels[0].placement.x, 0, unknownController.panels[0].placement.z));
 assert(unknownController.panels[0].texture.image.text.some(s => s.includes('仅入口')), 'Unknown status is explicit');
 assert.equal(api.attach({THREE, building: unknown, index: 23, preview}), null, 'Butterfly geometry is untouched');
-const integrated = context.CourtyardArchitecture.build({THREE, index: 0, title: 'Integrated', zone: 0});
+const integrated = context.IslandArchitecture.build({THREE, index: 0, title: 'Integrated', zone: 0});
 integrated.metadata.readingPanelMode = 'integrated';
 const integratedChildren = integrated.root.children.length, integratedBoxes = integrated.collisionBoxes.length;
 assert.equal(api.attach({THREE, building: integrated, index: 0, preview}), null, 'Any integrated plan opts out');
@@ -160,8 +160,8 @@ new vm.Script(fs.readFileSync(path.join(root, 'assets/island/reading-catalog.js'
 const actual = {panels: 0, wallLeaves: 0, lowBookRests: 0, integrated: 0, interiorBuildings: 0, phases: 0};
 for (let index = 0; index < 26; index++) {
   if (index === 23) continue;
-  const b = context.CourtyardArchitecture.build({THREE, index, title: 'Catalog', zone: 0});
-  const c = api.attach({THREE, building: b, index, preview: context.CourtyardReadingCatalog[index]});
+  const b = context.IslandArchitecture.build({THREE, index, title: 'Catalog', zone: 0});
+  const c = api.attach({THREE, building: b, index, preview: context.IslandReadingCatalog[index]});
   if (!c) {actual.integrated++; continue;}
   assert(c.panels.every(p => p.placement.kind === 'wall' || p.placement.interior), 'Every generic inscription is inside: ' + index);
   actual.interiorBuildings++;
@@ -214,8 +214,8 @@ for (let index = 0; index < 26; index++) {
 // Explicit action-selected source notes must repaint the body rather than
 // quietly succeeding with an unchanged ordinary phase section.
 for (const index of [13, 14, 15]) {
-  const b = context.CourtyardArchitecture.build({THREE, index, title: 'Source notes', zone: 2});
-  const c = api.attach({THREE, building: b, index, preview: context.CourtyardReadingCatalog[index]});
+  const b = context.IslandArchitecture.build({THREE, index, title: 'Source notes', zone: 2});
+  const c = api.attach({THREE, building: b, index, preview: context.IslandReadingCatalog[index]});
   api.update([b], new THREE.Vector3(c.panels[0].placement.x, 1.7, c.panels[0].placement.z));
   const before = c.panels[0].texture.image.text.join('');
   assert.equal(c.setSection('source-note'), c, 'Known source-note action succeeds: ' + index);
@@ -231,13 +231,13 @@ for (const index of [13, 14, 15]) {
 // quotations and texture objects until an explicit interaction changes one.
 new vm.Script(fs.readFileSync(path.join(root, 'assets/island/moonsnow-detail.js'), 'utf8')).runInContext(context);
 new vm.Script(fs.readFileSync(path.join(root, 'assets/island/moon-snow-garden.js'), 'utf8')).runInContext(context);
-const moon = context.CourtyardArchitecture.build({THREE, index: 20, title: 'Moon Snow', zone: 2});
+const moon = context.IslandArchitecture.build({THREE, index: 20, title: 'Moon Snow', zone: 2});
 const moonMeshes = [];
 moon.root.traverse(o => { if (o.userData.readingPanel?.index === 20) moonMeshes.push(o); });
 const initialMoon = moonMeshes.map(face => ({face, texture: face.material.map, words: face.material.map.image.text.join(''),
   position: face.position.toArray(), rotation: face.rotation.toArray(), material: face.material, geometry: face.geometry}));
 const originalChildren = moon.root.children.length, originalBoxes = moon.collisionBoxes.slice(), originalCanvases = canvases.length;
-const moonController = api.attach({THREE, building: moon, index: 20, preview: context.CourtyardReadingCatalog[20]});
+const moonController = api.attach({THREE, building: moon, index: 20, preview: context.IslandReadingCatalog[20]});
 assert(moonController?.integrated, 'Moon Snow exposes an integrated controller');
 assert.equal(moonController.panels.length, 4, 'Exactly four existing physical inscriptions reused');
 assert.equal(moonController.selectedSectionId, null, 'Attaching does not select or repaint a chapter');
@@ -248,7 +248,7 @@ for (const before of initialMoon) {
 }
 const moonDraw = () => moonMeshes.map(face => face.material.map.image.text.join('')).join('\n');
 const selectedMoon = [];
-for (const section of context.CourtyardReadingCatalog[20].sections) {
+for (const section of context.IslandReadingCatalog[20].sections) {
   const before = moonDraw();
   assert.equal(moonController.setSection(section.id), moonController, 'Known anonymized chapter succeeds: ' + section.id);
   assert.equal(moonController.selectedSectionId, section.id);

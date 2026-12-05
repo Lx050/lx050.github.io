@@ -24,7 +24,7 @@
 
 可编辑细化源为 `qa-results/twinstars/twinstars-detail.blend`，用 `runtime_section` 区分静态装配与局部屏风原型。`runtime-assembly.json` 导出769个实际运行时网格/实例，包含原建筑与phase=1的屏风；`twinstars-runtime-assembly.blend` 由该导出重建。仓库保留生成、验证、渲染脚本和审阅图，不提交本地模型及临时测试产物。
 
-`CourtyardTwinstarsDetail.attach(b)` 把静态部分挂到建筑根节点；`attachScreen(b, parent)` 把局部原型挂到各自原屏风节点。资源先于 `content-narratives.js` 加载。几何缓存跨实例共享，八个屏风及不同建筑的活动节点保持独立。
+`IslandTwinstarsDetail.attach(b)` 把静态部分挂到建筑根节点；`attachScreen(b, parent)` 把局部原型挂到各自原屏风节点。资源先于 `content-narratives.js` 加载。几何缓存跨实例共享，八个屏风及不同建筑的活动节点保持独立。
 
 ## 验证
 

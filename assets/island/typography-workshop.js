@@ -139,5 +139,5 @@
     mounted.set(container, cleanup);
     return cleanup;
   }
-  global.CourtyardTypography = Object.freeze({ mount: mount });
+  global.IslandTypography = Object.freeze({ mount: mount });
 })(window);

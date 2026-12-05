@@ -20,20 +20,20 @@ for(const name of ['dossier-detail','vault-detail','rss-detail','architecture','
   'content-literary','moonsnow-detail','moon-snow-garden','reading-catalog','reading-panels','building-actions']){
   new vm.Script(fs.readFileSync(path.join(root,'assets/island',name+'.js'),'utf8'),{filename:name}).runInContext(context);
 }
-const records=[],baseline=[],sections=[],events=[],butterfly=[],catalog=context.CourtyardReadingCatalog;
+const records=[],baseline=[],sections=[],events=[],butterfly=[],catalog=context.IslandReadingCatalog;
 let time=1000,reduced=false;
 for(let index=0;index<26;index++){
   const b=index===23?{root:new THREE.Group(),index,mechanisms:[],collisionBoxes:[],metadata:{}}:
-    context.CourtyardArchitecture.build({THREE,index,title:catalog[index].title,zone:0});
+    context.IslandArchitecture.build({THREE,index,title:catalog[index].title,zone:0});
   b.index=index;b.targetOpen=.37;
-  b.readingPanels=context.CourtyardReadingPanels.attach({THREE,building:b,index,preview:catalog[index]});
+  b.readingPanels=context.IslandReadingPanels.attach({THREE,building:b,index,preview:catalog[index]});
   if(index===0)b.userActionState={original:true};
   const authoredAppearance=new Map();for(const m of b.mechanisms)m.object?.traverse(o=>authoredAppearance.set(o,{material:o.material,visible:o.visible}));
   baseline.push({children:b.root.children.length,boxes:b.collisionBoxes.slice(),
     actionState:b.userActionState,authoredAppearance,mechanisms:b.mechanisms.map(m=>({m,update:m.update,value:m.openness}))});
   records.push(b);
 }
-const api=context.CourtyardBuildingActions.create({THREE,records,catalog,now:()=>time,reducedMotion:()=>reduced,
+const api=context.IslandBuildingActions.create({THREE,records,catalog,now:()=>time,reducedMotion:()=>reduced,
   onSection(index,id,phase){assert(catalog[index].sections.some(s=>s.id===id));sections.push({index,id,phase});return records[index].readingPanels?.setSection(id)!==false;},
   onFeedback(index,value){assert.equal(value.index,index);assert(value.localOnly);events.push(value);},
   onButterflyPhase(phase,state){butterfly.push({phase,state});}
@@ -182,7 +182,7 @@ for(const b of records){
 // controller left it at a nonzero phase; disposal still restores that host phase.
 const shutter=records[12].mechanisms.find(m=>m.kind==='time-limited-privacy-shutter');
 shutter.update(.37);
-const privacy=context.CourtyardBuildingActions.create({THREE,records:[records[12]],catalog,now:()=>time,onSection(){return true;}});
+const privacy=context.IslandBuildingActions.create({THREE,records:[records[12]],catalog,now:()=>time,onSection(){return true;}});
 privacy.apply(12,1);assert(privacy.reset(12).ok);assert.equal(shutter.openness,0);
 for(let n=0;n<12;n++){shutter.update(.5,1);privacy.update(1);}assert.equal(shutter.openness,0);
 privacy.dispose();assert.equal(shutter.openness,.37);shutter.update(0);

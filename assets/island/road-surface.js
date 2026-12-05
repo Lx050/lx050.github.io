@@ -98,5 +98,5 @@
     function inspect(){settle();return {terrainTriangles:triangles.length,polygons:polygonCount,walkTriangles:walkTriangleCount,layers:[...layers].map(([name,l])=>({name,polygons:l.polygons,topTriangles:l.topTriangles,sideTriangles:l.sideTriangles,vertices:l.positions.length/3,draws:Number(!!l.mesh),walkable:l.walkable}))};}
     return {heightAt,roadHeightAt,addPolygon,addSlab,buildMesh,inspect,settle,get deferred(){return deferred;}};
   }
-  global.CourtyardRoadSurface=Object.freeze({create});
+  global.IslandRoadSurface=Object.freeze({create});
 })(typeof window!=='undefined'?window:globalThis);

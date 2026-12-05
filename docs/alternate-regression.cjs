@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Release isolation for the actual secondary Huayun entrance, exact published baseline.
  * CPU-only geometry and source checks; no browser, sockets or navigation runner. */
 'use strict';
@@ -5,7 +6,7 @@ const fs=require('fs'),vm=require('vm'),cp=require('child_process'),crypto=requi
 const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),baseline='7ea3d1aebe9a0ef014c87a528417a9c9f8539db8';
 const source=(file,old=false)=>old?cp.execFileSync('git',['-C',root,'show',baseline+':'+String(file).replace('assets/island/','assets/')],{maxBuffer:64*1024*1024}):fs.readFileSync(root+'/'+file);
 const hash=data=>crypto.createHash('sha256').update(typeof data==='string'||Buffer.isBuffer(data)?data:JSON.stringify(data)).digest('hex');
-const rssHook='      global.CourtyardRSSDetail.attach(b);\n',rssArchitecture=require('./rss-source-normalizer.js').restoreVaultSource(fs.readFileSync(root+'/assets/island/architecture.js','utf8'));
+const rssHook='      global.IslandRSSDetail.attach(b);\n',rssArchitecture=require('./rss-source-normalizer.js').restoreVaultSource(fs.readFileSync(root+'/assets/island/architecture.js','utf8'));
 assert.equal(rssArchitecture.split(rssHook).length,2,'one exact building8 RSS integration');
 const restoredRSSArchitecture=rssArchitecture.replace(rssHook,'');
 assert.equal(restoredRSSArchitecture,cp.execFileSync('git',['-C',root,'show','86e011216da47b4165cd99f4493bc64098ef92b9:assets/architecture.js'],{encoding:'utf8'}),'architecture differs only by the exact RSS hook from preceding release');
@@ -13,19 +14,19 @@ function dossierAddition(b,o){if(b.metadata?.index!==11)return false;for(let p=o
 function vaultAddition(b,o){if(b.metadata?.index!==9)return false;for(let p=o;p;p=p.parent)if(p.name==='vault-blender-static')return true;return false;}
 function rssAddition(b,o){if(b.metadata?.index!==8)return false;for(let p=o;p;p=p.parent)if(p.name==='rss-blender-static')return true;return false;}
 function scripts(old){return [...source('index.html',old).toString().matchAll(/<script\s+src="([^"?]+)[^"]*"/g)].map(m=>m[1]).filter(f=>/^assets\/(architecture|content-(core|creation-care|services|narratives|literary)|moon-snow-garden|infrastructure|[a-z-]+-detail)\.js$/.test(f));}
-function load(old){const c={console};c.window=c;vm.createContext(c);c.registration=[];for(const file of scripts(old)){const previous=c.CourtyardContentBuilders?.[2];vm.runInContext(source(file,old).toString(),c,{filename:file});if(c.CourtyardContentBuilders?.[2]&&previous!==c.CourtyardContentBuilders[2])c.registration.push(file);}assert.equal(c.registration.at(-1),'assets/island/content-creation-care.js');return c;}
+function load(old){const c={console};c.window=c;vm.createContext(c);c.registration=[];for(const file of scripts(old)){const previous=c.IslandContentBuilders?.[2];vm.runInContext(source(file,old).toString(),c,{filename:file});if(c.IslandContentBuilders?.[2]&&previous!==c.IslandContentBuilders[2])c.registration.push(file);}assert.equal(c.registration.at(-1),'assets/island/content-creation-care.js');return c;}
 function isAddition(b,o){if(b.metadata.index!==2)return false;for(let p=o;p;p=p.parent)if(p.name==='alternate-blender-static')return true;return false;}
 function state(b){b.root.updateMatrixWorld(true);const rows=[];b.root.traverse(o=>{if(dossierAddition(b,o)||vaultAddition(b,o)||rssAddition(b,o)||!o.isMesh||isAddition(b,o))return;rows.push({name:o.name,attributes:Object.fromEntries(Object.entries(o.geometry.attributes).map(([k,v])=>[k,[v.itemSize,v.normalized,Array.from(v.array)]])),indices:o.geometry.index?Array.from(o.geometry.index.array):null,groups:o.geometry.groups,matrix:o.matrixWorld.toArray(),instances:o.isInstancedMesh?Array.from(o.instanceMatrix.array):null,visibility:o.visible,castShadow:o.castShadow,receiveShadow:o.receiveShadow,materials:(Array.isArray(o.material)?o.material:[o.material]).map(m=>[m.type,m.color?.toArray(),m.emissive?.toArray(),m.emissiveIntensity,m.opacity,m.metalness,m.roughness,m.side,m.transparent,m.depthTest,m.depthWrite,m.blending,m.alphaTest,m.vertexColors])});});return hash(rows);}
 const boxes=b=>hash(b.collisionBoxes.map(x=>[x.min.toArray(),x.max.toArray(),x.userData]));
 const before=load(true),now=load(false),phases=[0,.25,.5,.75,1,.4,0,1];let unchangedBuildings=0,unchangedInfrastructure=0,mechanisms=0;const poseProofs=[];
 for(let i=0;i<29;i++){
  if(i===23)continue; // Butterfly has its own unchanged bespoke assembly and dedicated existing checks.
- const build=c=>i<26?c.CourtyardArchitecture.build({THREE:T,index:i,title:'audit',zone:0}):c.CourtyardInfrastructure.buildMath({THREE:T,index:i-26}),a=build(before),b=build(now);
+ const build=c=>i<26?c.IslandArchitecture.build({THREE:T,index:i,title:'audit',zone:0}):c.IslandInfrastructure.buildMath({THREE:T,index:i-26}),a=build(before),b=build(now);
  assert.equal(JSON.stringify((a.mechanisms||[]).map(m=>m.name)),JSON.stringify((b.mechanisms||[]).map(m=>m.name)));mechanisms+=(a.mechanisms||[]).length;
  for(const phase of phases){for(const q of[a,b])for(const m of q.mechanisms||[]){if(m.articulate)m.articulate(phase);else m.update?.(phase,1);}const h=state(a);assert.equal(h,state(b),'all original geometry/materials/transforms building '+i+' phase '+phase);assert.equal(boxes(a),boxes(b),'all collision footprints '+i);poseProofs.push({building:i,phase,sha256:h});}
  if(i!==2){if(i<26)unchangedBuildings++;else unchangedInfrastructure++;}
 }
-const hook='    global.CourtyardAlternateDetail.attach(b);\n',builder=source('assets/island/content-creation-care.js').toString();assert.equal(builder.split(hook).length,2,'one exact additive hook');assert.equal(builder.replace(hook,''),source('assets/island/content-creation-care.js',true).toString(),'all original builder bytes intact');
+const hook='    global.IslandAlternateDetail.attach(b);\n',builder=source('assets/island/content-creation-care.js').toString();assert.equal(builder.split(hook).length,2,'one exact additive hook');assert.equal(builder.replace(hook,''),source('assets/island/content-creation-care.js',true).toString(),'all original builder bytes intact');
 const assets=cp.execFileSync('git',['-C',root,'ls-tree','-r','--name-only',baseline,'assets'],{encoding:'utf8'}).trim().split('\n');
 for(const file of assets){if(file==='assets/island/content-creation-care.js')continue;assert.equal(hash(file==='assets/island/architecture.js'?restoredRSSArchitecture:source(file)),hash(source(file,true)),'unchanged original asset '+file);}
 assert.equal(hash(source('garden.html')),hash(source('garden.html',true)));

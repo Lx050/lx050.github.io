@@ -4,7 +4,7 @@
   const labels = { 'full-text':'正文存档', 'privacy-edited':'正文 · 局部隐私处理', anonymized:'匿名化改编', summary:'内容摘要', excerpt:'原文节选', 'entrance-only':'入口说明' };
   function el(tag, cls, value) { const n=document.createElement(tag); if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n; }
   function install(options) {
-    const grid=options.grid, catalog=global.CourtyardReadingCatalog||{};
+    const grid=options.grid, catalog=global.IslandReadingCatalog||{};
     const form=el('form','cd-search');form.setAttribute('role','search');
     const label=el('label','','查找庭中内容');label.htmlFor='courtyard-directory-search';
     const input=el('input');input.type='search';input.id=label.htmlFor;input.placeholder='名称、导读、篇章或收录类型';input.maxLength=100;
@@ -33,5 +33,5 @@
     function filter(){const q=input.value.trim().toLocaleLowerCase();let n=0;rows.forEach(item=>{item.row.hidden=q&&!item.search.includes(q);if(!item.row.hidden)n++;});groups.forEach(group=>group.hidden=!rows.some(item=>item.section===group&&!item.row.hidden));count.textContent=n+' / '+rows.length+' 项 · 时长按每分钟约 400 字估算'+(!n?'，换个关键词试试':'');}
     form.onsubmit=e=>{e.preventDefault();filter();};input.oninput=filter;filter();
   }
-  global.CourtyardDirectory=Object.freeze({install});
+  global.IslandDirectory=Object.freeze({install});
 })(window);

@@ -90,5 +90,5 @@ function build(T,parent,opts={}){
   };
   return rig;
 }
-global.CourtyardVisitorRig={build};
+global.IslandVisitorRig={build};
 })(window);

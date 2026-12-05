@@ -18,7 +18,7 @@
 
 本轮模型为28个闭合实体、1,128个三角面，橡木和深雪松2个静态批次。两片连续护檐各沿纵深延伸6.6 m，端部包边使最高点达到8.24 m；四根延伸柱从原内檐柱头 y=4.80 m 接起，斜向屋面套座包住穿檐位置。两个护檐之间没有新增连接构件。
 
-实际 Blender 三角网格由 `assets/reme-detail.js` 接入运行时，无额外模型加载器。`assets/content-services.js` 只在 building12 增加一个 `CourtyardRemeDetail.attach(b)`。新增组在原 finish 完成后挂入，保留原 width/depth 与阅读布局，实际包围盒与高度纳入新增构件。
+实际 Blender 三角网格由 `assets/reme-detail.js` 接入运行时，无额外模型加载器。`assets/content-services.js` 只在 building12 增加一个 `IslandRemeDetail.attach(b)`。新增组在原 finish 完成后挂入，保留原 width/depth 与阅读布局，实际包围盒与高度纳入新增构件。
 
 可编辑源留在 `qa-results/reme/reme-detail.blend`；实际运行时装配留在 `qa-results/reme/reme-runtime-assembly.blend`。模型与运行时导出不提交仓库，生成脚本及代表审阅图提交。脚本二次重建后的运行时资产 SHA256 完全一致：`1baeda13f806059668b515b94ef67a42f55c94fd139c65fd41879511309bb959`。累计预算见 `DETAIL_PERFORMANCE_BUDGET.md`。
 

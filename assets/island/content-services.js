@@ -5,8 +5,8 @@
  */
 (function (global) {
   'use strict';
-  const C = global.CourtyardContent;
-  const builders = global.CourtyardContentBuilders = global.CourtyardContentBuilders || {};
+  const C = global.IslandContent;
+  const builders = global.IslandContentBuilders = global.IslandContentBuilders || {};
 
   function solid(b, m, x, y, z, w, h, d, name, rotation, fine) {
     return b.box(m, x, y, z, w, h, d, rotation || null, !!fine, true, name);
@@ -76,7 +76,7 @@
   builders[7] = function ({ b, options }) {
     const w = 20, d = 20;
     b.deck(w, d, 'wood');
-    global.CourtyardShieldDetail.attach(b);
+    global.IslandShieldDetail.attach(b);
     // Two album leaves flank the binding-like public passage. Four structural
     // frames give the four observed workbench phases a spatial rhythm.
     sideColumns(b, [-8.8, -2.8, 2.8, 8.8], [-8.1, -2.7, 2.7, 8.1], 6.05, 'walnut');
@@ -171,7 +171,7 @@
 
   builders[10] = function ({ b, options }) {
     const w = 20, d = 18.8;
-    global.CourtyardGatewayDetail.attach(b);
+    global.IslandGatewayDetail.attach(b);
     b.deck(w, d);
     // A continuous entrance/monitoring spine, with exactly two equal model bays.
     sideColumns(b, [-8.8, -2.65, 2.65, 8.8], [-7.6, 0, 7.6], 5.55, 'steel');
@@ -244,7 +244,7 @@
   builders[12] = function ({ b, options }) {
     const w = 20, d = 18.6;
     b.deck(w, d);
-    global.CourtyardRemeDetail.attach(b);
+    global.IslandRemeDetail.attach(b);
     // Home and family are deliberately low domestic rooms, each with its own
     // roof, floor, entrance and furniture, separated by an open screened court.
     for (const s of [-1, 1]) {
@@ -323,7 +323,7 @@
   builders[24] = function ({ b, options }) {
     const w = 21, d = 20.4;
     b.deck(w, d);
-    global.CourtyardMindcareDetail.attach(b);
+    global.IslandMindcareDetail.attach(b);
     // Unequal contemplative walks grow from the public timed-practice cards:
     // a longer shaded garden loop on the left and a shorter pause on the right.
     sideColumns(b, [-9.25, -2.9], [-8.3, -4.15, 0, 4.15, 8.3], 5.2, 'oak');

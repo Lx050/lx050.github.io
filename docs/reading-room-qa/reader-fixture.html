@@ -22,7 +22,7 @@ window.fetch=async function(url,options){
  return new Response(JSON.stringify(fixture||{}),{status:fixture?200:404,headers:{'content-type':'application/json'}});
 };
 let moves=0;window.addEventListener('keydown',()=>moves++);
-window.reader=CourtyardReading.install({manifestUrl:'mock/index.json',entries:Array.from({length:9},(_,i)=>({title:'入口 '+i,url:i===2?'javascript:alert(1)':'https://example.com/'+i})),onOpen:i=>events.push(['open',i]),onClose:i=>events.push(['close',i]),onSection:(i,s)=>events.push(['section',i,s&&s.id]),onVisit:i=>events.push(['visit',i])});
+window.reader=IslandReading.install({manifestUrl:'mock/index.json',entries:Array.from({length:9},(_,i)=>({title:'入口 '+i,url:i===2?'javascript:alert(1)':'https://example.com/'+i})),onOpen:i=>events.push(['open',i]),onClose:i=>events.push(['close',i]),onSection:(i,s)=>events.push(['section',i,s&&s.id]),onVisit:i=>events.push(['visit',i])});
 const $=selector=>document.querySelector(selector);
 function assert(value,message){if(!value)throw Error(message);checks.push('PASS '+message);$('#results').textContent=checks.join('\n');}
 $('#opener').onclick=()=>reader.open(1);

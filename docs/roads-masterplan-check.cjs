@@ -17,9 +17,9 @@ const {loadHost}=require('./masterplan-render-export.cjs');
  for(const id of ['pilot','firstVisit','pilot',null,'missing',null]){mp.selectRoute(id);const expected=id&&mp.routes[id]?id:null;assert.equal(mp.inspect().selectedRoute,expected);assert.equal(Object.values(mp.routes).filter(r=>r.mesh.visible).length,expected?1:0);}
  // Entry labels are close, conventional names are middle distance, only three
  // existing landmarks remain named at distance. Reading text is not modified.
- assert(c.CourtyardMasterplan.labelPolicy(0,100,false).visible);assert(!c.CourtyardMasterplan.labelPolicy(1,100,false).visible);
- assert(c.CourtyardMasterplan.labelPolicy(23,350,false).visible);assert(c.CourtyardMasterplan.labelPolicy(20,125,false).visible);
- assert(!c.CourtyardMasterplan.labelPolicy(20,160,false).visible);assert(c.CourtyardMasterplan.labelPolicy(1,20,true).visible);
+ assert(c.IslandMasterplan.labelPolicy(0,100,false).visible);assert(!c.IslandMasterplan.labelPolicy(1,100,false).visible);
+ assert(c.IslandMasterplan.labelPolicy(23,350,false).visible);assert(c.IslandMasterplan.labelPolicy(20,125,false).visible);
+ assert(!c.IslandMasterplan.labelPolicy(20,160,false).visible);assert(c.IslandMasterplan.labelPolicy(1,20,true).visible);
  assert(html.includes('b.max.y+5'),'labels retain above-roof placement');assert(html.includes('avatarBlocksInscription()'),'reading sightline protection retained');
  const records=[...qa.buildings,...mp.obstacles],failures=[],rows=[];
  function collision(x,z,y){const p=new T.Vector3(x,y+.06,z);for(const o of records){const q=p.clone().applyMatrix4(o.inverse);for(const b of o.collisionBoxes)if(q.y+1.7>b.min.y+.02&&q.y<b.max.y-.12&&q.x>b.min.x-.38&&q.x<b.max.x+.38&&q.z>b.min.z-.38&&q.z<b.max.z+.38)return o.index;}

@@ -4,7 +4,7 @@
  * Reading is ALWAYS independent and unlocked. Public-entry-only levels (8, 9, 11)
  * are three exterior explanation stations, never demonstrations of protected tools.
  *
- * API: CourtyardExplorationLevels.{SPECS,makeStations,create,STORAGE_KEY,count}
+ * API: IslandExplorationLevels.{SPECS,makeStations,create,STORAGE_KEY,count}
  * const tracker = create({storage?,onChange?(snapshot,event)});
  * tracker.enter(indexOrSourceId,{width,depth,stations?});
  * tracker.observe({x,y:0,z}, {dt, facing:{x,z}, actionState});
@@ -388,5 +388,5 @@
       all:()=>SPECS.map(spec=>snapshot(stateFor(spec))),
       completedCount:()=>completed.size,dispose});
   }
-  global.CourtyardExplorationLevels = Object.freeze({SPECS,OBJECTIVES,makeStations,create,STORAGE_KEY,framework:FRAMEWORK,count:SPECS.length,version:'1.2.0'});
+  global.IslandExplorationLevels = Object.freeze({SPECS,OBJECTIVES,makeStations,create,STORAGE_KEY,framework:FRAMEWORK,count:SPECS.length,version:'1.2.0'});
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -20,7 +20,7 @@
 
 Blender生成44个实体、2,384个三角面；仅木、铜2个静态材质批次。连续肋由真实多边形实体挤出并倒角，不由相互重叠的小杆近似。运行时使用同一Blender三角网格，无额外模型加载器。
 
-`assets/content-services.js` 只增加一个 `CourtyardShieldDetail.attach(b)` 挂接点。本地源模型在 `qa-results/shield/shield-detail.blend`，运行时装配在 `qa-results/shield/shield-runtime-assembly.blend`；大模型不入仓库。原建筑细节远距LOD继续生效，新增静态轮廓在远处保持。
+`assets/content-services.js` 只增加一个 `IslandShieldDetail.attach(b)` 挂接点。本地源模型在 `qa-results/shield/shield-detail.blend`，运行时装配在 `qa-results/shield/shield-runtime-assembly.blend`；大模型不入仓库。原建筑细节远距LOD继续生效，新增静态轮廓在远处保持。
 
 ## 审阅范围
 

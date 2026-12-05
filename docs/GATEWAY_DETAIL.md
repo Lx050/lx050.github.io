@@ -20,7 +20,7 @@
 
 48个Blender实体、2,048三角面、钢/铜2个静态材质批次。U形箱梁采用连续多边形挤出，其实体顶面、侧面和端面直接导出到运行时，不依赖额外模型加载器。两类路径的中心参数分别为外侧x=±8.65/±8.95、端部z=±7.45/±7.75、内侧中心高8.45/8.78 m，沿外侧以0.18斜率升高。
 
-`assets/content-services.js` 只在building10增加一个 `CourtyardGatewayDetail.attach(b)`。细节在原finish完成后挂入，原width/depth继续用于地面阅读台布局；实际metadata.bounds、height及运行时剔除包围盒包含新翼架。本地模型为 `qa-results/gateway/gateway-detail.blend`，实际装配为 `qa-results/gateway/gateway-runtime-assembly.blend`，不提交大模型。累计预算见 `DETAIL_PERFORMANCE_BUDGET.md`。
+`assets/content-services.js` 只在building10增加一个 `IslandGatewayDetail.attach(b)`。细节在原finish完成后挂入，原width/depth继续用于地面阅读台布局；实际metadata.bounds、height及运行时剔除包围盒包含新翼架。本地模型为 `qa-results/gateway/gateway-detail.blend`，实际装配为 `qa-results/gateway/gateway-runtime-assembly.blend`，不提交大模型。累计预算见 `DETAIL_PERFORMANCE_BUDGET.md`。
 
 ## 审阅边界
 

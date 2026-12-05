@@ -20,7 +20,7 @@
 
 76个Blender实体、3,088三角面；木、铜、陶土红3个静态材质批次。折边由八点闭合截面沿原屋面板纵深挤出1.28 m，实际三角网格直接接入运行时，原屋面不替换，无额外模型加载器。
 
-`assets/content-literary.js` 只在building21增加一个 `CourtyardProofDetail.attach(b)`。新增组在原finish完成后挂入，保留原width/depth供地面与文字布局使用，实际包围盒与高度包含折边。可编辑源为 `qa-results/proof/proof-detail.blend`，实际运行时装配为 `qa-results/proof/proof-runtime-assembly.blend`，大模型不提交仓库。累计预算见 `DETAIL_PERFORMANCE_BUDGET.md`。
+`assets/content-literary.js` 只在building21增加一个 `IslandProofDetail.attach(b)`。新增组在原finish完成后挂入，保留原width/depth供地面与文字布局使用，实际包围盒与高度包含折边。可编辑源为 `qa-results/proof/proof-detail.blend`，实际运行时装配为 `qa-results/proof/proof-runtime-assembly.blend`，大模型不提交仓库。累计预算见 `DETAIL_PERFORMANCE_BUDGET.md`。
 
 ## 检查与限制
 

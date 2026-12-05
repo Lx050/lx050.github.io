@@ -6,7 +6,7 @@ const base=path.resolve(__dirname,'..'),T=require(path.join(base,'vendor/three.m
 const box={window:{}};vm.runInNewContext(fs.readFileSync(path.join(base,'assets/island/garden-weather.js'),'utf8'),box);
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1.7,.1,200),player=new T.Group();camera.position.set(0,2.7,6.5);camera.lookAt(0,1.6,0);camera.updateMatrixWorld();scene.add(player);
 const house=new T.Group(),roof=new T.Mesh(new T.BoxGeometry(8,.25,8),new T.MeshBasicMaterial());roof.position.y=4;house.add(roof);scene.add(house);scene.updateMatrixWorld(true);
-const b={root:house,bounds:new T.Box3().setFromObject(house)};const w=box.window.CourtyardWeather.create({THREE:T,scene,camera,player,buildings:()=>[b],surfaceHeight:()=>0});
+const b={root:house,bounds:new T.Box3().setFromObject(house)};const w=box.window.IslandWeather.create({THREE:T,scene,camera,player,buildings:()=>[b],surfaceHeight:()=>0});
 assert(w.setMode('snow'));for(let i=0;i<150;i++)w.update(1/60,{});
 let snow=w.root.children[0],a=snow.geometry.attributes.position.array,n=snow.geometry.drawRange.count,under=0;for(let i=0;i<n;i++)if(Math.abs(a[i*3])<3.8&&Math.abs(a[i*3+2])<3.8&&a[i*3+1]<4.1)under++;
 assert(n>50,'visible snow');assert(!under,'no snow below roof');assert(w.inspect().depthTest);
@@ -26,7 +26,7 @@ w.setMode('clear');w.update(0);assert(!w.root.visible);w.dispose();assert(!scene
 {
 const context={window:{THREE:T},console};
 for(const file of ['dossier-detail.js','vault-detail.js','rss-detail.js','architecture.js','content-core.js','rubbing-detail.js','proof-detail.js','workshop-detail.js','handover-detail.js','content-literary.js','moonsnow-detail.js','moon-snow-garden.js','courtyard-runtime.js','garden-weather.js'])vm.runInNewContext(fs.readFileSync(path.join(base,'assets/island',file),'utf8'),context);
-const b=context.window.CourtyardArchitecture.build({THREE:T,index:20,title:'月雪',zone:2});const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1.7,.1,200),player=new T.Group();scene.add(b.root,player);context.window.CourtyardRuntime.register(T,b,b.root,20,'月雪');scene.updateMatrixWorld(true);player.position.set(-7.7,0,-3.1);camera.position.set(-7.7,2.2,2);camera.lookAt(-7.7,1.5,-3.1);camera.updateMatrixWorld();const w=context.window.CourtyardWeather.create({THREE:T,scene,camera,player,surfaceHeight:()=>0,buildings:()=>[b]});w.setMode('snow');const before=performance.now();for(let i=0;i<240;i++)w.update(1/60,{});let ms=performance.now()-before;const points=w.root.children[0].geometry.attributes.position.array,n=w.root.children[0].geometry.drawRange.count;let leaks=0,court=0;for(let i=0;i<n;i++){const x=points[i*3],y=points[i*3+1],z=points[i*3+2];if(x>-8.95&&x<-6.45&&z>-6.6&&z<.3&&y<3.5)leaks++;if(x>-2&&x<2&&y<3) court++;}assert(!leaks);assert(court>0);result.push({passed:true,building:'Moon Snow actual instanced tiled corridor',roofLeaks:leaks,openCourtParticles:court,simulatedFrames:240,totalMilliseconds:ms,meanUpdateMilliseconds:ms/240,...w.inspect()});w.dispose();
+const b=context.window.IslandArchitecture.build({THREE:T,index:20,title:'月雪',zone:2});const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1.7,.1,200),player=new T.Group();scene.add(b.root,player);context.window.IslandRuntime.register(T,b,b.root,20,'月雪');scene.updateMatrixWorld(true);player.position.set(-7.7,0,-3.1);camera.position.set(-7.7,2.2,2);camera.lookAt(-7.7,1.5,-3.1);camera.updateMatrixWorld();const w=context.window.IslandWeather.create({THREE:T,scene,camera,player,surfaceHeight:()=>0,buildings:()=>[b]});w.setMode('snow');const before=performance.now();for(let i=0;i<240;i++)w.update(1/60,{});let ms=performance.now()-before;const points=w.root.children[0].geometry.attributes.position.array,n=w.root.children[0].geometry.drawRange.count;let leaks=0,court=0;for(let i=0;i<n;i++){const x=points[i*3],y=points[i*3+1],z=points[i*3+2];if(x>-8.95&&x<-6.45&&z>-6.6&&z<.3&&y<3.5)leaks++;if(x>-2&&x<2&&y<3) court++;}assert(!leaks);assert(court>0);result.push({passed:true,building:'Moon Snow actual instanced tiled corridor',roofLeaks:leaks,openCourtParticles:court,simulatedFrames:240,totalMilliseconds:ms,meanUpdateMilliseconds:ms/240,...w.inspect()});w.dispose();
 
 }
 // Articulated weather-only roofs use an independent Three.Raycaster oracle.
@@ -43,7 +43,7 @@ const b=context.window.CourtyardArchitecture.build({THREE:T,index:20,title:'月�
     hinge.add(skin); hinges.push(hinge); skins.push(skin);
   }
   const record = {root: roofRoot, dynamic: true, meshes: () => skins};
-  const weather = box.window.CourtyardWeather.create({THREE: T, scene, camera, player, surfaceHeight: () => 0, buildings: () => [record]});
+  const weather = box.window.IslandWeather.create({THREE: T, scene, camera, player, surfaceHeight: () => 0, buildings: () => [record]});
   const ray = new T.Raycaster(), probe = new T.Mesh(undefined, new T.MeshBasicMaterial({side: T.DoubleSide}));
   function oracle(x, z) {
     roofRoot.updateWorldMatrix(true, true); let top = 0;
@@ -173,7 +173,7 @@ const b=context.window.CourtyardArchitecture.build({THREE:T,index:20,title:'月�
   player.position.copy(root.localToWorld(localPlayer));
   const camera = new T.PerspectiveCamera(40, 1.7, .1, 300); camera.position.copy(player.position).add(new T.Vector3(0, 2.7, 6.5)); camera.lookAt(player.position.clone().add(new T.Vector3(0, 1.6, 0))); camera.updateMatrixWorld();
   const record = {root, dynamic: true, meshes: () => skins};
-  const weather = box.window.CourtyardWeather.create({THREE:T, scene, camera, player, surfaceHeight:() => -14.2, buildings:() => [record]});
+  const weather = box.window.IslandWeather.create({THREE:T, scene, camera, player, surfaceHeight:() => -14.2, buildings:() => [record]});
   weather.setMode('snow');
   const timings = [], triangleTests = [], indices = [], ray = new T.Raycaster();
   let testedParticles = 0, oracleLeaks = 0;

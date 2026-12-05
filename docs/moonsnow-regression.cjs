@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Release-level isolation from the exact published production-garden baseline. No browser. */
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),crypto=require('crypto'),assert=require('assert/strict'),path=require('path');
@@ -5,14 +6,14 @@ const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),b
 const source=(file,old=false)=>old?cp.execFileSync('git',['-C',root,'show',baseline+':'+String(file).replace('assets/island/','assets/')],{maxBuffer:64*1024*1024}):fs.readFileSync(root+'/'+file);
 const paving=require('./moonsnow-paving-normalizer.js');
 const hash=data=>crypto.createHash('sha256').update(typeof data==='string'||Buffer.isBuffer(data)?data:JSON.stringify(data)).digest('hex');
-const rssHook='      global.CourtyardRSSDetail.attach(b);\n',rssArchitecture=require('./rss-source-normalizer.js').restoreVaultSource(fs.readFileSync(root+'/assets/island/architecture.js','utf8'));
+const rssHook='      global.IslandRSSDetail.attach(b);\n',rssArchitecture=require('./rss-source-normalizer.js').restoreVaultSource(fs.readFileSync(root+'/assets/island/architecture.js','utf8'));
 assert.equal(rssArchitecture.split(rssHook).length,2,'one exact building8 RSS integration');
 const restoredRSSArchitecture=rssArchitecture.replace(rssHook,'');
 assert.equal(restoredRSSArchitecture,cp.execFileSync('git',['-C',root,'show','86e011216da47b4165cd99f4493bc64098ef92b9:assets/architecture.js'],{encoding:'utf8'}),'architecture differs only by the exact RSS hook from preceding release');
 function dossierAddition(b,o){if(b.metadata?.index!==11)return false;for(let p=o;p;p=p.parent)if(p.name==='dossier-blender-static')return true;return false;}
 function vaultAddition(b,o){if(b.metadata?.index!==9)return false;for(let p=o;p;p=p.parent)if(p.name==='vault-blender-static')return true;return false;}
 function rssAddition(b,o){if(b.metadata?.index!==8)return false;for(let p=o;p;p=p.parent)if(p.name==='rss-blender-static')return true;return false;}
-const alternateHook='    global.CourtyardAlternateDetail.attach(b);\n',alternateCare=fs.readFileSync(root+'/assets/island/content-creation-care.js','utf8');
+const alternateHook='    global.IslandAlternateDetail.attach(b);\n',alternateCare=fs.readFileSync(root+'/assets/island/content-creation-care.js','utf8');
 assert.equal(alternateCare.split(alternateHook).length,2,'one exact building2 alternate integration');
 const restoredAlternateCare=alternateCare.replace(alternateHook,'');
 assert.equal(restoredAlternateCare,cp.execFileSync('git',['-C',root,'show','7ea3d1aebe9a0ef014c87a528417a9c9f8539db8:assets/content-creation-care.js'],{encoding:'utf8'}),'creation-care differs only by the exact alternate hook from preceding release');
@@ -22,9 +23,9 @@ function isAddition(b,o){if(b.metadata.index!==20)return false;for(let p=o;p;p=p
 function state(b){b.root.updateMatrixWorld(true);const rows=[];b.root.traverse(o=>{if(dossierAddition(b,o)||vaultAddition(b,o)||rssAddition(b,o)||alternateAddition(b,o)||!o.isMesh||isAddition(b,o))return;rows.push({name:o.name,attributes:Object.fromEntries(Object.entries(o.geometry.attributes).map(([k,v])=>[k,[v.itemSize,v.normalized,Array.from(v.array)]])),indices:o.geometry.index?Array.from(o.geometry.index.array):null,groups:o.geometry.groups,matrix:o.matrixWorld.toArray(),instances:o.isInstancedMesh?paving.instances(b,o):null,visibility:o.visible,castShadow:o.castShadow,receiveShadow:o.receiveShadow,materials:(Array.isArray(o.material)?o.material:[o.material]).map(m=>[m.type,m.color?.toArray(),m.emissive?.toArray(),m.emissiveIntensity,m.opacity,m.metalness,m.roughness,m.side,m.transparent,m.depthTest,m.depthWrite,m.blending,m.alphaTest,m.vertexColors])});});return hash(rows);}
 const boxes=b=>hash(b.collisionBoxes.map(x=>[x.min.toArray(),x.max.toArray(),x.userData]));
 const before=load(true),now=load(false),phases=[0,.25,.5,.75,1,.4,0,1];let unchangedBuildings=0,unchangedInfrastructure=0,mechanisms=0;
-for(let i=0;i<29;i++){if(i===23)continue;const build=c=>i<26?c.CourtyardArchitecture.build({THREE:T,index:i,title:'audit',zone:0}):c.CourtyardInfrastructure.buildMath({THREE:T,index:i-26}),a=build(before),b=build(now);assert.equal(JSON.stringify((a.mechanisms||[]).map(m=>m.name)),JSON.stringify((b.mechanisms||[]).map(m=>m.name)));mechanisms+=(a.mechanisms||[]).length;for(const phase of phases){for(const q of[a,b])for(const m of q.mechanisms||[]){if(m.articulate)m.articulate(phase);else m.update?.(phase,1);}assert.equal(state(a),state(b),'all pre-existing geometry/materials/transforms building '+i+' phase '+phase);assert.equal(boxes(a),boxes(b),'collision footprints '+i);}if(i!==20){if(i<26)unchangedBuildings++;else unchangedInfrastructure++;}}
+for(let i=0;i<29;i++){if(i===23)continue;const build=c=>i<26?c.IslandArchitecture.build({THREE:T,index:i,title:'audit',zone:0}):c.IslandInfrastructure.buildMath({THREE:T,index:i-26}),a=build(before),b=build(now);assert.equal(JSON.stringify((a.mechanisms||[]).map(m=>m.name)),JSON.stringify((b.mechanisms||[]).map(m=>m.name)));mechanisms+=(a.mechanisms||[]).length;for(const phase of phases){for(const q of[a,b])for(const m of q.mechanisms||[]){if(m.articulate)m.articulate(phase);else m.update?.(phase,1);}assert.equal(state(a),state(b),'all pre-existing geometry/materials/transforms building '+i+' phase '+phase);assert.equal(boxes(a),boxes(b),'collision footprints '+i);}if(i!==20){if(i<26)unchangedBuildings++;else unchangedInfrastructure++;}}
 // Prove the bounded transform allowance rejects wrong coordinates, amounts and buildings.
-const targetBefore=before.CourtyardArchitecture.build({THREE:T,index:20,title:'audit',zone:0}),targetNow=now.CourtyardArchitecture.build({THREE:T,index:20,title:'audit',zone:0});
+const targetBefore=before.IslandArchitecture.build({THREE:T,index:20,title:'audit',zone:0}),targetNow=now.IslandArchitecture.build({THREE:T,index:20,title:'audit',zone:0});
 assert.deepEqual(paving.inspect(targetBefore),{original:91,raised:0,paving:0,fineJoints:0});
 assert.deepEqual(paving.inspect(targetNow),{original:0,raised:91,paving:6,fineJoints:85});
 let negativeControls=0;
@@ -35,7 +36,7 @@ for(const allowed of paving.allowed){let mesh;targetNow.root.traverse(o=>{if(o.i
  assert.deepEqual(paving.instances({metadata:{index:19}},copy()),raw,'paving normalization never applies outside B20');negativeControls++;
  assert.deepEqual(Array.from(mesh.instanceMatrix.array),raw,'normalizer never mutates production');
 }
-const hook='    global.CourtyardMoonsnowDetail.attach(b);\n',services=source('assets/island/moon-snow-garden.js').toString();assert.equal(services.split(hook).length,2,'exactly one additive service hook');assert.equal(paving.restoreSource(services.replace(hook,'')),source('assets/island/moon-snow-garden.js',true).toString(),'all garden bytes intact except exact hook and nine approved paving changes');
+const hook='    global.IslandMoonsnowDetail.attach(b);\n',services=source('assets/island/moon-snow-garden.js').toString();assert.equal(services.split(hook).length,2,'exactly one additive service hook');assert.equal(paving.restoreSource(services.replace(hook,'')),source('assets/island/moon-snow-garden.js',true).toString(),'all garden bytes intact except exact hook and nine approved paving changes');
 const assets=cp.execFileSync('git',['-C',root,'ls-tree','-r','--name-only',baseline,'assets'],{encoding:'utf8'}).trim().split('\n');for(const file of assets){if(file==='assets/island/moon-snow-garden.js')continue;assert.equal(hash(file==='assets/island/architecture.js'?restoredRSSArchitecture:file==='assets/island/content-creation-care.js'?restoredAlternateCare:source(file)),hash(source(file,true)),'unchanged asset '+file);}assert.equal(hash(source('garden.html')),hash(source('garden.html',true)));
 const currentAssets=cp.execFileSync('git',['-C',root,'ls-files','--cached','--others','--exclude-standard','assets'],{encoding:'utf8'}).trim().split('\n');assert.deepEqual(currentAssets.sort(),[...assets,'assets/island/dossier-detail.js','assets/island/vault-detail.js','assets/island/rss-detail.js','assets/island/alternate-detail.js','assets/island/moonsnow-detail.js'].sort(),'only new runtime asset is moonsnow detail');
 const html=source('index.html').toString(),oldHTML=source('index.html',true).toString();assert.equal(html,source('island.html').toString());for(const pattern of[/const LINKS = (\[[\s\S]*?\n\]);/,/const TRACKS=(\[[\s\S]*?\n\]);/])assert.equal(html.match(pattern)[1],oldHTML.match(pattern)[1],'original URLs and music exact');

@@ -48,5 +48,5 @@ const LISTED = [
   {title:'绚丽陇原',desc:'陇上奇妙游 · H5 内测版',url:'https://longyuan.maniforld.com'},
   {title:'月色与雪色之外（小说）',desc:'半纪实小说 · 五部三十二章',url:'https://moon-snow.maniforld.com/book/'}
 ];
-global.CourtyardLinks=LINKS;global.CourtyardListed=LISTED;if(typeof module!=='undefined'&&module.exports){module.exports=LINKS;module.exports.LISTED=LISTED;}
+global.IslandLinks=LINKS;global.IslandListed=LISTED;if(typeof module!=='undefined'&&module.exports){module.exports=LINKS;module.exports.LISTED=LISTED;}
 })(typeof window!=='undefined'?window:globalThis);

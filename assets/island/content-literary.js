@@ -4,8 +4,8 @@
  */
 (function (global) {
   'use strict';
-  const C = global.CourtyardContent;
-  const B = global.CourtyardContentBuilders = global.CourtyardContentBuilders || {};
+  const C = global.IslandContent;
+  const B = global.IslandContentBuilders = global.IslandContentBuilders || {};
   const sources = {
     19: ['/?read=19'],
     20: ['/?read=20', '/?read=20', '/?read=20'],
@@ -125,7 +125,7 @@
       carrier.position.z = -7.7 + 15.4 * v;
       relay.material.emissiveIntensity = .42 + .22 * Math.sin(Math.PI * v);
     }, 'service-light-transfer');
-    global.CourtyardHandoverDetail.attach(b);
+    global.IslandHandoverDetail.attach(b);
     return finish(b, options, w, d, {
       role: 'Handover workshop',
       description: 'Unequal receiving bays stitched by an exposed continuous service spine, shared work court and empty successor station',
@@ -218,7 +218,7 @@
 
   B[21] = function ({b, options}) {
     const w = 20, d = 19.4;
-    global.CourtyardProofDetail.attach(b);
+    global.IslandProofDetail.attach(b);
     b.deck(w, d);
     // Eight structural ribs retain the whole editorial sequence, including its first offset.
     const ribs = [-8.35, -6.42, -4.48, -2.54, -.6, 1.34, 3.28, 5.22];
@@ -295,7 +295,7 @@
         shoe.userData = {architectural: true, part: 'rubbing-post-shoe', index: 22}; b.collisionBoxes.push(shoe);
       }
     });
-    global.CourtyardRubbingDetail.attach(b);
+    global.IslandRubbingDetail.attach(b);
     // Stage 1: one blank, immutable datum. No invented inscription is applied.
     b.box('masonry', -5.45, .25, -7.15, 4.55, .5, 1.6, null, false, true, 'immutable-datum-base');
     b.box('ink', -5.45, 2.24, -7.15, 3.45, 3.52, .45, null, false, true, 'immutable-original-datum');
@@ -326,7 +326,7 @@
     C.boxMesh(b, overlay, 'glass', 0, 0, 0, 3.2, 2.7, .055, 'derived-non-generative-glass-layer');
     for (const x of [-1.63, 1.63]) C.boxMesh(b, overlay, 'bronze', x, 0, 0, .055, 2.82, .07, 'overlay-carrier-edge');
     for (const y of [-1.39, 1.39]) C.boxMesh(b, overlay, 'steel', 0, y, 0, 3.32, .06, .09, 'reversible-overlay-runner');
-    global.CourtyardRubbingDetail.attachOverlay(b, overlay);
+    global.IslandRubbingDetail.attachOverlay(b, overlay);
     // A conservative physical carrier envelope is entirely above its solid plinth.
     const sweep = new b.T.Box3(new b.T.Vector3(-7.37, .56, 1.71), new b.T.Vector3(-3.05, 3.49, 1.93));
     sweep.userData = {architectural: true, part: 'moving-overlay-carrier-envelope', index: 22}; b.collisionBoxes.push(sweep);
@@ -451,7 +451,7 @@
     C.boxMesh(b, joint, 'bronze', 0, 0, 0, .82, .5, .075, 'shallow-exploded-joint-plate');
     for (const x of [-.24, .24]) for (const y of [-.12, .12]) C.boxMesh(b, joint, 'steel', x, y, -.052, .065, .065, .055, 'visible-fastener');
     C.motion(b, 'inspect-the-workshop-coupling', joint, v => { joint.position.z = 6.25 - .46 * v; }, 'shallow-exploded-joint');
-    global.CourtyardWorkshopDetail.attach(b);
+    global.IslandWorkshopDetail.attach(b);
     return finish(b, options, w, d, {
       role: 'Cultural and engineering maker workshop',
       description: 'A low modular timber-and-metal workshop connects paper craft, layout tools, a transparent test bay and a separately sleeve-connected study annex',

@@ -11,5 +11,5 @@ function add(points,meta={}){const tri=points.map(p=>({x:Math.fround(p.x),y:Math
 function at(x,z,maxY=Infinity,filter=()=>true){let best=null;for(const f of bins.get(Math.floor(x/cell)+':'+Math.floor(z/cell))||[]){if(!filter(f)||!inside({x,z},f.tri))continue;const y=bary({x,z},...f.tri);if(y>maxY+.02||best&&y<=best.height)continue;best={...f,height:y,y,bottom:Number.isFinite(f.tri[0].bottom)?bary({x,z},...f.tri,'bottom'):-Infinity};}return best;}
 function intersects(x,z,r,filter,clipper){for(const f of candidates(x-r,z-r,x+r,z+r)){if(filter&&!filter(f))continue;const p=clipper?clipper(f.tri,f):f.tri;if(disc(p,x,z,r))return true;}return false;}
 return{add,at,candidates,intersects,faces,bins};}
-const api={create,cross,bary,inside,clip,disc};global.CourtyardExplorationSurfaces=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+const api={create,cross,bary,inside,clip,disc};global.IslandExplorationSurfaces=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

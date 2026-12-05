@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Exact-runtime building17 audit; no browser or GPU required. */
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
@@ -12,12 +13,12 @@ function load(old,withoutOldRoofs=false){
   }
   return c;
 }
-const c=load(false),old=load(true),retained=load(true,true),make=context=>context.CourtyardArchitecture.build({THREE:T,index:17,title:'双星记',zone:2});
+const c=load(false),old=load(true),retained=load(true,true),make=context=>context.IslandArchitecture.build({THREE:T,index:17,title:'双星记',zone:2});
 const b=make(c),before=make(old),withoutRoofs=make(retained);b.root.updateMatrixWorld(true);
 const detail=b.root.getObjectByName('twinstars-blender-static'),registers=b.root.getObjectByName('four-reciprocal-registers');assert(detail&&registers,'static geometry and original reciprocal mechanism exist');assert.equal(detail.parent,b.root);
 const screens=[];registers.traverse(o=>{if(o.name==='twinstars-blender-screen')screens.push(o);});assert.equal(screens.length,8,'eight details attached to the eight original screens');
 for(const screen of screens)assert(/^register-[0-3]-(-1|1)$/.test(screen.parent.name),'each screen detail belongs to its original pivot');
-const sections=c.CourtyardTwinstarsDetail.data.sections;let triangles=0,calls=0;
+const sections=c.IslandTwinstarsDetail.data.sections;let triangles=0,calls=0;
 for(const group of [detail,...screens])for(const mesh of group.children){
   assert(mesh.isMesh,'material batch is a mesh');calls++;const p=mesh.geometry.attributes.position,n=mesh.geometry.attributes.normal;triangles+=p.count/3;
   assert.equal(p.count%3,0);assert.equal(n.count,p.count);for(const value of [...p.array,...n.array])assert(Number.isFinite(value),'finite positions and normals');

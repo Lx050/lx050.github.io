@@ -27,7 +27,7 @@
 
 可编辑细化源保存为 `qa-results/rubbing/rubbing-detail.blend`，构件通过 `runtime_section` 区分静态与活动部分。`rubbing-runtime-assembly.blend` 由实际Three.js网格和实例矩阵导出，包含原建筑及展开状态的比照层。仓库保留可重建脚本与审阅图，不提交这些本地模型或临时测试产物。
 
-`CourtyardRubbingDetail.attach(b)` 将静态部分挂到建筑根节点；`attachOverlay(b, parent)` 将活动部分挂到原 `reversible-readability-overlay`。资源必须先于 `content-literary.js` 加载。几何缓存可跨建筑实例共享，活动节点保持独立。
+`IslandRubbingDetail.attach(b)` 将静态部分挂到建筑根节点；`attachOverlay(b, parent)` 将活动部分挂到原 `reversible-readability-overlay`。资源必须先于 `content-literary.js` 加载。几何缓存可跨建筑实例共享，活动节点保持独立。
 
 ## 验证
 

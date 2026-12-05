@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Historical Wave 2A-r1 browser acceptance, NOT current crafted-building acceptance.
    Source-only compatibility: node docs/wave1-check.cjs --source-only
    Historical browser run against a local static server:

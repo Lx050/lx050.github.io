@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Current masterplan CPU acceptance. No source normalization, frozen test edits,
  * browser emulation, or rendered-pixel claims. The previous release is tested in
  * an immutable bddd36c2 fixture and is explicitly historical-only evidence.
@@ -90,7 +91,7 @@ function verifyHostActionDeadlines(){
  assert.deepEqual(specs(source),specs(prior),'all 78 source-backed action labels, kinds and section groups remain unchanged');
  const THREE=require(path.join(root,'vendor/three.min.js')),context={window:{}};let now=1000;
  vm.runInNewContext(source,context,{timeout:2000});
- const api=context.window.CourtyardBuildingActions.create({THREE,records:[{index:24,root:new THREE.Group(),mechanisms:[],metadata:{}}],now:()=>now});
+ const api=context.window.IslandBuildingActions.create({THREE,records:[{index:24,root:new THREE.Group(),mechanisms:[],metadata:{}}],now:()=>now});
  try{
   // This is the same apply(index, 1) path as the still-present data-craft=.5
   // button. Testing only the new pause() method would miss the real host path.

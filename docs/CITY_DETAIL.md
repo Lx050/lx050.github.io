@@ -20,7 +20,7 @@
 
 Blender装配共50构件、2,136三角面、3个材质批次，gzip约15KB。两个闭合石刃使用真实渐收四边形截面，七根放射木肋与V撑均为闭合倒角实体；运行时采用同一Blender三角网格，按木、石、铜合批并共享缓存。
 
-源码只增加 `CourtyardCityDetail.attach(b)` 一个挂接点。静态轮廓保持远处可见，既有次要活动附件远距LOD不变。本地可编辑源为 `qa-results/city/city-detail.blend`，实际运行时CPU装配为 `city-runtime-assembly.blend`；模型、导出与临时测试记录不提交。
+源码只增加 `IslandCityDetail.attach(b)` 一个挂接点。静态轮廓保持远处可见，既有次要活动附件远距LOD不变。本地可编辑源为 `qa-results/city/city-detail.blend`，实际运行时CPU装配为 `city-runtime-assembly.blend`；模型、导出与临时测试记录不提交。
 
 ## 验证与预算
 

@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* CURRENT production regression for building 10's painted east return.
  *
  * Builds the actual modules twice, with the real reading rest attached:
@@ -76,8 +77,8 @@ function load(old, mutation) {
     vm.runInContext(source(file, old), context, {filename: file});
   }
   const paths = [];
-  const originalPathLine = context.CourtyardContent.pathLine;
-  context.CourtyardContent.pathLine = function (builder, points, material, width) {
+  const originalPathLine = context.IslandContent.pathLine;
+  context.IslandContent.pathLine = function (builder, points, material, width) {
     // Mutate only the points of this exact east guide call, then run the real
     // production helper and builder. Never modify the filesystem or its geometry.
     if (mutation && points.some(point => point[0] > 0) && points.every(point => point[0] >= 0))
@@ -93,9 +94,9 @@ function load(old, mutation) {
     try { return originalPathLine(builder, points, material, width); }
     finally { builder.beam = beam; }
   };
-  const building = context.CourtyardArchitecture.build({THREE: T, index: 10, title: 'API', zone: 0});
-  const reading = context.CourtyardReadingPanels.attach({
-    THREE: T, building, index: 10, preview: context.CourtyardReadingCatalog[10]
+  const building = context.IslandArchitecture.build({THREE: T, index: 10, title: 'API', zone: 0});
+  const reading = context.IslandReadingPanels.attach({
+    THREE: T, building, index: 10, preview: context.IslandReadingCatalog[10]
   });
   assert(reading && reading.panels.length, 'actual production reading rest attaches');
   assert.equal(paths.length, 2, 'exactly the two real painted return paths');
@@ -431,7 +432,7 @@ function main() {
   assert.equal(meshes(now.building).length, meshes(before.building).length, 'no extra mesh or batch');
   assert.equal(triangles(now.building).length - triangles(before.building).length, 24, 'exactly +24 rendered triangles');
   for (const dimension of ['width', 'depth', 'height']) near(now.building[dimension], before.building[dimension], `unchanged ${dimension}`, 1e-12);
-  same(now.context.CourtyardReadingCatalog[10], before.context.CourtyardReadingCatalog[10], 'entire source-backed API reading catalog unchanged');
+  same(now.context.IslandReadingCatalog[10], before.context.IslandReadingCatalog[10], 'entire source-backed API reading catalog unchanged');
   assert.equal(source('assets/readings/10.json', false), source('assets/readings/10.json', true), 'entire dated API source text unchanged');
   same(now.building.mechanisms.map(m => ({name: m.name, kind: m.kind,
     articulate: m.articulate.toString(), update: m.update.toString()})),

@@ -17,9 +17,9 @@
   function update(b){
     if(!b.crown)return;
     // Reuse the bounded flight clock; pause/reduced-motion already freeze that clock.
-    const phase=b.flight.time/global.CourtyardButterflyFlight.period*Math.PI*2;
+    const phase=b.flight.time/global.IslandButterflyFlight.period*Math.PI*2;
     b.crown.root.rotation.y=.16*Math.sin(phase);
     b.crown.gold.emissiveIntensity=.65+.10*Math.sin(phase);
   }
-  global.CourtyardButterflyCrown=Object.freeze({build,update});
+  global.IslandButterflyCrown=Object.freeze({build,update});
 })(typeof window==='undefined'?globalThis:window);

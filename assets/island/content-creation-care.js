@@ -4,8 +4,8 @@
  */
 (function (global) {
   'use strict';
-  const C = global.CourtyardContent;
-  const B = global.CourtyardContentBuilders;
+  const C = global.IslandContent;
+  const B = global.IslandContentBuilders;
   if (!C || !B) throw new Error('Load content-core before content-creation-care');
 
   // A framed, complete sheet. The image is a material study, not a fabricated screenshot.
@@ -61,7 +61,7 @@
   B[0] = function ({ b, options, T }) {
     const w = 16.4, d = 18.4;
     b.deck(w, d, 'wood');
-    global.CourtyardInkDetail.attach(b);
+    global.IslandInkDetail.attach(b);
     // Three distinct roof volumes mark generation, precise annotation, then dense archive.
     const stages = [{ z: -6, h: 5.2, rise: 2.25 }, { z: 0, h: 5.65, rise: 2.3 }, { z: 6, h: 6.1, rise: 2.35 }];
     stages.forEach((s, j) => {
@@ -118,7 +118,7 @@
       C.boxMesh(b, layers, 'clay', s * .9, .018, 0, .035, .035, 1.95);
       C.boxMesh(b, layers, 'clay', 0, .018, s * .96, 1.84, .035, .035);
     }
-    global.CourtyardInkDetail.attachCarriage(b,layers);
+    global.IslandInkDetail.attachCarriage(b,layers);
     const polygon = new T.Group(); layers.add(polygon); polygon.rotation.y = .18;
     const vertices = [[-.55, -.47], [.26, -.63], [.6, -.18], [.38, .52], [-.5, .44]];
     vertices.forEach((point, j) => {
@@ -147,7 +147,7 @@
 
   B[1] = function ({ b, options, T }) {
     const w = 19.4, d = 18.8;
-    global.CourtyardHuayunDetail.attach(b);
+    global.IslandHuayunDetail.attach(b);
     b.deck(w, d); b.frame(17.2, 16.6, 6.1, { bays: 5, material: 'oak', post: .29 });
     // A bright collection nave beside a quieter, opaque conservation range.
     b.barrel(-2.25, 0, 13.2, 19.6, 6.27, 3.05, 'glass');
@@ -203,7 +203,7 @@
 
   B[2] = function ({ b, options, T }) {
     const w = 12.8, d = 12.6;
-    global.CourtyardAlternateDetail.attach(b);
+    global.IslandAlternateDetail.attach(b);
     b.deck(w, d); b.frame(10.8, 10.8, 5.0, { bays: 3, material: 'oak', post: .28 });
     b.gable(0, 0, 13.7, 13.4, 5.16, 2.28, 'copper');
     // An inhabited secondary threshold into the same program, not a fictitious ruin/archive.
@@ -238,7 +238,7 @@
   B[3] = function ({ b, options, T }) {
     const w = 14.8, d = 19.6;
     b.deck(w, d, 'wood'); b.frame(12.9, 17.6, 5.1, { bays: 4, material: 'oak', post: .26 });
-    global.CourtyardRestorationDetail.attach(b);
+    global.IslandRestorationDetail.attach(b);
     b.barrel(0, 0, 15.6, 20.4, 5.25, 2.45, 'ceramic');
     b.screenSide(-6.45, 0, 17.1, 4.05, 'paper'); b.screenSide(6.45, 0, 17.1, 4.05, 'paper');
     b.endPanels(12.9, 18.5, 4.0, 'chalk');
@@ -264,7 +264,7 @@
     const inspection = new T.Group(); inspection.name = 'four-stage-full-composition-inspection-light'; inspection.position.set(-5.55, 4.26, -6.5); b.root.add(inspection);
     C.boxMesh(b, inspection, 'bronze', 0, 0, 0, .45, .15, .36);
     C.boxMesh(b, inspection, 'lamp', -.1, -.09, 0, .18, .04, .85);
-    global.CourtyardRestorationDetail.attachLight(b,inspection);
+    global.IslandRestorationDetail.attachLight(b,inspection);
     C.motion(b, '四次呼吸的整幅观察光', inspection, v => { inspection.position.z = -6.5 + v * 13; }, 'conservation-process-revisit');
     return C.finish(b, options, w, d, {
       role: '可停留、回看的整幅古画修复观察室', signY: 4.45,
@@ -290,7 +290,7 @@
       b.box('cedar', side * 2.12, 1.825, z, .18, 3.65, .25, null, false, true, 'door-jamb');
     }
     for (const z of [-6.75, 6.75]) b.box('cedar', 0, 3.75, z, 14.4, .23, .3);
-    if (global.CourtyardNuanlingDetail) global.CourtyardNuanlingDetail.attach(b);
+    if (global.IslandNuanlingDetail) global.IslandNuanlingDetail.attach(b);
     // Domestic acoustic rooms within the taller weather roof: low, sheltered, inward-looking.
     for (const side of [-1, 1]) {
       acoustic(b, side * 7.05, 0, 10.8, 2.95, -side);
@@ -340,8 +340,8 @@
     b.deck(w, d, 'wood'); b.frame(12.4, 15.6, 5.25, { bays: 4, material: 'oak', post: .25 });
     b.barrel(0, 0, 15.0, 18.5, 5.48, 1.98, 'tile');
     // Blender-authored tactile details preserve the original four-bay arrangement.
-    if (global.CourtyardNuanlingAppDetail) {
-      global.CourtyardNuanlingAppDetail.attach(b);
+    if (global.IslandNuanlingAppDetail) {
+      global.IslandNuanlingAppDetail.attach(b);
       // The larger stone shoes are real solids, entirely outside the axial route.
       for (const x of [-6.2, 6.2]) for (const z of [-7.8, -3.9, 0, 3.9, 7.8]) {
         const foot = new T.Box3(new T.Vector3(x - .215, .01, z - .215), new T.Vector3(x + .215, .31, z + .215));
@@ -400,14 +400,14 @@
       phaseLabels: ['连接就绪', '四项可达', '家人相伴'], mechanism: '四个侧湾操作面缓缓调整阅读倾角，不影响通行'
     });
     result.metadata.sharedProgramWith = 4; result.metadata.requestedDestination = 'https://nuanling.maniforld.com/app/';
-    if (global.CourtyardNuanlingAppDetail) result.metadata.blenderDetail = { parts: global.CourtyardNuanlingAppDetail.data.parts, triangles: global.CourtyardNuanlingAppDetail.data.triangles, purpose: 'four distinct reachable action bays' };
+    if (global.IslandNuanlingAppDetail) result.metadata.blenderDetail = { parts: global.IslandNuanlingAppDetail.data.parts, triangles: global.IslandNuanlingAppDetail.data.triangles, purpose: 'four distinct reachable action bays' };
     return result;
   };
 
   B[6] = function ({ b, options, T }) {
     const w = 18.4, d = 18.8;
     b.deck(w, d); b.frame(16.4, 16.8, 5.85, { bays: 3, material: 'steel', post: .24 });
-    if (global.CourtyardEditorDetail) global.CourtyardEditorDetail.attach(b);
+    if (global.IslandEditorDetail) global.IslandEditorDetail.attach(b);
     // Three true northlight roof sections follow the input → edit → preview sequence.
     const rise = 2.15, run = 6.2, angle = Math.atan2(rise, run);
     for (const z of [-6.2, 0, 6.2]) {
@@ -467,7 +467,7 @@
       b.box('paper', 4.86, 1.26, z, .06, .37, 2.7, null, true);
       const tray = new T.Group(); tray.position.set(5.8, 1.38, z); drawers.add(tray); trays.push(tray);
       C.boxMesh(b, tray, 'oak', 0, 0, 0, 2.75, .085, 2.7);
-      if (global.CourtyardEditorDetail) global.CourtyardEditorDetail.attachDrawer(b, tray);
+      if (global.IslandEditorDetail) global.IslandEditorDetail.attachDrawer(b, tray);
       C.boxMesh(b, tray, 'paper', 0, .066, 0, 2.4, .025, 2.37);
       C.boxMesh(b, tray, 'bronze', -1.4, .03, 0, .085, .1, .75);
       for (let line = 0; line < 7; line++) C.boxMesh(b, tray, line === 0 ? 'clay' : 'ink', -.1, .084, -.85 + line * .26, 1.5 + (line % 2) * .25, .016, .023);

@@ -20,7 +20,7 @@
 
 Blender静态装配165个构件、7,260三角面；活动屏原型5个构件、220三角面并复用五次。共8,360新增三角面、15个材质批次，资源434,759字节，gzip约45 KB。静态几何与活动原型按材质合批，并按Three.js实例缓存共享几何。
 
-`CourtyardVersionsDetail.attach(b)` 挂载固定构件；`attachScreen(b, parent)` 挂载五个独立原活动节点。模型不是仅供预览的孤立文件，运行时使用同一Blender导出的实际三角网格。可编辑源保存在本地 `qa-results/versions/versions-detail.blend`，审阅装配保存在 `versions-runtime-assembly.blend`；仓库只收生成器、运行时资源、测试、说明和审阅图。
+`IslandVersionsDetail.attach(b)` 挂载固定构件；`attachScreen(b, parent)` 挂载五个独立原活动节点。模型不是仅供预览的孤立文件，运行时使用同一Blender导出的实际三角网格。可编辑源保存在本地 `qa-results/versions/versions-detail.blend`，审阅装配保存在 `versions-runtime-assembly.blend`；仓库只收生成器、运行时资源、测试、说明和审阅图。
 
 ## 验证范围
 

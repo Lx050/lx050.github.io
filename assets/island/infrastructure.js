@@ -624,16 +624,16 @@
     return result.root;
   }
 
-  global.CourtyardInfrastructure = Object.freeze({
+  global.IslandInfrastructure = Object.freeze({
     buildMath(options) {
-      if (!options || !options.THREE) throw new Error('CourtyardInfrastructure.buildMath requires THREE');
+      if (!options || !options.THREE) throw new Error('IslandInfrastructure.buildMath requires THREE');
       if (options.index === 0) return konigsberg(options.THREE);
       if (options.index === 1) return syracuse(options.THREE);
       if (options.index === 2) return toulouse(options.THREE);
       throw new RangeError('Math monument index must be 0, 1, or 2');
     },
     buildTorii(options) {
-      if (!options || !options.THREE) throw new Error('CourtyardInfrastructure.buildTorii requires THREE');
+      if (!options || !options.THREE) throw new Error('IslandInfrastructure.buildTorii requires THREE');
       return torii(options.THREE);
     },
     embellishBridge

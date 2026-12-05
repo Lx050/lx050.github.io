@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Exact-runtime building15 audit; no browser or GPU required. */
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
@@ -13,12 +14,12 @@ function load(old,withoutOldRoofs=false){
   }
   return c;
 }
-const c=load(false),old=load(true),retained=load(true,true),make=context=>context.CourtyardArchitecture.build({THREE:T,index:15,title:'从因到果',zone:2});
+const c=load(false),old=load(true),retained=load(true,true),make=context=>context.IslandArchitecture.build({THREE:T,index:15,title:'从因到果',zone:2});
 const b=make(c),before=make(old),withoutRoofs=make(retained);b.root.updateMatrixWorld(true);
 const detail=b.root.getObjectByName('causal-blender-static'),registers=b.root.getObjectByName('three-causal-court-roof-vents');assert(detail&&registers,'static geometry and original court light mechanism exist');assert.equal(detail.parent,b.root);
 const vents=[];registers.traverse(o=>{if(o.name==='causal-blender-vent')vents.push(o);});assert.equal(vents.length,6,'six details attached to the six original vent pivots');
 for(const vent of vents)assert(/^knot-[0-2]-borrowed-light$/.test(vent.parent.name),'each vent detail belongs to its original pivot');
-const sections=c.CourtyardCausalDetail.data.sections;let triangles=0,calls=0;
+const sections=c.IslandCausalDetail.data.sections;let triangles=0,calls=0;
 for(const group of [detail,...vents])for(const mesh of group.children){
   assert(mesh.isMesh,'material batch is a mesh');calls++;const p=mesh.geometry.attributes.position,n=mesh.geometry.attributes.normal;triangles+=p.count/3;
   assert.equal(p.count%3,0);assert.equal(n.count,p.count);for(const value of [...p.array,...n.array])assert(Number.isFinite(value),'finite positions and normals');
@@ -36,7 +37,7 @@ for(let n=0;n<7;n++){
     for(let k=0;k<=12;k++){const f=(.98+(length-1.96)*k/12)/length,x=xs[n]+a[1]+dx*f,z=a[0]+dz*f;centers.push(new T.Vector3(x,height(n,z),z));}
     plans.push({line:n,segment:q,ux,uz,width,centers});}
 }
-assert.equal(plans.length,27);assert.equal(c.CourtyardCausalDetail.data.roofProfiles.length,27);
+assert.equal(plans.length,27);assert.equal(c.IslandCausalDetail.data.roofProfiles.length,27);
 const roofMeshes=detail.children.filter(mesh=>['causal-static-tile','causal-static-copper','causal-static-ceramic'].includes(mesh.name));assert.equal(roofMeshes.length,3);
 const roofFaces=[],vertexFaces=new Map(),vertexKey=v=>v.toArray().map(x=>x.toFixed(4)).join(',');
 for(const mesh of roofMeshes){const p=mesh.geometry.attributes.position;for(let i=0;i<p.count;i+=3){const face=[0,1,2].map(j=>new T.Vector3().fromBufferAttribute(p,i+j)),index=roofFaces.length;roofFaces.push(face);for(const v of face){const key=vertexKey(v);if(!vertexFaces.has(key))vertexFaces.set(key,[]);vertexFaces.get(key).push(index);}}}

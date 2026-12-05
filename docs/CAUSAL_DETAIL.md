@@ -23,7 +23,7 @@
 
 Blender静态装配为331个构件，活动原型为6个构件并复用六次；细化资源共18,092个三角面、18个材质批次，文本1,180,602字节，gzip约145 KB。这是细化资源面数，不是删除旧屋片后的净增面数。另有24片运行时固定开口边框。
 
-`CourtyardCausalDetail.attach(b)` 把静态装配挂到建筑根节点；`attachVent(b, parent)` 把活动原型挂到六个原借光节点。细化资源先于 `content-narratives.js` 加载。可编辑源为 `qa-results/causal/causal-detail.blend`；`runtime-assembly.json` 导出1,265个实际运行时网格/实例，用于CPU审阅装配。仓库保留生成、验证和渲染脚本及审阅图，本地模型与临时测试结果不提交。
+`IslandCausalDetail.attach(b)` 把静态装配挂到建筑根节点；`attachVent(b, parent)` 把活动原型挂到六个原借光节点。细化资源先于 `content-narratives.js` 加载。可编辑源为 `qa-results/causal/causal-detail.blend`；`runtime-assembly.json` 导出1,265个实际运行时网格/实例，用于CPU审阅装配。仓库保留生成、验证和渲染脚本及审阅图，本地模型与临时测试结果不提交。
 
 ## 验证范围
 

@@ -18,7 +18,7 @@
 
 本轮为12根外露雪松分支杆、4个抬高的三向节点和24个有真实贯穿孔的铜色套筒，共40个闭合实体、1,472三角面、2个静态材质批次。两侧各有前后两个分叉节点，最高点9.50 m；原模块屋面仍在，不增加整片遮盖。
 
-实际 Blender 三角网格由 `assets/workshop-detail.js` 接入运行时，`assets/content-literary.js` 只在 building25 增加一个 `CourtyardWorkshopDetail.attach(b)`。采用完成原布局后挂入的方式，保留原 width/depth 与阅读位置，实际包围盒和高度包含新构件。
+实际 Blender 三角网格由 `assets/workshop-detail.js` 接入运行时，`assets/content-literary.js` 只在 building25 增加一个 `IslandWorkshopDetail.attach(b)`。采用完成原布局后挂入的方式，保留原 width/depth 与阅读位置，实际包围盒和高度包含新构件。
 
 可编辑源与真实装配保留在 `qa-results/workshop/`，大模型不提交仓库；生成脚本、运行时网格和三张代表图提交。累计预算见 `DETAIL_PERFORMANCE_BUDGET.md`。
 

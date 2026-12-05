@@ -133,5 +133,5 @@
     function dispose(){root.parent?.remove(root);ownedGeometry.forEach(g=>g.dispose());ownedMaterials.forEach(m=>m.dispose());}
     return{root,obstacles,shelters,surfaces,forecourts,pockets,entrances,routes,repairs,selectRoute,inspect,update,dispose,protectedPoint,get metadata(){return{...inspect(),pocketLayout:pockets,forecourtLayout:forecourts,localBypasses:repairs,routeLayout:Object.values(routes).map(r=>({id:r.id,name:r.name,points:r.points}))};}};
   }
-  global.CourtyardMasterplan=Object.freeze({build,labelPolicy,anchors:ANCHORS,budget:BUDGET});
+  global.IslandMasterplan=Object.freeze({build,labelPolicy,anchors:ANCHORS,budget:BUDGET});
 })(window);

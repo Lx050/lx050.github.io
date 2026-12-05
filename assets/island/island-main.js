@@ -15,7 +15,7 @@ const WORLD=Object.freeze({PLAYER_HEIGHT:1.7,ISLAND_RADIUS:150,INNER_RING:70,OUT
   CAMERA_MIN_PITCH:-.62,CAMERA_MAX_PITCH:1.25,CAMERA_MIN_DISTANCE:2.5,CAMERA_MAX_DISTANCE:16,SHADOW_RADIUS:70,SHADOW_MOBILE_RADIUS:40,
   MATH_SCALE:150/31.5,INTERACT_DISTANCE:9,LABEL_DISTANCE:100,LOD_DESKTOP:210,LOD_MOBILE:115});
 // Every destination owns one physical landmark, a Sprite label, and a directory link.
-const LINKS = window.CourtyardLinks; // assets/island/links.js
+const LINKS = window.IslandLinks; // assets/island/links.js
 const ZONES = [
   {name:'作品',note:'造物之庭',x:-14,z:-13,color:0xc0563e,spawn:[-14,-3]},
   {name:'服务',note:'常明之灯',x:-15,z:12,color:0xa39773,spawn:[-8,9]},
@@ -151,8 +151,8 @@ motionQuery.addEventListener('change',e=>{reduced=e.matches;});
 document.body.classList.toggle('touch',touch);
 if(touch) $('intro-controls').innerHTML='左下摇杆行走 · 右上拖动环顾 · 轻触建筑翻碑<br>点击任意位置，开始夜游';
 let readingReturnState=null;
-const readingRoom=window.CourtyardReading?.install({
- manifestUrl:'assets/readings/index.json?v=9fac1efe7c31ba54',entries:LINKS.map((entry,index)=>({index,title:entry.title,url:entry.url,protectSource:['anonymized','privacy-edited'].includes(window.CourtyardReadingCatalog?.[index]?.coverage)})),
+const readingRoom=window.IslandReading?.install({
+ manifestUrl:'assets/readings/index.json?v=9fac1efe7c31ba54',entries:LINKS.map((entry,index)=>({index,title:entry.title,url:entry.url,protectSource:['anonymized','privacy-edited'].includes(window.IslandReadingCatalog?.[index]?.coverage)})),
  onOpen(){
   if(!readingReturnState)readingReturnState={directory:$('directory').hidden,atlas:$('atlas').hidden,hud:$('hud').inert,intro:$('intro').inert};
   if(ready){clearInput();lastTime=0;}
@@ -169,7 +169,7 @@ const readingRoom=window.CourtyardReading?.install({
 window.__courtyardReader=readingRoom;
 const readingQuery=new URLSearchParams(location.search),requestedReading=readingQuery.get('read');
 if(requestedReading!==null&&/^\d+$/.test(requestedReading)&&Number(requestedReading)<LINKS.length)Promise.resolve().then(()=>readingRoom?.open(Number(requestedReading),readingQuery.get('chapter')||undefined));
-window.CourtyardDirectory.install({grid:$('directory-grid'),entries:LINKS,listed:window.CourtyardListed||[],zones:ZONES,reader:readingRoom,onSource(index){if(ready)markVisited(index);}});
+window.IslandDirectory.install({grid:$('directory-grid'),entries:LINKS,listed:window.IslandListed||[],zones:ZONES,reader:readingRoom,onSource(index){if(ready)markVisited(index);}});
 $('music-credits').innerHTML='<h3>夜乐 · 背景音乐署名</h3><small class="mc-note">入庭后夜间随机播放，一曲播罢自动接续下一首。以下均为公有领域或 CC0 / CC-BY 授权的演奏录音。</small>'+TRACKS.map(t=>`<small>${t.n} — ${t.a}，${t.l}</small>`).join('');
 function modalOpen(){return !!readingRoom?.isOpen||!$('directory').hidden||!$('atlas').hidden||!!explorationWorld?.atlasOpen;}
 function clearInput(){keys.clear();resetJoystick(true);releaseSprint();currentSpeed=6.3;sprinting=false;velocity.set(0,0);if(typeof motor!=='undefined')motor.jumpBuffer=0;explorationWorld?.pauseInput();}
@@ -188,8 +188,8 @@ $('directory').addEventListener('keydown',e=>{
 });
 function fail(message){failed=true;if(ready)clearInput();$('error-message').textContent=message;$('error').hidden=false;$('intro').classList.add('gone');$('hud').inert=true;}
 if(!window.THREE){fail('三维引擎未能加载。请检查网络后刷新，或从目录访问全部 32 个入口。');return;}
-if(!window.CourtyardArchitecture||!window.CourtyardInfrastructure||!window.CourtyardRuntime){fail('建筑资源未能加载。请刷新重试，或从目录访问全部入口。');return;}
-if(!window.CourtyardContent||![0,1,2,3,4,5,6,7,10,12,13,14,15,16,17,18,19,20,21,22,24,25].every(i=>window.CourtyardContentBuilders?.[i])){fail('内容空间资源未能完整加载。请刷新重试，或从目录直接访问。');return;}
+if(!window.IslandArchitecture||!window.IslandInfrastructure||!window.IslandRuntime){fail('建筑资源未能加载。请刷新重试，或从目录访问全部入口。');return;}
+if(!window.IslandContent||![0,1,2,3,4,5,6,7,10,12,13,14,15,16,17,18,19,20,21,22,24,25].every(i=>window.IslandContentBuilders?.[i])){fail('内容空间资源未能完整加载。请刷新重试，或从目录直接访问。');return;}
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:!lightQuality,alpha:false,powerPreference:'high-performance'});}
 catch(error){fail('当前浏览器无法开启三维场景。请尝试支持 WebGL 的浏览器，文字阅览仍可直接打开。');return;}
@@ -345,7 +345,7 @@ for(let i=0;i<terrainPos.count;i++)terrainPos.setY(i,islandGroundHeight(terrainP
 const terrainIndices=[];const src=terrainGeometry.index.array;
 for(let i=0;i<src.length;i+=3){if([src[i],src[i+1],src[i+2]].every(v=>Math.hypot(terrainPos.getX(v),terrainPos.getZ(v))<=WORLD.ISLAND_RADIUS+1))terrainIndices.push(src[i],src[i+1],src[i+2]);}
 terrainGeometry.setIndex(terrainIndices);terrainGeometry.computeVertexNormals();
-const roadSurface=CourtyardRoadSurface.create({THREE,geometry:terrainGeometry,radius:WORLD.ISLAND_RADIUS,lazy:true});
+const roadSurface=IslandRoadSurface.create({THREE,geometry:terrainGeometry,radius:WORLD.ISLAND_RADIUS,lazy:true});
 const renderedTerrainHeight=(x,z)=>roadSurface.heightAt(x,z);
 mesh(terrainGeometry,M.ground,scene,0,0,0).castShadow=false;
 // Retain the original 96-sided cliff everywhere. Only subdivide the two
@@ -1223,8 +1223,8 @@ function clipRoofGeometry(geometry,matrix,side,cut,outer){
   const result=new THREE.BufferGeometry();for(const k of names)result.setAttribute(k,new THREE.Float32BufferAttribute(out[k],geometry.attributes[k].itemSize));result.computeBoundingBox();return result;
 }
 function installRoofMechanism(b){
-  CourtyardButterflyCrown.build(THREE,b,material);
-  b.flight=CourtyardButterflyFlight.create();b.creature.position.y=b.flight.height;
+  IslandButterflyCrown.build(THREE,b,material);
+  b.flight=IslandButterflyFlight.create();b.creature.position.y=b.flight.height;
   const rig=b.mechanical={target:0,progress:0,velocity:0,state:'展开',skeleton:false,locked:true,mainAngle:0,outerAngle:0,joints:[],links:[],skins:[],structureMeshes:[]};
   const gold=material(0xc4a36b,{metalness:.60,roughness:.42,emissive:0xb4863a,emissiveIntensity:.22}),steel=material(0x59666a,{metalness:.72,roughness:.38}),rodMaterial=material(0xc7c0a7,{metalness:.82,roughness:.25});
   const fixed=new THREE.Group();fixed.name='mechanical-fixed-bearings';b.creature.add(fixed);
@@ -1333,20 +1333,20 @@ function butterflySeaSurface(x,z){
 function butterflyFlightBounds(b){
   // Conservative framing envelope for every manual/automatic joint pose and hover height.
   const r=b.mechanical,saved={progress:r.progress,target:r.target,velocity:r.velocity,height:b.creature.position.y},box=new THREE.Box3();
-  b.creature.position.y=CourtyardButterflyFlight.maxHeight;
+  b.creature.position.y=IslandButterflyFlight.maxHeight;
   for(let i=0;i<=20;i++){r.progress=r.target=i/20;r.velocity=0;updateRoofMechanism(b,0);box.union(butterflySeaBounds(b.creature));}
   Object.assign(r,{progress:saved.progress,target:saved.target,velocity:saved.velocity});b.creature.position.y=saved.height;updateRoofMechanism(b,0);
-  box.min.y-=CourtyardButterflyFlight.maxHeight-CourtyardButterflyFlight.minHeight;
+  box.min.y-=IslandButterflyFlight.maxHeight-IslandButterflyFlight.minHeight;
   return box.expandByScalar(.75);
 }
 function finishButterflySea(lm){
-  const b=lm.butterfly;CourtyardButterflyContent.build(THREE,b,material);const reading=window.CourtyardReadingPanels?.attachButterfly({THREE,butterfly:b,index:23,entry:lm.entry,preview:window.CourtyardReadingCatalog?.[23]});if(reading)for(const face of reading.faces){face.userData.landmark=lm;pickables.push(face);}installRoofMechanism(b);lm.model.updateWorldMatrix(true,true);
+  const b=lm.butterfly;IslandButterflyContent.build(THREE,b,material);const reading=window.IslandReadingPanels?.attachButterfly({THREE,butterfly:b,index:23,entry:lm.entry,preview:window.IslandReadingCatalog?.[23]});if(reading)for(const face of reading.faces){face.userData.landmark=lm;pickables.push(face);}installRoofMechanism(b);lm.model.updateWorldMatrix(true,true);
   lm.bounds=butterflyFlightBounds(b);lm.model.userData.bounds=lm.bounds;lm.bboxHeight=lm.bounds.max.y-lm.site.groundY;lm.groundY=lm.site.groundY;
   b.wingBounds=new THREE.Box3();b.wings.forEach(w=>b.wingBounds.union(new THREE.Box3().setFromObject(w)));b.wingBounds.expandByScalar(.4);
   b.observationTargets=b.wings.map(w=>w.localToWorld(w.geometry.boundingBox.getCenter(new THREE.Vector3())));
   const g=b.root.localToWorld(b.gateLocal.clone());lm.gatePoint={x:g.x,y:lm.site.groundY+.20,z:g.z};
   lm.lod=new THREE.Group();lm.lod.visible=false;lm.group.add(lm.lod);
-  for(const c of b.sea.collisions){const p=b.root.localToWorld(new THREE.Vector3(c.x,0,c.z));colliders.push({x:p.x,z:p.z,r:c.r});b.sea.cameraBoxes.push(new THREE.Box3(new THREE.Vector3(p.x-c.r,p.y,p.z-c.r),new THREE.Vector3(p.x+c.r,p.y+c.h+CourtyardButterflyFlight.maxHeight,p.z+c.r)));}
+  for(const c of b.sea.collisions){const p=b.root.localToWorld(new THREE.Vector3(c.x,0,c.z));colliders.push({x:p.x,z:p.z,r:c.r});b.sea.cameraBoxes.push(new THREE.Box3(new THREE.Vector3(p.x-c.r,p.y,p.z-c.r),new THREE.Vector3(p.x+c.r,p.y+c.h+IslandButterflyFlight.maxHeight,p.z+c.r)));}
   // A planar mirror on BOTH quality tiers. Separate render scene contains no deck,
   // below-water geometry or duplicate coplanar surfaces; projective UVs keep it whole.
   b.reflectionScene=new THREE.Scene();b.reflectionClone=b.creature.clone(true);b.reflectionScene.add(b.reflectionClone);
@@ -1369,13 +1369,13 @@ function updateButterflySea(dt,lm){
   const arrival=THREE.MathUtils.lerp(1,.86,smooth01((local.z-2)/23));
   const active=started?(1-smooth01((d-8)/28))*arrival:0;
   advanceReveal(b,dt,active,false,1-Math.min(1,(skyState.sunI||0)/1.3));
-  const flight=CourtyardButterflyFlight.step(b.flight,dt,reduced);
+  const flight=IslandButterflyFlight.step(b.flight,dt,reduced);
   b.creature.position.y=flight.height;
-  CourtyardButterflyCrown.update(b);
+  IslandButterflyCrown.update(b);
   if(flight.enabled&&!reduced){b.mechanical.target=flight.target;b.mechanical.state='自动飞行';}
   // Rigid original hinges and actuator endpoints follow the floating body.
   updateRoofMechanism(b,flight.enabled&&reduced?0:dt);
-  CourtyardButterflyContent.update(b,dt,player.position,reduced,elapsed);
+  IslandButterflyContent.update(b,dt,player.position,reduced,elapsed);
   for(const w of b.wings){const u=w.material.userData.revealUniforms;u.uReveal.value=b.reveal;u.uTime.value=reduced?0:elapsed;u.uVisited.value=0;u.uNight.value=b.night;}
   b.lampMaterial.emissiveIntensity=.6+b.reveal*.6;b.finialMaterial.emissiveIntensity=.65+b.reveal*.48;b.seal.material.opacity=.18+b.reveal*.55;
 }
@@ -1490,12 +1490,12 @@ function craftedNavigation(b){
  b.root.updateWorldMatrix(true,true);navigationBuildings.push({root:b.root,bounds:b.bounds.clone(),meshes,crafted:true});
 }
 function setupCraftedLandmark(lm){
- const b=CourtyardArchitecture.build({THREE,index:lm.index,title:lm.entry.title,zone:lm.entry.zone,materials:M});
+ const b=IslandArchitecture.build({THREE,index:lm.index,title:lm.entry.title,zone:lm.entry.zone,materials:M});
  for(let i=pickables.length-1;i>=0;i--)if(pickables[i].userData.landmark===lm&&pickables[i]!==lm.name)pickables.splice(i,1);
  if(lm.fallback){lm.fallback.visible=false;lm.fallback.parent?.remove(lm.fallback);lm.fallback.userData.dressing?.parent?.remove(lm.fallback.userData.dressing);}
  b.root.rotation.y=Math.atan2(lm.site.ux,lm.site.uz);lm.group.add(b.root);
- b.readingPanels=window.CourtyardReadingPanels?.attach({THREE,building:b,index:lm.index,entry:lm.entry,preview:window.CourtyardReadingCatalog?.[lm.index]});
- CourtyardRuntime.register(THREE,b,b.root,lm.index,lm.entry.title);architecturalRecords.push(b);craftedNavigation(b);
+ b.readingPanels=window.IslandReadingPanels?.attach({THREE,building:b,index:lm.index,entry:lm.entry,preview:window.IslandReadingCatalog?.[lm.index]});
+ IslandRuntime.register(THREE,b,b.root,lm.index,lm.entry.title);architecturalRecords.push(b);craftedNavigation(b);
  b.root.userData.tier='crafted-building';b.root.userData.dressing=b.detail||new THREE.Group();b.root.userData.bounds=b.bounds;
  lm.model=b.root;lm.crafted=b;lm.bounds=b.bounds;lm.targetHeight=b.height;lm.bboxHeight=b.height;lm.groundY=lm.site.groundY;
  const point=b.point(0,-b.depth/2-1.2);lm.entryPoint={x:point.x,z:point.z};lm.name.position.set(0,b.height+1.6,0);lm.name.scale.multiplyScalar(.5);lm.name.userData.baseWidth=lm.name.scale.x;
@@ -1652,7 +1652,7 @@ function buildBridge(b){
 }
 
 BRIDGES.forEach(buildBridge);
-BRIDGES.forEach(bridge=>bridge.mesh.add(CourtyardInfrastructure.embellishBridge({THREE,bridge})));
+BRIDGES.forEach(bridge=>bridge.mesh.add(IslandInfrastructure.embellishBridge({THREE,bridge})));
 islandRoads.build();
 
 function onBridgeSeg(x,z,b,half){
@@ -1687,8 +1687,8 @@ function surfaceHeight(x,z){
 const mathMonuments=[];
 MATH_ISLES.forEach((is,i)=>{
   const group=new THREE.Group();group.position.set(is.x,is.site.groundY,is.z);scene.add(group);
-  const b=CourtyardInfrastructure.buildMath({THREE,index:i,materials:M});b.root.rotation.y=Math.atan2(is.site.ux,is.site.uz);group.add(b.root);
-  CourtyardRuntime.register(THREE,b,b.root,26+i,is.name);architecturalRecords.push(b);craftedNavigation(b);
+  const b=IslandInfrastructure.buildMath({THREE,index:i,materials:M});b.root.rotation.y=Math.atan2(is.site.ux,is.site.uz);group.add(b.root);
+  IslandRuntime.register(THREE,b,b.root,26+i,is.name);architecturalRecords.push(b);craftedNavigation(b);
   const record={index:26+i,title:is.name,site:is.site,name:is.label,group,model:b.root,crafted:b,bounds:b.bounds,bboxHeight:b.height,groundY:is.site.groundY,platformY:is.site.groundY,x:is.x,z:is.z};mathMonuments.push(record);
   is.label.position.y=is.site.groundY+b.height+2.3;
 });
@@ -1730,7 +1730,7 @@ disc(player,0,0,.65,M.shadow);
 ring(player,0,0,.85,0xe8e2d5,.15);
 // The jointed lantern-bearer (assets/island/visitor-rig.js). The lantern, its light and halo hang from the right hand
 // through a holder that cancels the arm's rotation, so it stays plumb while the arm moves.
-const visitorRig=window.CourtyardVisitorRig?CourtyardVisitorRig.build(THREE,body):null;
+const visitorRig=window.IslandVisitorRig?IslandVisitorRig.build(THREE,body):null;
 const visitorQ=new THREE.Quaternion(),visitorQ2=new THREE.Quaternion();
 if(visitorRig){glbVisitorProc.forEach(m=>m.visible=false);legL=visitorRig.legL;legR=visitorRig.legR;
   { // paper lantern on a short pole; the existing wick, halo and point light already sit inside it
@@ -1855,8 +1855,8 @@ glbLoad('assets/models/SteppingStone.glb').then(g=>{
 }).catch(e=>console.warn('SteppingStone.glb 未加载',e));
 {
   toriiFallback.visible=false;
-  const b=CourtyardInfrastructure.buildTorii({THREE,materials:M});b.root.position.set(0,terrainHeight(0,WORLD.TORII_Z),WORLD.TORII_Z);garden.add(b.root);
-  CourtyardRuntime.register(THREE,b,b.root,99,'庭门');architecturalObstacles.push(b);craftedNavigation(b);
+  const b=IslandInfrastructure.buildTorii({THREE,materials:M});b.root.position.set(0,terrainHeight(0,WORLD.TORII_Z),WORLD.TORII_Z);garden.add(b.root);
+  IslandRuntime.register(THREE,b,b.root,99,'庭门');architecturalObstacles.push(b);craftedNavigation(b);
 }
 // Distance falloff applies in world metres to both instanced fire rooms and small wicks.
 function pathLightMaterial(intensity){
@@ -1927,14 +1927,14 @@ Object.keys(glbPerEntry).forEach(k=>{
 flushInstances();
 // The flat courtyard's district plan, road hierarchy and road scenery belong to ?courtyard=1 only; the
 // exploration world never shows that scene, so skipping them also leaves its deferred paving unbuilt.
-const courtyardMasterplan=explorationEnabled&&!window.__buildCourtyardExtras?null:window.CourtyardMasterplan?.build({THREE,entries:LINKS,sites:terraceSites,terrainHeight:renderedTerrainHeight,surface:roadSurface,surfaceHeight,buildings:architecturalRecords,butterflySea,scenery:[...glbTrees,...glbRingLanterns]});
-const courtyardRoadHierarchy=explorationEnabled&&!window.__buildCourtyardExtras?null:window.CourtyardRoadHierarchy?.build({THREE,surface:roadSurface,pockets:courtyardMasterplan?.pockets||[],islandRoads});
+const courtyardMasterplan=explorationEnabled&&!window.__buildCourtyardExtras?null:window.IslandMasterplan?.build({THREE,entries:LINKS,sites:terraceSites,terrainHeight:renderedTerrainHeight,surface:roadSurface,surfaceHeight,buildings:architecturalRecords,butterflySea,scenery:[...glbTrees,...glbRingLanterns]});
+const courtyardRoadHierarchy=explorationEnabled&&!window.__buildCourtyardExtras?null:window.IslandRoadHierarchy?.build({THREE,surface:roadSurface,pockets:courtyardMasterplan?.pockets||[],islandRoads});
 if(courtyardRoadHierarchy)scene.add(courtyardRoadHierarchy.root);
 if(courtyardMasterplan){
  scene.add(courtyardMasterplan.root);
- for(const b of courtyardMasterplan.obstacles){CourtyardRuntime.register(THREE,b,b.root,99,'庭间歇脚');architecturalObstacles.push(b);craftedNavigation(b);}
+ for(const b of courtyardMasterplan.obstacles){IslandRuntime.register(THREE,b,b.root,99,'庭间歇脚');architecturalObstacles.push(b);craftedNavigation(b);}
 }
-const courtyardRoadScenery=explorationEnabled&&!window.__buildCourtyardExtras?null:window.CourtyardRoadScenery?.apply({THREE,trees:glbTrees,lanterns:glbRingLanterns,nodes:islandRoads.nodes,corridors:[...islandRoads.corridors,...(courtyardRoadHierarchy?.corridors||[])],sites:terraceSites,buildings:architecturalRecords,pockets:courtyardMasterplan?.pockets||[],forecourts:courtyardMasterplan?.forecourts||[],height:renderedTerrainHeight,approachLength:WORLD.APPROACH_LENGTH,lanternHeight:WORLD.LANTERN_HEIGHT,islandRadius:WORLD.ISLAND_RADIUS,obstacles:architecturalObstacles,masterplanRoot:courtyardMasterplan?.root,scene});
+const courtyardRoadScenery=explorationEnabled&&!window.__buildCourtyardExtras?null:window.IslandRoadScenery?.apply({THREE,trees:glbTrees,lanterns:glbRingLanterns,nodes:islandRoads.nodes,corridors:[...islandRoads.corridors,...(courtyardRoadHierarchy?.corridors||[])],sites:terraceSites,buildings:architecturalRecords,pockets:courtyardMasterplan?.pockets||[],forecourts:courtyardMasterplan?.forecourts||[],height:renderedTerrainHeight,approachLength:WORLD.APPROACH_LENGTH,lanternHeight:WORLD.LANTERN_HEIGHT,islandRadius:WORLD.ISLAND_RADIUS,obstacles:architecturalObstacles,masterplanRoot:courtyardMasterplan?.root,scene});
 const particleCount=lightQuality?16:80,particlePositions=new Float32Array(particleCount*3),particleBase=[];
 for(let i=0;i<particleCount;i++){const a=random()*Math.PI*2,r=Math.sqrt(random())*WORLD.ISLAND_RADIUS;particleBase.push([Math.cos(a)*r,terrainHeight(Math.cos(a)*r,Math.sin(a)*r)+.7+random()*4,Math.sin(a)*r,random()*6]);particlePositions.set(particleBase[i].slice(0,3),i*3);}
 const particleGeometry=new THREE.BufferGeometry();particleGeometry.setAttribute('position',new THREE.BufferAttribute(particlePositions,3));
@@ -2297,7 +2297,7 @@ function stepWalker(dt,space=null){
 }
 
 function updateLandmarks(dt){
-  CourtyardRuntime.update([...architecturalRecords,...architecturalObstacles],player.position,dt,lightQuality,camera);
+  IslandRuntime.update([...architecturalRecords,...architecturalObstacles],player.position,dt,lightQuality,camera);
   updateCraftControls();
   let closest=null,best=WORLD.INTERACT_DISTANCE;
   for(const lm of landmarks){const entryDistance=Math.hypot(player.position.x-lm.entryPoint.x,player.position.z-lm.entryPoint.z),d=lm.gatePoint?Math.min(entryDistance,Math.hypot(player.position.x-lm.gatePoint.x,player.position.z-lm.gatePoint.z)):entryDistance;if(d<best){best=d;closest=lm;}}
@@ -2305,7 +2305,7 @@ function updateLandmarks(dt){
   updateWorldGate();
   for(const lm of landmarks){
     const d=Math.hypot(player.position.x-lm.entry.x,player.position.z-lm.entry.z),active=lm===nearest;
-    const labelTier=window.CourtyardMasterplan?.labelPolicy(lm.index,d,active);
+    const labelTier=window.IslandMasterplan?.labelPolicy(lm.index,d,active);
     lm.name.visible=started&&(labelTier?labelTier.visible:d<WORLD.LABEL_DISTANCE);lm.name.material.opacity=labelTier?.opacity??(active?1:.75);
     lm.name.material.color.setHex(active?0xffd6a3:lm.index===0?0xd9bd8c:lm.index===20?0xbacbc3:0xe8e2d5);const factor=labelTier?.scale??(active?1.1:1);lm.name.scale.set(lm.name.userData.baseWidth*factor,(lm.crafted?1.4:3.24)*factor,1);
     lm.activation+=(Number(active)-lm.activation)*(reduced?1:1-Math.exp(-7*dt));
@@ -3097,7 +3097,7 @@ function w2bTest(action='step',dt=1/60,input){
 }
 
 const actionRecords=architecturalRecords.filter(b=>b.index<26).concat([{index:23,title:LINKS[23].title,root:landmarks[23].butterfly.root,readingPanels:landmarks[23].butterfly.readingPanels,mechanisms:[],metadata:{}}]);
-const buildingActions=window.CourtyardBuildingActions?.create({THREE,records:actionRecords,catalog:window.CourtyardReadingCatalog,
+const buildingActions=window.IslandBuildingActions?.create({THREE,records:actionRecords,catalog:window.IslandReadingCatalog,
  onSection(index,sectionId){const panels=actionRecords.find(b=>b.index===index)?.readingPanels;if(!panels?.setSection)return false;return panels.setSection(sectionId)!==false;},
  onButterflyPhase(phase,state){setRoofState(state);},reducedMotion:()=>reduced});
 // Fixed local inscription/obstacle registry; no scene traversal or list allocation per frame.
@@ -3115,7 +3115,7 @@ function applyBuildingAction(building,phase){const index=typeof building==='numb
 // The sea pavilion deliberately has custom walking collisions. Its articulated
 // roof must nevertheless participate in weather, using the actual current skins.
 const butterflyWeatherShelter={root:landmarks[23].butterfly.creature,dynamic:true,meshes:()=>landmarks[23].butterfly.mechanical?.skins||[]};
-const gardenWeather=window.CourtyardWeather?.create({THREE,scene,camera,player,surfaceHeight,buildings:()=>[...navigationBuildings,butterflyWeatherShelter],lightQuality});
+const gardenWeather=window.IslandWeather?.create({THREE,scene,camera,player,surfaceHeight,buildings:()=>[...navigationBuildings,butterflyWeatherShelter],lightQuality});
 gardenWeather?.bindSurfaces([{material:M.ground,kind:'ground'}, {material:M.path,kind:'paving'}, ...islandRoads.surfaces, {material:M.leaf,kind:'vegetation'}, ...(courtyardMasterplan?.surfaces||[]),...(courtyardRoadHierarchy?.surfaces||[])]);
 $('weather-select').addEventListener('change',e=>{clearInput();gardenWeather?.setMode(e.target.value);});
 $('weather-select').addEventListener('focus',()=>clearInput());
@@ -3130,7 +3130,7 @@ function frame(now){
   skyTick(dt);
   buildingActions?.update(dt);
   if(started&&!modalOpen())move(dt);
-  updateLandmarks(dt);updateButterflySea(dt,landmarks[23]);updateCamera(dt);gardenWeather?.update(dt,{reduced,lightQuality});layoutLabels();window.CourtyardReadingPanels?.update([...architecturalRecords,landmarks[23].butterfly.readingPanels].filter(Boolean),player.position);
+  updateLandmarks(dt);updateButterflySea(dt,landmarks[23]);updateCamera(dt);gardenWeather?.update(dt,{reduced,lightQuality});layoutLabels();window.IslandReadingPanels?.update([...architecturalRecords,landmarks[23].butterfly.readingPanels].filter(Boolean),player.position);
   particles.visible=!reduced&&fireLevel>.02;starMaterial.uniforms.motion.value=reduced?0:1;
   if(!reduced){for(let i=0;i<(lightQuality?Math.min(16,particleCount):particleCount);i++){const b=particleBase[i];particlePositions[i*3]=b[0]+Math.sin(elapsed*.25+b[3])*.3;particlePositions[i*3+1]=b[1]+Math.sin(elapsed*.6+b[3])*.35;}particleGeometry.attributes.position.needsUpdate=true;}
   mapElapsed+=dt;if(mapElapsed>.08){drawMap();drawAtlas();mapElapsed=0;}
@@ -3158,8 +3158,8 @@ if(new URLSearchParams(location.search).has('architectureQA'))window.__garden.ar
  pauseRendering(value=true){qaFramePaused=!!value;lastTime=0;clearInput();return qaFramePaused;},
  renderFrame(dt=0,options={}){if(options.weather)gardenWeather?.update(dt,{reduced:options.reduced??reduced,lightQuality:options.lightQuality??lightQuality});if(options.actions)buildingActions?.update(dt);scene.updateMatrixWorld(true);renderer.info.reset();if(butterflySea)updateButterflySeaReflection(dt);composer.render(dt);return renderer.info.render.frame;},
  clear(){clearInput();},
- step(dt,input=[]){keys.clear();input.forEach(k=>keys.add(k));stepWalker(dt);updateCamera(dt);CourtyardRuntime.update(architecturalRecords,player.position,dt,lightQuality);},
- mechanism(index,value,snap=false){const b=architecturalRecords.find(b=>b.index===index);if(!b)return;b.targetOpen=value;if(snap){b.open=value;for(const m of b.mechanisms)if(m.update)m.update(value);}CourtyardRuntime.update([b],player.position,.2,lightQuality);},
+ step(dt,input=[]){keys.clear();input.forEach(k=>keys.add(k));stepWalker(dt);updateCamera(dt);IslandRuntime.update(architecturalRecords,player.position,dt,lightQuality);},
+ mechanism(index,value,snap=false){const b=architecturalRecords.find(b=>b.index===index);if(!b)return;b.targetOpen=value;if(snap){b.open=value;for(const m of b.mechanisms)if(m.update)m.update(value);}IslandRuntime.update([b],player.position,.2,lightQuality);},
  get views(){return [{name:'court-overview',position:[85,58,185],target:[0,2,0]},{name:'mechanical-butterfly',position:landmarks[23].butterfly.root.localToWorld(new THREE.Vector3(95,48,-150)).toArray(),target:landmarks[23].butterfly.root.localToWorld(new THREE.Vector3(0,15,0)).toArray()},...architecturalRecords.flatMap(b=>{
  const p=b.point(b.width*.75,-b.depth*.78-7),t=b.point(0,0),inside=b.point(.3,-b.depth*.32);p.y=b.origin.y+Math.min(8,b.height*.48);t.y=b.origin.y+3.4;inside.y=b.origin.y+1.68;
  return [{name:'exterior-'+b.index,position:p.toArray(),target:t.toArray()},...([0,1,3,4,6,7,9,10,12,13,14,15,16,17,18,19,20,21,22,24,25,26,27,28].includes(b.index)?[{name:'interior-'+b.index,position:inside.toArray(),target:[t.x,b.origin.y+2.5,t.z]}]:[])];})];},
@@ -3168,7 +3168,7 @@ if(new URLSearchParams(location.search).has('architectureQA'))window.__garden.ar
   const eye=new THREE.Vector3().fromArray(view.position),target=new THREE.Vector3().fromArray(view.target),back=eye.clone().sub(target);back.y=0;if(back.lengthSq()<.001)back.set(0,0,1);back.normalize();
   const visitor=view.visitor||[eye.x+back.x*2.2,eye.z+back.z*2.2];teleport(visitor[0],visitor[1]);skyT=view.sky??.28;skyTick(0);scene.updateMatrixWorld(true);camera.position.copy(eye);cameraLook.copy(target);camera.lookAt(cameraLook);camera.fov=view.fov||48;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
   for(const b of [...architecturalRecords,...architecturalObstacles]){b.root.visible=true;b.detail.visible=camera.position.distanceTo(b.origin)<65;}
-  window.CourtyardReadingPanels?.update([...architecturalRecords,landmarks[23].butterfly.readingPanels].filter(Boolean),camera.position);this.renderFrame(0);
+  window.IslandReadingPanels?.update([...architecturalRecords,landmarks[23].butterfly.readingPanels].filter(Boolean),camera.position);this.renderFrame(0);
  },
  butterflyAudit(){const b=landmarks[23].butterfly,r=b.mechanical,body=b.creature.position.clone(),rows=[];for(const state of ['open','half','closed','open','closed','half','open']){setRoofState(state);for(let i=0;i<180;i++)updateRoofMechanism(b,.1);rows.push({state,progress:r.progress,locked:r.locked,mainAngle:r.mainAngle,outerAngle:r.outerAngle,scales:r.skins.every(s=>s.scale.equals(new THREE.Vector3(1,1,1))),links:r.links.every(l=>Number.isFinite(l.length)&&l.rod.scale.y>0&&l.barrel.scale.y>0)});}r.skeleton=true;updateRoofMechanism(b,0);const skeleton=r.skins.every(s=>!s.visible);r.skeleton=false;updateRoofMechanism(b,0);return{passed:rows.every(r=>r.locked&&r.scales&&r.links)&&skeleton&&b.creature.position.equals(body),rows,skeleton,fixedBody:b.creature.position.equals(body),joints:r.joints.length,links:r.links.length};},
  movementAudit(){
@@ -3194,7 +3194,7 @@ if(new URLSearchParams(location.search).has('architectureQA'))window.__garden.ar
 };
 
 if(explorationEnabled){
- try{explorationWorld=window.CourtyardExplorationWorld.create({sprintHeld:()=>sprintPointer!==null,THREE,scene,player,body,camera,cameraLook,cameraState,motor,keys,joy,records:architecturalRecords,landmarks,navigation:navigationBuildings,
+ try{explorationWorld=window.IslandExplorationWorld.create({sprintHeld:()=>sprintPointer!==null,THREE,scene,player,body,camera,cameraLook,cameraState,motor,keys,joy,records:architecturalRecords,landmarks,navigation:navigationBuildings,
   environment:[hemi,moon,moon.target,sun,sun.target,fill,skyDome,stars,sunOrb,sunHalo,sunCorona,moonOrb,moonHalo,moonGlow,...clouds],renderPass:mainRenderPass,
   skyTick,stepWalker,stepOrbit,clear:clearInput,cancelLook(){for(const el of [renderer.domElement,$('viewpad')])el.dispatchEvent(new Event('pointercancel'));},modalOpen,reader:readingRoom,actions:buildingActions,updateButterfly:dt=>updateButterflySea(dt,landmarks[23]),updateButterflyReflection:updateButterflySeaReflection,lightQuality:()=>lightQuality,reduced:()=>reduced});}catch(error){console.warn('Exploration initialization failed',error);fail('探索世界暂时无法完整加载。请刷新重试，或从目录直接阅读全部 32 处内容。');return;}
  $('world').setAttribute('aria-label','可探索的海陆空世界。WASD 或摇杆移动，M 地图与自由传送，E 进入建筑关卡，F 飞行，V 载具，B 登船。');$('home').textContent='回起点';$('home').title='安全返回起航岛（R）';document.querySelector('.subtitle').textContent='数字庭院 · 远行';

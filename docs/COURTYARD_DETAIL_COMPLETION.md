@@ -8,32 +8,32 @@
 
 | Index | Actual title | Final builder | Asset(s) | Attach/creation hook | Expected group | Count |
 |---:|---|---|---|---|---|---:|
-| 0 | 墨息 | `assets/content-creation-care.js` | `assets/ink-detail.js` | `CourtyardInkDetail.attach(b)` | `ink-blender-static` | 1 |
-| 1 | 画韵新生 | `assets/content-creation-care.js` | `assets/huayun-detail.js` | `CourtyardHuayunDetail.attach(b)` | `huayun-blender-static` | 1 |
-| 2 | 画韵新生·旧址 | `assets/content-creation-care.js` | `assets/alternate-detail.js` | `CourtyardAlternateDetail.attach(b)` | `alternate-blender-static` | 1 |
-| 3 | 墨生 | `assets/content-creation-care.js` | `assets/restoration-detail.js` | `CourtyardRestorationDetail.attach(b)` | `restoration-blender-static` | 1 |
-| 4 | 暖聆 | `assets/content-creation-care.js` | `assets/nuanling-detail.js` | `CourtyardNuanlingDetail.attach(b)` | `nuanling-blender-joinery` | 1 |
-| 5 | 暖聆App | `assets/content-creation-care.js` | `assets/nuanling-app-detail.js` | `CourtyardNuanlingAppDetail.attach(b)` | `nuanling-app-blender-detail` | 1 |
-| 6 | 排版助手 | `assets/content-creation-care.js` | `assets/editor-detail.js` | `CourtyardEditorDetail.attach(b)` | `editor-blender-static` | 1 |
-| 7 | 金陵专利局 | `assets/content-services.js` | `assets/shield-detail.js` | `CourtyardShieldDetail.attach(b)` | `shield-blender-static` | 1 |
-| 8 | RSS | `assets/architecture.js` | `assets/rss-detail.js` | `CourtyardRSSDetail.attach(b)` | `rss-blender-static` | 1 |
-| 9 | Vaultwarden | `assets/architecture.js` | `assets/vault-detail.js` | `CourtyardVaultDetail.attach(b)` | `vault-blender-static` | 1 |
-| 10 | API | `assets/content-services.js` | `assets/gateway-detail.js` | `CourtyardGatewayDetail.attach(b)` | `gateway-blender-static` | 1 |
-| 11 | 标书 | `assets/architecture.js` | `assets/dossier-detail.js` | `CourtyardDossierDetail.attach(b)` | `dossier-blender-static` | 1 |
-| 12 | Reme | `assets/content-services.js` | `assets/reme-detail.js` | `CourtyardRemeDetail.attach(b)` | `reme-blender-static` | 1 |
-| 13 | AI两年 | `assets/content-narratives.js` | `assets/session-detail.js` | `CourtyardSessionDetail.attach(b)` | `session-blender-static` | 1 |
-| 14 | 凝结核列传 | `assets/content-narratives.js` | `assets/portraits-detail.js` | `CourtyardPortraitsDetail.attach(b)` | `portraits-blender-static` | 1 |
-| 15 | 从因到果 | `assets/content-narratives.js` | `assets/causal-detail.js` | `CourtyardCausalDetail.attach(b)` | `causal-blender-static` | 1 |
-| 16 | 哭泣的城市 | `assets/content-narratives.js` | `assets/city-detail.js` | `CourtyardCityDetail.attach(b)` | `city-blender-static` | 1 |
-| 17 | 双星记 | `assets/content-narratives.js` | `assets/twinstars-detail.js` | `CourtyardTwinstarsDetail.attach(b)` | `twinstars-blender-static` | 1 |
-| 18 | 思想者的五个版本 | `assets/content-narratives.js` | `assets/versions-detail.js` | `CourtyardVersionsDetail.attach(b)` | `versions-blender-static` | 1 |
-| 19 | 置身青媒内 | `assets/content-literary.js` | `assets/handover-detail.js` | `CourtyardHandoverDetail.attach(b)` | `handover-blender-static` | 1 |
-| 20 | 月雪 | `assets/moon-snow-garden.js` | `assets/moonsnow-detail.js` | `CourtyardMoonsnowDetail.attach(b)` | `moonsnow-blender-static` | 1 |
-| 21 | 清样之前 | `assets/content-literary.js` | `assets/proof-detail.js` | `CourtyardProofDetail.attach(b)` | `proof-blender-static` | 1 |
-| 22 | 拓片 | `assets/content-literary.js` | `assets/rubbing-detail.js` | `CourtyardRubbingDetail.attach(b)` | `rubbing-blender-static` | 1 |
-| 23 | 未上色的蝴蝶 | `index.html: prepareButterflySea + installRoofMechanism` | `assets/butterfly-crown.js`, `assets/butterfly-flight.js`, `assets/content-butterfly.js` | `CourtyardButterflyCrown.build(THREE,b,material) + CourtyardButterflyFlight.create() + CourtyardButterflyContent.build(THREE,b,material)` | `suspended-butterfly-crown` | 1 |
-| 24 | MindCareAI | `assets/content-services.js` | `assets/mindcare-detail.js` | `CourtyardMindcareDetail.attach(b)` | `mindcare-blender-static` | 1 |
-| 25 | GitHub | `assets/content-literary.js` | `assets/workshop-detail.js` | `CourtyardWorkshopDetail.attach(b)` | `workshop-blender-static` | 1 |
+| 0 | 墨息 | `assets/content-creation-care.js` | `assets/ink-detail.js` | `IslandInkDetail.attach(b)` | `ink-blender-static` | 1 |
+| 1 | 画韵新生 | `assets/content-creation-care.js` | `assets/huayun-detail.js` | `IslandHuayunDetail.attach(b)` | `huayun-blender-static` | 1 |
+| 2 | 画韵新生·旧址 | `assets/content-creation-care.js` | `assets/alternate-detail.js` | `IslandAlternateDetail.attach(b)` | `alternate-blender-static` | 1 |
+| 3 | 墨生 | `assets/content-creation-care.js` | `assets/restoration-detail.js` | `IslandRestorationDetail.attach(b)` | `restoration-blender-static` | 1 |
+| 4 | 暖聆 | `assets/content-creation-care.js` | `assets/nuanling-detail.js` | `IslandNuanlingDetail.attach(b)` | `nuanling-blender-joinery` | 1 |
+| 5 | 暖聆App | `assets/content-creation-care.js` | `assets/nuanling-app-detail.js` | `IslandNuanlingAppDetail.attach(b)` | `nuanling-app-blender-detail` | 1 |
+| 6 | 排版助手 | `assets/content-creation-care.js` | `assets/editor-detail.js` | `IslandEditorDetail.attach(b)` | `editor-blender-static` | 1 |
+| 7 | 金陵专利局 | `assets/content-services.js` | `assets/shield-detail.js` | `IslandShieldDetail.attach(b)` | `shield-blender-static` | 1 |
+| 8 | RSS | `assets/architecture.js` | `assets/rss-detail.js` | `IslandRSSDetail.attach(b)` | `rss-blender-static` | 1 |
+| 9 | Vaultwarden | `assets/architecture.js` | `assets/vault-detail.js` | `IslandVaultDetail.attach(b)` | `vault-blender-static` | 1 |
+| 10 | API | `assets/content-services.js` | `assets/gateway-detail.js` | `IslandGatewayDetail.attach(b)` | `gateway-blender-static` | 1 |
+| 11 | 标书 | `assets/architecture.js` | `assets/dossier-detail.js` | `IslandDossierDetail.attach(b)` | `dossier-blender-static` | 1 |
+| 12 | Reme | `assets/content-services.js` | `assets/reme-detail.js` | `IslandRemeDetail.attach(b)` | `reme-blender-static` | 1 |
+| 13 | AI两年 | `assets/content-narratives.js` | `assets/session-detail.js` | `IslandSessionDetail.attach(b)` | `session-blender-static` | 1 |
+| 14 | 凝结核列传 | `assets/content-narratives.js` | `assets/portraits-detail.js` | `IslandPortraitsDetail.attach(b)` | `portraits-blender-static` | 1 |
+| 15 | 从因到果 | `assets/content-narratives.js` | `assets/causal-detail.js` | `IslandCausalDetail.attach(b)` | `causal-blender-static` | 1 |
+| 16 | 哭泣的城市 | `assets/content-narratives.js` | `assets/city-detail.js` | `IslandCityDetail.attach(b)` | `city-blender-static` | 1 |
+| 17 | 双星记 | `assets/content-narratives.js` | `assets/twinstars-detail.js` | `IslandTwinstarsDetail.attach(b)` | `twinstars-blender-static` | 1 |
+| 18 | 思想者的五个版本 | `assets/content-narratives.js` | `assets/versions-detail.js` | `IslandVersionsDetail.attach(b)` | `versions-blender-static` | 1 |
+| 19 | 置身青媒内 | `assets/content-literary.js` | `assets/handover-detail.js` | `IslandHandoverDetail.attach(b)` | `handover-blender-static` | 1 |
+| 20 | 月雪 | `assets/moon-snow-garden.js` | `assets/moonsnow-detail.js` | `IslandMoonsnowDetail.attach(b)` | `moonsnow-blender-static` | 1 |
+| 21 | 清样之前 | `assets/content-literary.js` | `assets/proof-detail.js` | `IslandProofDetail.attach(b)` | `proof-blender-static` | 1 |
+| 22 | 拓片 | `assets/content-literary.js` | `assets/rubbing-detail.js` | `IslandRubbingDetail.attach(b)` | `rubbing-blender-static` | 1 |
+| 23 | 未上色的蝴蝶 | `index.html: prepareButterflySea + installRoofMechanism` | `assets/butterfly-crown.js`, `assets/butterfly-flight.js`, `assets/content-butterfly.js` | `IslandButterflyCrown.build(THREE,b,material) + IslandButterflyFlight.create() + IslandButterflyContent.build(THREE,b,material)` | `suspended-butterfly-crown` | 1 |
+| 24 | MindCareAI | `assets/content-services.js` | `assets/mindcare-detail.js` | `IslandMindcareDetail.attach(b)` | `mindcare-blender-static` | 1 |
+| 25 | GitHub | `assets/content-literary.js` | `assets/workshop-detail.js` | `IslandWorkshopDetail.attach(b)` | `workshop-blender-static` | 1 |
 
 表中名称保留实际导航标题，11号“标书”对应阅读中的知虾标书，25号“GitHub”对应公开项目工坊。每个普通馆的主精修组与蝴蝶冠组均应只出现一次。模型生成脚本及离线审阅图随仓库保留，可编辑源留在各馆本地QA目录，不提交大型.blend。
 

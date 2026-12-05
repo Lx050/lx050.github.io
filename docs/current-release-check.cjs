@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Current release CPU acceptance.
  * Current source/geometry is checked without normalization. Historical release
  * isolation scripts run on an immutable previous-main fixture, not on modified

@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Exact-runtime add-only building3 audit; no browser or GPU required. */
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
@@ -9,11 +10,11 @@ function load(old){
     const file='assets/island/'+name+'.js',source=old?cp.execFileSync('git',['-C',root,'show',baseline+':'+String(file).replace('assets/island/','assets/')],{encoding:'utf8',maxBuffer:32*1024*1024}):fs.readFileSync(root+'/'+file,'utf8');vm.runInContext(source,c,{filename:file});
   }return c;
 }
-const c=load(false),old=load(true),make=context=>context.CourtyardArchitecture.build({THREE:T,index:3,title:'墨生',zone:0});
+const c=load(false),old=load(true),make=context=>context.IslandArchitecture.build({THREE:T,index:3,title:'墨生',zone:0});
 const b=make(c),before=make(old);b.root.updateMatrixWorld(true);
 const detail=b.root.getObjectByName('restoration-blender-static'),light=b.root.getObjectByName('restoration-blender-light'),layers=b.root.getObjectByName('four-stage-full-composition-inspection-light');
 assert(detail&&light&&layers,'static detail and original inspection-light mechanism exist');assert.equal(detail.parent,b.root);assert.equal(light.parent,layers);
-const sections=c.CourtyardRestorationDetail.data.sections;assert.deepEqual(Object.keys(sections).sort(),['light','static']);let triangles=0,calls=0;
+const sections=c.IslandRestorationDetail.data.sections;assert.deepEqual(Object.keys(sections).sort(),['light','static']);let triangles=0,calls=0;
 for(const group of [detail,light])for(const mesh of group.children){assert(mesh.isMesh,'material batch is a mesh');calls++;const p=mesh.geometry.attributes.position,n=mesh.geometry.attributes.normal;triangles+=p.count/3;assert.equal(p.count%3,0);assert.equal(n.count,p.count);
   for(const value of [...p.array,...n.array])assert(Number.isFinite(value),'finite positions and normals');for(let i=0;i<p.count;i+=3){const a=new T.Vector3().fromBufferAttribute(p,i),v=new T.Vector3().fromBufferAttribute(p,i+1),w=new T.Vector3().fromBufferAttribute(p,i+2);assert(v.sub(a).cross(w.sub(a)).length()>1e-9,'nondegenerate Blender triangle');}}
 assert.equal(triangles,sections.static.triangles+sections.light.triangles);assert(triangles<5000,'whole-building detail triangle budget');assert(calls<=5,'at most five detail material batches');assert(new T.Box3().setFromObject(detail).min.y>=0,'details stay above the floor');
@@ -84,7 +85,7 @@ let aisleSamples=0,headroomRays=0;const pathReports=[],sides=new Map();b.root.tr
 for(const route of paths){for(const box of b.collisionBoxes)if(box.min.y<1.8&&box.max.y>.12)assert(!segmentBlocked(route.from,route.to,box,.38),route.name+' continuous body clearance '+JSON.stringify({route,box:[box.min.toArray(),box.max.toArray()],part:box.userData}));let samples=0;for(let z=-10;z<=10.0001;z+=.1){samples++;headroomRays++;assert.equal(new T.Raycaster(new T.Vector3(route.from[0],.15,z),new T.Vector3(0,1,0),0,2.25).intersectObject(b.root,true).length,0,'actual axial headroom at '+route.from[0]+','+z);}aisleSamples+=samples;pathReports.push({...route,samples});}
 for(const [material,side]of sides)material.side=side;
 // Production text surfaces are attached, preserved, and ray-tested against the real new geometry.
-const textBuilding=make(c),textBaseline=make(old),reading=c.CourtyardReadingPanels.attach({THREE:T,building:textBuilding,index:3,preview:c.CourtyardReadingCatalog[3]}),oldReading=old.CourtyardReadingPanels.attach({THREE:T,building:textBaseline,index:3,preview:old.CourtyardReadingCatalog[3]});
+const textBuilding=make(c),textBaseline=make(old),reading=c.IslandReadingPanels.attach({THREE:T,building:textBuilding,index:3,preview:c.IslandReadingCatalog[3]}),oldReading=old.IslandReadingPanels.attach({THREE:T,building:textBaseline,index:3,preview:old.IslandReadingCatalog[3]});
 assert(reading&&oldReading&&reading.panels.length===2,'original supported wall inscriptions '+JSON.stringify({current:reading?.panels.length,baseline:oldReading?.panels.length,panels:textBuilding.metadata.readingPanels}));assert.equal(JSON.stringify(textBuilding.metadata.readingPanels),JSON.stringify(textBaseline.metadata.readingPanels),'unchanged original reading placements and source sections');assert.equal(digest(originals(textBuilding)),digest(originals(textBaseline)),'all original runtime meshes including attached text surfaces preserved');
 const textFaces=[];textBuilding.root.traverse(o=>{if(o.isMesh&&o.geometry.type==='PlaneGeometry'&&(o.material.map||reading.faces.includes(o))&&!additions(o))textFaces.push(o);});assert.equal(textFaces.length,7,'four workflow plaques, original address plaque and two wall inscriptions');
 const textDetails=[];textBuilding.root.traverse(o=>{if(o.name==='restoration-blender-static'||o.name==='restoration-blender-light')textDetails.push(o);});let textClearanceRays=0;

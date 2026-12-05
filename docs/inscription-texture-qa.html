@@ -55,7 +55,7 @@ footer{font-size:13px;color:#63705d;margin-top:24px;line-height:1.6}
     const {controller, building, canvasHost, caption} = record;
     controller.setPhase(phase);
     const panel = controller.panels[0];
-    CourtyardReadingPanels.update([building], new THREE.Vector3(panel.placement.view[0], 1.7, panel.placement.view[1]));
+    IslandReadingPanels.update([building], new THREE.Vector3(panel.placement.view[0], 1.7, panel.placement.view[1]));
     if (!panel.texture?.image) throw new Error('题刻纹理未生成：' + record.index);
     const canvas = panel.texture.image;
     canvas.setAttribute('role', 'img');
@@ -68,9 +68,9 @@ footer{font-size:13px;color:#63705d;margin-top:24px;line-height:1.6}
   }
   try {
     for (const index of [13, 8, 6]) {
-      const preview = CourtyardReadingCatalog[index];
-      const building = CourtyardArchitecture.build({THREE, index, title: preview.title, zone: index < 8 ? 0 : index < 13 ? 1 : 2});
-      const controller = CourtyardReadingPanels.attach({THREE, building, index, preview});
+      const preview = IslandReadingCatalog[index];
+      const building = IslandArchitecture.build({THREE, index, title: preview.title, zone: index < 8 ? 0 : index < 13 ? 1 : 2});
+      const controller = IslandReadingPanels.attach({THREE, building, index, preview});
       if (!controller?.panels.length) throw new Error('该馆没有生成题刻：' + index);
       const article = document.createElement('article'), heading = document.createElement('h2');
       heading.textContent = String(index + 1).padStart(2, '0') + ' · ' + preview.title;

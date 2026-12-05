@@ -25,7 +25,7 @@
     return distance >= 1000 ? (distance / 1000).toFixed(1) + ' km' : Math.round(distance) + ' m';
   }
   function create(options = {}) {
-    const geography = options.geography || global.CourtyardExplorationGeography;
+    const geography = options.geography || global.IslandExplorationGeography;
     if (!geography || !Array.isArray(geography.islands)) throw new TypeError('Authored geography is required.');
     const seaLevel = finite(geography.SEA_Y) ? geography.SEA_Y : 0;
     const islands = new Map(geography.islands.map(i => [i.id, {id:i.id, name:i.name, kind:i.kind}]));
@@ -146,6 +146,6 @@
     return Object.freeze({select, clear, selected, resolve, describe, nearestDock});
   }
   const api = Object.freeze({create, formatDistance, version:'1.0.0'});
-  global.CourtyardExplorationGuidance = api;
+  global.IslandExplorationGuidance = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -46,7 +46,7 @@
  ].map(i=>Object.freeze({...i,coast:freezeCoast(coastSpecs[i.id])}));
  const byIsland=new Map(islands.map(i=>[i.id,i]));
  // titles and addresses come from the island's one list of places (assets/island/links.js, loaded first)
- const LINKS=global.CourtyardLinks||(typeof require==='function'?require('./links.js'):null);
+ const LINKS=global.IslandLinks||(typeof require==='function'?require('./links.js'):null);
  if(!LINKS)throw Error('load assets/island/links.js before exploration-geography.js');
  const titles=LINKS.map(l=>l.title),urls=LINKS.map(l=>l.url);
  const places=[];
@@ -122,5 +122,5 @@
   let best=null,distance=options.maxDistance??Infinity;for(const d of docks){if(options.islandId&&d.islandId!==options.islandId)continue;const point=options.side==='water'?d.water:d.land,n=Math.hypot(x-point.x,z-point.z);if(n<distance){distance=n;best=d;}}return best?{...best,distance}:null;
  }
  const api=Object.freeze({SEA_Y,boundary,islands:Object.freeze(islands),places:Object.freeze(places),docks:Object.freeze(docks),spawn,surface,isWater,contains,withinBounds,safeSpawn,nearestDock,boundaryPoint,boundaryRadius,sample,skyBottom,plateauFraction:PLATEAU});
- global.CourtyardExplorationGeography=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+ global.IslandExplorationGeography=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

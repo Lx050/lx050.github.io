@@ -2,11 +2,11 @@
 'use strict';
 const assert=require('assert/strict'),cp=require('child_process'),path=require('path');
 const root=path.resolve(__dirname,'..'),baseline='86e011216da47b4165cd99f4493bc64098ef92b9';
-const hook='      global.CourtyardRSSDetail.attach(b);\n';
+const hook='      global.IslandRSSDetail.attach(b);\n';
 const vaultBaseline='ef70f1e3eda6bf021cdc7380f130ae5c38762031';
-const vaultHook='      global.CourtyardVaultDetail.attach(b);\n';
+const vaultHook='      global.IslandVaultDetail.attach(b);\n';
 const dossierBaseline='f81d64966ec2752f9d3ec01f6bc5faf0963a78f2';
-const dossierHook='      global.CourtyardDossierDetail.attach(b);\n';
+const dossierHook='      global.IslandDossierDetail.attach(b);\n';
 function restoreDossierSource(input){
  const source=Buffer.isBuffer(input)?input.toString():input;
  assert.equal(source.split(dossierHook).length,2,'one exact building11 hook');

@@ -1,18 +1,18 @@
 /* 月雪: an inhabited reading garden, interpreted from every section of readings/20.json.
- * Loaded after content-literary.js; replaces only CourtyardContentBuilders[20].
+ * Loaded after content-literary.js; replaces only IslandContentBuilders[20].
  * White walls hold actual apertures. Turning, a blank resting court, and paired
  * approaches to a shared desk carry the account; the full prose stays in the DOM.
  */
 (function (global) {
   'use strict';
-  const C = global.CourtyardContent;
-  const B = global.CourtyardContentBuilders = global.CourtyardContentBuilders || {};
+  const C = global.IslandContent;
+  const B = global.IslandContentBuilders = global.IslandContentBuilders || {};
   const SOURCE = '/?read=20';
   const SECTION_IDS = ['preface', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'source-note'];
 
   B[20] = function ({b, options}) {
     const T = b.T, width = 19.8, depth = 20.8;
-    global.CourtyardMoonsnowDetail.attach(b);
+    global.IslandMoonsnowDetail.attach(b);
     const inscriptions = [], readingAnchors = [], routes = [];
     // These are surface finishes of the common palette, never a separate colour scheme.
     const plaster = b.M.chalk.clone(); plaster.roughness = .98;

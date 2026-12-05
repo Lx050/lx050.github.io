@@ -43,12 +43,12 @@ new Promise((resolve,reject)=>new THREE.GLTFLoader().parse(bytes.buffer.slice(by
  const rows=[];
  for(let index=0;index<26;index++){
   if(index===23)continue;
-  const b=ctx.CourtyardArchitecture.build({THREE,index,title:'Geometry QA',zone:0});b.root.position.set(index*80,0,index*13);b.root.rotation.y=index*.23;scene.add(b.root);
-  const c=ctx.CourtyardReadingPanels.attach({THREE,building:b,index,preview:ctx.CourtyardReadingCatalog[index]});ctx.CourtyardRuntime.register(THREE,b,b.root,index,'Geometry QA');
+  const b=ctx.IslandArchitecture.build({THREE,index,title:'Geometry QA',zone:0});b.root.position.set(index*80,0,index*13);b.root.rotation.y=index*.23;scene.add(b.root);
+  const c=ctx.IslandReadingPanels.attach({THREE,building:b,index,preview:ctx.IslandReadingCatalog[index]});ctx.IslandRuntime.register(THREE,b,b.root,index,'Geometry QA');
   if(!c)continue;
   const originalBoxes=b.collisionBoxes.slice(),transforms=c.panels.map(p=>p.face.matrix.toArray());
   for(let ordinal=0;ordinal<c.panels.length;ordinal++){
-   const p=c.panels[ordinal];p.face.updateWorldMatrix(true,false);const center=p.face.getWorldPosition(new THREE.Vector3()),normal=new THREE.Vector3(0,0,1).transformDirection(p.face.matrixWorld);normal.y=0;normal.normalize();pose(center,normal);ctx.CourtyardReadingPanels.update([b],player.position);
+   const p=c.panels[ordinal];p.face.updateWorldMatrix(true,false);const center=p.face.getWorldPosition(new THREE.Vector3()),normal=new THREE.Vector3(0,0,1).transformDirection(p.face.matrixWorld);normal.y=0;normal.normalize();pose(center,normal);ctx.IslandReadingPanels.update([b],player.position);
    api.panels.length=0;for(const q of c.panels){if(!q.face.geometry.boundingBox)q.face.geometry.computeBoundingBox();api.panels.push({face:q.face,obstacles:b.cameraMeshes});}
    let blocked=api.blocked();settle(blocked);rows.push({index,ordinal,kind:p.placement.kind,blocked,fade:api.state().fade});
    assert.equal(api.state().fade,blocked?0:1);

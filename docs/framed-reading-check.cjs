@@ -11,11 +11,11 @@ const context={THREE,console,document:{createElement(){
 }}};context.window=context;vm.createContext(context);
 for(const file of ['dossier-detail','vault-detail','rss-detail','architecture','content-core','ink-detail','restoration-detail','huayun-detail','alternate-detail','content-creation-care','shield-detail','gateway-detail','reme-detail','mindcare-detail','content-services','twinstars-detail','causal-detail','versions-detail','city-detail','portraits-detail','session-detail','content-narratives','rubbing-detail','proof-detail','workshop-detail','handover-detail','content-literary','moonsnow-detail','moon-snow-garden','reading-catalog','reading-panels','courtyard-runtime'])
   new vm.Script(fs.readFileSync(path.join(root,'assets/island',file+'.js'),'utf8'),{filename:file}).runInContext(context);
-const api=context.CourtyardReadingPanels,rows=[];
+const api=context.IslandReadingPanels,rows=[];
 for(const index of [14,21]){
-  const b=context.CourtyardArchitecture.build({THREE,index,title:'Window test',zone:0});
+  const b=context.IslandArchitecture.build({THREE,index,title:'Window test',zone:0});
   const original=b.collisionBoxes.slice();b.root.position.set(index*17,2,31);b.root.rotation.y=.73;
-  const c=api.attach({THREE,building:b,index,preview:context.CourtyardReadingCatalog[index]});
+  const c=api.attach({THREE,building:b,index,preview:context.IslandReadingCatalog[index]});
   for(const p of c.panels){
     assert(p.framed,'Representative room receives its supported window');
     const frame=p.group.children.filter(m=>m.name.startsWith('inscription-window-'));
@@ -38,7 +38,7 @@ for(const index of [14,21]){
     const near=b.root.localToWorld(new THREE.Vector3(p.placement.view[0],1.7,p.placement.view[1]));
     api.update([b],near);assert(p.texture);assert.equal(p.face.material.map,p.texture);
     const old=p.distantTexture;let disposed=false;old.addEventListener('dispose',()=>{disposed=true;});
-    c.setSection(context.CourtyardReadingCatalog[index].sections[p.ordinal ? 1 : context.CourtyardReadingCatalog[index].sections.length-1].id);
+    c.setSection(context.IslandReadingCatalog[index].sections[p.ordinal ? 1 : context.IslandReadingCatalog[index].sections.length-1].id);
     assert(disposed,'Changing source sections releases the previous far texture');
     api.update([b],new THREE.Vector3(99999,0,99999));assert(!p.texture);assert.equal(p.face.material.map,p.distantTexture);
     assert.deepEqual(p.group.matrixWorld.toArray(),matrix,'Walking and reading never billboard/move the text or window');
@@ -46,7 +46,7 @@ for(const index of [14,21]){
   }
   // Every selected catalog extract fits whole on one face. No split-glyph puzzle,
   // invented prose or dropping the end of the already-abridged source excerpt.
-  for(const section of context.CourtyardReadingCatalog[index].sections){
+  for(const section of context.IslandReadingCatalog[index].sections){
     c.setSection(section.id);const p=c.panels[0];
     api.update([b],b.root.localToWorld(new THREE.Vector3(p.placement.view[0],1.7,p.placement.view[1])));
     const calls=p.texture.image.text;
@@ -57,10 +57,10 @@ for(const index of [14,21]){
   const farTextures=c.panels.map(p=>p.distantTexture);let disposed=0;farTextures.forEach(t=>t.addEventListener('dispose',()=>disposed++));
   c.dispose();assert.equal(disposed,farTextures.length);assert.deepEqual(b.collisionBoxes,original,'Disposal removes every added collider');
 }
-const moon=context.CourtyardArchitecture.build({THREE,index:20,title:'Moon',zone:0});
+const moon=context.IslandArchitecture.build({THREE,index:20,title:'Moon',zone:0});
 const moonFaces=[];moon.root.traverse(m=>{if(m.userData.readingPanel)moonFaces.push(m);});
 const maps=moonFaces.map(m=>m.material.map);
-const mc=api.attach({THREE,building:moon,index:20,preview:context.CourtyardReadingCatalog[20]});
+const mc=api.attach({THREE,building:moon,index:20,preview:context.IslandReadingCatalog[20]});
 assert(mc.integrated);assert.equal(mc.content.coverage,'anonymized');assert.deepEqual(moonFaces.map(m=>m.material.map),maps);
 assert(!moon.root.getObjectByName('inscription-window-left-jamb'),'Moon Snow keeps its original authored windows');
 const report={passed:true,validation:'GPU-free geometry and source regression; browser/WebGL not run',framedSurfaces:rows.length,rows,moonSnowUnchanged:true};

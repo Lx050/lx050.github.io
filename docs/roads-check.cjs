@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Independent exact-runtime road acceptance. Run: node docs/roads-check.cjs
  * Baseline: ROADS_ROOT=/tmp/courtyard-road-baseline node docs/roads-check.cjs --baseline
  * Uses real Three.js triangles and the unmodified production walker. Not WebGL,

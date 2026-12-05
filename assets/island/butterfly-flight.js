@@ -13,5 +13,5 @@
     }
     return flight;
   }
-  global.CourtyardButterflyFlight=Object.freeze({create,step,period:PERIOD,minHeight:BASE_HEIGHT-AMPLITUDE,maxHeight:BASE_HEIGHT+AMPLITUDE});
+  global.IslandButterflyFlight=Object.freeze({create,step,period:PERIOD,minHeight:BASE_HEIGHT-AMPLITUDE,maxHeight:BASE_HEIGHT+AMPLITUDE});
 })(typeof window==='undefined'?globalThis:window);

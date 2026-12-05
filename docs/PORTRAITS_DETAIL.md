@@ -20,7 +20,7 @@
 
 108个Blender构件、4,752三角面，按木、铜、石合为3个材质批次。冠顶三角形坐标独立重复：x=左右符号×3.27，z=-8.15+3.26×间序，端点为y6.45/z±1.4，顶点y8.2/z中心。每根梁为闭合倒角实体，运行时直接采用Blender导出的同一三角网格并缓存共享。
 
-源码仅增加 `CourtyardPortraitsDetail.attach(b)` 一个挂接点。原活动细节的远距LOD保持，本轮新增的共同建筑轮廓保持远处可见。本地可编辑源为 `qa-results/portraits/portraits-detail.blend`，实际运行时CPU装配为 `portraits-runtime-assembly.blend`；模型、导出与临时记录不提交仓库。
+源码仅增加 `IslandPortraitsDetail.attach(b)` 一个挂接点。原活动细节的远距LOD保持，本轮新增的共同建筑轮廓保持远处可见。本地可编辑源为 `qa-results/portraits/portraits-detail.blend`，实际运行时CPU装配为 `portraits-runtime-assembly.blend`；模型、导出与临时记录不提交仓库。
 
 ## 验证与边界
 

@@ -639,7 +639,7 @@
     }
   }
 
-  global.CourtyardReadingPanels = Object.freeze({attach, attachButterfly, update, version: '2.2.0',
+  global.IslandReadingPanels = Object.freeze({attach, attachButterfly, update, version: '2.2.0',
     limits: Object.freeze({maxPanelsPerBuilding: MAX_PANELS, maxLiveTextures: MAX_TEXTURES,
       textureWidth: TEXTURE_WIDTH, textureHeight: TEXTURE_HEIGHT, bodyRadius: BODY_RADIUS})});
 })(typeof window !== 'undefined' ? window : globalThis);

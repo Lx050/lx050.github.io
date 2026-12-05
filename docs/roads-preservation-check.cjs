@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Pin every unrelated production file and stable behavior to the approved
  * pre-road main 6804656. Old source/geometry fixtures remain untouched. */
 'use strict';

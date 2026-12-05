@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Exact-runtime geometry audit and Blender review export for building22. */
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
@@ -11,7 +12,7 @@ function load(old){
   }
   return c;
 }
-const c=load(false),old=load(true),make=context=>context.CourtyardArchitecture.build({THREE:T,index:22,title:'碑拓研究馆',zone:2});
+const c=load(false),old=load(true),make=context=>context.IslandArchitecture.build({THREE:T,index:22,title:'碑拓研究馆',zone:2});
 const b=make(c),before=make(old);b.root.updateMatrixWorld(true);
 const detail=b.root.getObjectByName('rubbing-blender-static'),overlay=b.root.getObjectByName('reversible-readability-overlay'),moving=b.root.getObjectByName('rubbing-blender-overlay');
 assert(detail&&overlay&&moving,'both Blender sections and the original overlay exist');
@@ -23,7 +24,7 @@ for(const group of [detail,moving])for(const mesh of group.children){
   for(const value of [...p.array,...n.array])assert(Number.isFinite(value),'finite positions and normals');
   for(let i=0;i<p.count;i+=3){const a=new T.Vector3().fromBufferAttribute(p,i),v=new T.Vector3().fromBufferAttribute(p,i+1),w=new T.Vector3().fromBufferAttribute(p,i+2);assert(v.sub(a).cross(w.sub(a)).length()>1e-9,'nondegenerate Blender triangle');}
 }
-assert.equal(triangles,c.CourtyardRubbingDetail.data.sections.static.triangles+c.CourtyardRubbingDetail.data.sections.overlay.triangles);assert(triangles<20000,'detail triangle budget');
+assert.equal(triangles,c.IslandRubbingDetail.data.sections.static.triangles+c.IslandRubbingDetail.data.sections.overlay.triangles);assert(triangles<20000,'detail triangle budget');
 assert(new T.Box3().setFromObject(detail).min.y>=0,'details stay above the floor');
 // Each folded segment has a real upper and lower skin, exactly 16 cm apart.
 let roofRays=0;
@@ -91,5 +92,5 @@ const meshes=[];b.root.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attri
   }
 });
 fs.writeFileSync(out+'/runtime-assembly.json',JSON.stringify(meshes));
-const result={passed:true,building:22,baseline,staticParts:c.CourtyardRubbingDetail.data.sections.static.parts,overlayParts:c.CourtyardRubbingDetail.data.sections.overlay.parts,triangles,calls,roofLeaves:16,roofVerticalThicknessMetres:.16,roofRays,referenceCarriers:carriers.length,immutableDatum:true,originalLowerExhibits:originalRows.length,proposalGapsPreserved:true,overlayTravelMetres:.96,checkedPhases:phases.length,overlayBounds,aisleSamples,headroomRays,sharedGeometry:true,exportedMeshes:meshes.length};
+const result={passed:true,building:22,baseline,staticParts:c.IslandRubbingDetail.data.sections.static.parts,overlayParts:c.IslandRubbingDetail.data.sections.overlay.parts,triangles,calls,roofLeaves:16,roofVerticalThicknessMetres:.16,roofRays,referenceCarriers:carriers.length,immutableDatum:true,originalLowerExhibits:originalRows.length,proposalGapsPreserved:true,overlayTravelMetres:.96,checkedPhases:phases.length,overlayBounds,aisleSamples,headroomRays,sharedGeometry:true,exportedMeshes:meshes.length};
 fs.writeFileSync(out+'/checks.json',JSON.stringify(result,null,2));console.log(result);

@@ -11,7 +11,7 @@ const context = {THREE, console, document: {createElement() { const canvas = {wi
 context.window = context; vm.createContext(context);
 const hashes = {};
 for (const file of scripts) {const code = fs.readFileSync(path.join(root, file), 'utf8'); hashes[file] = crypto.createHash('sha256').update(code).digest('hex'); new vm.Script(code, {filename: file}).runInContext(context);}
-const building = context.CourtyardArchitecture.build({THREE, index: 20, title: '月雪', zone: 1});
+const building = context.IslandArchitecture.build({THREE, index: 20, title: '月雪', zone: 1});
 const failures = [], checks = [];
 function check(passed, name, data) {checks.push({name, passed: !!passed, data}); if (!passed) failures.push({name, data});}
 function intersects(a, b, box, radius) {

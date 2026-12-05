@@ -410,5 +410,5 @@
     return Object.freeze({setMode, setWind(value) { wind = Math.max(0, Math.min(2, Number(value) || 0)); return wind; },
       update, inspect, sampleShelter, invalidateShelter, bindSurfaces, dispose, get root() { return root; }, get mode() { return mode; }});
   }
-  global.CourtyardWeather = Object.freeze({create, modes: MODES.slice()});
+  global.IslandWeather = Object.freeze({create, modes: MODES.slice()});
 })(window);

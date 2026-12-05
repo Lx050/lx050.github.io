@@ -22,7 +22,7 @@
 
 新增高位挑檐在原建筑finish完成后挂入，保留原width/depth供既有地面阅读台自动布局使用，同时将metadata.bounds和height更新为包含真实木檐的范围；运行时再计算完整剔除包围盒，避免挑檐尺寸挪动原阅读台。
 
-源文件只在 `assets/content-creation-care.js` 的building1增加一个 `CourtyardHuayunDetail.attach(b)`。本地可编辑模型为 `qa-results/huayun/huayun-detail.blend`，实际运行时装配为 `qa-results/huayun/huayun-runtime-assembly.blend`，均不提交仓库。累计资源预算见 `DETAIL_PERFORMANCE_BUDGET.md`。
+源文件只在 `assets/content-creation-care.js` 的building1增加一个 `IslandHuayunDetail.attach(b)`。本地可编辑模型为 `qa-results/huayun/huayun-detail.blend`，实际运行时装配为 `qa-results/huayun/huayun-runtime-assembly.blend`，均不提交仓库。累计资源预算见 `DETAIL_PERFORMANCE_BUDGET.md`。
 
 ## 审阅范围
 

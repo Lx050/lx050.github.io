@@ -49,8 +49,8 @@ let started=false;
 function start(){if(started)return;started=true;
   // nearest buildings first: the visitor starts at building 0 and the list follows the authored order
   const jobs=pending.slice().sort((a,b)=>Math.min(...a.calls.map(c=>c.b.index??99),99)-Math.min(...b.calls.map(c=>c.b.index??99),99));
-  let i=0;const next=()=>{if(i>=jobs.length){g.CourtyardDetailLoader.done=true;return;}load(jobs[i++]).then(next);};next();next();}
-g.CourtyardDetailLoader={start,get pending(){return pending.reduce((n,p)=>n+p.calls.length,0);},done:false};
+  let i=0;const next=()=>{if(i>=jobs.length){g.IslandDetailLoader.done=true;return;}load(jobs[i++]).then(next);};next();next();}
+g.IslandDetailLoader={start,get pending(){return pending.reduce((n,p)=>n+p.calls.length,0);},done:false};
 if(document.readyState==='complete')setTimeout(start,200);else g.addEventListener('load',()=>setTimeout(start,200));
 })(window);
 `;

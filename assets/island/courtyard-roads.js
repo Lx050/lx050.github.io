@@ -50,5 +50,5 @@
   function dispose(){root.parent?.remove(root);root.traverse(o=>o.geometry?.dispose());owned.forEach(m=>m.dispose());}
   return{root,surfaces,corridors,inspect,dispose,mainCorridors:islandRoads?.corridors||[],metadata:{names:['通衢大道','曲径通幽','旁逸斜出'],pocketCount:pockets.length}};
  }
- global.CourtyardRoadHierarchy=Object.freeze({build,budget:BUDGET});
+ global.IslandRoadHierarchy=Object.freeze({build,budget:BUDGET});
 })(window);

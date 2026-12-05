@@ -3,7 +3,7 @@
 `assets/reading-room.js` 与 `assets/reading-room.css` 为独立、无依赖的文字阅读层。宿主页负责加载两个文件，并暂停/恢复三维运动。
 
 ```js
-const reader = CourtyardReading.install({
+const reader = IslandReading.install({
   manifestUrl: 'assets/readings/index.json',
   entries: [{ title: '作品名', url: 'https://example.com/' }],
   onOpen(index) {},

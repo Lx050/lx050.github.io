@@ -17,8 +17,8 @@
   const PAUSABLE = new Set(['process','care-relay','elder-controls','api-route','handover','quiet-timer']);
   function create(options) {
     const T = options.THREE;
-    if (!T) throw new Error('CourtyardBuildingActions requires THREE');
-    const records = options.records || [], catalog = options.catalog || global.CourtyardReadingCatalog || {};
+    if (!T) throw new Error('IslandBuildingActions requires THREE');
+    const records = options.records || [], catalog = options.catalog || global.IslandReadingCatalog || {};
     const states = new Map(), disposed = {value: false};
     const now = () => typeof options.now === 'function' ? options.now() : Date.now()/1000;
     const isReduced = () => typeof options.reducedMotion === 'function' ? options.reducedMotion() : !!options.reducedMotion;
@@ -439,5 +439,5 @@
     }
     return {apply,update,inspect,feedback,pause,resume,reset,dispose,describe(index){const spec=SPECS[Number(index)];return spec?{index:spec.index,labels:spec.labels.slice(),actions:spec.labels.map((label,phase)=>({label,description:label+' · '+(sourceGroups(spec)[phase].map(id=>(catalog[spec.index]?.sections||[]).find(x=>x.id===id)?.title).filter(Boolean).join(' / '))})),kind:spec.kind,sectionGroups:sourceGroups(spec)}:null;}};
   }
-  global.CourtyardBuildingActions = Object.freeze({create,version:'1.1.0',count:26});
+  global.IslandBuildingActions = Object.freeze({create,version:'1.1.0',count:26});
 })(typeof window!=='undefined'?window:globalThis);

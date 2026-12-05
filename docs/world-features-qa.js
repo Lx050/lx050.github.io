@@ -23,7 +23,7 @@ document.getElementById('run').onclick=()=>{
   for(const index of [13,14,15]){
    const b=records.find(b=>b.index===index),p=b.readingPanels.panels[0];
    b.readingPanels.setSection(b.readingPanels.content.sections.find(s=>s.id!=='source-note').id);
-   f.contentWindow.CourtyardReadingPanels.update([b],p.face.getWorldPosition(new f.contentWindow.THREE.Vector3()));
+   f.contentWindow.IslandReadingPanels.update([b],p.face.getWorldPosition(new f.contentWindow.THREE.Vector3()));
    const before=p.texture?.image?.toDataURL();b.readingPanels.setSection('source-note');
    assert(p.section?.id==='source-note'&&before!==p.texture?.image?.toDataURL(),'actual source-note texture changes '+index);
   }

@@ -1,7 +1,7 @@
 /* Distance LOD for secondary moving embellishments only. Roofs and mechanisms stay intact. */
 (function (global) {
   'use strict';
-  const runtime = global.CourtyardRuntime;
+  const runtime = global.IslandRuntime;
   if (!runtime || runtime.secondaryDetailLOD) return;
   const names = new Set([
     'editor-blender-drawer', 'twinstars-blender-screen', 'causal-blender-vent',

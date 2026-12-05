@@ -7,7 +7,7 @@ Audit: 2026-10-20. Existing eight buildings measured at commit `18663b90b871c9a2
 
 The audit instantiates the actual builders using vendored Three.js r128, counts indexed/non-indexed triangles with InstancedMesh multiplicity, and counts material draw batches. Moving prototypes are counted at their actual multiplicity. These are **assembly budgets**, not browser/GPU frame measurements. Figures exclude subsequently attached reading panels, unrelated scenery and postprocessing. Frustum culling, existing fine-joinery LOD and shadows change actual frame costs. Gzip figures below use local Node.js zlib.gzipSync at level 9, not observed HTTP transfers; other compressor versions can produce different byte counts.
 
-All eight legacy Blender assemblies were outside `b.detail`. Existing `CourtyardRuntime.update` only distance-hides `b.detail` at 30m in light quality and 58m otherwise. Whole crafted buildings remain visible when within 22m or intersecting the camera frustum; they have no far-distance silhouette replacement. The ordinary landmark distance-LOD branch explicitly excludes crafted buildings.
+All eight legacy Blender assemblies were outside `b.detail`. Existing `IslandRuntime.update` only distance-hides `b.detail` at 30m in light quality and 58m otherwise. Whole crafted buildings remain visible when within 22m or intersecting the camera frustum; they have no far-distance silhouette replacement. The ordinary landmark distance-LOD branch explicitly excludes crafted buildings.
 
 ## Actual assembly budgets
 

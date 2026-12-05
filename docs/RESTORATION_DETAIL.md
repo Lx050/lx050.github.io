@@ -20,7 +20,7 @@
 
 静态80个构件、4,736三角面；活动观察灯4构件、176三角面。合计4,912新增三角面、4个材质批次，gzip约29KB，明显低于上一轮单馆预算。固定与活动原型按材质合批并缓存共享。
 
-`CourtyardRestorationDetail.attach(b)` 与 `attachLight(b,inspection)` 分别挂到原建筑和原观察灯节点。生成的真实三角网格直接用于Three.js；本地可编辑源为 `qa-results/restoration/restoration-detail.blend`，实际运行时CPU装配为 `restoration-runtime-assembly.blend`，均不提交仓库。
+`IslandRestorationDetail.attach(b)` 与 `attachLight(b,inspection)` 分别挂到原建筑和原观察灯节点。生成的真实三角网格直接用于Three.js；本地可编辑源为 `qa-results/restoration/restoration-detail.blend`，实际运行时CPU装配为 `restoration-runtime-assembly.blend`，均不提交仓库。
 
 ## 验证
 

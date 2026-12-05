@@ -19,13 +19,13 @@ const context={console,THREE,document:{createElement(tag){
 for(const name of ['dossier-detail','vault-detail','rss-detail','architecture','content-core','ink-detail','restoration-detail','huayun-detail','alternate-detail','content-creation-care','shield-detail','gateway-detail','reme-detail','mindcare-detail','content-services','twinstars-detail','causal-detail','versions-detail','city-detail','portraits-detail','session-detail','content-narratives','rubbing-detail','proof-detail','workshop-detail','handover-detail','content-literary','moonsnow-detail','moon-snow-garden','reading-catalog','reading-panels','building-actions','courtyard-runtime'])new vm.Script(fs.readFileSync(path.join(root,'assets/island',name+'.js'),'utf8'),{filename:name}).runInContext(context);
 const read=[],butterfly=[],records=[],originals=new Map();
 for(let index=0;index<26;index++){
- const b=index===23?{root:new THREE.Group(),index,mechanisms:[],collisionBoxes:[],metadata:{}}:context.CourtyardArchitecture.build({THREE,index,title:context.CourtyardReadingCatalog[index].title,zone:0});
+ const b=index===23?{root:new THREE.Group(),index,mechanisms:[],collisionBoxes:[],metadata:{}}:context.IslandArchitecture.build({THREE,index,title:context.IslandReadingCatalog[index].title,zone:0});
  b.index=index;b.targetOpen=.37;b.open=.37;
- const controller=context.CourtyardReadingPanels.attach({THREE,building:b,index,preview:context.CourtyardReadingCatalog[index]});if(controller)b.readingPanels=controller;
+ const controller=context.IslandReadingPanels.attach({THREE,building:b,index,preview:context.IslandReadingCatalog[index]});if(controller)b.readingPanels=controller;
  originals.set(index,{boxes:b.collisionBoxes.slice(),children:b.root.children.length,mechanisms:b.mechanisms.map(m=>({m,update:m.update,value:m.openness})),target:b.targetOpen});records.push(b);
 }
-const api=context.CourtyardBuildingActions.create({THREE,records,catalog:context.CourtyardReadingCatalog,onSection(index,id){assert(context.CourtyardReadingCatalog[index].sections.some(x=>x.id===id));read.push({index,id});const b=records[index];return b.readingPanels?.setSection?.(id)!==false;},onButterflyPhase(phase,state){butterfly.push({phase,state});}});
-assert.equal(context.CourtyardBuildingActions.count,26);
+const api=context.IslandBuildingActions.create({THREE,records,catalog:context.IslandReadingCatalog,onSection(index,id){assert(context.IslandReadingCatalog[index].sections.some(x=>x.id===id));read.push({index,id});const b=records[index];return b.readingPanels?.setSection?.(id)!==false;},onButterflyPhase(phase,state){butterfly.push({phase,state});}});
+assert.equal(context.IslandBuildingActions.count,26);
 const outcomes=[];
 for(let index=0;index<26;index++){
  const b=records[index],before=originals.get(index);assert.equal(api.describe(index).actions.length,3);
@@ -40,7 +40,7 @@ for(let index=0;index<26;index++){
  if(index===20)assert.equal(b.root.children.length,before.children,'Integrated moon-snow garden has zero added objects');
 }
 // Entrance-only views remain public descriptions, not invented accounts.
-for(const index of [8,9,11])assert.deepEqual(Array.from(api.describe(index).sectionGroups.flat()),Array.from(context.CourtyardReadingCatalog[index].sections,s=>s.id));
+for(const index of [8,9,11])assert.deepEqual(Array.from(api.describe(index).sectionGroups.flat()),Array.from(context.IslandReadingCatalog[index].sections,s=>s.id));
 // Twelve biographies and ten sessions can actually be reached through repeated options.
 for(const [index,phase,length]of[[13,1,10],[14,1,12],[18,1,5]]){const seen=new Set();for(let n=0;n<length;n++)seen.add(api.apply(index,phase).sectionId);assert.equal(seen.size,length,'Complete source cycle '+index);}
 // Source manuscript/uncertainty layer is reversible and the original never disappears.
@@ -93,7 +93,7 @@ api.dispose();assert(!api.apply(0,0).ok);
 for(const b of records){const before=originals.get(b.index);assert.equal(b.root.children.length,before.children,'Owned additions removed '+b.index);for(const {m,update,value}of before.mechanisms){assert.equal(m.update,update,'Original motion restored');if(controlled.has(m))assert.equal(m.openness,value,'Original phase restored '+b.index);}}
 // Reduced motion presents each selected state instantly and stays static thereafter.
 let reduce=true;
-const reduced=context.CourtyardBuildingActions.create({THREE,records,reducedMotion:()=>reduce,onSection(){return true;}});
+const reduced=context.IslandBuildingActions.create({THREE,records,reducedMotion:()=>reduce,onSection(){return true;}});
 for(const phase of [0,1,2]){
  reduced.apply(19,phase);const z=carriage.position.z;assert(!reduced.inspect(19).playing,'Reduced handover never starts playback');
  for(let n=0;n<120;n++){reduced.update(1/60);for(const m of records[19].mechanisms)m.update(.1,1/60);}
@@ -104,7 +104,7 @@ reduce=false;reduced.apply(19,0);reduced.apply(19,1);reduced.update(1);assert(re
 reduce=true;reduced.update(1/60);assert(!reduced.inspect(19).playing,'Live preference change stops playback');
 const reducedZ=carriage.position.z;for(let n=0;n<30;n++)reduced.update(1/60);assert.equal(carriage.position.z,reducedZ);reduced.dispose();
 // Wall-clock catch-up expires time-limited events even after a suspended frame loop.
-let time=1000;const timed=context.CourtyardBuildingActions.create({THREE,records,now:()=>time,onSection(){return true;}});
+let time=1000;const timed=context.IslandBuildingActions.create({THREE,records,now:()=>time,onSection(){return true;}});
 timed.apply(12,1);time+=9;timed.update(.016);assert.equal(timed.inspect(12).remaining,0);
 timed.apply(24,0);time+=59.2;timed.update(.016);assert(Math.abs(timed.inspect(24).remaining-120.8)<1e-6);
 assert(!texts.some(t=>/\d:60/.test(t)),'No impossible timer seconds');timed.dispose();

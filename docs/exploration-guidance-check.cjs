@@ -11,10 +11,10 @@ function fixture(options = {}) { return Guidance.create({geography:G, ...options
 function inspect(guide, p, mode = 'WALK', extra = {}) { return guide.describe({position:copy(p), surface:support(p), mode, yaw:0, ...extra}); }
 
 test('CommonJS and browser globals expose the same pure API', () => {
-  assert.equal(globalThis.CourtyardExplorationGuidance, Guidance);
+  assert.equal(globalThis.IslandExplorationGuidance, Guidance);
   const context = vm.createContext({window:{}});
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../assets/island/exploration-guidance.js'), 'utf8'), context);
-  assert.equal(typeof context.window.CourtyardExplorationGuidance.create, 'function');
+  assert.equal(typeof context.window.IslandExplorationGuidance.create, 'function');
   assert.throws(() => Guidance.create({geography:{}}), /geography/);
 });
 

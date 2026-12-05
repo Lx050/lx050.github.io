@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Independent CPU audit of actual building 7: watertight book ribs, uninterrupted
    original content/motion, analytic full-angle swept bounds and continuous routes.
    This does not run a browser, navigation controls, GPU frames or structural analysis. */
@@ -9,7 +10,7 @@ function load(old){
  const c={console,document:{createElement(){return{width:0,height:0,getContext(){return new Proxy({measureText:t=>({width:String(t).length*10}),createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>o[k]||(()=>{})});}};}}};c.window=c;vm.createContext(c);
  for(const n of [...(!old?['dossier-detail','vault-detail','rss-detail']:[]),'architecture','content-core',...(!old?['shield-detail']:[]),...(!old?['gateway-detail']:[]),...(!old?['reme-detail']:[]),...(!old?['mindcare-detail']:[]),'content-services','reading-catalog','reading-panels']){const file='assets/island/'+n+'.js',source=old?cp.execFileSync('git',['-C',root,'show',baseline+':'+String(file).replace('assets/island/','assets/')],{encoding:'utf8',maxBuffer:32*1024*1024}):fs.readFileSync(root+'/'+file,'utf8');vm.runInContext(source,c,{filename:file});}return c;
 }
-const now=load(false),old=load(true),build=c=>c.CourtyardArchitecture.build({THREE:T,index:7,title:'金陵专利局',zone:0});
+const now=load(false),old=load(true),build=c=>c.IslandArchitecture.build({THREE:T,index:7,title:'金陵专利局',zone:0});
 const b=build(now),before=build(old),detail=b.root.getObjectByName('shield-blender-static');assert(detail&&detail.parent===b.root);
 const extra=o=>{for(let p=o;p;p=p.parent)if(p.name==='shield-blender-static')return true;return false;};
 const hash=value=>crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -18,8 +19,8 @@ function eachMesh(building,fn){building.root.updateMatrixWorld(true);building.ro
 function originalState(building){const rows=[];eachMesh(building,(o,matrix,i)=>{if(extra(o))return;rows.push({name:o.name,instance:i,attrs:Object.fromEntries(Object.entries(o.geometry.attributes).map(([k,a])=>[k,{itemSize:a.itemSize,normalized:a.normalized,array:Array.from(a.array)}])),index:o.geometry.index?Array.from(o.geometry.index.array):null,groups:o.geometry.groups,matrix:matrix.toArray(),materials:(Array.isArray(o.material)?o.material:[o.material]).map(materialState),visible:o.visible,castShadow:o.castShadow,receiveShadow:o.receiveShadow});});return rows;}
 function trianglesOf(building,predicate=()=>true){const all=[];eachMesh(building,(o,matrix,i)=>{if(!predicate(o))return;const p=o.geometry.attributes.position,index=o.geometry.index;for(let j=0;j<(index?index.count:p.count);j+=3){const points=[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(p,index?index.getX(j+k):j+k).applyMatrix4(matrix));all.push({points,triangle:new T.Triangle(...points),box:new T.Box3().setFromPoints(points),name:o.name,instance:i,object:o});}});return all;}
 // Export the actual production assembly with its address plaque and attached reading rest.
-const reading=now.CourtyardReadingPanels.attach({THREE:T,building:b,index:7,preview:now.CourtyardReadingCatalog[7]});
-const oldReading=old.CourtyardReadingPanels.attach({THREE:T,building:before,index:7,preview:old.CourtyardReadingCatalog[7]});assert(reading&&oldReading);
+const reading=now.IslandReadingPanels.attach({THREE:T,building:b,index:7,preview:now.IslandReadingCatalog[7]});
+const oldReading=old.IslandReadingPanels.attach({THREE:T,building:before,index:7,preview:old.IslandReadingCatalog[7]});assert(reading&&oldReading);
 for(const m of b.mechanisms)m.articulate(.5);const meshes=[];
 eachMesh(b,(o,matrix)=>{const p=o.geometry.attributes.position,index=o.geometry.index,m=Array.isArray(o.material)?o.material[0]:o.material,verts=[],faces=[];for(let j=0;j<p.count;j++){const v=new T.Vector3().fromBufferAttribute(p,j).applyMatrix4(matrix);verts.push([v.x,-v.z,v.y]);}for(let j=0;j<(index?index.count:p.count);j+=3)faces.push(index?[index.getX(j),index.getX(j+1),index.getX(j+2)]:[j,j+1,j+2]);meshes.push({name:o.name,verts,faces,color:m.color.toArray(),opacity:m.opacity,metalness:m.metalness,roughness:m.roughness});});
 fs.writeFileSync(out+'/runtime-assembly.json',JSON.stringify(meshes));console.log('CPU runtime assembly exported:',meshes.length,'meshes/instances; canvas texture pixels are not rendered');

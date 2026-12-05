@@ -11,7 +11,7 @@ function fixture(surfaces) {
   camera.position.set(0, 2.7, 6.5); camera.lookAt(0, 1.6, 0); camera.updateMatrixWorld(); scene.add(player);
   // Surface integration must not scan the island, even when material state changes.
   scene.traverse = () => { throw new Error('Weather surfaces may not traverse the scene'); };
-  return {scene, weather: context.window.CourtyardWeather.create({THREE, scene, camera, player, surfaces})};
+  return {scene, weather: context.window.IslandWeather.create({THREE, scene, camera, player, surfaces})};
 }
 function material(color = 0x718379, roughness = .94) {
   const m = new THREE.MeshStandardMaterial({color, roughness, metalness: .02, transparent: true, opacity: .93});

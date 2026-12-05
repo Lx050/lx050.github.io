@@ -297,7 +297,7 @@ test('actual land facets keep submerged shoreline below the dry-support threshol
 test('browser global and Node exports expose identical surface behavior', () => {
   const context = { window: {} };
   vm.runInNewContext(fs.readFileSync(require.resolve('../assets/island/exploration-surfaces.js'), 'utf8'), context);
-  const browser = context.window.CourtyardExplorationSurfaces;
+  const browser = context.window.IslandExplorationSurfaces;
   assert.deepEqual(Object.keys(browser).sort(), Object.keys(S).sort());
   for (const api of [S, browser]) {
     const index = api.create(4); index.add(flat(7), { islandId: 'same' });

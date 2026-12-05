@@ -18,7 +18,7 @@
 
 本轮共82个闭合实体、2,384三角面，雪松与铜色2个静态批次。左侧12根短柱延伸承接原柱，成对开放斜杆托起一条20.1 m连续木脊；右侧仅在原有屋面上形成9个独立框口，保留原不等高顺序。空心套筒包覆实际穿檐位置，斜杆避开原灯脊玻璃、铜盖及其细包边。近景审阅后，斜杆侧面各内缩10 mm，工具框头侧面各外挑20 mm；60处真实接合面检测确认错台，消除原先新构件之间的共面黑斑。
 
-实际 Blender 三角网格由 `assets/session-detail.js` 接入。`assets/content-narratives.js` 只在 building13 增加一个 `CourtyardSessionDetail.attach(b)`；新增组在原布局完成后挂入，原 width/depth 与阅读位置保留，实际包围盒和高度包含新构件。
+实际 Blender 三角网格由 `assets/session-detail.js` 接入。`assets/content-narratives.js` 只在 building13 增加一个 `IslandSessionDetail.attach(b)`；新增组在原布局完成后挂入，原 width/depth 与阅读位置保留，实际包围盒和高度包含新构件。
 
 可编辑模型和运行时装配留在 `qa-results/session/`，大模型不提交仓库；仓库保留生成脚本、运行时网格及三张代表审阅图。累计预算见 `DETAIL_PERFORMANCE_BUDGET.md`。
 

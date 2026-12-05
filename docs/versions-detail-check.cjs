@@ -1,3 +1,4 @@
+require('./legacy-names.cjs');
 /* Exact-runtime add-only building18 audit; no browser or GPU required. */
 'use strict';
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
@@ -9,12 +10,12 @@ function load(old){
     const file='assets/island/'+name+'.js',source=old?cp.execFileSync('git',['-C',root,'show',baseline+':'+String(file).replace('assets/island/','assets/')],{encoding:'utf8',maxBuffer:32*1024*1024}):fs.readFileSync(root+'/'+file,'utf8');vm.runInContext(source,c,{filename:file});
   }return c;
 }
-const c=load(false),old=load(true),make=context=>context.CourtyardArchitecture.build({THREE:T,index:18,title:'思想者的五个版本',zone:2});
+const c=load(false),old=load(true),make=context=>context.IslandArchitecture.build({THREE:T,index:18,title:'思想者的五个版本',zone:2});
 const b=make(c),before=make(old);b.root.updateMatrixWorld(true);
 const detail=b.root.getObjectByName('versions-blender-static'),registers=b.root.getObjectByName('five-retained-proof-layers');assert(detail&&registers,'static geometry and original five-draft mechanism exist');assert.equal(detail.parent,b.root);
 const screens=[];registers.traverse(o=>{if(o.name==='versions-blender-screen')screens.push(o);});assert.equal(screens.length,5,'five details attached to five original proof pivots');
 for(const screen of screens)assert(/^retained-draft-[1-5]$/.test(screen.parent.name),'each screen detail belongs to its original pivot');
-const sections=c.CourtyardVersionsDetail.data.sections;assert.deepEqual(Object.keys(sections).sort(),['screen','static']);let triangles=0,calls=0;
+const sections=c.IslandVersionsDetail.data.sections;assert.deepEqual(Object.keys(sections).sort(),['screen','static']);let triangles=0,calls=0;
 for(const group of [detail,...screens])for(const mesh of group.children){assert(mesh.isMesh,'material batch is a mesh');calls++;const p=mesh.geometry.attributes.position,n=mesh.geometry.attributes.normal;triangles+=p.count/3;assert.equal(p.count%3,0);assert.equal(n.count,p.count);
   for(const value of [...p.array,...n.array])assert(Number.isFinite(value),'finite positions and normals');for(let i=0;i<p.count;i+=3){const a=new T.Vector3().fromBufferAttribute(p,i),v=new T.Vector3().fromBufferAttribute(p,i+1),w=new T.Vector3().fromBufferAttribute(p,i+2);assert(v.sub(a).cross(w.sub(a)).length()>1e-9,'nondegenerate Blender triangle');}}
 assert.equal(triangles,sections.static.triangles+5*sections.screen.triangles);assert(triangles<20000,'whole-building detail triangle budget');assert(new T.Box3().setFromObject(detail).min.y>=0,'details stay above the floor');
@@ -45,7 +46,7 @@ const matched=new Set(),portalReports=[];for(const solid of portalSolids){const 
   const center=solid.bounds.getCenter(new T.Vector3()),expected=expectedSolids.reduce((a,b)=>a.center.distanceTo(center)<b.center.distanceTo(center)?a:b);assert(!matched.has(expected),'one actual solid per independently expected portal member');matched.add(expected);
   for(const v of vertices.values())assert(expected.vertices.some(w=>w.distanceTo(v)<3e-5),'actual portal vertex follows original station/height/outer width and exact folded bevelled profile');for(const v of expected.vertices)assert([...vertices.values()].some(w=>w.distanceTo(v)<3e-5),'complete independent portal profile vertices');
   portalReports.push({layer:expected.layer,kind:expected.kind,segment:expected.segment,triangles:solid.faces.length,vertices:vertices.size,edges:edges.size,volume,min:solid.bounds.min.toArray(),max:solid.bounds.max.toArray()});}
-assert.equal(matched.size,25);assert.equal(c.CourtyardVersionsDetail.data.portalProfiles.length,5);
+assert.equal(matched.size,25);assert.equal(c.IslandVersionsDetail.data.portalProfiles.length,5);
 let portalSectionRays=0;const portalMeshes=detail.children.filter(m=>m.name==='versions-static-cedar');for(let n=0;n<5;n++){const z=-8.2+n*3.28,crest=heights[n]+2.6;for(const x of [-2,-1,0,1,2]){const top=new T.Raycaster(new T.Vector3(x,12,z),new T.Vector3(0,-1,0),0,6).intersectObjects(portalMeshes,false)[0],bottom=new T.Raycaster(new T.Vector3(x,7,z),new T.Vector3(0,1,0),0,5).intersectObjects(portalMeshes,false)[0];assert(top&&bottom,'actual central portal top and underside hit');assert(near(top.point.y,crest+.26)&&near(bottom.point.y,crest-.26),'actual 52 cm deep central girder follows original layer height');portalSectionRays+=2;}}
 assert(new T.Box3().setFromObject(detail).max.z<6.2,'no new geometry fills the sixth unfinished bay');let openBayRays=0;for(let x=-7.5;x<=7.5;x+=.5)for(let z=6.3;z<=9.8;z+=.5){assert.equal(new T.Raycaster(new T.Vector3(x,3,z),new T.Vector3(0,1,0),0,10).intersectObject(detail,true).length,0,'new geometry leaves next bay unroofed');openBayRays++;}
 
@@ -72,7 +73,7 @@ let aisleSamples=0,branchSamples=0,headroomRays=0;const pathReports=[],sides=new
 for(const route of paths){for(const box of b.collisionBoxes)if(box.min.y<1.8&&box.max.y>.12)assert(!segmentBlocked(route.from,route.to,box,.38),route.name+' continuous body clearance '+JSON.stringify({route,box:[box.min.toArray(),box.max.toArray()],part:box.userData}));const[x0,z0]=route.from,[x1,z1]=route.to,length=Math.hypot(x1-x0,z1-z0);let samples=0;for(let step=0;step<=Math.ceil(length/.1);step++){const f=Math.min(1,step*.1/length),x=x0+(x1-x0)*f,z=z0+(z1-z0)*f;samples++;headroomRays++;assert.equal(new T.Raycaster(new T.Vector3(x,.15,z),new T.Vector3(0,1,0),0,2.25).intersectObject(b.root,true).length,0,route.name+' actual mesh clearance at '+x+','+z);}if(route.name==='central-through-route')aisleSamples+=samples;else branchSamples+=samples;pathReports.push({...route,samples});}
 for(const [material,side]of sides)material.side=side;
 // Attach the production reading surfaces to separate builds and preserve their exact placements.
-const textBuilding=make(c),textBaseline=make(old),reading=c.CourtyardReadingPanels.attach({THREE:T,building:textBuilding,index:18,preview:c.CourtyardReadingCatalog[18]}),oldReading=old.CourtyardReadingPanels.attach({THREE:T,building:textBaseline,index:18,preview:old.CourtyardReadingCatalog[18]});
+const textBuilding=make(c),textBaseline=make(old),reading=c.IslandReadingPanels.attach({THREE:T,building:textBuilding,index:18,preview:c.IslandReadingCatalog[18]}),oldReading=old.IslandReadingPanels.attach({THREE:T,building:textBaseline,index:18,preview:old.IslandReadingCatalog[18]});
 assert(reading&&oldReading&&reading.panels.length===1,'original supported reading rest');assert.equal(JSON.stringify(textBuilding.metadata.readingPanels),JSON.stringify(textBaseline.metadata.readingPanels),'unchanged original reading placements and source sections');assert.equal(digest(originals(textBuilding)),digest(originals(textBaseline)),'all original runtime meshes including attached text surfaces preserved');
 const textFaces=[];textBuilding.root.traverse(o=>{if(o.isMesh&&o.geometry.type==='PlaneGeometry'&&(o.material.map||reading.faces.includes(o))&&!additions(o))textFaces.push(o);});assert.equal(textFaces.length,2,'original address plaque and reading-rest face');
 const textDetails=[];textBuilding.root.traverse(o=>{if(o.name==='versions-blender-static'||o.name==='versions-blender-screen')textDetails.push(o);});let textClearanceRays=0;

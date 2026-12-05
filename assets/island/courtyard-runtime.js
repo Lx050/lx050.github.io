@@ -23,5 +23,5 @@ function blocked(THREE,records,x,z,y,r=.38,h=1.7){
 let viewFrustum=null,viewMatrix=null;
 function update(records,position,dt,lightQuality,camera){if(camera){if(!viewFrustum){viewFrustum=new global.THREE.Frustum();viewMatrix=new global.THREE.Matrix4();}viewMatrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);viewFrustum.setFromProjectionMatrix(viewMatrix);}
  for(const b of records){const d=Math.hypot(position.x-b.origin.x,position.z-b.origin.z);if(camera)b.root.visible=d<22||viewFrustum.intersectsBox(b.cullBounds);if(b.detail)b.detail.visible=d<(lightQuality?30:58);b.open+=(b.targetOpen-b.open)*(1-Math.exp(-5*dt));for(const m of b.mechanisms){if(typeof m.update==='function')m.update(b.open,dt);else if(typeof m.articulate==='function')m.articulate(b.open);}}}
-global.CourtyardRuntime={bounds,register,blocked,update};
+global.IslandRuntime={bounds,register,blocked,update};
 })(window);
