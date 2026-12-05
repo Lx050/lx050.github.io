@@ -9,6 +9,8 @@ Errors (exit code 1) block publishing; warnings are things still to fill in.
 Checks, beyond JSON Schema (needs `pip install jsonschema`, skipped with a warning if missing):
   - ids unique within works, media, CV records and orgs; aliases do not collide
   - every reference resolves: districts, tags, media, works, orgs, posters, view patterns
+  - every address in 旧庭院's list of places (assets/island/links.js) is a work's link in works.json,
+    or is listed in ISLAND_ONLY with the reason; works the island does not show are reported
   - localized text has every required locale (zh-Hans + en); empty strings are reported as to-do
   - repo: media files exist on disk
   - nothing that looks private (phone numbers, ID numbers, street addresses) is in the public CV
@@ -251,11 +253,45 @@ def check_cv(cv, label, work_ids, tag_ids, media_ids, strict):
     scan_private({k: v for k, v in cv.items() if k != '$schema'}, label)
 
 
+# Addresses 旧庭院 shows that are not portfolio works, and why.
+ISLAND_ONLY = {
+    'https://nuanling.maniforld.com/app/': '暖聆 的应用页，作品集里属于 暖聆 一件',
+    'https://rss.maniforld.com': '自托管的 RSS 阅读服务，不是作品',
+    'https://vault.maniforld.com': '自托管的 Vaultwarden 密码库，不是作品',
+    'https://github.com/Lx050': 'GitHub 主页，不是作品',
+}
+# On the island, not yet decided whether it belongs in works.json: reported as a warning, not an error.
+ISLAND_PENDING = {'https://k.playe.top'}
+
+
+def norm_url(u):
+    return u.rstrip('/') if u.count('/') <= 3 else u
+
+
+def check_island_links(works):
+    src = (ROOT / 'assets/island/links.js').read_text(encoding='utf-8')
+    places = re.findall(r"\{zone:\d+,title:'([^']*)',desc:'[^']*',url:'([^']*)'", src)
+    if not places:
+        err('assets/island/links.js', 'no places found')
+        return
+    listed = {norm_url(u) for w in works.get('works', []) for u in (w.get('links') or {}).values() if isinstance(u, str)}
+    island = set()
+    for title, url in places:
+        island.add(norm_url(url))
+        if norm_url(url) in listed or url in ISLAND_ONLY:
+            continue
+        (warn if url in ISLAND_PENDING else err)('assets/island/links.js', f'{title} ({url}) is not a link of any work in works.json; add the work or list it in ISLAND_ONLY with the reason')
+    missing = [w['id'] for w in works.get('works', []) if w.get('links') and not any(norm_url(u) in island for u in w['links'].values() if isinstance(u, str))]
+    if missing:
+        warn('assets/island/links.js', f'{len(missing)} work(s) with a link have no place on the island: ' + ', '.join(missing))
+
+
 def main():
     example = '--example' in sys.argv
     works, media, cv = load('works.json'), load('media.json'), load('cv.json')
     if works:
         schema_check(works, 'works.schema.json', 'works.json')
+        check_island_links(works)
     if media:
         schema_check(media, 'media.schema.json', 'media.json')
     if cv:
