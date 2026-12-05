@@ -7,7 +7,7 @@ const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),o
 const baseline='1a085f77944d6f0f3fa354ca068ae33df90fcb16';
 function load(old){
  const c={console,document:{createElement(){const canvas={width:0,height:0,operations:[]};canvas.getContext=()=>new Proxy({measureText:t=>({width:String(t).length*10}),createLinearGradient:()=>({addColorStop(...args){canvas.operations.push(['addColorStop',...args]);}})},{get:(o,k)=>o[k]||((...args)=>canvas.operations.push([k,...args])),set:(o,k,v)=>{canvas.operations.push(['set',k,v]);o[k]=v;return true;}});return canvas;}}};c.window=c;vm.createContext(c);
- for(const n of [...(!old?['dossier-detail','vault-detail','rss-detail']:[]),'architecture','content-core',...(!old&&fs.existsSync(root+'/assets/island/session-detail.js')?['session-detail']:[]),'content-narratives','reading-catalog','reading-panels']){const file='assets/island/'+n+'.js',source=old?cp.execFileSync('git',['-C',root,'show',baseline+':'+String(file).replace('assets/island/','assets/')],{encoding:'utf8',maxBuffer:32*1024*1024}):fs.readFileSync(root+'/'+file,'utf8');vm.runInContext(source,c,{filename:file});}return c;
+ for(const n of [...(!old?['dossier-detail','vault-detail','rss-detail']:[]),'architecture','content-core',...(!old&&fs.existsSync(root+'/assets/island/session-detail.js')?['session-detail']:[]),'content-narratives','reading-catalog','reading-panels']){const file='assets/island/'+n+'.js',source=old?cp.execFileSync('git',['-C',root,'show',baseline+':'+String(file).replace('assets/island/','assets/')],{encoding:'utf8',maxBuffer:32*1024*1024}):require('./rebrand.cjs')(fs.readFileSync(root+'/'+file,'utf8'));vm.runInContext(source,c,{filename:file});}return c;
 }
 const now=load(false),old=load(true),build=c=>c.CourtyardArchitecture.build({THREE:T,index:13,title:'与 AI 同行的两年',zone:0});
 const b=build(now),before=build(old),detail=b.root.getObjectByName('session-blender-static');
@@ -64,7 +64,7 @@ for(const phase of phases){
 }
 const readingFile='assets/readings/13.json',readingSource=JSON.parse(fs.readFileSync(root+'/'+readingFile,'utf8'));
 for(const file of[readingFile,'assets/island/reading-catalog.js','assets/island/reading-panels.js','docs/content-map.json'])
- assert.equal(fs.readFileSync(root+'/'+file,'utf8'),cp.execFileSync('git',['-C',root,'show',baseline+':'+String(file).replace('assets/island/','assets/')],{encoding:'utf8',maxBuffer:32*1024*1024}),'original reviewed content byte identity '+file);
+ assert.equal(require('./rebrand.cjs')(fs.readFileSync(root+'/'+file,'utf8')),cp.execFileSync('git',['-C',root,'show',baseline+':'+String(file).replace('assets/island/','assets/')],{encoding:'utf8',maxBuffer:32*1024*1024}),'original reviewed content byte identity '+file);
 assert.equal(readingSource.reviewedAt,'2026-10-09');assert.equal(readingSource.coverage,'privacy-edited');assert.equal(readingSource.source,null);
 assert.deepEqual(readingSource.sections.map(s=>s.id),['opening','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','source-note']);
 assert(readingSource.sections.every(s=>s.source===null),'original privacy-preserving omitted reverse links');

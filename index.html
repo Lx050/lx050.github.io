@@ -14,17 +14,17 @@
 <meta property="og:url" content="https://maniforld.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://maniforld.com/assets/share/home.jpg?v=25639e04">
+<meta property="og:image" content="https://maniforld.com/assets/share/home.jpg?v=e423ec25">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="梁博星 · maniforld">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="梁博星 · maniforld">
 <meta name="twitter:description" content="梁博星（maniforld）的个人站：作品集、文章、轨迹、照片，以及一座可以走进去的 3D 灯港。">
-<meta name="twitter:image" content="https://maniforld.com/assets/share/home.jpg?v=25639e04">
+<meta name="twitter:image" content="https://maniforld.com/assets/share/home.jpg?v=e423ec25">
 <meta itemprop="name" content="梁博星 · maniforld">
 <meta itemprop="description" content="梁博星（maniforld）的个人站：作品集、文章、轨迹、照片，以及一座可以走进去的 3D 灯港。">
-<meta itemprop="image" content="https://maniforld.com/assets/share/home.jpg?v=25639e04">
+<meta itemprop="image" content="https://maniforld.com/assets/share/home.jpg?v=e423ec25">
 <script>
 // 旧链接：庭院深链交给 island.html，原作品集的页内锚点交给 works/
 (function () {
@@ -137,7 +137,7 @@ window.PORTFOLIO_READY.then(function (P) {
   $('facts').innerHTML = [
     p.city && `<li>${esc(p.city)}</li>`,
     p.email && `<li><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>`,
-    gh && `<li><a href="${esc(gh.url)}" rel="noopener">GitHub · ${esc(gh.url.replace(/^https?:\/\/github\.com\//, ''))}</a></li>`
+    gh && `<li><a href="${esc(gh.url)}" rel="noopener">GitHub · ${esc(p.handle || gh.url.replace(/^https?:\/\/github\.com\//, ''))}</a></li>`
   ].filter(Boolean).join('');
   $('contact').innerHTML = [p.email && `邮箱 <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`, gh && `<a href="${esc(gh.url)}" rel="noopener">GitHub</a>`].filter(Boolean).join(' · ');
   const v = cv.view('default'), n = t => (v.sections.find(s => s.type === t) || { records: [] }).records.length;

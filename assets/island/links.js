@@ -29,7 +29,7 @@ const LINKS = [
   {zone:2,title:'拓片',desc:'走近《拓片》，触碰文字的纹理。',url:'https://rubbing.maniforld.com',x:7,z:-3},
   {zone:2,title:'未上色的蝴蝶',desc:'为尚未上色的故事，留一点想象。',url:'https://uncolored-butterfly.maniforld.com',x:14,z:-3},
   {zone:3,title:'MindCareAI',desc:'心理健康平台，给心事一个落脚处。',url:'https://k.playe.top',x:10,z:12},
-  {zone:3,title:'GitHub',desc:'@Lx050 · 代码与想法生长的地方。',url:'https://github.com/Lx050',x:19,z:12},
+  {zone:3,title:'GitHub',desc:'Maniforld · 代码与想法生长的地方。',url:'https://github.com/Lx050',x:19,z:12},
   {zone:0,title:'AI-MAP',desc:'把撸串通道的路程，收成一张还能出发的图。',url:'https://aimap.maniforld.com',x:-48,z:-83.1},
   {zone:0,title:'我嘞个豆',desc:'拼豆图纸的工作台，一颗颗豆子自己亮起来。',url:'https://pd.maniforld.com',x:-81.4,z:-50.9},
   {zone:0,title:'席卡',desc:'给席间的每个名字，写一张刚刚好的卡片。',url:'https://xika.maniforld.com',x:-95.9,z:3.4},

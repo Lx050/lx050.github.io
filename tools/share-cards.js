@@ -6,6 +6,7 @@
 // fonts and colours in headless Chromium (Playwright), from the repository files.
 //
 //     node tools/share-cards.js            # writes assets/share/*.jpg
+//     node tools/share-cards.js --only home,works
 //
 // Run it after adding an essay or changing titles, then tools/stamp-assets.py so the
 // og:image links carry the new version (tools/build-essays.py runs that already).
@@ -101,7 +102,7 @@ function cards() {
   const list = [];
   for (const e of essays) list.push([`essay-${e.id}`, essayCard(e)]);
 
-  list.push(['home', siteCard('MANIFORLD · LX050', '梁博星', '修古画，造工具，<br>也写下身边的人。', '作品集 · 文章 · 轨迹 · 照片 · 灯港',
+  list.push(['home', siteCard('MANIFORLD', '梁博星', '修古画，造工具，<br>也写下身边的人。', '作品集 · 文章 · 轨迹 · 照片 · 灯港',
     shots(['huayun', 'rubbing', 'mosheng'], ['right:170px;top:0;transform:rotate(-3deg)', 'right:0;top:150px;transform:rotate(2.5deg)', 'right:120px;top:300px;transform:rotate(-1.5deg)']),
     '.num { font-size: 19px; letter-spacing: .22em; }')]);
 
@@ -157,7 +158,10 @@ const FIT = () => {
     return fs.existsSync(f) ? r.fulfill({ status: 200, body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: '' });
   });
   const page = await ctx.newPage();
+  // --only home,works renders just those cards; the rest stay byte-identical
+  const oi = process.argv.indexOf('--only'), only = oi > 0 ? new Set(process.argv[oi + 1].split(',')) : null;
   for (const [name, html] of list) {
+    if (only && !only.has(name)) continue;
     current = html;
     await page.goto('http://card.test/__card', { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);

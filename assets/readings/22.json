@@ -6,7 +6,7 @@
   "reviewedAt": "2026-10-09",
   "summary": "公开页面展示已知 CC0 输入的四阶段正向对照：冻结原件、固定索引检索与比对、获批后的非生成式增强、来源可回链的知识探索。这里同时收录多见证案例、中文研究报告和保留两处未裁异文的边界报告。",
   "coverage": "full-text",
-  "attribution": "画韵新生 · Rubbing to Knowledge · Lx050 公开项目",
+  "attribution": "画韵新生 · Rubbing to Knowledge · Maniforld 公开项目",
   "provenance": {
     "publicPage": "https://rubbing.maniforld.com/",
     "sourceFile": "https://github.com/Lx050/rubbing-to-knowledge"

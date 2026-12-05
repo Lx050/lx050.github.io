@@ -80,7 +80,7 @@ const RETIRED=Object.fromEntries([
     "roads-masterplan-check"),
 ]);
 // shared modules the checks require, not checks themselves
-const HELPERS=['exploration-host.cjs','island-source.cjs'];
+const HELPERS=['exploration-host.cjs','island-source.cjs','rebrand.cjs'];
 const STATIC=[
   ['data', 'python3', ['tools/data-check.py']],
   ['asset stamps', 'python3', ['tools/stamp-assets.py', '--check']],
