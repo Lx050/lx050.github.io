@@ -23,8 +23,8 @@
       "en": "Intelligent Science and Technology undergraduate · AI product and full-stack development"
     },
     "summary": {
-      "zh-Hans": "西北大学智能科学与技术专业本科在读。把 AI 从“能生成”推进到“能交付”：拆解业务流程、设计人工复核与证据回源，再用 React / TypeScript / NestJS / FastAPI 落地。作品集收录文化遗产数字化、文档自动化、照护应用和小游戏等 37 件作品；在校园和本地 AI 社区组织活动、推动工具落地。",
-      "en": "Undergraduate in Intelligent Science and Technology at Northwest University. Moves AI from “it can generate” to “it can be delivered”: breaks business processes down, designs human review and evidence tracing, then builds it with React / TypeScript / NestJS / FastAPI. The portfolio holds 37 works spanning cultural-heritage digitisation, document automation, care apps and mini-games; also organises events and drives tool adoption on campus and in the local AI community."
+      "zh-Hans": "西北大学智能科学与技术专业本科在读。把 AI 从“能生成”推进到“能交付”：拆解业务流程、设计人工复核与证据回源，再用 React / TypeScript / NestJS / FastAPI 落地。作品集收录文化遗产数字化、文档自动化、照护应用和小游戏等 38 件作品；在校园和本地 AI 社区组织活动、推动工具落地。",
+      "en": "Undergraduate in Intelligent Science and Technology at Northwest University. Moves AI from “it can generate” to “it can be delivered”: breaks business processes down, designs human review and evidence tracing, then builds it with React / TypeScript / NestJS / FastAPI. The portfolio holds 38 works spanning cultural-heritage digitisation, document automation, care apps and mini-games; also organises events and drives tool adoption on campus and in the local AI community."
     },
     "location": {
       "country": "CN",
@@ -1068,8 +1068,8 @@
         "en": "Full-stack and multi-platform engineering"
       },
       "summary": {
-        "zh-Hans": "从网页、服务端到 iOS 与 3D，自己部署和运维，作品集 37 件作品在线",
-        "en": "From web and server to iOS and 3D, self-deployed and operated; 37 works in the portfolio are live"
+        "zh-Hans": "从网页、服务端到 iOS 与 3D，自己部署和运维，作品集 38 件作品在线",
+        "en": "From web and server to iOS and 3D, self-deployed and operated; 38 works in the portfolio are live"
       },
       "items": [
         "React · TypeScript · Vite",

@@ -1,7 +1,7 @@
 {
   "$schema": "./schema/works.schema.json",
   "schemaVersion": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "verified": "2026-12-03",
   "sources": "Cloudflare account (DNS, Workers, Pages for maniforld.com / hyxs.art) and a live check of every public entry on 2026-12-03",
   "locales": {
@@ -838,6 +838,39 @@
       },
       "verse": {
         "text": "千里看护，不窥其容；一声有险，夜半相通。"
+      }
+    },
+    {
+      "id": "mindcare",
+      "district": "care",
+      "name": {
+        "zh-Hans": "灵愈AI",
+        "en": "MindCareAI"
+      },
+      "tagline": {
+        "zh-Hans": "心理评估与日常放松",
+        "en": "Mood check-ins and daily relaxation"
+      },
+      "summary": {
+        "zh-Hans": "应用首页以开始评估、记录心情和放松疗愈为三个方向，另有对话、睡眠、放松、音乐等快捷入口；登录页分设用户端与医生端。",
+        "en": "The app home is organised around three directions — start an assessment, log your mood, relax — with shortcuts to chat, sleep, relaxation and music; the sign-in page has separate entries for users and doctors."
+      },
+      "links": {
+        "site": "https://k.playe.top"
+      },
+      "hosting": "Vercel",
+      "status": "live",
+      "tags": [
+        "llm",
+        "multimodal"
+      ],
+      "media": {
+        "cover": "shot-mindcare",
+        "model": "model-lm25-mindcare"
+      },
+      "verse": {
+        "text": "恬惔虚无，真气从之，精神内守，病安从来。",
+        "cite": "《黄帝内经·素问·上古天真论》"
       }
     },
     {

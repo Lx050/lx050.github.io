@@ -25,7 +25,12 @@
         section.append(row);rows.push({row,section,search:[entry.title,data.title,data.summary,type,...(data.sections||[]).map(s=>s.title+' '+s.excerpt)].join(' ').toLocaleLowerCase()});
       });grid.append(section);
     });
-    function filter(){const q=input.value.trim().toLocaleLowerCase();let n=0;rows.forEach(item=>{item.row.hidden=q&&!item.search.includes(q);if(!item.row.hidden)n++;});groups.forEach(group=>group.hidden=!rows.some(item=>item.section===group&&!item.row.hidden));count.textContent=n+' / '+options.entries.length+' 处 · 时长按每分钟约 400 字估算'+(!n?'，换个关键词试试':'');}
+    if((options.listed||[]).length){
+      const section=el('section','cd-listed');section.append(el('h3','','未建馆 · 只列目录'));groups.push(section);
+      options.listed.forEach(entry=>{const a=el('a','',entry.title);a.href=entry.url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',entry.title+'：打开原站');a.append(el('span','',entry.desc+' ↗'));section.append(a);rows.push({row:a,section,search:[entry.title,entry.desc].join(' ').toLocaleLowerCase()});});
+      grid.append(section);
+    }
+    function filter(){const q=input.value.trim().toLocaleLowerCase();let n=0;rows.forEach(item=>{item.row.hidden=q&&!item.search.includes(q);if(!item.row.hidden)n++;});groups.forEach(group=>group.hidden=!rows.some(item=>item.section===group&&!item.row.hidden));count.textContent=n+' / '+rows.length+' 项 · 时长按每分钟约 400 字估算'+(!n?'，换个关键词试试':'');}
     form.onsubmit=e=>{e.preventDefault();filter();};input.oninput=filter;filter();
   }
   global.CourtyardDirectory=Object.freeze({install});

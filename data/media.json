@@ -1,7 +1,7 @@
 {
   "$schema": "./schema/media.schema.json",
   "schemaVersion": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "bases": {
     "repo": "",
     "r2": "https://media.maniforld.com/"
@@ -326,6 +326,26 @@
         "en": "Live page of Reme"
       },
       "captured": "2026-12-03"
+    },
+    {
+      "id": "shot-mindcare",
+      "kind": "image",
+      "src": "repo:assets/portfolio/shots/mindcare.webp",
+      "width": 1200,
+      "height": 750,
+      "bytes": 31918,
+      "variants": {
+        "thumb": {
+          "src": "repo:assets/portfolio/shots/mindcare-s.webp",
+          "width": 480,
+          "height": 300
+        }
+      },
+      "alt": {
+        "zh-Hans": "灵愈AI 的线上页面",
+        "en": "Live page of MindCareAI"
+      },
+      "captured": "2026-12-05"
     },
     {
       "id": "shot-games3d",
@@ -799,6 +819,13 @@
       "kind": "model",
       "src": "repo:assets/models/LM24_Butterfly.glb",
       "bytes": 28824,
+      "format": "glb"
+    },
+    {
+      "id": "model-lm25-mindcare",
+      "kind": "model",
+      "src": "repo:assets/models/LM25_MindCareAI.glb",
+      "bytes": 34856,
       "format": "glb"
     },
     {

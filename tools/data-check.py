@@ -261,7 +261,7 @@ ISLAND_ONLY = {
     'https://github.com/Lx050': 'GitHub 主页，不是作品',
 }
 # On the island, not yet decided whether it belongs in works.json: reported as a warning, not an error.
-ISLAND_PENDING = {'https://k.playe.top'}
+ISLAND_PENDING = set()
 
 
 def norm_url(u):
@@ -276,6 +276,11 @@ def check_island_links(works):
         return
     listed = {norm_url(u) for w in works.get('works', []) for u in (w.get('links') or {}).values() if isinstance(u, str)}
     island = set()
+    listed_only = re.findall(r"\{title:'([^']*)',desc:'[^']*',url:'([^']*)'\}", src)
+    for title, url in listed_only:
+        island.add(norm_url(url))
+        if norm_url(url) not in listed:
+            err('assets/island/links.js', f'listed {title} ({url}) is not a link of any work in works.json')
     for title, url in places:
         island.add(norm_url(url))
         if norm_url(url) in listed or url in ISLAND_ONLY:

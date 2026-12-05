@@ -37,5 +37,16 @@ const LINKS = [
   {zone:1,title:'智能枢纽',desc:'让来往的服务，在同一座枢纽里停靠。',url:'https://smarthub.maniforld.com',x:-67.8,z:108.6},
   {zone:2,title:'合成大奶娃',desc:'翻开《合成大奶娃》，留一点被说出来的声音。',url:'https://bignaiwa.maniforld.com',x:103.6,z:75.2}
 ];
-global.CourtyardLinks=LINKS;if(typeof module!=='undefined'&&module.exports)module.exports=LINKS;
+/* Works in data/works.json that have no building here: listed in the directory with their address only. */
+const LISTED = [
+  {title:'智游文境',desc:'基于文化遗产的 AI 游戏工坊',url:'https://zhiyou.maniforld.com'},
+  {title:'无名碑',desc:'《山河有迹》',url:'https://stele.maniforld.com'},
+  {title:'标书 Skills 分发站',desc:'Cloudflare Access + Worker',url:'https://skills.maniforld.com'},
+  {title:'3D 游戏合集',desc:'Three.js 网页游戏',url:'https://xiaomimimogames.maniforld.com'},
+  {title:'COWVERSE 地球牛不牛',desc:'Nature Designed It First',url:'https://cowverse.maniforld.com'},
+  {title:'奶蛙小游戏大全',desc:'62 款奶蛙游戏在线玩',url:'https://naiwa.maniforld.com'},
+  {title:'绚丽陇原',desc:'陇上奇妙游 · H5 内测版',url:'https://longyuan.maniforld.com'},
+  {title:'月色与雪色之外（小说）',desc:'半纪实小说 · 五部三十二章',url:'https://moon-snow.maniforld.com/book/'}
+];
+global.CourtyardLinks=LINKS;global.CourtyardListed=LISTED;if(typeof module!=='undefined'&&module.exports){module.exports=LINKS;module.exports.LISTED=LISTED;}
 })(typeof window!=='undefined'?window:globalThis);
