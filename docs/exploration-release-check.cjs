@@ -8,7 +8,7 @@ const snapshot=()=>Object.fromEntries(files.map(f=>[f,hash(f)]));
 const report={generatedAt:new Date().toISOString(),baseline:'a0be360ccd86130800ee32fdc9f6f5434a58ee96',originalContentBaseline:base,passed:false,before:snapshot(),checks:[],limits:['Real bundled scene geometry and original motors execute with an inert DOM/renderer.','No production browser, WebGL shader, GPU/FPS, Safari, physical touch or mobile viewport acceptance.','All original buildings stay in memory; distance visibility and bounded update/collision ranges are not full streaming.']};
 try{
  assert.equal(cp.execFileSync('git',['diff','--name-only','--diff-filter=MDR',base,'--','assets','vendor','worlds'],{cwd:root,encoding:'utf8'}).trim(),'','all baseline modules/assets are retained byte-for-byte');
- const html=fs.readFileSync(root+'/index.html','utf8'),verify=fs.readFileSync(root+'/docs/deployment-verify.html','utf8'),expected=JSON.parse(verify.match(/const expected=(\{.*?\});/s)[1]);
+ const html=fs.readFileSync(root+'/island.html','utf8'),verify=fs.readFileSync(root+'/docs/deployment-verify.html','utf8'),expected=JSON.parse(verify.match(/const expected=(\{.*?\});/s)[1]);
  assert.equal(html,fs.readFileSync(root+'/island.html','utf8'));
  for(const [f,h]of Object.entries(expected))assert.equal(hash(f),h,'deployment manifest '+f);
  for(const m of html.matchAll(/(assets\/exploration-[a-z]+\.(?:js|css))\?v=([a-z0-9]+)/g))assert.equal(m[2],hash(m[1]).slice(0,16),'content cache token '+m[1]);

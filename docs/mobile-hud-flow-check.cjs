@@ -1,6 +1,6 @@
 /* Source/flow guarantees, not a substitute for the actual full-HUD fixture. */
 'use strict';const fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),vm=require('vm'),root=path.resolve(__dirname,'..');
-const h=fs.readFileSync(path.join(root,'index.html'),'utf8'),fixture=fs.readFileSync(path.join(root,'docs/mobile-controls-layout-fixture.html'),'utf8');
+const h=fs.readFileSync(path.join(root,'island.html'),'utf8'),fixture=fs.readFileSync(path.join(root,'docs/mobile-controls-layout-fixture.html'),'utf8');
 const group=h.match(/  <div id="nearby-controls">\n([\s\S]*?)\n  <\/div>/)[1];
 assert(group.includes('id="craft-controls"'));assert(group.includes('id="interaction"'));assert(group.includes('id="read-entry"'));
 assert.equal((h.match(/id="craft-controls"/g)||[]).length,1);assert.equal((h.match(/id="interaction"/g)||[]).length,1);

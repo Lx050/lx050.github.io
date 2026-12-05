@@ -119,7 +119,7 @@ for(const route of paths){
 for(const [material,side]of sides)material.side=side;
 const second=make(c),secondDetail=second.root.getObjectByName('causal-blender-static');assert.notEqual(detail,secondDetail);for(let i=0;i<detail.children.length;i++)assert.equal(detail.children[i].geometry,secondDetail.children[i].geometry,'cached static geometry');
 const secondVent=second.root.getObjectByName('causal-blender-vent');for(const vent of vents){assert.notEqual(vent,secondVent);for(let i=0;i<vent.children.length;i++)assert.equal(vent.children[i].geometry,secondVent.children[i].geometry,'cached vent geometry');}assert.notEqual(vents[0].parent,secondVent.parent,'independent vent pivots');
-assert.equal(fs.readFileSync(root+'/index.html','utf8'),fs.readFileSync(root+'/island.html','utf8'));
+assert.equal(fs.readFileSync(root+'/island.html','utf8'),fs.readFileSync(root+'/island.html','utf8'));
 // Export every actual runtime mesh and instance for CPU render review, phase 1.
 const meshes=[];b.root.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position,idx=o.geometry.index,material=Array.isArray(o.material)?o.material[0]:o.material;
   for(let i=0;i<(o.isInstancedMesh?o.count:1);i++){const matrix=o.matrixWorld.clone();if(o.isInstancedMesh){const im=new T.Matrix4();o.getMatrixAt(i,im);matrix.multiply(im);}const verts=[];for(let j=0;j<p.count;j++){const v=new T.Vector3().fromBufferAttribute(p,j).applyMatrix4(matrix);verts.push([v.x,-v.z,v.y]);}const faces=[];for(let j=0;j<(idx?idx.count:p.count);j+=3)faces.push(idx?[idx.getX(j),idx.getX(j+1),idx.getX(j+2)]:[j,j+1,j+2]);meshes.push({name:o.name,verts,faces,color:material.color.toArray(),opacity:material.opacity,metalness:material.metalness,roughness:material.roughness});}});

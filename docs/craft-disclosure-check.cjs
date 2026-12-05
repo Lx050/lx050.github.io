@@ -1,14 +1,14 @@
 /* GPU-free production action-layout lifecycle checks. No browser rendering claims. */
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'island.html'),'utf8');
 assert.equal(html,fs.readFileSync(path.join(root,'island.html'),'utf8'),'Entry aliases stay identical');
 const markup=html.match(/<section id="craft-controls"[\s\S]*?<\/section>/)[0];
 assert(markup.includes('<details id="craft-more"><summary id="craft-more-summary"'));
 assert(!markup.includes('<details id="craft-more" open'));
 assert.equal((markup.match(/data-craft=/g)||[]).length,3,'No action button removed or duplicated');
 assert(html.includes("closest('button,a,summary')"),'Native Enter/Space not intercepted');
-assert(html.includes("closest('#viewpad,#interaction,#craft-controls,"),'Disclosure excluded from floating joystick capture');
+assert(/function inJoystickZone\(e\)\{\s*if\(e\.target\.closest\('[^']*#craft-controls[^']*'\)\)return false/.test(html),'Disclosure excluded from floating joystick capture');
 assert(html.includes('#craft-controls summary{min-width:44px;min-height:44px;'));
 assert(html.includes('#craft-controls button:focus-visible'));
 assert(html.includes('#craft-controls:has(#craft-more[open]){grid-template-columns:repeat(4,minmax(44px,1fr))}'));

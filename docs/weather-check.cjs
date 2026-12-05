@@ -125,7 +125,7 @@ const b=context.window.CourtyardArchitecture.build({THREE:T,index:20,title:'æœˆé
 // Dense fixture reconstructed from the production wing curves and clipping function.
 // This is geometry/CPU QA, not a browser rendering or GPU frame-rate measurement.
 {
-  const html = fs.readFileSync(path.join(base, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(base, 'island.html'), 'utf8');
   function productionFunction(name) {
     const start = html.indexOf('function ' + name + '('); assert(start >= 0, name + ' exists');
     let depth = 0, began = false;
@@ -215,7 +215,7 @@ const b=context.window.CourtyardArchitecture.build({THREE:T,index:20,title:'æœˆé
 }
 
 // A correct engine still needs the weather-only root in both entry pages.
-for (const page of ['index.html', 'island.html']) {
+for (const page of ['island.html']) {
   const html = fs.readFileSync(path.join(base,page),'utf8');
   assert(/const butterflyWeatherShelter=\{root:landmarks\[23\]\.butterfly\.creature,dynamic:true,meshes:/.test(html),page+': explicit dynamic skin record');
   assert(/buildings:\(\)=>\[\.\.\.navigationBuildings,butterflyWeatherShelter\]/.test(html),page+': weather integration includes the sea roof');

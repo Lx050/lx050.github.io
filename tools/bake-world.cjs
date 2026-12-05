@@ -43,15 +43,18 @@ async function roadData(page){
     const plan=live.replan;
     if(plan.diagnostics.omitted.length)throw Error('refusing to bake: planner omitted '+plan.diagnostics.omitted.length+' routes');
     const liveRoads=await roadData(live.page);
-    const bakedKey=(fs.readFileSync(JOURNEYS,'utf8').match(/const BAKED=\{[^\n]*?"key":"([^"]+)"/)||[])[1];
-    const journeysFresh=bakedKey===live.key&&live.used===live.replanned;
+    const bakedSrc=fs.readFileSync(JOURNEYS,'utf8'),bakedKey=(bakedSrc.match(/const BAKED=\{[^\n]*?"key":"([^"]+)"/)||[])[1],bakedSha=(bakedSrc.match(/const BAKED=\{[^\n]*?"planSha256":"([0-9a-f]+)"/)||[])[1];
+    // planSha256 is the digest of the plan as the page serialises it (docs/exploration-journeys-check.cjs recomputes it)
+    const SOURCES=['assets/exploration-geography.js','assets/exploration-surfaces.js'],bakedSources=(bakedSrc.match(/const BAKED=\{[^\n]*?"sourceHashes":(\{[^}]*\})/)||[])[1];
+    const sourcesFresh=bakedSources===JSON.stringify(Object.fromEntries(SOURCES.map(f=>[f,sha(fs.readFileSync(path.join(ROOT,f)))])));
+    const journeysFresh=bakedKey===live.key&&live.used===live.replanned&&bakedSha===sha(live.replanned)&&sourcesFresh;
     const R=fs.existsSync(ROADS)?(()=>{const c={};new Function('window',fs.readFileSync(ROADS,'utf8'))(c);return c.CourtyardExplorationRoadBake;})():null;
     const roadsFresh=!!R&&R.key===live.roadKey&&(()=>{const b=Buffer.from(R.data,'base64'),f=new Float32Array(b.buffer,b.byteOffset,b.length/4);return liveRoads.every(([id,arr])=>{const e=R.routes[id];if(!e||e[1]!==arr.length)return false;for(let i=0;i<arr.length;i++)if(f[e[0]+i]!==Math.fround(arr[i]))return false;return true;});})();
     await live.ctx.close();
     if(check){console.log(JSON.stringify({journeysFresh,roadsFresh}));process.exit(journeysFresh&&roadsFresh?0:1);}
     // 2. write the journey bake (same record format as before)
     if(!journeysFresh){
-      const record={version:1,sourceHashes:Object.fromEntries(['assets/exploration-geography.js','assets/exploration-surfaces.js'].map(f=>[f,sha(fs.readFileSync(path.join(ROOT,f)))])),planSha256:sha(JSON.stringify(plan)),key:live.key,plan:{version:plan.version,routes:plan.routes.map(r=>({...r,points:r.points.map(q=>[q.x,q.z])})),scenicPoints:plan.scenicPoints,diagnostics:plan.diagnostics}};
+      const record={version:1,sourceHashes:Object.fromEntries(SOURCES.map(f=>[f,sha(fs.readFileSync(path.join(ROOT,f)))])),planSha256:sha(live.replanned),key:live.key,plan:{version:plan.version,routes:plan.routes.map(r=>({...r,points:r.points.map(q=>[q.x,q.z])})),scenicPoints:plan.scenicPoints,diagnostics:plan.diagnostics}};
       const src=fs.readFileSync(JOURNEYS,'utf8');if(!/const BAKED=.+;\n function fromBake/.test(src))throw Error('journeys bake insertion point not found');
       fs.writeFileSync(JOURNEYS,src.replace(/const BAKED=.+;\n function fromBake/,()=>'const BAKED='+JSON.stringify(record)+';\n function fromBake'));
     }

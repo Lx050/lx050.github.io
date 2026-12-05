@@ -4,3 +4,4 @@ data/cv.private.json
 
 # output written by docs/*-check.cjs runs
 qa-results/
+node_modules/

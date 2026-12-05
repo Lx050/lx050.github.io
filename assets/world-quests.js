@@ -36,9 +36,9 @@ function create(o){
   const islands=new Map(G.islands.map(i=>[i.id,i]));
   const tooClose=(x,z,gap)=>(o.places||[]).some(p=>Math.hypot(x-p.x,z-p.z)<Math.max(p.width||24,p.depth||24)*.72+gap);
   // a flat, walkable, free spot near (x,z) on the given island
-  function ground(x,z,islandId,gap=6){
+  function ground(x,z,islandId,gap=6,avoid=null){
     for(const r of [0,4,8,13,19,26,34,44,56]){const n=r?16:1;for(let k=0;k<n;k++){const a=k/n*Math.PI*2+r*.37,px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r,s=o.surface(px,pz);
-      if(!s||s.islandId!==islandId||s.height<G.SEA_Y+1.2||tooClose(px,pz,gap))continue;
+      if(!s||s.islandId!==islandId||s.height<G.SEA_Y+1.2||tooClose(px,pz,gap)||avoid&&avoid(px,pz))continue;
       let flat=true;for(const [dx,dz]of [[1.5,0],[-1.5,0],[0,1.5],[0,-1.5]]){const t=o.surface(px+dx,pz+dz);if(!t||Math.abs(t.height-s.height)>.35){flat=false;break;}}
       if(flat&&!(o.blocked&&o.blocked(px,s.height+.05,pz,1.2,2)))return {x:px,y:s.height,z:pz};}}
     return null;
@@ -49,9 +49,12 @@ function create(o){
   const flameMat=new T.MeshBasicMaterial({color:0xffc46b});
   for(const isle of G.islands){
     const dock=(o.docks||G.docks).find(d=>d.islandId===isle.id);let want;
-    if(dock){const dx=isle.x-dock.land.x,dz=isle.z-dock.land.z,l=Math.hypot(dx,dz)||1;want={x:dock.land.x+dx/l*24,z:dock.land.z+dz/l*24};}
+    // beside the walk inland from the dock, never on it: the lantern's collision box would stop a visitor walking straight off the boat
+    let avoid=null;
+    if(dock){const dx=isle.x-dock.land.x,dz=isle.z-dock.land.z,l=Math.hypot(dx,dz)||1,ux=dx/l,uz=dz/l;want={x:dock.land.x+ux*22-uz*8,z:dock.land.z+uz*22+ux*8};
+      avoid=(px,pz)=>{const rx=px-dock.land.x,rz=pz-dock.land.z,along=rx*ux+rz*uz;return along>-4&&along<60&&Math.abs(rx*uz-rz*ux)<4.5;};}
     else want={x:isle.x,z:isle.z+isle.rz*.45};
-    const at=ground(want.x,want.z,isle.id);if(!at)continue;
+    const at=ground(want.x,want.z,isle.id,6,avoid);if(!at)continue;
     const g=new T.Group();g.position.set(at.x,at.y,at.z);g.name='stone-lantern-'+isle.id;group.add(g);
     add(box,M.stoneDark,g,0,.09,0,1.05,.18,1.05);add(box,M.stone,g,0,.26,0,.78,.16,.78);
     add(new T.CylinderGeometry(.15,.19,1,8),M.stone,g,0,.84,0,1,1,1);

@@ -1,7 +1,7 @@
 /* Source/formula regression only. Real DOM must be checked with the HTML fixture. */
 'use strict';
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),root=path.resolve(__dirname,'..');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const html=fs.readFileSync(path.join(root,'island.html'),'utf8');
 const required=[
  '#joystick{display:block;position:absolute;left:max(34px,calc(12px + env(safe-area-inset-left)));bottom:var(--joy-bottom);width:var(--joy-size);height:var(--joy-size);',
  '--sprint-right:max(28px,env(safe-area-inset-right))',
