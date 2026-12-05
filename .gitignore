@@ -1,3 +1,6 @@
 
 # private CV details (phone, address): merged locally for PDF builds only, never committed
 data/cv.private.json
+
+# output written by docs/*-check.cjs runs
+qa-results/
