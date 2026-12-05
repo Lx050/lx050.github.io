@@ -14,7 +14,7 @@ OUT = ROOT/'qa-results/moonsnow'
 source = OUT/'runtime-assembly.json'
 assembly = json.loads(source.read_text())
 assert {'moonsnow-static-cedar','moonsnow-static-bronze'} <= {item['name'] for item in assembly}, 'Export final production assembly before rendering'
-asset_source = (ROOT/'assets/moonsnow-detail.js').read_text()
+asset_source = (ROOT/'assets/island/moonsnow-detail.js').read_text()
 data = json.loads(asset_source.split('const data=',1)[1].split(';\nconst cache=',1)[0])
 for material,positions in data['sections']['static']['materials'].items():
     actual = next(item for item in assembly if item['name']=='moonsnow-static-'+material)
@@ -88,7 +88,7 @@ for view in views:
 report={'source':'runtime-assembly.json','engine':'Blender Cycles CPU','samples':32,'threads':4,
     'resolution':[960,720],'productionMeshInstances':len(assembly),'views':views,
     'sourceSHA256':hashlib.sha256(source.read_bytes()).hexdigest(),
-    'assetSHA256':hashlib.sha256((ROOT/'assets/moonsnow-detail.js').read_bytes()).hexdigest(),'pngCompression':100,
+    'assetSHA256':hashlib.sha256((ROOT/'assets/island/moonsnow-detail.js').read_bytes()).hexdigest(),'pngCompression':100,
     'runtimeDetailVertexVerification':{'vertices':sum(len(v)//3 for v in data['sections']['static']['materials'].values()),'toleranceMetres':.00002,'coordinateMapping':'Blender [x,-z,y] compared to final asset [x,y,z]','passed':True},
     'rendered':rendered,
     'limitations':['Canvas text texture pixels are not baked; independent Canvas/content checks validate reading text.',

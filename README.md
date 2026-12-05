@@ -12,10 +12,19 @@
 | `works/` `writing/` `journey/` `photos/` | 作品、文章、经历、照片 |
 | `writing/<id>/` | 文章页，由 `content/essays/<id>.md` 生成，不要手改 |
 | `world.html` | 灯港：按作品分区的 3D 港口，作品集的 3D 入口 |
-| `island.html` | 旧庭院：默认是海陆空探索世界，`?courtyard=1` 是原平面庭院；主脚本在 `assets/island-main.js`，检查脚本经 `docs/island-source.cjs` 把它拼回页面再读 |
+| `island.html` | 旧庭院：默认是海陆空探索世界，`?courtyard=1` 是原平面庭院；主脚本在 `assets/island/island-main.js`，检查脚本经 `docs/island-source.cjs` 把它拼回页面再读 |
 | `courtyard-2025.html` | 数字庭院：早期的平面庭院 |
 | `garden.html` | 夜游小园：早期的二维园林 |
 | `editorial.html` | 旧主页：2026-09-21 前的首页 |
+
+## 资源目录
+
+| 目录 | 归属 |
+|---|---|
+| `assets/portfolio/` | 作品集各页与灯港（`world.html`）共用的样式、脚本、字体 |
+| `assets/essay/` | 文章页样式与脚本 |
+| `assets/island/` | 旧庭院（`island.html`）专用的全部脚本与样式；模块以全局 `window.Courtyard*` 互相引用。地点清单只在 `assets/island/links.js` 一处 |
+| `assets/readings/` `assets/models/` `assets/audio/` `assets/photos/` `assets/share/` | 阅读室文本、3D 模型、音乐、照片、分享卡片 |
 
 数据只在 `data/` 里改，说明见 [data/README.md](data/README.md)。`data/cv.private.json` 已 gitignore，不提交。
 
@@ -38,10 +47,10 @@
 | `content/essays/art/*.svg` | 程序化笔触 | `tools/essay-art.py` |
 | `assets/share/*.jpg` | 页面标题与封面 | `tools/share-cards.js` |
 | `assets/portfolio/fonts/*` | 站内全部用字 | `tools/portfolio-font-subset.py` |
-| `assets/detail-loader.js` | 十个延后加载的建筑细节脚本 | `tools/make-detail-loader.cjs` |
-| `assets/exploration-journeys.js` 中的 `BAKED`、`assets/exploration-roads.js` | 在无头 Chromium 中实际运行 `island.html` 算出的路网 | `tools/bake-world.cjs` |
+| `assets/island/detail-loader.js` | 十个延后加载的建筑细节脚本 | `tools/make-detail-loader.cjs` |
+| `assets/island/exploration-journeys.js` 中的 `BAKED`、`assets/island/exploration-roads.js` | 在无头 Chromium 中实际运行 `island.html` 算出的路网 | `tools/bake-world.cjs` |
 | 每个页面里 CSS/JS 链接的 `?v=` | 文件内容哈希 | `tools/stamp-assets.py` |
-| `assets/*-detail.js` | Blender 建模 | `tools/model-*.py`（需要 Blender，不在 regenerate 里） |
+| `assets/island/*-detail.js` | Blender 建模 | `tools/model-*.py`（需要 Blender，不在 regenerate 里） |
 
 烘焙按输入加键：输入变了而没重烘，页面会忽略旧烘焙、现场计算，只是加载变慢，结果不变。
 

@@ -229,7 +229,7 @@ g.CourtyardRemeDetail={data,attach(b){
 }};
 })(window);
 '''
-(ROOT/'assets/reme-detail.js').write_text(script.replace('__DATA__', json.dumps(data,separators=(',',':'))))
+(ROOT/'assets/island/reme-detail.js').write_text(script.replace('__DATA__', json.dumps(data,separators=(',',':'))))
 report = {'static':{'parts':len(parts),'triangles':triangles,'materialBatches':len(batches)},
           'spec':spec,'components':components,'contacts':contacts}
 (OUT/'model-report.json').write_text(json.dumps(report,indent=2))

@@ -3,7 +3,7 @@
  */
 'use strict';
 const assert = require('node:assert/strict');
-const { create, BODY, MAX_DT, MAX_STEP } = require('../assets/exploration-transport.js');
+const { create, BODY, MAX_DT, MAX_STEP } = require('../assets/island/exploration-transport.js');
 let passed = 0;
 const EPSILON = 1e-5;
 function test(name, fn) { fn(); console.log('PASS ' + name); passed++; }

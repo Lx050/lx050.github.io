@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>庭中阅览 · 独立验证</title><link rel="stylesheet" href="../../assets/reading-room.css">
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>庭中阅览 · 独立验证</title><link rel="stylesheet" href="../../assets/island/reading-room.css">
 <style>body{margin:0;min-height:100vh;background:linear-gradient(30deg,#233733,#84916f);color:#eee9da;font:15px/1.7 sans-serif}main{padding:30px;max-width:980px;margin:auto}button{padding:13px 20px;cursor:pointer}#results{white-space:pre-wrap}#status{font-weight:700}</style>
 <main><h1>庭中阅览 · 验证页面</h1><p>此页只使用本地测试文字。所有加载由页面内的固定资料模拟，不访问原站。</p><button id="run">运行行为检查</button> <button id="opener">打开示例阅览</button><p id="status">尚未运行</p><pre id="results"></pre></main>
-<script src="../../assets/reading-room.js"></script><script>
+<script src="../../assets/island/reading-room.js"></script><script>
 'use strict';
 const checks=[], events=[], loads=[], originalFetch=window.fetch;
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));

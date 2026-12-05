@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Precompute the 旧庭院 exploration world's journey plan and terrain-clipped roads.
    Runs island.html in headless Chromium (the same code path visitors run), so the inputs match exactly.
-     node tools/bake-world.cjs          rebake assets/exploration-journeys.js (BAKED) and assets/exploration-roads.js
+     node tools/bake-world.cjs          rebake assets/island/exploration-journeys.js (BAKED) and assets/island/exploration-roads.js
      node tools/bake-world.cjs --check  exit 1 if either bake is stale
    Both bakes are keyed by their inputs; a stale bake is ignored at runtime and the world is computed live,
    so a forgotten rebake costs load time, never correctness. Needs Playwright with a Chromium. */
@@ -10,7 +10,7 @@ const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const ROOT=path.resolve(__dirname,'..'),check=process.argv.includes('--check');
 let chromium;try{({chromium}=require('playwright'));}catch(e){console.error('Playwright is required: npm i -g playwright');process.exit(2);}
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.glb':'model/gltf-binary','.svg':'image/svg+xml'};
-const JOURNEYS=path.join(ROOT,'assets/exploration-journeys.js'),ROADS=path.join(ROOT,'assets/exploration-roads.js');
+const JOURNEYS=path.join(ROOT,'assets/island/exploration-journeys.js'),ROADS=path.join(ROOT,'assets/island/exploration-roads.js');
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 
 async function run(browser,{noBake}){
@@ -45,7 +45,7 @@ async function roadData(page){
     const liveRoads=await roadData(live.page);
     const bakedSrc=fs.readFileSync(JOURNEYS,'utf8'),bakedKey=(bakedSrc.match(/const BAKED=\{[^\n]*?"key":"([^"]+)"/)||[])[1],bakedSha=(bakedSrc.match(/const BAKED=\{[^\n]*?"planSha256":"([0-9a-f]+)"/)||[])[1];
     // planSha256 is the digest of the plan as the page serialises it (docs/exploration-journeys-check.cjs recomputes it)
-    const SOURCES=['assets/exploration-geography.js','assets/exploration-surfaces.js'],bakedSources=(bakedSrc.match(/const BAKED=\{[^\n]*?"sourceHashes":(\{[^}]*\})/)||[])[1];
+    const SOURCES=['assets/island/exploration-geography.js','assets/island/exploration-surfaces.js'],bakedSources=(bakedSrc.match(/const BAKED=\{[^\n]*?"sourceHashes":(\{[^}]*\})/)||[])[1];
     const sourcesFresh=bakedSources===JSON.stringify(Object.fromEntries(SOURCES.map(f=>[f,sha(fs.readFileSync(path.join(ROOT,f)))])));
     const journeysFresh=bakedKey===live.key&&live.used===live.replanned&&bakedSha===sha(live.replanned)&&sourcesFresh;
     const R=fs.existsSync(ROADS)?(()=>{const c={};new Function('window',fs.readFileSync(ROADS,'utf8'))(c);return c.CourtyardExplorationRoadBake;})():null;

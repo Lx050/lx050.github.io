@@ -3,8 +3,8 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
-const G = require('../assets/exploration-geography.js');
-const Guidance = require('../assets/exploration-guidance.js');
+const G = require('../assets/island/exploration-geography.js');
+const Guidance = require('../assets/island/exploration-guidance.js');
 const copy = p => ({x:p.x, y:p.y, z:p.z});
 const support = p => ({height:p.y, islandId:p.islandId, kind:G.islands.find(i => i.id === p.islandId)?.kind});
 function fixture(options = {}) { return Guidance.create({geography:G, ...options}); }
@@ -13,7 +13,7 @@ function inspect(guide, p, mode = 'WALK', extra = {}) { return guide.describe({p
 test('CommonJS and browser globals expose the same pure API', () => {
   assert.equal(globalThis.CourtyardExplorationGuidance, Guidance);
   const context = vm.createContext({window:{}});
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '../assets/exploration-guidance.js'), 'utf8'), context);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../assets/island/exploration-guidance.js'), 'utf8'), context);
   assert.equal(typeof context.window.CourtyardExplorationGuidance.create, 'function');
   assert.throws(() => Guidance.create({geography:{}}), /geography/);
 });

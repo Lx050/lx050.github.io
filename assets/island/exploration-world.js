@@ -76,7 +76,7 @@ function ribbon(route){const {points,width}=route,isle=G.islands.find(i=>i.id===
 for(const p of points)pavePolygon(Array.from({length:12},(_,j)=>({x:p.x+Math.cos(j*Math.PI/6)*width/2,z:p.z+Math.sin(j*Math.PI/6)*width/2})),isle,positions);
 if(!positions.length)return;const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.computeVertexNormals();const road=mesh(geo,M.path,root);road.name='terrain-clipped-world-road';road.userData.routeId=route.id;road.castShadow=false;roadLines.push(points);}
 const journeyInput={baked:true,geography:G,places,docks,surface,blocked},journeys=J.build(journeyInput);
-// Roads clipped onto the terrain are precomputed by tools/bake-world.cjs (assets/exploration-roads.js).
+// Roads clipped onto the terrain are precomputed by tools/bake-world.cjs (assets/island/exploration-roads.js).
 // The bake is used only when its key matches this world's journey inputs and paving code, and its
 // sampled vertices still sit on the live terrain; otherwise every road is paved here as before.
 const roadKey=J.inputSignature&&J.hash?J.inputSignature(journeyInput)+':'+J.hash(String(pavePolygon)+String(ribbon)+String(addSupportFace)):null;global.CourtyardExplorationRoadKey=roadKey;

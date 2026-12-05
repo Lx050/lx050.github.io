@@ -14,7 +14,7 @@ async function capture(mode){
  const file=path.join(root,'docs/masterplan-render-export.cjs');let source=fs.readFileSync(file,'utf8');
  const line="vm.runInContext(src?fs.readFileSync(path.join(root,src),'utf8'):match[2],ctx,{filename:src||'index.html:inline',timeout:120000});";
  if(!source.includes(line))throw Error('Exact host capture boundary changed');
- source=source.replace(line,line+`\n if(src==='assets/road-scenery.js'){const api=ctx.CourtyardRoadScenery;ctx.CourtyardRoadScenery={...api,apply(o){const before={trees:o.trees.map(p=>({...p})),lanterns:o.lanterns.map(p=>({...p}))};const result=${mode==='disabled'?'null':'api.apply(o)'};ctx.__sceneryCapture={sites:o.sites.map(s=>({...s})),before,after:{trees:o.trees.map(p=>({...p})),lanterns:o.lanterns.map(p=>({...p}))}};return result;}};}`);
+ source=source.replace(line,line+`\n if(src==='assets/island/road-scenery.js'){const api=ctx.CourtyardRoadScenery;ctx.CourtyardRoadScenery={...api,apply(o){const before={trees:o.trees.map(p=>({...p})),lanterns:o.lanterns.map(p=>({...p}))};const result=${mode==='disabled'?'null':'api.apply(o)'};ctx.__sceneryCapture={sites:o.sites.map(s=>({...s})),before,after:{trees:o.trees.map(p=>({...p})),lanterns:o.lanterns.map(p=>({...p}))}};return result;}};}`);
  const mod=new Module(file,module);mod.filename=file;mod.paths=Module._nodeModulePaths(path.dirname(file));mod._compile(source,file);
  const {garden:g,context:c,logs}=await mod.exports.loadHost(),T=c.THREE,inputs=c.__sceneryCapture;if(!inputs)throw Error('Production road scenery integration missing');
  async function parse(file){const b=fs.readFileSync(path.join(root,file));return new Promise((resolve,reject)=>new T.GLTFLoader().parse(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'',r=>resolve(r.scene),reject));}
@@ -44,7 +44,7 @@ async function capture(mode){
 }
 async function main(){
  fs.mkdirSync(out,{recursive:true});if(process.argv[2]==='--capture'){await capture(process.argv[3]);return;}
- const tracked=['index.html','island.html','assets/road-scenery.js','assets/courtyard-roads.js','assets/courtyard-masterplan.js','assets/models/Tree.glb','assets/models/StoneLantern.glb','docs/roads-scenery-check.cjs'];const sourceHashes=Object.fromEntries(tracked.map(f=>[f,hash(fs.readFileSync(path.join(root,f)))]));
+ const tracked=['index.html','island.html','assets/island/road-scenery.js','assets/island/courtyard-roads.js','assets/island/courtyard-masterplan.js','assets/models/Tree.glb','assets/models/StoneLantern.glb','docs/roads-scenery-check.cjs'];const sourceHashes=Object.fromEntries(tracked.map(f=>[f,hash(fs.readFileSync(path.join(root,f)))]));
  for(const mode of ['disabled','enabled']){const r=cp.spawnSync(process.execPath,[__filename,'--capture',mode],{encoding:'utf8',maxBuffer:16*1024*1024,env:{...process.env,MASTERPLAN_ROOT:root}});if(r.status!==0)throw Error(r.stdout+'\n'+r.stderr);console.error(r.stdout.trim());}
  const before=JSON.parse(fs.readFileSync(path.join(out,'scenery-disabled-capture.json'))),after=JSON.parse(fs.readFileSync(path.join(out,'scenery-enabled-capture.json'))),failures=[],check=(ok,kind,data={})=>{if(!ok)failures.push({category:kind,...data});};
  check(!!after.relocation,'Missing production relocation handle');check(after.relocation?.unresolved.length===0,'Unresolved obstruction',after.relocation?.unresolved);check(hash(before.counts)===hash(after.counts),'Fixture count changed');check(hash(before.inputs.before)===hash(after.inputs.before),'Original placements changed between identical source runs');

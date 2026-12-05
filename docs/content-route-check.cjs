@@ -7,8 +7,8 @@ const crypto = require('crypto');
 const root = path.resolve(__dirname, '..');
 const THREE = require(path.join(root, 'vendor/three.min.js'));
 const sources = [
-  'assets/dossier-detail.js','assets/vault-detail.js','assets/rss-detail.js','assets/architecture.js', 'assets/content-core.js',
-  'assets/shield-detail.js','assets/gateway-detail.js','assets/reme-detail.js','assets/mindcare-detail.js','assets/content-services.js', 'assets/rubbing-detail.js','assets/proof-detail.js','assets/workshop-detail.js','assets/handover-detail.js','assets/content-literary.js'
+  'assets/island/dossier-detail.js','assets/island/vault-detail.js','assets/island/rss-detail.js','assets/island/architecture.js', 'assets/island/content-core.js',
+  'assets/island/shield-detail.js','assets/island/gateway-detail.js','assets/island/reme-detail.js','assets/island/mindcare-detail.js','assets/island/content-services.js', 'assets/island/rubbing-detail.js','assets/island/proof-detail.js','assets/island/workshop-detail.js','assets/island/handover-detail.js','assets/island/content-literary.js'
 ];
 const context = {
   THREE, console,

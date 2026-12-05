@@ -70,7 +70,7 @@ const RETIRED=Object.fromEntries([
     "exploration-render-rebind","exploration-render-check"),
   ...of("export helper used by tools/render-*.py and other checks, not a check",
     "exploration-render-export","masterplan-render-export","roads-render-export"),
-  ...of("expects every detail script as its own <script> tag; written before assets/detail-loader.js deferred ten of them",
+  ...of("expects every detail script as its own <script> tag; written before assets/island/detail-loader.js deferred ten of them",
     "detail-lod-check"),
   ...of("asserts a 16 mm bronze inlay clearance on the flat-courtyard masterplan; already failing on main at 04310b9",
     "masterplan-check"),

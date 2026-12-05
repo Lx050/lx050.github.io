@@ -18,7 +18,7 @@ for(const name of ['dossier-detail','vault-detail','rss-detail','architecture','
   'twinstars-detail','causal-detail','versions-detail','city-detail','portraits-detail','session-detail',
   'content-narratives','rubbing-detail','proof-detail','workshop-detail','handover-detail',
   'content-literary','moonsnow-detail','moon-snow-garden','reading-catalog','reading-panels','building-actions']){
-  new vm.Script(fs.readFileSync(path.join(root,'assets',name+'.js'),'utf8'),{filename:name}).runInContext(context);
+  new vm.Script(fs.readFileSync(path.join(root,'assets/island',name+'.js'),'utf8'),{filename:name}).runInContext(context);
 }
 const records=[],baseline=[],sections=[],events=[],butterfly=[],catalog=context.CourtyardReadingCatalog;
 let time=1000,reduced=false;

@@ -15,7 +15,7 @@ OUT = ROOT/'qa-results/alternate'
 source = OUT/'runtime-assembly.json'
 assembly = json.loads(source.read_text())
 assert {'alternate-static-oak','alternate-static-bronze'} <= {item['name'] for item in assembly}, 'Export final production assembly before rendering'
-asset_source = (ROOT/'assets/alternate-detail.js').read_text()
+asset_source = (ROOT/'assets/island/alternate-detail.js').read_text()
 data = json.loads(asset_source.split('const data=',1)[1].split(';\nconst cache=',1)[0])
 for material,positions in data['sections']['static']['materials'].items():
     actual = next(item for item in assembly if item['name']=='alternate-static-'+material)
@@ -108,7 +108,7 @@ report={'source':'runtime-assembly.json' ,'engine':'Blender Cycles CPU','samples
     'presentationInteriorFill':{'type':'AREA DISK','position':[0,2,3.1],'target':[0,-3.1,3.9],'energy':220,'size':4.5,'views':['court','joint'],'runtimeLightAdded':False},
     'resolution':[960,720],'productionMeshInstances':len(assembly),'views':views,
     'sourceSHA256':hashlib.sha256(source.read_bytes()).hexdigest(),
-    'assetSHA256':hashlib.sha256((ROOT/'assets/alternate-detail.js').read_bytes()).hexdigest(),'pngCompression':100,
+    'assetSHA256':hashlib.sha256((ROOT/'assets/island/alternate-detail.js').read_bytes()).hexdigest(),'pngCompression':100,
     'runtimeDetailVertexVerification':{'vertices':sum(len(v)//3 for v in data['sections']['static']['materials'].values()),'toleranceMetres':.00002,'coordinateMapping':'Blender [x,-z,y] compared to final asset [x,y,z]','passed':True},
     'rendered':rendered,'previews':previews,
     'modelSourceSHA256':hashlib.sha256((ROOT/'tools/model-alternate.py').read_bytes()).hexdigest(),

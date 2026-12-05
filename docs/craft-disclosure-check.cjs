@@ -31,7 +31,7 @@ const buttons=[0,.5,1].map(value=>{const b=new Element('phase'+value);b.dataset.
 const document={activeElement:ids.world},context={document,$:id=>ids[id]};vm.createContext(context);
 vm.runInContext(html.slice(html.indexOf('const CRAFT_PRIMARY_PHASES='),html.indexOf('function updateCraftControls(){'))+'\nthis.phases=CRAFT_PRIMARY_PHASES;',context);
 assert.equal(context.phases.length,26);
-const specs=JSON.parse(fs.readFileSync(path.join(root,'assets/building-actions.js'),'utf8').match(/const SPECS = (\[.*?\]);/)[1]);
+const specs=JSON.parse(fs.readFileSync(path.join(root,'assets/island/building-actions.js'),'utf8').match(/const SPECS = (\[.*?\]);/)[1]);
 const rows=[];let previous=null;
 for(let index=0;index<26;index++){
  const next={index};ids['craft-more'].open=true;buttons[0].focus();context.arrangeCraftActions(next,previous);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Writes assets/detail-loader.js: deferred stand-ins for the heavy Blender detail scripts used by island.html.
+/* Writes assets/island/detail-loader.js: deferred stand-ins for the heavy Blender detail scripts used by island.html.
    The stand-ins keep each script's API (attach, attachCarriage, …) and hand back an empty group at once;
    the real script is fetched after the page has loaded, then its meshes are built into those groups.
    Only scripts whose code adds meshes and nothing else qualify (no collision, bounds or finish hooks),
@@ -11,7 +11,7 @@ const ROOT=path.resolve(__dirname,'..');
 const NAMES=['ink','nuanling','causal','nuanling-app','rubbing','twinstars','versions','portraits','city','shield'];
 const entries=[];
 for(const n of NAMES){
-  const file='assets/'+n+'-detail.js',src=fs.readFileSync(path.join(ROOT,file),'utf8');
+  const file='assets/island/'+n+'-detail.js',src=fs.readFileSync(path.join(ROOT,file),'utf8');
   const code=src.replace(/const data=[^\n]*\n/,'');
   if(/collision|bounds|setFromObject|finish/.test(code))throw Error(file+' touches collision or bounds; it cannot be deferred');
   const c={};c.window=c;vm.createContext(c);vm.runInContext(src,c);
@@ -54,5 +54,5 @@ g.CourtyardDetailLoader={start,get pending(){return pending.reduce((n,p)=>n+p.ca
 if(document.readyState==='complete')setTimeout(start,200);else g.addEventListener('load',()=>setTimeout(start,200));
 })(window);
 `;
-fs.writeFileSync(path.join(ROOT,'assets/detail-loader.js'),out);
+fs.writeFileSync(path.join(ROOT,'assets/island/detail-loader.js'),out);
 console.log('detail-loader.js: '+entries.map(e=>e.global.replace(/^Courtyard|Detail$/g,'')+'('+e.methods.join('/')+')').join(' '));

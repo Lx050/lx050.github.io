@@ -6,7 +6,7 @@ const baseline='18663b90b871c9a25c47217567ce9d08d25941e1';
 function load(old){
   const c={console,document:{createElement(){return{width:0,height:0,getContext(){return new Proxy({measureText(text){return{width:String(text).length*10};},createLinearGradient(){return{addColorStop(){}};}},{get:(o,k)=>o[k]||(()=>{})});}};}}};c.window=c;vm.createContext(c);
   for(const name of [...(!old?['dossier-detail','vault-detail','rss-detail']:[]),'architecture','content-core','ink-detail',...(!old?['restoration-detail']:[]),...(!old?['huayun-detail']:[]),...(!old?['alternate-detail']:[]),'content-creation-care','reading-catalog','reading-panels']){
-    const file='assets/'+name+'.js',source=old?cp.execFileSync('git',['-C',root,'show',baseline+':'+file],{encoding:'utf8',maxBuffer:32*1024*1024}):fs.readFileSync(root+'/'+file,'utf8');vm.runInContext(source,c,{filename:file});
+    const file='assets/island/'+name+'.js',source=old?cp.execFileSync('git',['-C',root,'show',baseline+':'+String(file).replace('assets/island/','assets/')],{encoding:'utf8',maxBuffer:32*1024*1024}):fs.readFileSync(root+'/'+file,'utf8');vm.runInContext(source,c,{filename:file});
   }return c;
 }
 const c=load(false),old=load(true),make=context=>context.CourtyardArchitecture.build({THREE:T,index:3,title:'墨生',zone:0});

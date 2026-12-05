@@ -6,7 +6,7 @@ const baseline='854dfe8398e635eb376093a615426f7e8724f22b';
 function load(old){
   const c={console,document:{createElement(){return{width:0,height:0,getContext(){return new Proxy({measureText(text){return{width:String(text).length*10};},createLinearGradient(){return{addColorStop(){}};}},{get:(o,k)=>o[k]||(()=>{})});}};}}};c.window=c;vm.createContext(c);
   for(const name of [...(!old?['dossier-detail','vault-detail','rss-detail']:[]),'architecture','content-core',...(!old?['versions-detail']:[]),...(!old?['city-detail','portraits-detail']:[]),...(!old?['session-detail']:[]),'content-narratives','reading-catalog','reading-panels']){
-    const file='assets/'+name+'.js',source=old?cp.execFileSync('git',['-C',root,'show',baseline+':'+file],{encoding:'utf8',maxBuffer:32*1024*1024}):fs.readFileSync(root+'/'+file,'utf8');vm.runInContext(source,c,{filename:file});
+    const file='assets/island/'+name+'.js',source=old?cp.execFileSync('git',['-C',root,'show',baseline+':'+String(file).replace('assets/island/','assets/')],{encoding:'utf8',maxBuffer:32*1024*1024}):fs.readFileSync(root+'/'+file,'utf8');vm.runInContext(source,c,{filename:file});
   }return c;
 }
 const c=load(false),old=load(true),make=context=>context.CourtyardArchitecture.build({THREE:T,index:18,title:'思想者的五个版本',zone:2});

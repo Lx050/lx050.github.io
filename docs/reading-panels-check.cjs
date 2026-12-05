@@ -14,7 +14,7 @@ const context = {THREE, console, document: {createElement() {
 context.window = context; vm.createContext(context);
 for (const file of ['dossier-detail','vault-detail','rss-detail','architecture', 'content-core', 'ink-detail','restoration-detail','huayun-detail','alternate-detail','content-creation-care', 'shield-detail','gateway-detail','reme-detail','mindcare-detail','content-services',
   'twinstars-detail','causal-detail','versions-detail','city-detail','portraits-detail','session-detail','content-narratives', 'rubbing-detail','proof-detail','workshop-detail','handover-detail','content-literary', 'courtyard-runtime', 'reading-panels'])
-  new vm.Script(fs.readFileSync(path.join(root, 'assets', file + '.js'), 'utf8'), {filename: file}).runInContext(context);
+  new vm.Script(fs.readFileSync(path.join(root,'assets/island', file + '.js'), 'utf8'), {filename: file}).runInContext(context);
 
 const api = context.CourtyardReadingPanels, rows = [], records = [];
 const preview = {title: '同一条河旁，仍可继续修订的工作室', summary: '万物流变中，同一个我凭何成立。旧稿仍在，修订持续。', coverage: '完整正文',
@@ -156,7 +156,7 @@ assert.equal(butterflyController.panels[0].face.rotation.x, 0, 'Butterfly plaque
 assert(Math.abs(butterflyController.panels[0].face.scale.x - .95) < 1e-8);
 const countBeforeDispose = unknown.collisionBoxes.length - unknownController.panels.flatMap(p => p.colliders).length;
 unknownController.dispose(); assert.equal(unknown.collisionBoxes.length, countBeforeDispose, 'Disposal restores collider set');
-new vm.Script(fs.readFileSync(path.join(root, 'assets/reading-catalog.js'), 'utf8')).runInContext(context);
+new vm.Script(fs.readFileSync(path.join(root, 'assets/island/reading-catalog.js'), 'utf8')).runInContext(context);
 const actual = {panels: 0, wallLeaves: 0, lowBookRests: 0, integrated: 0, interiorBuildings: 0, phases: 0};
 for (let index = 0; index < 26; index++) {
   if (index === 23) continue;
@@ -229,8 +229,8 @@ for (const index of [13, 14, 15]) {
 
 // The authored Moon Snow garden is adapted in place. It keeps its initial four
 // quotations and texture objects until an explicit interaction changes one.
-new vm.Script(fs.readFileSync(path.join(root, 'assets/moonsnow-detail.js'), 'utf8')).runInContext(context);
-new vm.Script(fs.readFileSync(path.join(root, 'assets/moon-snow-garden.js'), 'utf8')).runInContext(context);
+new vm.Script(fs.readFileSync(path.join(root, 'assets/island/moonsnow-detail.js'), 'utf8')).runInContext(context);
+new vm.Script(fs.readFileSync(path.join(root, 'assets/island/moon-snow-garden.js'), 'utf8')).runInContext(context);
 const moon = context.CourtyardArchitecture.build({THREE, index: 20, title: 'Moon Snow', zone: 2});
 const moonMeshes = [];
 moon.root.traverse(o => { if (o.userData.readingPanel?.index === 20) moonMeshes.push(o); });

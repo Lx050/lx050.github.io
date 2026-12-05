@@ -10,7 +10,7 @@ const root=path.resolve(__dirname,'..'),baseline='bddd36c279affa26fbb01833bcdeb8
 const out=path.join(root,'qa-results/masterplan-regression');fs.mkdirSync(out,{recursive:true});
 const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
 const git=args=>cp.execFileSync('git',['-C',root,...args],{maxBuffer:128*1024*1024});
-const old=file=>git(['show',baseline+':'+file]);
+const old=file=>git(['show',baseline+':'+String(file).replace('assets/island/','assets/')]);
 const current=file=>fs.readFileSync(path.join(root,file));
 const tracked=git(['ls-tree','-r','--name-only',baseline]).toString().trim().split('\n');
 const previousHtml=old('index.html').toString();
@@ -48,9 +48,9 @@ function verifyStableHost(html){
 }
 function verifyAssets(){
  const production=tracked.filter(f=>f.startsWith('assets/')||f.startsWith('vendor/'));
- const allowed=new Set(['assets/building-actions.js','assets/garden-weather.js']);
+ const allowed=new Set(['assets/island/building-actions.js','assets/island/garden-weather.js']);
  const actual=git(['ls-files','--cached','--others','--exclude-standard','assets','vendor']).toString().trim().split('\n');
- assert.deepEqual(actual.sort(),[...production,'assets/courtyard-masterplan.js'].sort(),'only the approved masterplan runtime file is added');
+ assert.deepEqual(actual.sort(),[...production,'assets/island/courtyard-masterplan.js'].sort(),'only the approved masterplan runtime file is added');
  for(const file of production)if(!allowed.has(file))assert.equal(hash(current(file)),hash(old(file)),'unchanged production asset '+file);
  for(const file of ['garden.html','editorial.html','CNAME','README-COURTYARD.md'])assert.equal(hash(current(file)),hash(old(file)),'unchanged independent page / project identity '+file);
  for(const file of tracked.filter(f=>f.startsWith('docs/')&&f.endsWith('.cjs')))assert.equal(hash(current(file)),hash(old(file)),'inherited test preserved without weakening '+file);
@@ -66,13 +66,13 @@ function verifyAssets(){
   html.replace('const steps=0, rise=0;','const steps=1, rise=.15;'),
   html.replace('currentSpeed=6.3','currentSpeed=8.3')
  ]){assert.notEqual(mutation,html,'mutation must change the source');assert.throws(()=>verifyStableHost(mutation),assert.AssertionError);mutationsRejected++;}
- return {passed:true,baselineRuntimeFiles:production.length,pinnedRuntimeFiles:production.length-allowed.size,allowedChangedAssets:[...allowed],addedAsset:'assets/courtyard-masterplan.js',inheritedTestsPreserved:tracked.filter(f=>f.startsWith('docs/')&&f.endsWith('.cjs')).length,layout,mutationsRejected};
+ return {passed:true,baselineRuntimeFiles:production.length,pinnedRuntimeFiles:production.length-allowed.size,allowedChangedAssets:[...allowed],addedAsset:'assets/island/courtyard-masterplan.js',inheritedTestsPreserved:tracked.filter(f=>f.startsWith('docs/')&&f.endsWith('.cjs')).length,layout,mutationsRejected};
 }
 function verifyPublication(){
  const page=current('docs/deployment-verify.html').toString(),prior=old('docs/deployment-verify.html').toString();
  const manifest=JSON.parse(page.match(/const expected=(\{.*?\});/)[1]);
  const oldManifest=JSON.parse(prior.match(/const expected=(\{.*?\});/)[1]);
- assert.deepEqual(Object.keys(manifest).sort(),[...Object.keys(oldManifest),'assets/courtyard-masterplan.js'].sort(),'publication manifest retains every previous item and includes masterplan');
+ assert.deepEqual(Object.keys(manifest).sort(),[...Object.keys(oldManifest),'assets/island/courtyard-masterplan.js'].sort(),'publication manifest retains every previous item and includes masterplan');
  for(const[file,digest]of Object.entries(manifest))assert.equal(hash(current(file)),digest,'publication hash '+file);
  assert.equal(page,prior.replace(/const expected=(\{.*?\});/,'const expected='+JSON.stringify(manifest)+';').replace('dossier-detail release','courtyard-masterplan release').replace("baselineCommit:'f81d64966ec2752f9d3ec01f6bc5faf0963a78f2'","baselineCommit:'"+baseline+"'").replace("buildLabel:'dossier-detail-2026-10-20'","buildLabel:'courtyard-masterplan-2026-10-20'"),'manifest template changes only the exact release identity and hashes');
  const pages=git(['ls-files','--cached','--others','--exclude-standard']).toString().trim().split('\n').filter(f=>f.endsWith('.html')&&!f.startsWith('qa-results/'));
@@ -80,12 +80,12 @@ function verifyPublication(){
  for(const file of pages)for(const m of current(file).toString().matchAll(/(?:src|href)="([^"?]+)\?v=([a-f0-9]{16})"/g)){
   const target=path.posix.normalize(path.posix.join(path.posix.dirname(file),m[1]));assert.equal(hash(current(target)).slice(0,16),m[2],'cache version '+file+' → '+target);references++;
  }
- for(const file of ['index.html','island.html'])for(const asset of ['building-actions','garden-weather','courtyard-masterplan'])assert(current(file).toString().includes('src="assets/'+asset+'.js?v='+hash(current('assets/'+asset+'.js')).slice(0,16)+'"'),'main entry loads the exact current '+asset);
+ for(const file of ['index.html','island.html'])for(const asset of ['building-actions','garden-weather','courtyard-masterplan'])assert(current(file).toString().includes('src="assets/'+asset+'.js?v='+hash(current('assets/island/'+asset+'.js')).slice(0,16)+'"'),'main entry loads the exact current '+asset);
  return {passed:true,manifestEntries:Object.keys(manifest).length,cacheReferences:references};
 }
-function verifySyntax(){let scripts=0;for(const file of tracked.filter(f=>f.endsWith('.js')&&(f.startsWith('assets/')||f.startsWith('vendor/'))).concat('assets/courtyard-masterplan.js')){new vm.Script(current(file).toString(),{filename:file});scripts++;}for(const file of ['index.html','island.html'])for(const m of current(file).toString().matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)){new vm.Script(m[1],{filename:file});scripts++;}return {passed:true,scripts};}
+function verifySyntax(){let scripts=0;for(const file of tracked.filter(f=>f.endsWith('.js')&&(f.startsWith('assets/')||f.startsWith('vendor/'))).concat('assets/island/courtyard-masterplan.js')){new vm.Script(current(file).toString(),{filename:file});scripts++;}for(const file of ['index.html','island.html'])for(const m of current(file).toString().matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)){new vm.Script(m[1],{filename:file});scripts++;}return {passed:true,scripts};}
 function verifyHostActionDeadlines(){
- const source=current('assets/building-actions.js').toString(),prior=old('assets/building-actions.js').toString();
+ const source=current('assets/island/building-actions.js').toString(),prior=old('assets/island/building-actions.js').toString();
  const specs=value=>JSON.parse(value.match(/const SPECS = (\[.*?\]);/)[1]);
  assert.deepEqual(specs(source),specs(prior),'all 78 source-backed action labels, kinds and section groups remain unchanged');
  const THREE=require(path.join(root,'vendor/three.min.js')),context={window:{}};let now=1000;

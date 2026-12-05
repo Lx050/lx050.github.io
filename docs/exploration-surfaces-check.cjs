@@ -7,8 +7,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const S = require('../assets/exploration-surfaces.js');
-const G = require('../assets/exploration-geography.js');
+const S = require('../assets/island/exploration-surfaces.js');
+const G = require('../assets/island/exploration-geography.js');
 let passed = 0;
 function test(name, fn) { fn(); console.log('PASS ' + name); passed++; }
 function near(actual, expected, epsilon = 1e-7) {
@@ -296,7 +296,7 @@ test('actual land facets keep submerged shoreline below the dry-support threshol
 
 test('browser global and Node exports expose identical surface behavior', () => {
   const context = { window: {} };
-  vm.runInNewContext(fs.readFileSync(require.resolve('../assets/exploration-surfaces.js'), 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(require.resolve('../assets/island/exploration-surfaces.js'), 'utf8'), context);
   const browser = context.window.CourtyardExplorationSurfaces;
   assert.deepEqual(Object.keys(browser).sort(), Object.keys(S).sort());
   for (const api of [S, browser]) {

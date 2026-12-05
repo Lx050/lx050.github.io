@@ -28,23 +28,23 @@ const baselineRepairs = [
   ['nuanling-app', '3ffb1a60f3e3f887180e80cb39923154da73b23d', 'd5d774022f729b430a4aeed0bbdc53c1758f1295', '6a6e1b9ad565f6d4db6dd0f6be48abf3d5d314f6', 'NUANLING_APP_DETAIL.md']
 ];
 function verifyGuideDelta(candidate) {
-  const original = old('assets/content-services.js').toString();
+  const original = old('assets/island/content-services.js').toString();
   assert.equal(original.split(beforeGuide).length, 2, 'one baseline API guide site');
   assert.equal(candidate, original.replace(beforeGuide, afterGuide), 'only the exact approved east-guide source delta');
 }
 function verifySources() {
-  verifyGuideDelta(current('assets/content-services.js').toString());
-  const beforeToken = hash(old('assets/content-services.js')).slice(0, 16);
-  const afterToken = hash(current('assets/content-services.js')).slice(0, 16);
+  verifyGuideDelta(current('assets/island/content-services.js').toString());
+  const beforeToken = hash(old('assets/island/content-services.js')).slice(0, 16);
+  const afterToken = hash(current('assets/island/content-services.js')).slice(0, 16);
   const production = git(['ls-tree', '-r', '--name-only', baseline, 'assets', 'vendor']).toString().trim().split('\n');
   const actual = git(['ls-files', '--cached', '--others', '--exclude-standard', 'assets', 'vendor']).toString().trim().split('\n');
   assert.deepEqual(actual.sort(), production.slice().sort(), 'no added or removed runtime asset');
   for (const file of production) {
-    if (file === 'assets/content-services.js') continue;
+    if (file === 'assets/island/content-services.js') continue;
     assert.equal(hash(current(file)), hash(old(file)), 'unchanged production bytes ' + file);
   }
   for (const file of ['index.html', 'island.html']) {
-    const expected = old(file).toString().replace('assets/content-services.js?v=' + beforeToken, 'assets/content-services.js?v=' + afterToken);
+    const expected = old(file).toString().replace('assets/island/content-services.js?v=' + beforeToken, 'assets/island/content-services.js?v=' + afterToken);
     assert.equal(current(file).toString(), expected, 'entry changes only the exact service cache token ' + file);
   }
   assert.equal(current('index.html').toString(), current('island.html').toString());
@@ -52,10 +52,10 @@ function verifySources() {
     assert.equal(hash(current(file)), hash(old(file)), 'unchanged root source ' + file);
   let deltaMutationsRejected = 0;
   for (const changed of [
-    old('assets/content-services.js').toString(),
-    current('assets/content-services.js').toString().replace('[2.1, -4.7]', '[3.55, -4.7]'),
-    current('assets/content-services.js').toString().replace("phaseLabels: ['配置', '连接', '观察']", "phaseLabels: ['Changed', '连接', '观察']"),
-    current('assets/content-services.js').toString() + '\n// unexpected production edit\n'
+    old('assets/island/content-services.js').toString(),
+    current('assets/island/content-services.js').toString().replace('[2.1, -4.7]', '[3.55, -4.7]'),
+    current('assets/island/content-services.js').toString().replace("phaseLabels: ['配置', '连接', '观察']", "phaseLabels: ['Changed', '连接', '观察']"),
+    current('assets/island/content-services.js').toString() + '\n// unexpected production edit\n'
   ]) {
     assert.throws(() => verifyGuideDelta(changed), assert.AssertionError);
     deltaMutationsRejected++;
@@ -84,7 +84,7 @@ function verifySources() {
     const expected = header + original.replaceAll(unavailable, published).replace("baseline:'" + unavailable.slice(0, 7) + "'", "baseline:'" + published.slice(0, 7) + "'");
     assert.equal(current(file).toString(), expected, 'historical repair preserves all equality assertions ' + file);
   }
-  return {passed: true, productionFilesPinned: production.length, allowedProductionChanges: ['assets/content-services.js', 'index.html: cache token only', 'island.html: cache token only'], manifestEntries: Object.keys(manifest).length, cacheTokens, deltaMutationsRejected};
+  return {passed: true, productionFilesPinned: production.length, allowedProductionChanges: ['assets/island/content-services.js', 'index.html: cache token only', 'island.html: cache token only'], manifestEntries: Object.keys(manifest).length, cacheTokens, deltaMutationsRejected};
 }
 const report = {
   baseline, generatedAt: new Date().toISOString(), complete: false, passed: false,

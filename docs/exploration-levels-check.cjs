@@ -2,11 +2,11 @@
  * explicit synthetic action host. Production action/motor tests are separate. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const root=path.resolve(__dirname,'..'),source=fs.readFileSync(path.join(root,'assets/exploration-levels.js'),'utf8');
+const root=path.resolve(__dirname,'..'),source=fs.readFileSync(path.join(root,'assets/island/exploration-levels.js'),'utf8');
 const catalogContext={};catalogContext.window=catalogContext;vm.createContext(catalogContext);
-new vm.Script(fs.readFileSync(path.join(root,'assets/reading-catalog.js'),'utf8')).runInContext(catalogContext);
+new vm.Script(fs.readFileSync(path.join(root,'assets/island/reading-catalog.js'),'utf8')).runInContext(catalogContext);
 const catalog=catalogContext.CourtyardReadingCatalog,map=JSON.parse(fs.readFileSync(path.join(root,'docs/content-map.json'),'utf8'));
-const actions=JSON.parse(fs.readFileSync(path.join(root,'assets/building-actions.js'),'utf8').match(/const SPECS = (\[.*?\]);/s)[1]);
+const actions=JSON.parse(fs.readFileSync(path.join(root,'assets/island/building-actions.js'),'utf8').match(/const SPECS = (\[.*?\]);/s)[1]);
 const plain=value=>JSON.parse(JSON.stringify(value));
 function load(storage,code=source){const c={console};c.window=c;if(storage)Object.defineProperty(c,'localStorage',storage);vm.createContext(c);new vm.Script(code,{filename:'exploration-levels.js'}).runInContext(c);return c.CourtyardExplorationLevels;}
 const API=load();

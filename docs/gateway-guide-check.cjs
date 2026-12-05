@@ -38,7 +38,7 @@ const near = (a, b, message, tolerance = 2e-6) =>
   assert(Math.abs(a - b) < tolerance, `${message}: ${a} != ${b}`);
 
 function source(file, old) {
-  return old ? cp.execFileSync('git', ['-C', root, 'show', `${baseline}:${file}`],
+  return old ? cp.execFileSync('git', ['-C', root, 'show', `${baseline}:${String(file).replace('assets/island/','assets/')}`],
     {encoding: 'utf8', maxBuffer: 32 * 1024 * 1024}) : fs.readFileSync(path.join(root, file), 'utf8');
 }
 
@@ -72,7 +72,7 @@ function load(old, mutation) {
   context.window = context;
   vm.createContext(context);
   for (const module of modules) {
-    const file = `assets/${module}.js`;
+    const file = `assets/island/${module}.js`;
     vm.runInContext(source(file, old), context, {filename: file});
   }
   const paths = [];
@@ -540,7 +540,7 @@ function main() {
 
   const result = {
     passed: true, building: 10, baseline, currentSourceSha256: crypto.createHash('sha256')
-      .update(source('assets/content-services.js', false)).digest('hex'),
+      .update(source('assets/island/content-services.js', false)).digest('hex'),
     guideChange: {baselineSegments: before.east.instances.length, currentSegments: now.east.instances.length,
       additionalInstances: 2, additionalTriangles: 24, additionalMaterialBatches: 0,
       batchAddress: now.east.instances[0].address},

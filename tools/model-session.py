@@ -180,7 +180,7 @@ g.CourtyardSessionDetail={data,attach(b){
 }};
 })(window);
 '''
-asset=ROOT/'assets/session-detail.js'
+asset=ROOT/'assets/island/session-detail.js'
 asset.write_text(script.replace('__DATA__',json.dumps(data,separators=(',',':'))))
 report={'static':{'parts':len(parts),'triangles':triangles,'materialBatches':len(batches)},
     'assetSHA256':hashlib.sha256(asset.read_bytes()).hexdigest(),'spec':spec,'components':components,'contacts':contacts}

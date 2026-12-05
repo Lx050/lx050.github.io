@@ -15,7 +15,7 @@ OUT = ROOT/'qa-results/vault'
 source = OUT/'runtime-assembly.json'
 assembly = json.loads(source.read_text())
 assert {'vault-static-limestone','vault-static-bronze'} <= {item['name'] for item in assembly}, 'Export final production assembly before rendering'
-asset_source = (ROOT/'assets/vault-detail.js').read_text()
+asset_source = (ROOT/'assets/island/vault-detail.js').read_text()
 data = json.loads(asset_source.split('const data=',1)[1].split(';\nconst cache=',1)[0])
 for material,positions in data['sections']['static']['materials'].items():
     actual = next(item for item in assembly if item['name']=='vault-static-'+material)
@@ -111,7 +111,7 @@ report={'source':'runtime-assembly.json' ,'engine':'Blender Cycles CPU','samples
     'presentationInteriorFill':{'type':'AREA DISK','positionsByView':{'court':[0,0,5.3],'joint':[-8.5,10.0,6.5]},'targetsByView':{'court':[0,7.0,6.5],'joint':[-6.60,7.4,5.1]},'energy':220,'size':4.5,'views':['court','joint'],'runtimeLightAdded':False},
     'resolution':[960,720],'productionMeshInstances':len(assembly),'views':views,
     'sourceSHA256':hashlib.sha256(source.read_bytes()).hexdigest(),
-    'assetSHA256':hashlib.sha256((ROOT/'assets/vault-detail.js').read_bytes()).hexdigest(),'pngCompression':100,
+    'assetSHA256':hashlib.sha256((ROOT/'assets/island/vault-detail.js').read_bytes()).hexdigest(),'pngCompression':100,
     'runtimeDetailVertexVerification':{'vertices':sum(len(v)//3 for v in data['sections']['static']['materials'].values()),'toleranceMetres':.00002,'coordinateMapping':'Blender [x,-z,y] compared to final asset [x,y,z]','passed':True},
     'rendered':rendered,'previews':previews,
     'modelSourceSHA256':hashlib.sha256((ROOT/'tools/model-vault.py').read_bytes()).hexdigest(),

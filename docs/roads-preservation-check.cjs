@@ -7,7 +7,7 @@ const git=(...args)=>cp.execFileSync('git',['-C',root,...args],{maxBuffer:128*10
 const old=f=>git('show',base+':'+f),now=f=>fs.readFileSync(path.join(root,f));
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const tracked=git('ls-tree','-r','--name-only',base).toString().trim().split('\n');
-const allowed=new Set(['index.html','island.html','assets/courtyard-masterplan.js','docs/deployment-verify.html']);
+const allowed=new Set(['index.html','island.html','assets/island/courtyard-masterplan.js','docs/deployment-verify.html']);
 let pinned=0;
 for(const f of tracked){if(allowed.has(f))continue;assert.equal(hash(now(f)),hash(old(f)),'unchanged inherited file '+f);pinned++;}
 const html=now('index.html').toString(),prior=old('index.html').toString();assert.equal(html,now('island.html').toString());
@@ -44,10 +44,10 @@ assert.deepEqual(JSON.parse(JSON.stringify(seaContext.value)),{x:66,z:-297,ux:.2
 assert.equal(html.slice(0,html.indexOf('<script src="vendor/three.min.js')),prior.slice(0,prior.indexOf('<script src="vendor/three.min.js')));
 const world={THREE:require(path.join(root,'vendor/three.min.js'))};vm.createContext(world);vm.runInContext(span(html,'const WORLD=Object.freeze(','const $ = id => document.getElementById(id);')+';this.data={WORLD,LINKS,terraceSites};',world);assert.equal(world.data.LINKS.length,26);
 for(const m of html.matchAll(/src="([^"?]+)\?v=([a-f0-9]{16})"/g))assert.equal(hash(now(m[1])).slice(0,16),m[2],'cache '+m[1]);
-for(const file of [...tracked.filter(f=>f.startsWith('assets/')&&f.endsWith('.js')),'assets/road-surface.js','assets/courtyard-roads.js','assets/road-scenery.js'].filter(f=>fs.existsSync(path.join(root,f))))new vm.Script(now(file).toString(),{filename:file});
+for(const file of [...tracked.filter(f=>f.startsWith('assets/')&&f.endsWith('.js')),'assets/island/road-surface.js','assets/island/courtyard-roads.js','assets/island/road-scenery.js'].filter(f=>fs.existsSync(path.join(root,f))))new vm.Script(now(file).toString(),{filename:file});
 for(const m of html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
 const manifest=JSON.parse(now('docs/deployment-verify.html').toString().match(/const expected=(\{.*?\});/)[1]);
 for(const[f,h]of Object.entries(manifest))assert.equal(hash(now(f)),h,'publication '+f);
-for(const f of ['assets/road-surface.js','assets/courtyard-roads.js','assets/road-scenery.js','assets/courtyard-masterplan.js','index.html','island.html'])assert(manifest[f],'manifest includes '+f);
+for(const f of ['assets/island/road-surface.js','assets/island/courtyard-roads.js','assets/island/road-scenery.js','assets/island/courtyard-masterplan.js','index.html','island.html'])assert(manifest[f],'manifest includes '+f);
 const report={passed:true,baseline:base,pinnedInheritedFiles:pinned,unchangedTests:tracked.filter(f=>f.startsWith('docs/')&&f.endsWith('.cjs')).length,stableBlocks:blocks.map(b=>b[0]),completeDestinationRecords:world.data.LINKS.length,manifestEntries:Object.keys(manifest).length};
 fs.mkdirSync(path.join(root,'qa-results/roads'),{recursive:true});fs.writeFileSync(path.join(root,'qa-results/roads/preservation.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));

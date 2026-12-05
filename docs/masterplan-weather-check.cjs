@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const base = path.resolve(__dirname, '..'), THREE = require(path.join(base, 'vendor/three.min.js'));
 const context = {window: {}};
-vm.runInNewContext(fs.readFileSync(path.join(base, 'assets/garden-weather.js'), 'utf8'), context);
+vm.runInNewContext(fs.readFileSync(path.join(base, 'assets/island/garden-weather.js'), 'utf8'), context);
 const results = [];
 function fixture(surfaces) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1.7, .1, 200), player = new THREE.Group();

@@ -12,7 +12,7 @@ const {loadHost}=require('./masterplan-render-export.cjs');
 const out=path.join(repo,'qa-results/roads');fs.mkdirSync(out,{recursive:true});
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex'),round=x=>Number(x.toFixed(6));
 const harnessSha256=hash(fs.readFileSync(__filename));
-const sourceFiles=['index.html','island.html',...fs.readdirSync(path.join(root,'assets')).filter(f=>f.endsWith('.js')).map(f=>'assets/'+f)];
+const sourceFiles=['index.html','island.html',...fs.readdirSync(path.join(root,'assets')).filter(f=>f.endsWith('.js')).map(f=>'assets/island/'+f)];
 const sourceHashes=Object.fromEntries(sourceFiles.map(f=>[f,hash(fs.readFileSync(path.join(root,f)))]));
 const baselineCommit='6804656',failures=[];
 function fail(kind,data){failures.push({kind,...data});}
@@ -20,8 +20,8 @@ function digestBuilding(b){const objects=[];b.root.updateMatrixWorld(true);b.roo
 function stableInvariants(g,html){
  const git=(...args)=>cp.execFileSync('git',['-C',repo,...args],{maxBuffer:64*1024*1024}).toString();
  const files=git('ls-tree','-r','--name-only',baselineCommit).trim().split('\n');
- const protectedFiles=files.filter(f=>f.startsWith('vendor/')||f.startsWith('assets/')&&f!=='assets/courtyard-masterplan.js'||f.startsWith('docs/')&&f.endsWith('.cjs')||['CNAME','garden.html','editorial.html'].includes(f));
- const modified=protectedFiles.filter(f=>hash(fs.readFileSync(path.join(root,f)))!==hash(cp.execFileSync('git',['-C',repo,'show',baselineCommit+':'+f],{maxBuffer:64*1024*1024})));
+ const protectedFiles=files.filter(f=>f.startsWith('vendor/')||f.startsWith('assets/')&&f!=='assets/island/courtyard-masterplan.js'||f.startsWith('docs/')&&f.endsWith('.cjs')||['CNAME','garden.html','editorial.html'].includes(f));
+ const modified=protectedFiles.filter(f=>hash(fs.readFileSync(path.join(root,f)))!==hash(cp.execFileSync('git',['-C',repo,'show',baselineCommit+':'+String(f).replace('assets/island/','assets/')],{maxBuffer:64*1024*1024})));
  if(modified.length)fail('protected asset/test changed',{files:modified});
  if(html!==require('./island-source.cjs')(root))fail('entry aliases differ',{});
  const prior=git('show',baselineCommit+':index.html');

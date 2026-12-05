@@ -117,6 +117,6 @@ g.CourtyardMindcareDetail={data,attach(b){
 }};
 })(window);
 '''
-asset=ROOT/'assets/mindcare-detail.js';asset.write_text(script.replace('__DATA__',json.dumps(data,separators=(',',':'))))
+asset=ROOT/'assets/island/mindcare-detail.js';asset.write_text(script.replace('__DATA__',json.dumps(data,separators=(',',':'))))
 report={'static':{'parts':len(parts),'triangles':triangles,'materialBatches':len(batches)},'assetSHA256':hashlib.sha256(asset.read_bytes()).hexdigest(),'spec':spec,'components':components,'contacts':contacts}
 (OUT/'model-report.json').write_text(json.dumps(report,indent=2));bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'mindcare-detail.blend'));print('MINDCARE_EXPORTED',json.dumps(report['static']),json.dumps(spec['bounds']),report['assetSHA256'])

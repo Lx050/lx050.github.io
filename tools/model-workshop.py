@@ -70,7 +70,7 @@ def contact(component, target, point, purpose):
     contacts.append({'component':component, 'target':target, 'point':point,
                      'purpose':purpose, 'type':'intentional material overlap'})
 
-# Exact retained b.lean cassettes from assets/content-literary.js B[25].
+# Exact retained b.lean cassettes from assets/island/content-literary.js B[25].
 # Their .17 m thickness is normal to the x-sloping plane.
 roof_modules = [
     {'id':'front-paper-tile-cassette','x':-5.65,'z':-5.75,'w':8.7,'d':6.2,'low':7.06},
@@ -223,7 +223,7 @@ g.CourtyardWorkshopDetail={data,attach(b){
 }};
 })(window);
 '''
-asset = ROOT/'assets/workshop-detail.js'
+asset = ROOT/'assets/island/workshop-detail.js'
 asset.write_text(script.replace('__DATA__',json.dumps(data,separators=(',',':'))))
 report = {'static':{'parts':len(parts),'triangles':triangles,'materialBatches':len(batches)},
           'assetSHA256':hashlib.sha256(asset.read_bytes()).hexdigest(),

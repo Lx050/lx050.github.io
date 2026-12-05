@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),pat
 const root=path.resolve(__dirname,'..'),T=require(root+'/vendor/three.min.js'),html=require('./island-source.cjs')(root);
 const noop=()=>{},canvasContext=new Proxy({createLinearGradient:()=>({addColorStop:noop}),measureText:()=>({width:1})},{get:(o,k)=>o[k]||noop});
 const c={renderer:{capabilities:{getMaxAnisotropy:()=>1}},THREE:T,console,document:{createElement:()=>({getContext:()=>canvasContext}),querySelectorAll:()=>[]},$:()=>null,started:false,reduced:false,elapsed:0,skyState:{},worldActive:()=>false,player:{position:new T.Vector3()},scene:new T.Scene(),G:{box:new T.BoxGeometry(1,1,1),cone:new T.ConeGeometry(1,1,8),ring:new T.RingGeometry(.9,1,64)},M:{},WORLD:{WATER_Y:-18},BUTTERFLY:{idlePeriod:12,activePeriod:8},CourtyardButterflyContent:{update:noop},butterflySea:null};
-c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync(root+'/assets/butterfly-flight.js','utf8'),c);vm.runInContext(fs.readFileSync(root+'/assets/butterfly-crown.js','utf8'),c);
+c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync(root+'/assets/island/butterfly-flight.js','utf8'),c);vm.runInContext(fs.readFileSync(root+'/assets/island/butterfly-crown.js','utf8'),c);
 function range(a,b){return html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)+a.length));}
 vm.runInContext(range('function smooth01(', '\nfunction ',),c); // first standalone helper
 vm.runInContext(range('function material(', '\nconst M=').split('\nconst ')[0],c);

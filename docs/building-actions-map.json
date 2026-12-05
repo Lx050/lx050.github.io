@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "inWorldOnly": true,
-  "source": "assets/reading-catalog.js, reviewed public content already shipped with courtyard",
+  "source": "assets/island/reading-catalog.js, reviewed public content already shipped with courtyard",
   "globalLimits": [
     "No external-service implementation is inferred from a local exhibit",
     "Original geometry and collisions remain intact; additions are flush sheets or tiny side-bay exhibit marks",

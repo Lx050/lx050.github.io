@@ -5,7 +5,7 @@ The host caches CSS and JS for hours but HTML only for minutes. Without a versio
 in the URL, a visitor can get new HTML with an old script. This rewrites, in every
 published page, each local reference to a .css or .js file under assets/ or vendor/,
 and the share-card images in assets/share/ (link-preview services cache those too):
-    src="assets/exploration-world.js"  ->  src="assets/exploration-world.js?v=1a2b3c4d5e6f7a8b"
+    src="assets/island/exploration-world.js"  ->  src="assets/island/exploration-world.js?v=1a2b3c4d5e6f7a8b"
 Paths resolve relative to the page (absolute https://maniforld.com/ links count as root).
 Files under assets/portfolio, assets/essay and assets/share get sha1[:8]; everything else sha256[:16]. Re-running only changes stamps whose file changed.
 

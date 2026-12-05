@@ -16,7 +16,7 @@ source = OUT/'runtime-assembly.json'
 source_bytes = source.read_bytes(); assembly = json.loads(source_bytes)
 renderer_source_bytes = pathlib.Path(__file__).read_bytes()
 assert {'dossier-static-limestone','dossier-static-bronze'} <= {item['name'] for item in assembly}, 'Export final production assembly before rendering'
-asset_bytes = (ROOT/'assets/dossier-detail.js').read_bytes()
+asset_bytes = (ROOT/'assets/island/dossier-detail.js').read_bytes()
 asset_source = asset_bytes.decode()
 data = json.loads(asset_source.split('const data=',1)[1].split(';\nconst cache=',1)[0])
 for material,positions in data['sections']['static']['materials'].items():
@@ -109,14 +109,14 @@ for view in views:
     subprocess.run(['python','-c',"from PIL import Image;import sys;im=Image.open(sys.argv[1]).convert('RGB');im.quantize(colors=256,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE).save(sys.argv[2],optimize=True,compress_level=9)",str(full),str(preview)],check=True)
     previews.append({'view':view['name'],'path':str(preview.relative_to(ROOT)),'sha256':hashlib.sha256(preview.read_bytes()).hexdigest(),'bytes':preview.stat().st_size,'paletteColors':256,'compression':'Pillow adaptive median-cut palette, no dithering; no recoloring or geometry edits','fullResolutionPath':str(full.relative_to(ROOT)),'fullSHA256':hashlib.sha256(full.read_bytes()).hexdigest()})
 assert source.read_bytes()==source_bytes, 'Runtime assembly changed during render; re-export and render the final assembly'
-assert (ROOT/'assets/dossier-detail.js').read_bytes()==asset_bytes, 'Detail asset changed during render; render the final asset'
+assert (ROOT/'assets/island/dossier-detail.js').read_bytes()==asset_bytes, 'Detail asset changed during render; render the final asset'
 assert pathlib.Path(__file__).read_bytes()==renderer_source_bytes, 'Renderer changed during render; rerun the final script'
 report={'source':'runtime-assembly.json' ,'engine':'Blender Cycles CPU','samples':32,'threads':4,'denoising':False,
     'presentationExposure':{'exterior':.85,'court':.9,'joint':1.0},
     'presentationInteriorFill':{'type':'AREA DISK','positionsByView':{'court':[0,0,5.3],'joint':[-10.5,10.0,6.5]},'targetsByView':{'court':[-.65,7.6,4.5],'joint':[-7.75,7.65,5.95]},'energy':220,'size':4.5,'views':['court','joint'],'runtimeLightAdded':False},
     'resolution':[960,720],'productionMeshInstances':len(assembly),'views':views,
     'sourceSHA256':hashlib.sha256(source.read_bytes()).hexdigest(),
-    'assetSHA256':hashlib.sha256((ROOT/'assets/dossier-detail.js').read_bytes()).hexdigest(),'pngCompression':100,
+    'assetSHA256':hashlib.sha256((ROOT/'assets/island/dossier-detail.js').read_bytes()).hexdigest(),'pngCompression':100,
     'runtimeDetailVertexVerification':{'vertices':sum(len(v)//3 for v in data['sections']['static']['materials'].values()),'toleranceMetres':.00002,'coordinateMapping':'Blender [x,-z,y] compared to final asset [x,y,z]','passed':True},
     'rendered':rendered,'previews':previews,
     'modelSourceSHA256':hashlib.sha256((ROOT/'tools/model-dossier.py').read_bytes()).hexdigest(),

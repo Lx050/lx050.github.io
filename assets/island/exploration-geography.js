@@ -45,8 +45,10 @@
   {id:'sky-github',name:'造物云屿',x:400,z:-1070,rx:150,rz:100,y:280,kind:'sky'}
  ].map(i=>Object.freeze({...i,coast:freezeCoast(coastSpecs[i.id])}));
  const byIsland=new Map(islands.map(i=>[i.id,i]));
- const titles=['墨息','画韵新生','画韵新生·旧址','墨生','暖聆','暖聆App','排版助手','金陵专利局','RSS','Vaultwarden','API','标书','Reme','AI两年','凝结核列传','从因到果','哭泣的城市','双星记','思想者的五个版本','置身青媒内','月雪','清样之前','拓片','未上色的蝴蝶','MindCareAI','GitHub'];
- const urls=['https://moxi.maniforld.com','https://huayun.maniforld.com','https://hyxs.art','https://mosheng.maniforld.com','https://nuanling.maniforld.com','https://nuanling.maniforld.com/app/','https://editor.maniforld.com','https://patent.maniforld.com','https://rss.maniforld.com','https://vault.maniforld.com','https://api.maniforld.com','https://biaoshu.maniforld.com','https://reme.maniforld.com','https://ai-two-years.maniforld.com','https://biographies.maniforld.com','https://causal-web.maniforld.com','https://crying-city.maniforld.com','https://double-stars.maniforld.com','https://five-versions.maniforld.com','https://inside-qingmei.maniforld.com','https://moon-snow.maniforld.com','https://qingyang-before-proof.maniforld.com','https://rubbing.maniforld.com','https://uncolored-butterfly.maniforld.com','https://k.playe.top','https://github.com/Lx050'];
+ // titles and addresses come from the island's one list of places (assets/island/links.js, loaded first)
+ const LINKS=global.CourtyardLinks||(typeof require==='function'?require('./links.js'):null);
+ if(!LINKS)throw Error('load assets/island/links.js before exploration-geography.js');
+ const titles=LINKS.map(l=>l.title),urls=LINKS.map(l=>l.url);
  const places=[];
  function place(index,islandId,dx=0,dz=0){const i=byIsland.get(islandId);places.push(Object.freeze({id:'source-'+index,sourceId:index,index,title:titles[index],url:urls[index],x:i.x+dx,y:i.y,z:i.z+dz,islandId,padRadius:index===23?100:50}));}
  [[-210,-310],[0,-310],[210,-310],[-210,0],[210,0],[-210,310],[0,310],[210,310]].forEach(([x,z],index)=>place(index,'western-mainland',x,z));
