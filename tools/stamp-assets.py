@@ -6,8 +6,8 @@ in the URL, a visitor can get new HTML with an old script. This rewrites, in eve
 published page, each local reference to a .css or .js file under assets/ or vendor/,
 and the share-card images in assets/share/ (link-preview services cache those too):
     src="assets/exploration-world.js"  ->  src="assets/exploration-world.js?v=1a2b3c4d5e6f7a8b"
-Paths resolve relative to the page. An existing 8-hex stamp stays sha1[:8]; every other
-stamp is sha256[:16]. Re-running only changes stamps whose file changed.
+Paths resolve relative to the page (absolute https://maniforld.com/ links count as root).
+Files under assets/portfolio, assets/essay and assets/share get sha1[:8]; everything else sha256[:16]. Re-running only changes stamps whose file changed.
 
 Usage:
     python3 tools/stamp-assets.py           rewrite stale stamps
@@ -19,7 +19,10 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REF = re.compile(r'(?<=["\'`])((?:\./|(?:\.\./)*))((?:assets|vendor)/[\w./-]+?\.(?:css|js)|assets/share/[\w.-]+\.jpg)(?:\?v=([0-9a-f]+))?(?=["\'`])')
+REF = re.compile(r'(?:(?<=["\'`])|(?<=https://maniforld\.com/))((?:\./|(?:\.\./)*))((?:assets|vendor)/[\w./-]+?\.(?:css|js)|assets/share/[\w.-]+\.jpg)(?:\?v=([0-9a-f]+))?(?=["\'`])')
+# the portfolio, essay and share-card links have used 8-hex sha1 stamps since before this tool covered everything
+SITE = 'https://maniforld.com/'
+SHORT = re.compile(r'assets/(?:portfolio|essay|share)/')
 SKIP = {'node_modules', 'vendor', '.git', 'docs', 'qa-results', 'tools'}
 
 
@@ -42,12 +45,13 @@ def main():
         text = page.read_text(encoding='utf-8')
 
         def stamp(m):
-            target = (page.parent / (m.group(1) + m.group(2))).resolve()
+            base = ROOT if text.endswith(SITE, 0, m.start()) else page.parent
+            target = (base / (m.group(1) + m.group(2))).resolve()
             if not target.is_file():
                 missing.add(f'{rel}: {m.group(2)}')
                 return m.group(0)
             old = m.group(3)
-            new = digest(target, 8 if old and len(old) == 8 else 16)
+            new = digest(target, 8 if SHORT.match(m.group(2)) else 16)
             if old != new:
                 stale.append(f'{rel}: {m.group(2)}')
             return f'{m.group(1)}{m.group(2)}?v={new}'

@@ -1,0 +1,14 @@
+# GitHub Pages builds this site with Jekyll. Only the pages and what they load at runtime
+# (assets/, data/*.json, vendor/, the page folders) should be published; these are
+# working files: checks, generators, QA output, essay sources and notes.
+exclude:
+  - docs/
+  - tools/
+  - qa-results/
+  - content/
+  - node_modules/
+  - README.md
+  - data/README.md
+  - data/schema/
+  - data/cv.example.json
+  - data/cv.private.json
