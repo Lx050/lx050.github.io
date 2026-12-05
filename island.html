@@ -322,7 +322,8 @@ const TRACKS=[
 <script src="assets/exploration-surfaces.js?v=d0c61a4f566330a4"></script>
 <script src="assets/exploration-journeys.js?v=d088a39b49710538"></script>
 <script src="assets/exploration-guidance.js?v=fd5194aec86e2c17"></script>
-<script src="assets/exploration-world.js?v=c172bc2a0e36b6d0"></script>
+<script src="assets/visitor-rig.js?v=d76ba607f3f6ae4c"></script>
+<script src="assets/exploration-world.js?v=f33505b4e7fc525c"></script>
 <script>
 (() => {
 'use strict';
@@ -2086,6 +2087,22 @@ mesh(G.sphere,new THREE.MeshBasicMaterial({color:new THREE.Color(6,3.5,1.2)}),la
 const playerLight=new THREE.PointLight(0xf0bd7e,1.25,6,2);playerLight.position.set(0,-.4,0);lanternSwing.add(playerLight);
 disc(player,0,0,.65,M.shadow);
 ring(player,0,0,.85,0xe8e2d5,.15);
+// The jointed lantern-bearer (assets/visitor-rig.js). The lantern, its light and halo hang from the right hand
+// through a holder that cancels the arm's rotation, so it stays plumb while the arm moves.
+const visitorRig=window.CourtyardVisitorRig?CourtyardVisitorRig.build(THREE,body):null;
+const visitorQ=new THREE.Quaternion(),visitorQ2=new THREE.Quaternion();
+if(visitorRig){glbVisitorProc.forEach(m=>m.visible=false);legL=visitorRig.legL;legR=visitorRig.legR;
+  { // paper lantern on a short pole; the existing wick, halo and point light already sit inside it
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.36,6),M.wood);pole.position.y=-.18;lanternSwing.add(pole);
+    const prof=[[.0,-.355],[.05,-.37],[.13,-.41],[.17,-.49],[.175,-.56],[.16,-.64],[.11,-.7],[.05,-.725],[.0,-.725]].map(q=>new THREE.Vector2(q[0],q[1]));
+    lanternSwing.add(new THREE.Mesh(new THREE.LatheGeometry(prof,12),M.glow));
+    for(const [y,r] of [[-.43,.148],[-.555,.177],[-.67,.142]]){const rib=new THREE.Mesh(new THREE.TorusGeometry(r,.007,4,16),M.wood);rib.rotation.x=Math.PI/2;rib.position.y=y;lanternSwing.add(rib);}
+    const cap=new THREE.Mesh(new THREE.CylinderGeometry(.06,.07,.035,10),M.wood);cap.position.y=-.36;lanternSwing.add(cap);
+    const foot=cap.clone();foot.position.y=-.73;lanternSwing.add(foot);
+    const tassel=new THREE.Mesh(new THREE.ConeGeometry(.022,.09,6),M.red);tassel.position.y=-.79;tassel.rotation.x=Math.PI;lanternSwing.add(tassel);}
+  const holder=new THREE.Group();holder.name='lantern-holder';visitorRig.handR.add(holder);holder.add(lanternSwing);lanternSwing.position.set(0,.02,0);visitorRig.holder=holder;
+  body.userData.rig=visitorRig;
+  body.userData.plumb=()=>{body.updateMatrixWorld(true);visitorRig.handR.getWorldQuaternion(visitorQ).invert();body.getWorldQuaternion(visitorQ2);holder.quaternion.copy(visitorQ.multiply(visitorQ2));};}
 // Own the visitor's materials: GLB/procedural meshes otherwise share M with scenery.
 // Keep mesh visibility (including replaced placeholders), lights and ground marks intact.
 const avatarMeshes=new WeakSet(),avatarMaterials=[],avatarReadingMeshes=[],avatarReadingPanels=[];
@@ -2227,7 +2244,7 @@ glbLoad('assets/models/StoneLantern.glb').then(g=>instancePrototype(g,glbRingLan
 });
 flushInstances();
 
-glbLoad('assets/models/Visitor.glb').then(g=>{
+if(visitorRig)setTimeout(()=>{prepareAvatarFade();updateAvatarFade(0,cameraState.effectiveDistance);},0);else glbLoad('assets/models/Visitor.glb').then(g=>{
   const proto=g.getObjectByName('Visitor')||g;
   const wrap=glbPlace(proto,body,0,0,0,1,0);
   glbVisitorProc.forEach(m=>m.visible=false);
@@ -2629,7 +2646,9 @@ function stepWalker(dt,space=null){
     }
   }
   const speed=velocity.length();if(speed>.05){const target=Math.atan2(velocity.x,velocity.y),diff=Math.atan2(Math.sin(target-body.rotation.y),Math.cos(target-body.rotation.y));body.rotation.y+=diff*(reduced?1:1-Math.exp(-18*dt));}
-  walkPhase+=speed*dt*2.5;body.position.y=reduced||!motor.grounded?0:Math.abs(Math.sin(walkPhase))*.04*Math.min(speed,1);legL.rotation.x=reduced?0:Math.sin(walkPhase)*.45*Math.min(speed,1);legR.rotation.x=-legL.rotation.x;
+  walkPhase+=speed*dt*2.5;
+  if(visitorRig){body.position.y=0;visitorRig.update(dt,{mode:'WALK',speed,sprint:sprinting,grounded:motor.grounded,vy:motor.vy,reduced});body.userData.plumb();}
+  else{body.position.y=reduced||!motor.grounded?0:Math.abs(Math.sin(walkPhase))*.04*Math.min(speed,1);legL.rotation.x=reduced?0:Math.sin(walkPhase)*.45*Math.min(speed,1);legR.rotation.x=-legL.rotation.x;}
   lanternSwing.rotation.z=reduced?0:Math.sin(walkPhase+.65)*.13*Math.min(speed/3,1);lanternSwing.rotation.x=reduced?0:Math.cos(walkPhase*.5)*.06*Math.min(speed,1);
   if(!space)bridgeTick();
 }
