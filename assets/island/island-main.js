@@ -171,7 +171,7 @@ const readingQuery=new URLSearchParams(location.search),requestedReading=reading
 if(requestedReading!==null&&/^\d+$/.test(requestedReading)&&Number(requestedReading)<LINKS.length)Promise.resolve().then(()=>readingRoom?.open(Number(requestedReading),readingQuery.get('chapter')||undefined));
 window.IslandDirectory.install({grid:$('directory-grid'),entries:LINKS,listed:window.IslandListed||[],zones:ZONES,reader:readingRoom,onSource(index){if(ready)markVisited(index);}});
 $('music-credits').innerHTML='<h3>夜乐 · 背景音乐署名</h3><small class="mc-note">入庭后夜间随机播放，一曲播罢自动接续下一首。以下均为公有领域或 CC0 / CC-BY 授权的演奏录音。</small>'+TRACKS.map(t=>`<small>${t.n} — ${t.a}，${t.l}</small>`).join('');
-function modalOpen(){return !!readingRoom?.isOpen||!$('directory').hidden||!$('atlas').hidden||!!explorationWorld?.atlasOpen;}
+function modalOpen(){return !!readingRoom?.isOpen||!$('directory').hidden||!$('atlas').hidden||!!explorationWorld?.atlasOpen||!!explorationWorld?.workbenchOpen;}
 function clearInput(){keys.clear();resetJoystick(true);releaseSprint();currentSpeed=6.3;sprinting=false;velocity.set(0,0);if(typeof motor!=='undefined')motor.jumpBuffer=0;explorationWorld?.pauseInput();}
 function showDirectory(){if(ready&&worldActive())return;previousFocus=document.activeElement;if(ready)clearInput();$('directory').hidden=false;$('hud').inert=true;$('intro').inert=true;$('close-directory').focus();}
 function closeDirectory(){$('directory').hidden=true;$('hud').inert=!started;$('intro').inert=started;previousFocus?.focus();}
