@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>墨息 · 留一笔</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1d2826;color:#eee7d5;font:16px/1.65 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:clamp(18px,5vw,50px)}h1{font:clamp(36px,8vw,60px)/1.15 "Songti SC",serif;margin:.25em 0}small{color:#bfc3b3}p{margin:.55em 0 1.2em}canvas{display:block;width:100%;height:auto;background:#ecdec0;border-radius:2px;touch-action:none;cursor:crosshair;outline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button{min-height:44px;padding:5px 12px;border:1px solid #c8b68b;color:inherit;background:transparent;font:inherit;border-radius:3px}button[aria-pressed=true]{background:#e8dbb9;color:#25302c}button:disabled{opacity:.43}#result{min-height:26px;color:#dbd0b0}footer{margin-top:18px}a{color:#e0c590}
+</style>
+<main><small>数字庭院 / 墨息 · 玩法样板</small><h1>留一笔</h1><p id="hint">先在纸上拖出一笔。写什么都可以。</p><canvas id="paper" width="720" height="420" role="img" aria-label="宣纸，拖动绘制墨线"></canvas>
+<nav aria-label="纸面工具"><button id="sample">落一笔示例</button><button id="mark" aria-pressed="false" disabled>圈出笔意</button><button id="auto" disabled>框选整笔</button><button id="clear">重来</button><button id="save" disabled>保存这张样张</button></nav><p id="result" role="status"></p><footer><a href="../island.html">回到数字庭院</a></footer></main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id),c=by('paper'),ctx=c.getContext('2d'),W=c.width,H=c.height;
+let strokes=[],rect=null,mode='ink',gesture=null;
+const dist=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
+function paint(){
+  ctx.fillStyle='#ecdec0';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#ad966c28';ctx.lineWidth=1;
+  for(let i=55;i<W;i+=61){ctx.beginPath();ctx.moveTo(i,24);ctx.lineTo(i,H-24);ctx.stroke();}
+  for(const stroke of strokes)for(let i=1;i<stroke.length;i++){const p=stroke[i-1],q=stroke[i];ctx.strokeStyle='#242b24dd';ctx.lineCap='round';ctx.lineWidth=Math.max(2,16-dist(p,q)*.26);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+  if(rect){const x=Math.min(rect.a.x,rect.b.x),y=Math.min(rect.a.y,rect.b.y),w=Math.abs(rect.b.x-rect.a.x),h=Math.abs(rect.b.y-rect.a.y);ctx.fillStyle='#943b2b20';ctx.fillRect(x,y,w,h);ctx.strokeStyle='#8e3425';ctx.lineWidth=3;ctx.setLineDash([9,6]);ctx.strokeRect(x,y,w,h);ctx.setLineDash([]);}
+  by('mark').disabled=by('auto').disabled=!strokes.some(s=>s.length>1);
+  by('save').disabled=!validRect();
+}
+function validRect(){if(!rect||Math.abs(rect.b.x-rect.a.x)<8||Math.abs(rect.b.y-rect.a.y)<8)return false;const left=Math.min(rect.a.x,rect.b.x),right=Math.max(rect.a.x,rect.b.x),top=Math.min(rect.a.y,rect.b.y),bottom=Math.max(rect.a.y,rect.b.y);return strokes.some(s=>s.some(p=>p.x>=left&&p.x<=right&&p.y>=top&&p.y<=bottom));}
+function modeTo(v){mode=v;by('mark').setAttribute('aria-pressed',String(v==='mark'));by('hint').textContent=v==='mark'?'拖出一个框，只圈你想留下的那一段。':'先在纸上拖出一笔。写什么都可以。';}
+function point(e){const b=c.getBoundingClientRect();const cap=(n,m)=>Math.max(0,Math.min(m,n));return{x:cap((e.clientX-b.left)*W/b.width,W),y:cap((e.clientY-b.top)*H/b.height,H)};}
+c.addEventListener('pointerdown',e=>{if(gesture||e.button!==0)return;c.setPointerCapture(e.pointerId);const p=point(e);gesture={id:e.pointerId,mode};if(mode==='mark')rect={a:p,b:p};else{strokes.push([p]);rect=null;}paint();});
+c.addEventListener('pointermove',e=>{if(gesture?.id!==e.pointerId)return;const p=point(e);if(gesture.mode==='mark')rect.b=p;else{const s=strokes.at(-1);if(dist(p,s.at(-1))<1)return;s.push(p);}paint();});
+function end(e){if(gesture?.id!==e.pointerId)return;gesture=null;if(mode==='ink'&&strokes.some(s=>s.length>1))by('result').textContent='现在可以圈选：哪一段是你想留下的？';if(mode==='mark')by('result').textContent=validRect()?'这张样张会保留原笔，以及你圈中的这一段。':'框里还没有碰到笔迹，再圈一次。';paint();}
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(ev,end);
+by('sample').onclick=()=>{strokes=[Array.from({length:61},(_,i)=>({x:140+i*7,y:214+Math.sin(i/10)*36+i*.6}))];rect=null;modeTo('ink');by('result').textContent='这是示例笔迹；可接着圈选，或重来写自己的。';paint();};
+by('mark').onclick=()=>modeTo(mode==='mark'?'ink':'mark');
+by('auto').onclick=()=>{const p=strokes.flat();rect={a:{x:Math.max(0,Math.min(...p.map(x=>x.x))-14),y:Math.max(0,Math.min(...p.map(x=>x.y))-14)},b:{x:Math.min(W,Math.max(...p.map(x=>x.x))+14),y:Math.min(H,Math.max(...p.map(x=>x.y))+14)}};modeTo('mark');by('result').textContent='已框选整笔，也可以自己重新圈。';paint();};
+by('clear').onclick=()=>{strokes=[];rect=null;modeTo('ink');by('result').textContent='';paint();};
+by('save').onclick=()=>{if(!validRect())return;const a=document.createElement('a');a.download='墨息-样张.png';a.href=c.toDataURL('image/png');a.click();by('result').textContent='样张已生成。笔迹不会自动上传。';};
+paint();
+</script></html>
