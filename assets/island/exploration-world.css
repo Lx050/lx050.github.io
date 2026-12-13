@@ -93,3 +93,10 @@
 #explore-court-note button{border-bottom:1px solid #a48c65;min-height:44px;pointer-events:auto;color:#eadab3}
 #explore-side-activities[aria-pressed="true"]{background:#c5af8033}
 @media(max-width:760px){#explore-court-note{left:auto;right:14px;top:153px;bottom:auto;max-width:min(190px,calc(100vw - 155px))}#explore-atlas footer button{padding:5px}.explore-atlas-inner footer{flex-wrap:wrap}}
+
+#explore-ink-workbench{position:fixed;z-index:16;left:50%;top:53%;transform:translate(-50%,-50%);min-height:48px;padding:8px 15px;background:#1d2925f5;border:1px solid #d2bf96;color:#f4ead5;border-radius:5px;text-align:center}
+#explore-ink-dialog{padding:10px;margin:auto;border:1px solid #b9a781;background:#1d2826;color:#eee7d5;width:min(760px,96vw);height:min(770px,91dvh);overflow:hidden;border-radius:8px}
+#explore-ink-dialog[open]{display:grid;grid-template-rows:44px minmax(0,1fr)}
+#explore-ink-dialog::backdrop{background:#0b1511d9}
+#explore-ink-close{justify-self:end;padding:4px 12px;text-decoration:underline}
+#explore-ink-frame{width:100%;height:100%;border:0}
