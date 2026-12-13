@@ -90,6 +90,22 @@ const types={'.html':'text/html','.js':'application/javascript','.css':'text/css
       await page.locator('#explore-side-activities').click();
       await page.locator('#explore-quests').waitFor({state:'hidden'});
       await page.locator('#explore-close').click();
+      await page.locator('#explore-map-button').click();
+      await page.locator('[data-featured="23"]').click();
+      const island=await page.evaluate(()=>{
+        const g=window.__garden,w=g.exploration,p=w.places[23],b=p.lm.butterfly;
+        const checked=[];
+        for(const [x,z] of [[0,25],[-9,36.8],[9,38.8]]){
+          const q=p.point(x,z),y=w.surface(q.x,q.z)?.height;
+          if(!Number.isFinite(y)||w.blocked(q.x,y,q.z,.38,1.7))throw Error('blocked butterfly view: '+x+','+z);
+          g.player.position.set(q.x,y,q.z);w.tick(.16);
+          checked.push(document.getElementById('explore-court-title').textContent);
+        }
+        return {checked,pigment:b.wings.map(m=>m.material.userData.revealUniforms.uReveal.value),
+          folios:['folio-possibility','folio-unfinished'].every(n=>b.contentFraming.getObjectByName(n)),level:w.activeLevel};
+      });
+      assert.deepEqual(island.checked,['同一刻，不在同一处','留给可能的空白','来不及完成的空白']);
+      assert(island.pigment.length&&island.pigment.every(x=>x===0)&&island.folios&&island.level===null);
       assert.deepEqual(errors,[]);
       console.log(mobile?'390×844 touch':'1100×720 desktop',visual.types,'all three arrivals passed');
       await context.close();

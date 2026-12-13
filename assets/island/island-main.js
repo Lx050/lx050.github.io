@@ -1362,7 +1362,7 @@ function finishButterflySea(lm){
     fragmentShader:'uniform sampler2D reflection;uniform float time;varying vec4 mirrorCoord;varying vec2 p;void main(){vec2 uv=mirrorCoord.xy/mirrorCoord.w;uv.x+=.00015*sin(p.y*18.0+time*.4);vec4 r=texture2D(reflection,clamp(uv,0.0,1.0));float valid=step(.0001,mirrorCoord.w)*step(0.0,uv.x)*step(uv.x,1.0)*step(0.0,uv.y)*step(uv.y,1.0);gl_FragColor=vec4(mix(vec3(.024,.043,.045),r.rgb*.73,r.a*.8*valid),1.0);}',polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
 }
 
-function updateButterflySea(dt,lm){
+function updateButterflySea(dt,lm,uncolored=false){
   const b=lm.butterfly,local=b.root.worldToLocal(player.position.clone());
   // One continuous activation corridor, gate -> heart -> paired wing roots.
   const axialZ=THREE.MathUtils.clamp(local.z,-9,25),d=Math.hypot(local.x,local.z-axialZ);
@@ -1376,7 +1376,7 @@ function updateButterflySea(dt,lm){
   // Rigid original hinges and actuator endpoints follow the floating body.
   updateRoofMechanism(b,flight.enabled&&reduced?0:dt);
   IslandButterflyContent.update(b,dt,player.position,reduced,elapsed);
-  for(const w of b.wings){const u=w.material.userData.revealUniforms;u.uReveal.value=b.reveal;u.uTime.value=reduced?0:elapsed;u.uVisited.value=0;u.uNight.value=b.night;}
+  for(const w of b.wings){const u=w.material.userData.revealUniforms;u.uReveal.value=uncolored?0:b.reveal;u.uTime.value=reduced||uncolored?0:elapsed;u.uVisited.value=0;u.uNight.value=b.night;}
   b.lampMaterial.emissiveIntensity=.6+b.reveal*.6;b.finialMaterial.emissiveIntensity=.65+b.reveal*.48;b.seal.material.opacity=.18+b.reveal*.55;
 }
 function updateButterflySeaReflection(dt){
@@ -3196,7 +3196,7 @@ if(new URLSearchParams(location.search).has('architectureQA'))window.__garden.ar
 if(explorationEnabled){
  try{explorationWorld=window.IslandExplorationWorld.create({sprintHeld:()=>sprintPointer!==null,THREE,scene,player,body,camera,cameraLook,cameraState,motor,keys,joy,records:architecturalRecords,landmarks,navigation:navigationBuildings,
   environment:[hemi,moon,moon.target,sun,sun.target,fill,skyDome,stars,sunOrb,sunHalo,sunCorona,moonOrb,moonHalo,moonGlow,...clouds],renderPass:mainRenderPass,
-  skyTick,stepWalker,stepOrbit,clear:clearInput,cancelLook(){for(const el of [renderer.domElement,$('viewpad')])el.dispatchEvent(new Event('pointercancel'));},modalOpen,reader:readingRoom,actions:buildingActions,updateButterfly:dt=>updateButterflySea(dt,landmarks[23]),updateButterflyReflection:updateButterflySeaReflection,lightQuality:()=>lightQuality,reduced:()=>reduced});}catch(error){console.warn('Exploration initialization failed',error);fail('探索世界暂时无法完整加载。请刷新重试，或从目录直接阅读全部 32 处内容。');return;}
+  skyTick,stepWalker,stepOrbit,clear:clearInput,cancelLook(){for(const el of [renderer.domElement,$('viewpad')])el.dispatchEvent(new Event('pointercancel'));},modalOpen,reader:readingRoom,actions:buildingActions,updateButterfly:dt=>updateButterflySea(dt,landmarks[23],true),updateButterflyReflection:updateButterflySeaReflection,lightQuality:()=>lightQuality,reduced:()=>reduced});}catch(error){console.warn('Exploration initialization failed',error);fail('探索世界暂时无法完整加载。请刷新重试，或从目录直接阅读全部 32 处内容。');return;}
  $('world').setAttribute('aria-label','可探索的海陆空世界。WASD 或摇杆移动，M 地图与自由传送，E 进入建筑关卡，F 飞行，V 载具，B 登船。');$('home').textContent='回起点';$('home').title='安全返回起航岛（R）';document.querySelector('.subtitle').textContent='数字庭院 · 远行';
  document.querySelector('.intro-kicker').textContent='A WORLD OF THOUGHTS / 海 · 陆 · 空';
  document.querySelector('.intro-description').innerHTML='作品与故事，散落在大陆、群岛和云端。<br>步行、驾车、乘船，或者展开翼远行。';

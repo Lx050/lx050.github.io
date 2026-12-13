@@ -142,7 +142,13 @@
     for(const item of moonSnowWalk){const d=Math.hypot(x-item.x,z-item.z);if(d>item.radius||d>=score)continue;best=item;score=d;}
     return best;
   }
-  const api = Object.freeze({ featured, roadEdges, pavers, finishRoad, landmark, moonSnowCue });
+  const butterflyWalk=Object.freeze([
+    {key:'wing-pause',x:0,z:25,radius:6.5,title:'同一刻，不在同一处',cue:'绕到两边的空框看看。两张纸都没有填满，也没有标准走法。',section:'chapter-4'},
+    {key:'wing-possibility',x:-9,z:36.8,radius:3.8,title:'留给可能的空白',cue:'有一种读法是：不把颜色定下来，就还有别的可能。',section:'chapter-6'},
+    {key:'wing-unfinished',x:9,z:38.8,radius:3.8,title:'来不及完成的空白',cue:'画的人也承认，有时不是刻意留白，只是时间和能力不够。',section:'chapter-6'}
+  ].map(Object.freeze));
+  function butterflyCue(x,z){return butterflyWalk.find(s=>Math.hypot(x-s.x,z-s.z)<=s.radius)||null;}
+  const api = Object.freeze({ featured, roadEdges, pavers, finishRoad, landmark, moonSnowCue, butterflyCue });
   if (typeof module === 'object' && module.exports) module.exports=api;
   global.IslandExplorationArt=api;
 })(typeof window === 'object' ? window : globalThis);
