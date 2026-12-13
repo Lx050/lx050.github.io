@@ -35,7 +35,7 @@ async function roadData(page){
     for(const s of window.__bakeRoots)visit(s);return routes;});
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
   try{
     // 1. live computation (no road bake), with the journey planner forced to replan alongside
     const live=await run(browser,{noBake:true});

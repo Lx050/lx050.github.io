@@ -1,0 +1,11 @@
+{
+  "name": "maniforld-checks",
+  "private": true,
+  "scripts": {
+    "test": "node tools/run-checks.cjs",
+    "test:pages": "node tools/check-pages.cjs _site"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
