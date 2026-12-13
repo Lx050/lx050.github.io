@@ -43,7 +43,7 @@ function create(o){
       if(flat&&!(o.blocked&&o.blocked(px,s.height+.05,pz,1.2,2)))return {x:px,y:s.height,z:pz};}}
     return null;
   }
-  const quests={lanterns:[],rings:[],spots:[]};
+  const quests={lanterns:[],rings:[],spots:[]},lanternBoxes=[];
 
   // ── 石灯 ──
   const flameMat=new T.MeshBasicMaterial({color:0xffc46b});
@@ -68,7 +68,7 @@ function create(o){
     add(new T.SphereGeometry(.09,8,6),M.stone,g,0,2.3,0);
     const glow=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0xffd29a,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));glow.scale.set(3.4,3.4,1);glow.position.y=1.66;g.add(glow);
     const beam=new T.Mesh(beamGeo,beamMat(0xf2c879));beam.position.y=2.3;g.add(beam);
-    if(o.extraBoxes)o.extraBoxes.push(new T.Box3(new T.Vector3(at.x-.55,at.y,at.z-.55),new T.Vector3(at.x+.55,at.y+2.4,at.z+.55)));
+    if(o.extraBoxes){const bounds=new T.Box3(new T.Vector3(at.x-.55,at.y,at.z-.55),new T.Vector3(at.x+.55,at.y+2.4,at.z+.55));lanternBoxes.push(bounds);o.extraBoxes.push(bounds);}
     const l={id:isle.id,name:isle.name,x:at.x,y:at.y,z:at.z,group:g,flame,glow,beam,paper:fire,lit:saved.lit.includes(isle.id),t:0};
     quests.lanterns.push(l);
   }
@@ -165,7 +165,13 @@ function create(o){
     hudT+=dt;if(hudT>1){hudT=0;place();}
   }
   function reset(){saved={lit:[],views:[],ringBest:null,ringRuns:0};save();quests.lanterns.forEach(l=>{l.lit=false;showLantern(l);});quests.spots.forEach(s=>{s.taken=false;s.beam.visible=true;});run=null;paintRings();syncStrip();}
-  const api={update,reset,quests,get run(){return run;},state:()=>JSON.parse(JSON.stringify(saved))};
+  function setEnabled(enabled){group.visible=enabled;strip.hidden=!enabled;last.copy(player.position);
+    if(o.extraBoxes)for(const bounds of lanternBoxes){
+      const i=o.extraBoxes.indexOf(bounds);if(enabled&&i<0)o.extraBoxes.push(bounds);
+      if(!enabled&&i>=0)o.extraBoxes.splice(i,1);
+    }
+    if(!enabled){run=null;paintRings();}}
+  const api={update,reset,setEnabled,quests,get run(){return run;},state:()=>JSON.parse(JSON.stringify(saved))};
   global.IslandWorldQuests.last=api;
   return api;
 }

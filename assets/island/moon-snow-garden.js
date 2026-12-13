@@ -209,6 +209,12 @@
     b.bench(-6.84, 2.55, 2.65, false, false);
     gravelBed(-7.94, 5.97, 2.05, 4.65, 23);
     grove(-8.01, 6.51, .78, false);
+    // Inside the planted bed, outside all routes: a low black-stone rain basin.
+    // A still water surface catches a pale band; no emission, particles or HUD.
+    b.cyl('masonry', -7.84, .14, 4.36, .48, .24, null, true, false, 'quiet-court-basin');
+    b.cyl('moss', -7.84, .264, 4.36, .39, .013, null, true, false, 'quiet-court-still-water');
+    for (const n of [-1,0,1]) b.box('limestone', -7.9+n*.09, .275, 4.33+n*.06, .21, .003, .017, null, true);
+
     wall(-9.24, 6.11, 5.67, 2.65, Math.PI / 2, 'quiet-rear-garden-edge');
     b.box('limestone', -4.99, 1.68, 3.069, .59, 1.65, .032, null, true);
     inscription({name: 'self-cultivation-at-the-turn', sectionId: 'c6', text: '静以修身', lines: ['静以修身'], attribution: '陆 · 匿名化文字',
