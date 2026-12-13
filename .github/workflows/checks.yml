@@ -6,25 +6,126 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions: {}
+
+# Replace obsolete PR runs. Don't interrupt a production deployment.
+concurrency:
+  group: checks-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0   # several checks read earlier commits with git show
-      - uses: actions/setup-node@v4
+          fetch-depth: 0 # Maintained checks use git show on historical commits.
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
-      - uses: actions/setup-python@v5
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Install Playwright and Chromium
+      - name: Install locked test dependencies
         run: |
-          npm install --no-save --no-package-lock playwright@1.63.0
-          npx playwright install --with-deps chromium
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/playwright install --with-deps --only-shell chromium
       - name: Static checks (data, asset stamps, world bake)
         run: node tools/run-checks.cjs --static
       - name: Maintained docs checks
         run: node tools/run-checks.cjs --docs
+
+  build:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      artifact: ${{ steps.artifact.outputs.name }}
+    steps:
+      # Start clean: no QA output, modified source or dependencies from the checks job.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build with the repository's _config.yml
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./
+          destination: ./_site
+          verbose: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check the output and exercise both island modes in Chromium
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/playwright install --with-deps --only-shell chromium
+          node tools/check-pages.cjs _site
+      - name: Name this build (also works when just the deploy job is retried)
+        id: artifact
+        run: echo "name=github-pages-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Package only the tested output
+        if: github.repository == 'Lx050/lx050.github.io' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./_site
+          name: ${{ steps.artifact.outputs.name }}
+
+  publishing-source:
+    needs: build
+    if: github.repository == 'Lx050/lx050.github.io' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      pages: read
+    outputs:
+      ready: ${{ steps.source.outputs.ready }}
+    steps:
+      - name: Never compete with branch publishing
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')
+          case "$mode" in
+            workflow) echo 'ready=true' >> "$GITHUB_OUTPUT" ;;
+            legacy) echo '::warning::Branch publishing is still active. The custom deploy is disabled. See docs/pages-release.md.' ;;
+            *) echo '::error::Unknown Pages publishing mode'; exit 1 ;;
+          esac
+
+  deploy:
+    needs: [checks, build, publishing-source]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.publishing-source.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      # No checkout and no project code in the privileged job. Repeat after any approval wait.
+      - name: Require the current main commit, active workflow source and expected domain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          test "$head" = "$GITHUB_SHA" || { echo '::error::Refusing to deploy a stale revision'; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/pages" | jq -e '.build_type == "workflow" and .cname == "maniforld.com"'
+      - name: Deploy the verified artifact from this run
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact }}

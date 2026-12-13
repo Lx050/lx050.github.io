@@ -7,6 +7,8 @@ exclude:
   - qa-results/
   - content/
   - node_modules/
+  - package.json
+  - package-lock.json
   - README.md
   - data/README.md
   - data/schema/

@@ -23,7 +23,7 @@
 |---|---|
 | `assets/portfolio/` | 作品集各页与灯港（`world.html`）共用的样式、脚本、字体 |
 | `assets/essay/` | 文章页样式与脚本 |
-| `assets/island/` | 旧庭院（`island.html`）专用的全部脚本与样式；模块以全局 `window.Courtyard*` 互相引用。地点清单只在 `assets/island/links.js` 一处 |
+| `assets/island/` | 旧庭院（`island.html`）专用的全部脚本与样式；模块以全局 `window.Island*` 互相引用。地点清单只在 `assets/island/links.js` 一处 |
 | `assets/readings/` `assets/models/` `assets/audio/` `assets/photos/` `assets/share/` | 阅读室文本、3D 模型、音乐、照片、分享卡片 |
 
 数据只在 `data/` 里改，说明见 [data/README.md](data/README.md)。`data/cv.private.json` 已 gitignore，不提交。
@@ -62,7 +62,9 @@ CSS/JS 被 CDN 缓存数小时，HTML 只缓存 10 分钟，所以每个资源�
     node tools/run-checks.cjs --static   # 只跑数据、版本号、烘焙（几秒）
     node tools/run-checks.cjs exploration-world-check   # 单个
 
-需要 Node 18+、Python 3、带 Chromium 的 Playwright；部分检查读取历史提交，需在完整 clone 中运行。GitHub Actions（`.github/workflows/checks.yml`）在每次推送时运行全部检查。
+CI 使用 Node 24、Python 3.12 和带 Chromium 的 Playwright。运行 `npm ci --ignore-scripts` 和 `./node_modules/.bin/playwright install chromium`；部分检查读取历史提交，需在完整 clone 中运行。
+
+GitHub Actions 在 PR、main、ccr-*、claude/* 推送及手动运行时先执行上述检查，再构建并测试 Jekyll 产物。只有本仓库 main 可以发布，且必须先把 Pages 发布源切换到 GitHub Actions。详见[切换、验证与回退清单](docs/pages-release.md)。
 
 `docs/` 下其余检查脚本在 `tools/run-checks.cjs` 的 `RETIRED` 表里逐个写明了停用原因，多数是把源码逐字节冻结在某个旧提交上的回归检查，之后任何修改都会让它失败。新增检查必须加入两张表之一，否则运行器报错。
 
