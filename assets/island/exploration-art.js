@@ -129,7 +129,20 @@
     // Lightweight distance geometry: never enter the shadow map.
     proxy.traverse(o => { if(o.isMesh) o.castShadow = false; });
   }
-  const api = Object.freeze({ featured, roadEdges, pavers, finishRoad, landmark });
+  // Footfall cues follow real walkable route points, not quest progress.
+  const moonSnowWalk = Object.freeze([
+    {key:'arrival', x:0, z:-13, radius:9, title:'月窗外', cue:'窗只用来借景。从旁门进，不从圆窗穿过。'},
+    {key:'turn', x:-3.25, z:-6.18, radius:4.1, title:'绕过白墙', cue:'转进左手曲廊，沿着檐下往里。'},
+    {key:'pause', x:-7.7, z:-.6, radius:3.3, title:'无字静庭', cue:'这里不用找字，也没有下一步要完成。可以停一会儿。'},
+    {key:'study', x:5.845, z:8.65, radius:3.8, title:'同一张书案', cue:'两条小径都走到这里。读完可以从中间的直道回到庭外。'}
+  ].map(Object.freeze));
+  function moonSnowCue(x,z){
+    if(!Number.isFinite(x)||!Number.isFinite(z))return null;
+    let best=null,score=Infinity;
+    for(const item of moonSnowWalk){const d=Math.hypot(x-item.x,z-item.z);if(d>item.radius||d>=score)continue;best=item;score=d;}
+    return best;
+  }
+  const api = Object.freeze({ featured, roadEdges, pavers, finishRoad, landmark, moonSnowCue });
   if (typeof module === 'object' && module.exports) module.exports=api;
   global.IslandExplorationArt=api;
 })(typeof window === 'object' ? window : globalThis);

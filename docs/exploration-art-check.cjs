@@ -73,6 +73,23 @@ const types={'.html':'text/html','.js':'application/javascript','.css':'text/css
         assert(at.distance<5&&at.mesh&&!at.proxy&&!at.atlas&&at.mode==='WALK',JSON.stringify(at));
         if(process.env.WORLD_SHOTS&&!mobile)await page.screenshot({path:process.env.WORLD_SHOTS+'/arrival-'+i+'.png',timeout:90000});
       }
+      assert.equal(await page.locator('#explore-quests').count(),0,'side activities are not created on an ordinary visit');
+      await page.locator('#explore-court-note').waitFor({state:'visible'});
+      assert.equal(await page.locator('#explore-court-title').textContent(),'月窗外');
+      for (const [x,z,title] of [[-3.25,-6.18,'绕过白墙'],[-7.7,-.6,'无字静庭'],[5.845,8.65,'同一张书案']]){
+        await page.evaluate(([x,z])=>{const g=window.__garden,w=g.exploration,p=w.places[20],q=p.point(x,z);q.y=w.surface(q.x,q.z).height;g.player.position.copy(q);w.tick(.16);},[x,z]);
+        assert.equal(await page.locator('#explore-court-title').textContent(),title);
+      }
+      assert.equal(await page.locator('#explore-court-read').isVisible(),true);
+      assert.equal(await page.evaluate(()=>window.__garden.exploration.activeLevel),null);
+      await page.locator('#explore-map-button').click();
+      await page.locator('#explore-side-activities').click();
+      await page.locator('#explore-close').click();
+      await page.locator('#explore-quests').waitFor({state:'visible'});
+      await page.locator('#explore-map-button').click();
+      await page.locator('#explore-side-activities').click();
+      await page.locator('#explore-quests').waitFor({state:'hidden'});
+      await page.locator('#explore-close').click();
       assert.deepEqual(errors,[]);
       console.log(mobile?'390×844 touch':'1100×720 desktop',visual.types,'all three arrivals passed');
       await context.close();
