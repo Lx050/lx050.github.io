@@ -8,11 +8,6 @@ function create(o){
   const T=o.THREE,root=o.root,G=o.G,surface=o.surface,places=o.places,player=o.player,touch=o.touch;
   const CELL=22,RING=touch?2:3,PER_CELL=touch?34:54,FLOWER_EVERY=7;
   const hash=(x,z,k)=>{let h=(x*374761393+z*668265263+k*2147483647)|0;h=(h^(h>>>13))*1274126177|0;return((h^(h>>>16))>>>0)/4294967296;};
-  // road proximity grid
-  const roadGrid=new Map(),RG=12;
-  for(const line of o.roadLines||[])for(let i=1;i<line.length;i++){const a=line[i-1],b=line[i],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/4));
-    for(let k=0;k<=n;k++){const x=a.x+(b.x-a.x)*k/n,z=a.z+(b.z-a.z)*k/n,key=Math.floor(x/RG)+','+Math.floor(z/RG);let arr=roadGrid.get(key);if(!arr)roadGrid.set(key,arr=[]);arr.push(x,z);}}
-  const nearRoad=(x,z,r)=>{const cx=Math.floor(x/RG),cz=Math.floor(z/RG);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const arr=roadGrid.get((cx+i)+','+(cz+j));if(!arr)continue;for(let k=0;k<arr.length;k+=2)if(Math.hypot(arr[k]-x,arr[k+1]-z)<r)return true;}return false;};
   const onPlot=(x,z)=>places.some(p=>p&&Math.hypot(x-p.x,z-p.z)<Math.max(p.width||20,p.depth||20)*.8+16);
   const wind={value:0};
   const sway=shader=>{shader.uniforms.windTime=wind;shader.vertexShader='uniform float windTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',
@@ -35,7 +30,7 @@ function create(o){
   function cellItems(cx,cz){const key=cx+','+cz;if(cache.has(key))return cache.get(key);const g=[],f=[];
     for(let i=0;i<PER_CELL;i++){const x=(cx+hash(cx,cz,i*3))*CELL,z=(cz+hash(cx,cz,i*3+1))*CELL,s=surface(x,z);
       if(!s||s.kind==='dock'||s.kind==='sky'&&s.height<G.SEA_Y+20||s.height<G.SEA_Y+.6)continue;
-      if(nearRoad(x,z,5.2)||onPlot(x,z))continue;
+      if(o.roadEdge?.(x,z)||onPlot(x,z))continue;
       const r=hash(cx,cz,i*3+2),scale=.75+r*.7;
       if(i%FLOWER_EVERY===0)f.push(x,s.height,z,r*6.28,scale,Math.floor(r*997)%petals.length);
       else g.push(x,s.height-.02,z,r*6.28,scale);}

@@ -11,6 +11,7 @@
 const {spawn}=require('child_process'),fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'..'),args=process.argv.slice(2);
 const MAINTAINED=[
+  'exploration-art-check',
   "architecture-static",
   "building-actions-check",
   "butterfly-flight-check",
