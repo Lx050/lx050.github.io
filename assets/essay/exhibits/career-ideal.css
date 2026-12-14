@@ -1,0 +1,40 @@
+/* Repair notebook: evidence stays in place. Native radio storage, no script. */
+.ci-conservation{width:min(var(--page),1180px);margin:0 auto clamp(48px,7vw,105px);--ci-paper:#f5ede0;--ci-ink:#30261f;--ci-hot:#923e29;--ci-ghost:#746151;color:var(--ci-ink)}
+.ci-conservation header{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #5d483745;margin:0 0 15px;padding:9px 0;letter-spacing:.13em}
+.ci-conservation header span{font:600 clamp(19px,2.25vw,30px)/1.35 var(--type)}
+.ci-conservation header a{display:flex;align-items:center;min-height:44px;color:var(--ci-hot);font-size:14px}
+.ci-conservation a:hover{text-decoration:underline;text-underline-offset:.3em;color:#652618}
+.ci-conservation fieldset{min-inline-size:0;margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(4px,1vw,16px);position:relative}
+.ci-conservation input,.ci-conservation legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ci-conservation label{grid-row:2;padding:10px clamp(9px,2vw,28px);min-height:44px;touch-action:manipulation;font:400 16px/1.35 var(--type);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.52em;border:1px solid #684d3b55;border-radius:3px 3px 0 0;background:#f5ecdd;color:var(--ci-ink);border-bottom:0;padding-top:11px}
+.ci-conservation label b{font:500 13px/1 ui-monospace,monospace;letter-spacing:.04em;color:var(--ci-hot)}
+.ci-conservation input:checked+label{background:#25352e;border-color:#25352e;color:#fbf1da}
+.ci-conservation input:checked+label b{color:#efc78c}
+.ci-conservation input:focus-visible+label{outline:2px solid #873923;outline-offset:2px}
+.ci-conservation label:hover{box-shadow:inset 0 3px 0 #b37048}
+.ci-conservation figure{grid-area:3/1/4/-1;width:100%;margin:0;display:grid;grid-template-columns:minmax(0,2.7fr) minmax(245px,1fr);align-items:stretch;border-top:2px solid #25352e;background:var(--ci-paper)}
+.ci-conservation .ci-board{background:#14221c;display:grid;align-items:center;min-width:0}
+.ci-conservation .ci-board svg{width:100%;height:auto;display:block}
+.ci-conservation .ci-outline,.ci-conservation .ci-trace,.ci-conservation .ci-detail{display:none}
+.ci-conservation #ci-inventory:checked~figure .ci-outline,.ci-conservation #ci-hypothesis:checked~figure .ci-trace{display:inline}
+.ci-conservation #ci-source:checked~figure .ci-sample,.ci-conservation #ci-inventory:checked~figure .ci-mask,.ci-conservation #ci-hypothesis:checked~figure .ci-guess{display:block}
+.ci-conservation #ci-hypothesis:checked~figure .ci-outline{display:inline;opacity:.31}
+.ci-conservation figcaption{min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,3vw,42px) clamp(16px,2.5vw,34px);border:solid #70584735;border-width:0 1px 1px 0}
+.ci-conservation figcaption small{color:var(--ci-hot);font-size:14px;letter-spacing:.16em}
+.ci-conservation figcaption strong{display:block;font:600 clamp(19px,2vw,27px)/1.5 var(--type);padding:1.25em 0 .7em;letter-spacing:.025em;text-wrap:balance}
+.ci-conservation figcaption p{font-size:clamp(15px,1.26vw,18px);line-height:1.9;text-wrap:pretty}
+.ci-conservation .ci-disclaimer{margin-top:24px;border-top:1px solid #684d3b45;padding-top:12px;color:var(--ci-ghost);font-size:13px;line-height:1.65}
+.ci-conservation .ci-final{display:block;text-align:center;padding:clamp(20px,3.6vw,47px) 0 1em;font:400 clamp(18px,2.25vw,30px)/1.7 var(--type);text-wrap:balance;letter-spacing:.06em}
+.ci-conservation .ci-final span{padding-left:.22em;color:var(--ci-hot)}
+@media (max-width:750px){
+  .ci-conservation header{letter-spacing:.05em}
+  .ci-conservation fieldset{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ci-conservation label{padding:10px 2px;min-height:46px;font-size:clamp(12px,3.4vw,16px);gap:.42em}
+  .ci-conservation label b{font-size:11px}
+  .ci-conservation figure{width:100%;grid-template-columns:1fr}
+  .ci-conservation figcaption{min-height:210px;border-left:1px solid #70584735;padding:16px 14px}
+  .ci-conservation figcaption strong{padding:.43em 0 .32em}
+  .ci-conservation figcaption p{line-height:1.77}
+}
+.text-only .ci-conservation{display:none}
+@media print{.ci-conservation{display:none}}

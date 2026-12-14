@@ -1,0 +1,340 @@
+<section class="ci-conservation" aria-label="壁画修复观摩台">
+  <header><span>修复台记</span><a href="#ch-1">直接读原文 ↘</a></header>
+  <fieldset>
+    <legend>叠看同一块壁画示意</legend>
+    <input type="radio" id="ci-source" name="ci-layer" checked><label for="ci-source"><b>01</b> 只看留存</label>
+    <input type="radio" id="ci-inventory" name="ci-layer"><label for="ci-inventory"><b>02</b> 标出边界</label>
+    <input type="radio" id="ci-hypothesis" name="ci-layer"><label for="ci-hypothesis"><b>03</b> 叠加推演</label>
+    <figure>
+      <div class="ci-board">
+        <svg viewBox="0 0 840 610" width="840" height="610" role="img" aria-label="原创壁画残片示意，留有唐风衣袂与半边面容。三层分别呈现共同的留存底图、损失轮廓、两种可撤回的衣缘走向，面容缺失处始终留白。">
+          <defs>
+            <radialGradient id="ci-shadow" cx=".36" cy=".32" r=".71"><stop stop-color="#1e2923"/><stop offset="1" stop-color="#0d1715"/></radialGradient>
+            <linearGradient id="ci-earth" x1=".11" y1=".2" x2=".8" y2="1"><stop stop-color="#d8b584"/><stop offset=".54" stop-color="#b58a62"/><stop offset="1" stop-color="#745141"/></linearGradient>
+            <linearGradient id="ci-clay" x1=".12" x2="1" y2="1"><stop stop-color="#bd7153"/><stop offset=".52" stop-color="#964636"/><stop offset="1" stop-color="#58352e"/></linearGradient>
+            <linearGradient id="ci-green" x2=".54" y2="1"><stop stop-color="#8a9273"/><stop offset=".64" stop-color="#50634c"/><stop offset="1" stop-color="#374c43"/></linearGradient>
+            <linearGradient id="ci-skin" x1=".14" y1=".4" x2="1" y2=".56"><stop stop-color="#cb936c"/><stop offset=".65" stop-color="#e9c194"/><stop offset="1" stop-color="#9d6854"/></linearGradient>
+            <linearGradient id="ci-loess" x2=".38" y2=".95"><stop stop-color="#c09d73"/><stop offset=".73" stop-color="#9e795a"/><stop offset="1" stop-color="#765646"/></linearGradient>
+            <linearGradient id="ci-glance" x2="1" y2="1"><stop stop-color="#ffe0a0" stop-opacity=".44"/><stop offset=".54" stop-color="#ffd290" stop-opacity="0"/></linearGradient>
+            <filter id="ci-dust" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="4" seed="73" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+            <filter id="ci-sand" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="28" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+            <path id="ci-edge" d="M151 91L178 81L194 66L236 72L254 59L303 65L333 53L366 61L393 55L444 70L474 63L510 91L541 90L557 114L582 122L576 142L615 163L603 194L624 212L640 205L648 248L665 250L659 280L680 310L674 338L700 370L682 391L699 430L668 445L675 471L642 492L626 511L589 505L566 528L527 524L498 549L454 540L420 553L390 538L361 543L328 526L292 543L254 524L219 528L206 506L177 511L153 479L125 476L124 442L112 427L121 399L102 372L111 332L100 308L117 278L106 247L122 233L130 204L118 180L138 165L126 140L138 127Z"/>
+            <path id="ci-loss" d="M433 115L463 111L480 98L511 105L530 91L541 90L557 114L582 122L576 142L615 163L603 194L624 212L640 205L648 248L665 250L659 280L680 310L662 328L632 317L611 327L580 313L552 331L529 314L496 329L486 308L458 300L445 273L415 255L418 237L397 226L410 203L405 191L423 167L418 151L435 141L425 131Z"/>
+            <path id="ci-fissures" d="M388 55L365 118L374 153L358 181L361 221L343 252L340 291L309 325L312 359L301 391L309 414L294 461L303 480L297 536M165 88L182 126L239 132L272 155L300 141L339 155L374 153L403 148L429 153M239 132L229 167L246 190L222 222L219 276L206 300L223 334L199 360L198 389L172 412L174 464L166 493M118 181L156 189L178 178L203 188L229 167M127 234L161 253L176 244L196 253L219 276M111 332L142 325L166 340L196 322L223 334L264 313L280 322L309 325L351 342L366 332L408 349L430 335L460 337L486 316M115 418L153 433L174 410M174 462L211 470L231 447L264 457L294 461L338 449L377 469L406 456L439 465L472 452L511 468L552 454L567 433L604 436L659 414L689 426M636 317L646 356L620 374L628 406L604 436L626 487L623 507M531 318L515 356L528 386L512 415L511 468L503 493L517 533M408 349L425 386L409 409L406 456L389 485L399 530M344 255L317 237L287 251L259 226L222 222M459 469L445 497L459 538"/>
+            <pattern id="ci-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V9" stroke="#f0cb85" stroke-width="1" opacity=".56"/></pattern>
+            <clipPath id="ci-clip"><use href="#ci-edge"/></clipPath>
+            <path id="ci-flake" d="M0 7 7 1 10 1 11 6 17 7 16 11 12 16 8 15 4 17 2 14Z"/>
+            <g id="ci-ticks" stroke-width="1"><path d="M0 0V10M9 0V5M18 0V5M27 0V5M36 0V5M45 0V10M54 0V5M63 0V5M72 0V5M81 0V5M90 0V10"/></g>
+          </defs>
+          <path fill="url(#ci-shadow)" d="M0 0H840V610H0Z"/>
+          <path fill="none" stroke="#b8ad8852" d="M24 60V24H60M780 24H816V60M24 550v36h36m720 0h36v-36"/>
+          <g stroke="#ddd0a39e"><use href="#ci-ticks" transform="translate(43 517) rotate(-90)"/><use href="#ci-ticks" transform="translate(43 427) rotate(-90)"/><use href="#ci-ticks" transform="translate(681 559)"/></g>
+          <use href="#ci-edge" fill="#090e0b" stroke="#0a100c" stroke-width="13" transform="translate(11 14)"/>
+          <use href="#ci-edge" fill="url(#ci-earth)" stroke="#ad8a5d" stroke-width="4" stroke-linejoin="bevel"/>
+          <g clip-path="url(#ci-clip)">
+            <path fill="#a97d57" opacity=".55" d="M88 94C204 154 339 78 413 110S627 112 676 162L665 197Q530 171 401 183Q260 142 94 204ZM99 318Q276 313 356 231Q423 196 725 231L687 269Q467 229 357 300Q170 414 84 379Z"/>
+            <path fill="#e1ba81" opacity=".48" d="M88 95Q189 63 315 104T587 107L643 154Q508 146 426 156T260 124Q183 118 94 156Z"/>
+            <path fill="#c9975b" d="M164 74L173 83L173 496L162 509Z M188 74L194 75L189 503L182 515Z M204 74L207 75L209 512L203 509Z"/>
+            <path fill="#754230" opacity=".6" d="M149 78H158V506H149Z"/>
+            <path fill="none" stroke="#6d4834" stroke-width="2" d="M151 80L157 510M176 70L178 510M192 71L197 519M201 71V521"/>
+            <path fill="url(#ci-clay)" d="M324 262Q350 240 389 249Q455 251 483 274L517 318Q568 364 596 397L620 484L554 547L218 549Q225 494 253 445Q265 420 273 371Q265 360 250 363Q245 287 324 262Z"/>
+            <path fill="#d7a879" d="M319 265Q365 242 413 249Q439 263 439 284L417 323L349 332L317 303Z"/>
+            <path fill="url(#ci-skin)" d="M349 190Q346 230 365 243L361 259L340 282Q379 316 428 274L410 238L428 203L442 161L422 126L369 129Z"/>
+            <path fill="#ae795e" d="M369 234Q377 251 410 239L409 251Q393 265 370 251L350 271L362 256Z"/>
+            <path fill="#584336" d="M343 168Q335 160 335 142Q330 126 344 109Q333 92 343 75Q357 51 390 58Q432 67 426 97Q448 109 451 137Q453 158 439 174L435 158Q429 149 430 133Q390 137 371 165Q366 174 356 172L350 193Z"/>
+            <path fill="#433a31" d="M337 139Q335 114 361 105Q389 93 421 102Q435 108 439 126Q392 117 360 149L347 175Z"/>
+            <path fill="#b49260" d="M343 118Q332 100 353 96Q384 86 420 99Q432 104 441 113Q408 98 379 103Q359 106 343 118Z"/>
+            <path d="M349 88Q367 58 403 70M351 99Q389 77 415 91M351 158Q367 124 406 120M360 155Q372 130 417 122M344 131Q350 116 373 110M363 84Q385 72 405 82" fill="none" stroke="#e0ba83" opacity=".56" stroke-width="1.4"/>
+            <path fill="#ad633f" d="M359 113Q377 108 388 115L374 121Z"/>
+            <path fill="#c3965d" d="M354 107Q335 99 309 99Q333 88 357 103L367 100Z"/>
+            <path fill="none" stroke="#5c4234" stroke-width="1.5" d="M380 165Q386 161 400 162Q402 163 400 164M381 177Q389 171 400 174M387 178Q395 181 398 176M404 181Q404 192 410 197L404 201"/>
+            <path fill="#5b4536" d="M392 174q6-1 7 1q-1 4-5 4z"/>
+            <path fill="#a8563e" d="M398 213Q407 207 414 211Q406 215 398 213M402 216Q410 218 415 214L412 219Z"/>
+            <path fill="#a6594c" opacity=".45" d="M366 199Q365 186 388 187Q393 192 385 200Q372 208 366 199Z"/>
+            <path fill="#c39470" d="M349 177Q339 168 339 183Q340 198 354 200Z"/>
+            <path fill="none" stroke="#e0b36e" stroke-width="2.2" d="M347 191Q355 206 346 211Q338 209 342 201"/>
+            <path fill="url(#ci-green)" d="M341 252Q334 297 379 310Q413 323 447 290Q455 299 485 312Q458 341 410 343Q337 347 311 311Q321 266 341 252Z"/>
+            <path fill="#e3bd87" d="M336 258Q328 310 389 324Q431 335 470 300L476 307Q430 348 378 331Q322 318 329 269Z"/>
+            <path fill="#c38750" d="M323 278Q308 326 372 342Q430 355 469 321L453 340Q423 369 374 355Q320 348 311 316Z"/>
+            <path fill="url(#ci-green)" d="M306 272Q263 270 241 309Q263 323 258 361Q252 393 223 442Q226 465 207 488L255 521Q331 441 316 374Q308 344 323 313Z"/>
+            <path fill="#bdb489" d="M288 277Q270 297 274 313Q293 364 264 412Q250 438 240 472L248 484Q281 452 291 421Q316 369 295 325Q281 297 299 278Z"/>
+            <path fill="none" stroke="#392c24" stroke-width="2.5" opacity=".77" d="M246 334Q278 362 242 421M269 332Q290 376 253 435L221 488M303 326Q332 417 267 480M328 361Q335 440 284 517M369 365Q391 434 352 532M407 358Q420 437 405 548M446 350Q456 382 466 408Q472 441 453 537M478 345Q501 373 528 430L537 519M493 345Q527 380 543 401Q574 453 574 517M554 385Q593 420 601 498"/>
+            <path fill="none" stroke="#e0ae72" stroke-width="2.2" opacity=".79" d="M250 316Q268 337 262 362M296 335Q317 393 258 478M331 366Q352 446 304 529M376 366Q389 452 366 535M419 359Q428 454 417 544M488 347Q530 385 555 433Q572 485 572 524M548 408Q565 430 576 458Q584 483 581 508"/>
+            <path fill="#b37556" d="M489 325Q504 315 535 342L574 349L578 373Q544 403 501 373L476 356Z"/>
+            <path fill="url(#ci-green)" d="M503 329Q560 371 586 352Q610 393 603 437L569 458Q566 422 531 405L490 379Z"/>
+            <path fill="none" stroke="#cfb27e" stroke-width="3" d="M492 369Q513 390 550 405Q582 424 586 449M502 368Q531 387 552 395Q582 409 595 438"/>
+            <use href="#ci-loss" fill="url(#ci-loess)" stroke="#6d5541" stroke-width="5"/>
+            <use href="#ci-loss" fill="none" stroke="#e5c18a" stroke-width="1.6" transform="translate(-1 -1)"/>
+            <rect x="80" y="51" width="648" height="505" filter="url(#ci-sand)" opacity=".24" style="mix-blend-mode:multiply"/>
+            <rect x="80" y="51" width="648" height="505" filter="url(#ci-dust)" opacity=".38" style="mix-blend-mode:multiply"/>
+            <use href="#ci-fissures" fill="none" stroke="#694a38" stroke-width="1.55" stroke-linecap="round" opacity=".59"/>
+            <use href="#ci-fissures" fill="none" stroke="#f1cc9a" stroke-width=".68" stroke-linecap="round" opacity=".48" transform="translate(1 1)"/>
+            <path d="M196 253L182 285L194 312L179 337M284 322L278 352L264 374L277 405M357 179L331 187L314 218M428 388L452 377L471 386L509 370M372 476L360 511L370 540M304 365L326 376L332 401M519 428L543 440L547 457M638 358L659 370L672 366M406 457L414 482L435 500L438 516M520 357L563 347M570 321L568 351L577 366M172 414L152 413L143 400M380 104L402 96L414 79M228 447L220 429L210 429" fill="none" stroke="#5d4030" stroke-width=".8" opacity=".46"/>
+            <use href="#ci-flake" transform="translate(471.3 312.7) rotate(40) scale(0.60)" fill="#e4c392" opacity="0.56"/>
+            <use href="#ci-flake" transform="translate(392.1 460.5) rotate(91) scale(0.18)" fill="#8c583f" opacity="0.51"/>
+            <use href="#ci-flake" transform="translate(266.0 138.2) rotate(239) scale(0.88)" fill="#f1d4a2" opacity="0.31"/>
+            <use href="#ci-flake" transform="translate(237.7 414.6) rotate(155) scale(0.14)" fill="#775640" opacity="0.31"/>
+            <use href="#ci-flake" transform="translate(434.0 156.2) rotate(154) scale(0.54)" fill="#e4c392" opacity="0.59"/>
+            <use href="#ci-flake" transform="translate(578.8 199.2) rotate(66) scale(0.69)" fill="#8c583f" opacity="0.60"/>
+            <use href="#ci-flake" transform="translate(428.6 329.4) rotate(42) scale(0.27)" fill="#f1d4a2" opacity="0.25"/>
+            <use href="#ci-flake" transform="translate(575.6 144.7) rotate(273) scale(0.53)" fill="#775640" opacity="0.30"/>
+            <use href="#ci-flake" transform="translate(542.7 101.7) rotate(205) scale(0.16)" fill="#e4c392" opacity="0.22"/>
+            <use href="#ci-flake" transform="translate(505.7 532.0) rotate(339) scale(0.75)" fill="#8c583f" opacity="0.58"/>
+            <use href="#ci-flake" transform="translate(619.7 317.1) rotate(319) scale(0.41)" fill="#f1d4a2" opacity="0.27"/>
+            <use href="#ci-flake" transform="translate(524.1 139.2) rotate(332) scale(0.60)" fill="#775640" opacity="0.41"/>
+            <use href="#ci-flake" transform="translate(483.2 457.9) rotate(98) scale(0.87)" fill="#e4c392" opacity="0.51"/>
+            <use href="#ci-flake" transform="translate(546.9 83.7) rotate(348) scale(0.58)" fill="#8c583f" opacity="0.38"/>
+            <use href="#ci-flake" transform="translate(292.5 249.8) rotate(293) scale(0.66)" fill="#775640" opacity="0.29"/>
+            <use href="#ci-flake" transform="translate(454.4 530.4) rotate(290) scale(0.36)" fill="#e4c392" opacity="0.55"/>
+            <use href="#ci-flake" transform="translate(336.9 346.8) rotate(53) scale(0.91)" fill="#8c583f" opacity="0.24"/>
+            <use href="#ci-flake" transform="translate(483.7 211.6) rotate(55) scale(0.94)" fill="#f1d4a2" opacity="0.52"/>
+            <use href="#ci-flake" transform="translate(538.9 436.0) rotate(243) scale(0.81)" fill="#775640" opacity="0.55"/>
+            <use href="#ci-flake" transform="translate(568.8 79.8) rotate(270) scale(0.69)" fill="#e4c392" opacity="0.52"/>
+            <use href="#ci-flake" transform="translate(316.5 427.7) rotate(143) scale(0.45)" fill="#8c583f" opacity="0.45"/>
+            <use href="#ci-flake" transform="translate(587.8 188.4) rotate(55) scale(0.24)" fill="#f1d4a2" opacity="0.27"/>
+            <use href="#ci-flake" transform="translate(473.4 300.5) rotate(191) scale(0.27)" fill="#775640" opacity="0.37"/>
+            <use href="#ci-flake" transform="translate(242.6 364.3) rotate(122) scale(0.24)" fill="#e4c392" opacity="0.35"/>
+            <use href="#ci-flake" transform="translate(500.0 535.6) rotate(197) scale(0.83)" fill="#8c583f" opacity="0.26"/>
+            <use href="#ci-flake" transform="translate(478.7 186.2) rotate(128) scale(0.49)" fill="#f1d4a2" opacity="0.45"/>
+            <use href="#ci-flake" transform="translate(262.1 490.2) rotate(307) scale(0.90)" fill="#775640" opacity="0.22"/>
+            <use href="#ci-flake" transform="translate(464.0 460.8) rotate(192) scale(0.52)" fill="#e4c392" opacity="0.55"/>
+            <use href="#ci-flake" transform="translate(529.4 135.1) rotate(351) scale(0.25)" fill="#8c583f" opacity="0.28"/>
+            <use href="#ci-flake" transform="translate(563.8 74.0) rotate(315) scale(0.75)" fill="#f1d4a2" opacity="0.24"/>
+            <use href="#ci-flake" transform="translate(244.2 413.7) rotate(20) scale(0.91)" fill="#775640" opacity="0.36"/>
+            <use href="#ci-flake" transform="translate(515.7 496.6) rotate(190) scale(0.89)" fill="#e4c392" opacity="0.43"/>
+            <use href="#ci-flake" transform="translate(251.0 234.5) rotate(178) scale(0.23)" fill="#8c583f" opacity="0.40"/>
+            <use href="#ci-flake" transform="translate(510.3 365.5) rotate(238) scale(0.87)" fill="#f1d4a2" opacity="0.24"/>
+            <use href="#ci-flake" transform="translate(367.6 251.8) rotate(109) scale(0.90)" fill="#775640" opacity="0.45"/>
+            <use href="#ci-flake" transform="translate(306.6 83.7) rotate(38) scale(0.17)" fill="#e4c392" opacity="0.53"/>
+            <use href="#ci-flake" transform="translate(414.5 363.7) rotate(11) scale(0.87)" fill="#8c583f" opacity="0.19"/>
+            <use href="#ci-flake" transform="translate(592.1 138.5) rotate(6) scale(0.83)" fill="#f1d4a2" opacity="0.19"/>
+            <use href="#ci-flake" transform="translate(423.4 116.7) rotate(203) scale(0.86)" fill="#775640" opacity="0.21"/>
+            <use href="#ci-flake" transform="translate(576.8 245.7) rotate(4) scale(0.86)" fill="#e4c392" opacity="0.22"/>
+            <use href="#ci-flake" transform="translate(417.1 262.4) rotate(358) scale(0.42)" fill="#8c583f" opacity="0.23"/>
+            <use href="#ci-flake" transform="translate(257.4 195.3) rotate(239) scale(0.65)" fill="#f1d4a2" opacity="0.47"/>
+            <use href="#ci-flake" transform="translate(569.5 89.1) rotate(118) scale(0.24)" fill="#775640" opacity="0.62"/>
+            <use href="#ci-flake" transform="translate(623.5 272.6) rotate(203) scale(0.34)" fill="#e4c392" opacity="0.44"/>
+            <use href="#ci-flake" transform="translate(410.0 322.4) rotate(254) scale(0.63)" fill="#8c583f" opacity="0.56"/>
+            <use href="#ci-flake" transform="translate(604.1 138.9) rotate(39) scale(0.94)" fill="#f1d4a2" opacity="0.28"/>
+            <use href="#ci-flake" transform="translate(514.7 242.6) rotate(344) scale(0.65)" fill="#775640" opacity="0.55"/>
+            <use href="#ci-flake" transform="translate(272.6 281.3) rotate(155) scale(0.42)" fill="#e4c392" opacity="0.52"/>
+            <use href="#ci-flake" transform="translate(286.5 541.1) rotate(83) scale(0.46)" fill="#8c583f" opacity="0.21"/>
+            <use href="#ci-flake" transform="translate(428.3 452.7) rotate(274) scale(0.61)" fill="#f1d4a2" opacity="0.44"/>
+            <use href="#ci-flake" transform="translate(359.8 310.9) rotate(284) scale(0.46)" fill="#775640" opacity="0.26"/>
+            <use href="#ci-flake" transform="translate(461.9 85.7) rotate(149) scale(0.44)" fill="#e4c392" opacity="0.31"/>
+            <use href="#ci-flake" transform="translate(623.9 441.5) rotate(120) scale(0.55)" fill="#8c583f" opacity="0.47"/>
+            <use href="#ci-flake" transform="translate(304.8 418.2) rotate(354) scale(0.37)" fill="#f1d4a2" opacity="0.23"/>
+            <use href="#ci-flake" transform="translate(439.5 135.5) rotate(310) scale(0.29)" fill="#775640" opacity="0.42"/>
+            <use href="#ci-flake" transform="translate(549.5 64.4) rotate(175) scale(0.43)" fill="#e4c392" opacity="0.29"/>
+            <use href="#ci-flake" transform="translate(485.0 448.1) rotate(207) scale(0.35)" fill="#8c583f" opacity="0.47"/>
+            <use href="#ci-flake" transform="translate(254.0 486.7) rotate(48) scale(0.51)" fill="#f1d4a2" opacity="0.55"/>
+            <use href="#ci-flake" transform="translate(365.5 440.7) rotate(42) scale(0.34)" fill="#775640" opacity="0.23"/>
+            <use href="#ci-flake" transform="translate(251.9 232.9) rotate(167) scale(0.46)" fill="#e4c392" opacity="0.45"/>
+            <use href="#ci-flake" transform="translate(422.3 74.9) rotate(20) scale(0.47)" fill="#8c583f" opacity="0.33"/>
+            <use href="#ci-flake" transform="translate(492.7 384.7) rotate(77) scale(0.25)" fill="#f1d4a2" opacity="0.59"/>
+            <use href="#ci-flake" transform="translate(584.1 314.8) rotate(105) scale(0.14)" fill="#775640" opacity="0.39"/>
+            <use href="#ci-flake" transform="translate(278.3 292.2) rotate(274) scale(0.20)" fill="#e4c392" opacity="0.53"/>
+            <use href="#ci-flake" transform="translate(360.0 350.0) rotate(151) scale(0.40)" fill="#8c583f" opacity="0.37"/>
+            <use href="#ci-flake" transform="translate(445.9 382.7) rotate(189) scale(0.19)" fill="#f1d4a2" opacity="0.24"/>
+            <use href="#ci-flake" transform="translate(564.3 489.3) rotate(359) scale(0.44)" fill="#775640" opacity="0.27"/>
+            <use href="#ci-flake" transform="translate(469.5 496.6) rotate(196) scale(0.25)" fill="#e4c392" opacity="0.61"/>
+            <use href="#ci-flake" transform="translate(523.3 274.7) rotate(137) scale(0.54)" fill="#8c583f" opacity="0.42"/>
+            <use href="#ci-flake" transform="translate(401.9 358.6) rotate(183) scale(0.39)" fill="#f1d4a2" opacity="0.43"/>
+            <use href="#ci-flake" transform="translate(530.8 498.9) rotate(213) scale(0.16)" fill="#775640" opacity="0.58"/>
+            <use href="#ci-flake" transform="translate(336.8 349.6) rotate(41) scale(0.93)" fill="#e4c392" opacity="0.50"/>
+            <use href="#ci-flake" transform="translate(344.3 237.0) rotate(117) scale(0.96)" fill="#8c583f" opacity="0.22"/>
+            <use href="#ci-flake" transform="translate(472.7 193.5) rotate(291) scale(0.46)" fill="#f1d4a2" opacity="0.27"/>
+            <use href="#ci-flake" transform="translate(520.1 197.6) rotate(311) scale(0.89)" fill="#775640" opacity="0.29"/>
+            <use href="#ci-flake" transform="translate(380.7 230.4) rotate(314) scale(0.15)" fill="#e4c392" opacity="0.23"/>
+            <use href="#ci-flake" transform="translate(240.7 329.1) rotate(49) scale(0.14)" fill="#8c583f" opacity="0.46"/>
+            <use href="#ci-flake" transform="translate(536.4 187.3) rotate(235) scale(0.69)" fill="#f1d4a2" opacity="0.23"/>
+            <use href="#ci-flake" transform="translate(238.9 394.6) rotate(10) scale(0.39)" fill="#775640" opacity="0.57"/>
+            <use href="#ci-flake" transform="translate(405.9 122.4) rotate(159) scale(0.50)" fill="#e4c392" opacity="0.57"/>
+            <use href="#ci-flake" transform="translate(439.0 117.5) rotate(280) scale(0.25)" fill="#8c583f" opacity="0.54"/>
+            <use href="#ci-flake" transform="translate(470.1 345.9) rotate(304) scale(0.64)" fill="#f1d4a2" opacity="0.28"/>
+            <use href="#ci-flake" transform="translate(576.7 423.8) rotate(18) scale(0.25)" fill="#775640" opacity="0.60"/>
+            <use href="#ci-flake" transform="translate(386.5 486.3) rotate(159) scale(0.63)" fill="#e4c392" opacity="0.23"/>
+            <use href="#ci-flake" transform="translate(495.7 136.7) rotate(93) scale(0.91)" fill="#8c583f" opacity="0.42"/>
+            <use href="#ci-flake" transform="translate(558.0 500.2) rotate(328) scale(0.25)" fill="#f1d4a2" opacity="0.19"/>
+            <use href="#ci-flake" transform="translate(612.7 195.1) rotate(165) scale(0.24)" fill="#775640" opacity="0.59"/>
+            <use href="#ci-flake" transform="translate(429.6 246.1) rotate(307) scale(0.30)" fill="#e4c392" opacity="0.36"/>
+            <use href="#ci-flake" transform="translate(237.9 538.8) rotate(9) scale(0.77)" fill="#8c583f" opacity="0.62"/>
+            <use href="#ci-flake" transform="translate(543.1 117.1) rotate(193) scale(0.53)" fill="#f1d4a2" opacity="0.39"/>
+            <use href="#ci-flake" transform="translate(316.0 399.8) rotate(249) scale(0.34)" fill="#775640" opacity="0.60"/>
+            <use href="#ci-flake" transform="translate(513.4 533.1) rotate(7) scale(0.37)" fill="#e4c392" opacity="0.36"/>
+            <use href="#ci-flake" transform="translate(302.3 540.7) rotate(95) scale(0.84)" fill="#8c583f" opacity="0.59"/>
+            <use href="#ci-flake" transform="translate(449.8 326.0) rotate(319) scale(0.76)" fill="#f1d4a2" opacity="0.38"/>
+            <use href="#ci-flake" transform="translate(437.6 435.1) rotate(220) scale(0.70)" fill="#775640" opacity="0.58"/>
+            <use href="#ci-flake" transform="translate(425.3 107.6) rotate(346) scale(0.71)" fill="#e4c392" opacity="0.30"/>
+            <use href="#ci-flake" transform="translate(115.6 213.0) rotate(98) scale(0.37)" fill="#8c583f" opacity="0.54"/>
+            <use href="#ci-flake" transform="translate(362.7 258.2) rotate(203) scale(0.37)" fill="#f1d4a2" opacity="0.60"/>
+            <use href="#ci-flake" transform="translate(524.7 285.1) rotate(267) scale(0.21)" fill="#775640" opacity="0.37"/>
+            <use href="#ci-flake" transform="translate(489.5 169.6) rotate(207) scale(0.70)" fill="#e4c392" opacity="0.38"/>
+            <use href="#ci-flake" transform="translate(490.4 228.0) rotate(57) scale(0.68)" fill="#8c583f" opacity="0.23"/>
+            <use href="#ci-flake" transform="translate(504.8 305.3) rotate(185) scale(0.51)" fill="#f1d4a2" opacity="0.22"/>
+            <use href="#ci-flake" transform="translate(365.8 376.7) rotate(349) scale(0.34)" fill="#775640" opacity="0.55"/>
+            <use href="#ci-flake" transform="translate(323.3 134.0) rotate(155) scale(0.25)" fill="#e4c392" opacity="0.44"/>
+            <use href="#ci-flake" transform="translate(136.4 75.4) rotate(40) scale(0.41)" fill="#8c583f" opacity="0.29"/>
+            <use href="#ci-flake" transform="translate(149.9 496.0) rotate(57) scale(0.28)" fill="#f1d4a2" opacity="0.36"/>
+            <use href="#ci-flake" transform="translate(405.7 430.5) rotate(266) scale(0.73)" fill="#775640" opacity="0.58"/>
+            <use href="#ci-flake" transform="translate(234.2 270.9) rotate(259) scale(0.56)" fill="#e4c392" opacity="0.59"/>
+            <use href="#ci-flake" transform="translate(617.2 142.0) rotate(163) scale(0.14)" fill="#8c583f" opacity="0.25"/>
+            <use href="#ci-flake" transform="translate(233.5 371.6) rotate(17) scale(0.50)" fill="#f1d4a2" opacity="0.33"/>
+            <use href="#ci-flake" transform="translate(402.6 520.7) rotate(344) scale(0.15)" fill="#775640" opacity="0.61"/>
+            <use href="#ci-flake" transform="translate(672.8 512.1) rotate(165) scale(0.34)" fill="#e4c392" opacity="0.29"/>
+            <use href="#ci-flake" transform="translate(664.4 361.8) rotate(190) scale(0.33)" fill="#8c583f" opacity="0.55"/>
+            <use href="#ci-flake" transform="translate(178.0 362.7) rotate(319) scale(0.65)" fill="#f1d4a2" opacity="0.50"/>
+            <use href="#ci-flake" transform="translate(227.3 419.1) rotate(244) scale(0.42)" fill="#775640" opacity="0.59"/>
+            <use href="#ci-flake" transform="translate(227.4 190.4) rotate(34) scale(0.31)" fill="#e4c392" opacity="0.58"/>
+            <use href="#ci-flake" transform="translate(134.6 156.9) rotate(316) scale(0.24)" fill="#8c583f" opacity="0.57"/>
+            <use href="#ci-flake" transform="translate(524.1 148.8) rotate(225) scale(0.56)" fill="#f1d4a2" opacity="0.53"/>
+            <use href="#ci-flake" transform="translate(324.2 418.0) rotate(107) scale(0.42)" fill="#775640" opacity="0.59"/>
+            <use href="#ci-flake" transform="translate(198.0 492.4) rotate(285) scale(0.65)" fill="#e4c392" opacity="0.32"/>
+            <use href="#ci-flake" transform="translate(245.9 464.8) rotate(164) scale(0.29)" fill="#8c583f" opacity="0.39"/>
+            <use href="#ci-flake" transform="translate(157.4 205.8) rotate(229) scale(0.56)" fill="#f1d4a2" opacity="0.31"/>
+            <use href="#ci-flake" transform="translate(169.6 202.9) rotate(42) scale(0.28)" fill="#775640" opacity="0.60"/>
+            <use href="#ci-flake" transform="translate(680.5 387.1) rotate(13) scale(0.35)" fill="#e4c392" opacity="0.44"/>
+            <use href="#ci-flake" transform="translate(348.3 237.2) rotate(31) scale(0.18)" fill="#8c583f" opacity="0.43"/>
+            <use href="#ci-flake" transform="translate(290.5 528.7) rotate(97) scale(0.29)" fill="#f1d4a2" opacity="0.22"/>
+            <use href="#ci-flake" transform="translate(348.9 155.1) rotate(103) scale(0.27)" fill="#775640" opacity="0.40"/>
+            <use href="#ci-flake" transform="translate(442.7 92.0) rotate(118) scale(0.44)" fill="#e4c392" opacity="0.45"/>
+            <use href="#ci-flake" transform="translate(618.1 113.3) rotate(148) scale(0.61)" fill="#8c583f" opacity="0.22"/>
+            <use href="#ci-flake" transform="translate(667.0 80.2) rotate(73) scale(0.51)" fill="#f1d4a2" opacity="0.46"/>
+            <use href="#ci-flake" transform="translate(531.0 330.5) rotate(355) scale(0.56)" fill="#775640" opacity="0.49"/>
+            <use href="#ci-flake" transform="translate(681.5 168.7) rotate(96) scale(0.42)" fill="#e4c392" opacity="0.31"/>
+            <use href="#ci-flake" transform="translate(237.3 543.3) rotate(337) scale(0.33)" fill="#8c583f" opacity="0.42"/>
+            <use href="#ci-flake" transform="translate(240.0 475.0) rotate(280) scale(0.69)" fill="#f1d4a2" opacity="0.54"/>
+            <use href="#ci-flake" transform="translate(439.0 441.6) rotate(207) scale(0.55)" fill="#775640" opacity="0.18"/>
+            <use href="#ci-flake" transform="translate(552.8 350.8) rotate(186) scale(0.36)" fill="#e4c392" opacity="0.20"/>
+            <use href="#ci-flake" transform="translate(465.2 138.6) rotate(89) scale(0.17)" fill="#8c583f" opacity="0.22"/>
+            <use href="#ci-flake" transform="translate(187.7 289.6) rotate(291) scale(0.14)" fill="#f1d4a2" opacity="0.39"/>
+            <use href="#ci-flake" transform="translate(246.4 281.5) rotate(296) scale(0.47)" fill="#775640" opacity="0.41"/>
+            <use href="#ci-flake" transform="translate(353.4 427.8) rotate(341) scale(0.69)" fill="#e4c392" opacity="0.57"/>
+            <use href="#ci-flake" transform="translate(182.5 470.5) rotate(313) scale(0.53)" fill="#8c583f" opacity="0.57"/>
+            <use href="#ci-flake" transform="translate(646.2 226.3) rotate(154) scale(0.40)" fill="#f1d4a2" opacity="0.50"/>
+            <use href="#ci-flake" transform="translate(127.5 132.6) rotate(143) scale(0.70)" fill="#775640" opacity="0.20"/>
+            <use href="#ci-flake" transform="translate(562.6 280.6) rotate(256) scale(0.51)" fill="#e4c392" opacity="0.48"/>
+            <use href="#ci-flake" transform="translate(191.9 426.2) rotate(132) scale(0.20)" fill="#8c583f" opacity="0.39"/>
+            <use href="#ci-flake" transform="translate(513.4 188.1) rotate(340) scale(0.14)" fill="#f1d4a2" opacity="0.49"/>
+            <use href="#ci-flake" transform="translate(163.9 321.3) rotate(255) scale(0.44)" fill="#775640" opacity="0.45"/>
+            <use href="#ci-flake" transform="translate(651.2 319.5) rotate(160) scale(0.19)" fill="#e4c392" opacity="0.29"/>
+            <use href="#ci-flake" transform="translate(125.2 148.5) rotate(74) scale(0.19)" fill="#8c583f" opacity="0.44"/>
+            <use href="#ci-flake" transform="translate(670.4 479.1) rotate(119) scale(0.60)" fill="#f1d4a2" opacity="0.33"/>
+            <use href="#ci-flake" transform="translate(223.9 456.8) rotate(304) scale(0.22)" fill="#775640" opacity="0.39"/>
+            <use href="#ci-flake" transform="translate(155.3 445.1) rotate(17) scale(0.40)" fill="#e4c392" opacity="0.33"/>
+            <use href="#ci-flake" transform="translate(324.4 479.8) rotate(224) scale(0.23)" fill="#8c583f" opacity="0.54"/>
+            <use href="#ci-flake" transform="translate(443.8 93.3) rotate(82) scale(0.73)" fill="#f1d4a2" opacity="0.58"/>
+            <use href="#ci-flake" transform="translate(295.6 206.8) rotate(193) scale(0.24)" fill="#e4c392" opacity="0.35"/>
+            <use href="#ci-flake" transform="translate(322.5 447.5) rotate(3) scale(0.12)" fill="#8c583f" opacity="0.50"/>
+            <use href="#ci-flake" transform="translate(648.8 322.6) rotate(258) scale(0.53)" fill="#f1d4a2" opacity="0.48"/>
+            <use href="#ci-flake" transform="translate(603.5 62.3) rotate(92) scale(0.17)" fill="#775640" opacity="0.45"/>
+            <use href="#ci-flake" transform="translate(553.1 285.4) rotate(206) scale(0.19)" fill="#e4c392" opacity="0.59"/>
+            <use href="#ci-flake" transform="translate(115.6 497.5) rotate(158) scale(0.34)" fill="#8c583f" opacity="0.22"/>
+            <use href="#ci-flake" transform="translate(589.5 477.1) rotate(136) scale(0.18)" fill="#f1d4a2" opacity="0.22"/>
+            <use href="#ci-flake" transform="translate(684.2 432.8) rotate(271) scale(0.48)" fill="#775640" opacity="0.21"/>
+            <use href="#ci-flake" transform="translate(333.2 383.5) rotate(124) scale(0.66)" fill="#e4c392" opacity="0.31"/>
+            <use href="#ci-flake" transform="translate(556.3 136.9) rotate(359) scale(0.41)" fill="#8c583f" opacity="0.57"/>
+            <use href="#ci-flake" transform="translate(375.7 290.8) rotate(82) scale(0.46)" fill="#f1d4a2" opacity="0.60"/>
+            <use href="#ci-flake" transform="translate(644.3 402.4) rotate(203) scale(0.32)" fill="#775640" opacity="0.39"/>
+            <use href="#ci-flake" transform="translate(520.0 337.2) rotate(114) scale(0.34)" fill="#e4c392" opacity="0.27"/>
+            <use href="#ci-flake" transform="translate(174.8 69.6) rotate(77) scale(0.58)" fill="#8c583f" opacity="0.41"/>
+            <use href="#ci-flake" transform="translate(589.0 140.7) rotate(67) scale(0.19)" fill="#f1d4a2" opacity="0.36"/>
+            <use href="#ci-flake" transform="translate(427.2 121.0) rotate(74) scale(0.30)" fill="#775640" opacity="0.43"/>
+            <use href="#ci-flake" transform="translate(231.9 129.4) rotate(284) scale(0.55)" fill="#e4c392" opacity="0.36"/>
+            <use href="#ci-flake" transform="translate(482.6 463.8) rotate(347) scale(0.45)" fill="#8c583f" opacity="0.50"/>
+            <use href="#ci-flake" transform="translate(477.9 508.9) rotate(238) scale(0.35)" fill="#f1d4a2" opacity="0.28"/>
+            <use href="#ci-flake" transform="translate(654.6 458.1) rotate(140) scale(0.58)" fill="#775640" opacity="0.37"/>
+            <use href="#ci-flake" transform="translate(652.2 487.8) rotate(197) scale(0.43)" fill="#e4c392" opacity="0.24"/>
+            <use href="#ci-flake" transform="translate(409.7 513.2) rotate(113) scale(0.37)" fill="#8c583f" opacity="0.20"/>
+            <use href="#ci-flake" transform="translate(515.9 304.8) rotate(101) scale(0.24)" fill="#775640" opacity="0.48"/>
+            <use href="#ci-flake" transform="translate(412.7 480.2) rotate(300) scale(0.70)" fill="#e4c392" opacity="0.52"/>
+            <use href="#ci-flake" transform="translate(650.4 241.6) rotate(243) scale(0.15)" fill="#8c583f" opacity="0.34"/>
+            <use href="#ci-flake" transform="translate(603.9 234.2) rotate(318) scale(0.68)" fill="#f1d4a2" opacity="0.44"/>
+            <use href="#ci-flake" transform="translate(331.7 532.2) rotate(66) scale(0.64)" fill="#775640" opacity="0.51"/>
+            <use href="#ci-flake" transform="translate(473.7 109.4) rotate(115) scale(0.31)" fill="#e4c392" opacity="0.35"/>
+            <use href="#ci-flake" transform="translate(624.8 305.0) rotate(231) scale(0.70)" fill="#f1d4a2" opacity="0.60"/>
+            <use href="#ci-flake" transform="translate(650.1 453.9) rotate(262) scale(0.54)" fill="#775640" opacity="0.58"/>
+            <use href="#ci-flake" transform="translate(362.7 113.0) rotate(235) scale(0.38)" fill="#e4c392" opacity="0.19"/>
+            <use href="#ci-flake" transform="translate(383.1 477.5) rotate(350) scale(0.25)" fill="#8c583f" opacity="0.21"/>
+            <use href="#ci-flake" transform="translate(346.2 176.9) rotate(208) scale(0.59)" fill="#f1d4a2" opacity="0.56"/>
+            <use href="#ci-flake" transform="translate(183.7 528.2) rotate(115) scale(0.51)" fill="#775640" opacity="0.37"/>
+            <use href="#ci-flake" transform="translate(650.9 312.1) rotate(51) scale(0.71)" fill="#e4c392" opacity="0.36"/>
+            <use href="#ci-flake" transform="translate(253.9 438.1) rotate(311) scale(0.21)" fill="#8c583f" opacity="0.62"/>
+            <use href="#ci-flake" transform="translate(465.2 312.9) rotate(130) scale(0.70)" fill="#f1d4a2" opacity="0.41"/>
+            <use href="#ci-flake" transform="translate(352.1 538.4) rotate(93) scale(0.22)" fill="#775640" opacity="0.48"/>
+            <use href="#ci-flake" transform="translate(170.0 155.8) rotate(115) scale(0.64)" fill="#e4c392" opacity="0.60"/>
+            <use href="#ci-flake" transform="translate(487.3 276.7) rotate(160) scale(0.29)" fill="#8c583f" opacity="0.48"/>
+            <use href="#ci-flake" transform="translate(644.4 80.5) rotate(18) scale(0.42)" fill="#f1d4a2" opacity="0.29"/>
+            <use href="#ci-flake" transform="translate(297.4 204.0) rotate(188) scale(0.22)" fill="#775640" opacity="0.31"/>
+            <use href="#ci-flake" transform="translate(530.0 459.4) rotate(341) scale(0.62)" fill="#e4c392" opacity="0.58"/>
+            <use href="#ci-flake" transform="translate(601.2 267.6) rotate(32) scale(0.19)" fill="#8c583f" opacity="0.36"/>
+            <use href="#ci-flake" transform="translate(570.5 428.2) rotate(73) scale(0.60)" fill="#f1d4a2" opacity="0.28"/>
+            <use href="#ci-flake" transform="translate(553.3 529.4) rotate(288) scale(0.42)" fill="#775640" opacity="0.55"/>
+            <use href="#ci-flake" transform="translate(200.7 353.6) rotate(33) scale(0.16)" fill="#e4c392" opacity="0.35"/>
+            <use href="#ci-flake" transform="translate(379.2 248.3) rotate(34) scale(0.35)" fill="#8c583f" opacity="0.52"/>
+            <use href="#ci-flake" transform="translate(325.5 345.4) rotate(209) scale(0.34)" fill="#f1d4a2" opacity="0.53"/>
+            <use href="#ci-flake" transform="translate(426.5 122.4) rotate(225) scale(0.70)" fill="#775640" opacity="0.19"/>
+            <use href="#ci-flake" transform="translate(168.5 346.0) rotate(20) scale(0.52)" fill="#e4c392" opacity="0.48"/>
+            <use href="#ci-flake" transform="translate(637.1 82.6) rotate(14) scale(0.14)" fill="#8c583f" opacity="0.19"/>
+            <use href="#ci-flake" transform="translate(434.4 244.1) rotate(48) scale(0.72)" fill="#f1d4a2" opacity="0.30"/>
+            <use href="#ci-flake" transform="translate(270.1 183.5) rotate(149) scale(0.37)" fill="#775640" opacity="0.26"/>
+            <use href="#ci-flake" transform="translate(550.7 322.3) rotate(130) scale(0.30)" fill="#e4c392" opacity="0.62"/>
+            <use href="#ci-flake" transform="translate(252.9 508.6) rotate(124) scale(0.65)" fill="#8c583f" opacity="0.24"/>
+            <use href="#ci-flake" transform="translate(654.8 362.4) rotate(238) scale(0.59)" fill="#f1d4a2" opacity="0.38"/>
+            <use href="#ci-flake" transform="translate(429.8 99.7) rotate(141) scale(0.15)" fill="#775640" opacity="0.61"/>
+            <use href="#ci-flake" transform="translate(595.4 106.6) rotate(206) scale(0.69)" fill="#e4c392" opacity="0.46"/>
+            <use href="#ci-flake" transform="translate(109.1 201.4) rotate(83) scale(0.19)" fill="#8c583f" opacity="0.31"/>
+            <use href="#ci-flake" transform="translate(665.7 240.2) rotate(347) scale(0.51)" fill="#f1d4a2" opacity="0.60"/>
+            <use href="#ci-flake" transform="translate(176.0 203.3) rotate(263) scale(0.27)" fill="#775640" opacity="0.49"/>
+            <use href="#ci-flake" transform="translate(612.0 293.3) rotate(310) scale(0.34)" fill="#e4c392" opacity="0.50"/>
+            <use href="#ci-flake" transform="translate(266.1 179.5) rotate(43) scale(0.38)" fill="#8c583f" opacity="0.53"/>
+            <use href="#ci-flake" transform="translate(490.8 373.9) rotate(12) scale(0.13)" fill="#f1d4a2" opacity="0.18"/>
+            <use href="#ci-flake" transform="translate(253.1 70.5) rotate(245) scale(0.33)" fill="#775640" opacity="0.61"/>
+            <use href="#ci-flake" transform="translate(552.7 372.1) rotate(13) scale(0.13)" fill="#e4c392" opacity="0.43"/>
+            <use href="#ci-flake" transform="translate(578.9 443.8) rotate(254) scale(0.71)" fill="#8c583f" opacity="0.48"/>
+            <use href="#ci-flake" transform="translate(643.3 538.5) rotate(139) scale(0.44)" fill="#f1d4a2" opacity="0.24"/>
+            <use href="#ci-flake" transform="translate(426.5 102.6) rotate(36) scale(0.13)" fill="#775640" opacity="0.46"/>
+            <use href="#ci-flake" transform="translate(118.0 513.5) rotate(291) scale(0.26)" fill="#e4c392" opacity="0.32"/>
+            <use href="#ci-flake" transform="translate(654.8 77.8) rotate(35) scale(0.30)" fill="#8c583f" opacity="0.42"/>
+            <use href="#ci-flake" transform="translate(287.2 321.3) rotate(94) scale(0.43)" fill="#f1d4a2" opacity="0.48"/>
+            <use href="#ci-flake" transform="translate(294.9 405.3) rotate(256) scale(0.73)" fill="#775640" opacity="0.51"/>
+            <use href="#ci-flake" transform="translate(229.4 141.4) rotate(337) scale(0.24)" fill="#e4c392" opacity="0.32"/>
+            <use href="#ci-flake" transform="translate(231.7 91.3) rotate(89) scale(0.14)" fill="#8c583f" opacity="0.25"/>
+            <use href="#ci-flake" transform="translate(423.6 342.9) rotate(280) scale(0.25)" fill="#f1d4a2" opacity="0.36"/>
+            <use href="#ci-flake" transform="translate(277.5 329.2) rotate(247) scale(0.26)" fill="#775640" opacity="0.56"/>
+            <use href="#ci-flake" transform="translate(303.6 89.9) rotate(251) scale(0.35)" fill="#e4c392" opacity="0.25"/>
+            <use href="#ci-flake" transform="translate(149.9 479.0) rotate(248) scale(0.41)" fill="#8c583f" opacity="0.60"/>
+            <use href="#ci-flake" transform="translate(452.1 383.5) rotate(190) scale(0.33)" fill="#f1d4a2" opacity="0.52"/>
+            <use href="#ci-flake" transform="translate(128.3 89.4) rotate(75) scale(0.65)" fill="#775640" opacity="0.35"/>
+            <use href="#ci-flake" transform="translate(314.3 83.5) rotate(295) scale(0.45)" fill="#e4c392" opacity="0.25"/>
+            <use href="#ci-flake" transform="translate(393.5 241.5) rotate(87) scale(0.63)" fill="#8c583f" opacity="0.31"/>
+            <use href="#ci-flake" transform="translate(457.6 205.5) rotate(350) scale(0.30)" fill="#f1d4a2" opacity="0.36"/>
+            <use href="#ci-flake" transform="translate(293.3 254.5) rotate(245) scale(0.26)" fill="#775640" opacity="0.49"/>
+            <use href="#ci-flake" transform="translate(298.9 494.2) rotate(157) scale(0.18)" fill="#e4c392" opacity="0.25"/>
+            <use href="#ci-flake" transform="translate(316.8 370.0) rotate(9) scale(0.36)" fill="#f1d4a2" opacity="0.50"/>
+            <use href="#ci-edge" fill="url(#ci-glance)" opacity=".38"/>
+          </g>
+          <g class="ci-outline">
+            <use href="#ci-loss" fill="url(#ci-hatch)" stroke="#ffe4a1" stroke-width="2" stroke-dasharray="2 5" stroke-linejoin="round"/>
+            <path d="M615 176H729M645 318L712 320L730 304H760" fill="none" stroke="#ffe4ac" stroke-width="1.3"/>
+            <g fill="#ffe2a1"><circle cx="615" cy="176" r="3"/><circle cx="645" cy="318" r="3"/></g>
+            <path fill="#192723" stroke="#bca474" d="M729 161h55v30h-55zM759 290h33v26h-33z"/>
+            <text x="744" y="181" fill="#ffe8ad" font-family="monospace" font-size="15">01</text><text x="766" y="308" fill="#ffe8ad" font-family="monospace" font-size="13">02</text>
+          </g>
+          <g class="ci-trace" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="#ffe4a0" stroke-dasharray="5 5" d="M468 305Q487 292 492 278Q530 277 544 299Q555 318 560 339M477 315Q516 294 532 311Q546 324 552 347"/>
+            <path stroke="#bcf4d4" stroke-dasharray="2 5" d="M468 305Q495 307 526 288Q560 268 584 280Q581 302 560 339M477 315Q506 318 537 300Q560 284 573 288Q560 315 552 347"/>
+            <ellipse cx="468" cy="305" rx="6" ry="6" stroke="#ffe4a0"/><ellipse cx="560" cy="339" rx="6" ry="6" stroke="#bcf4d4"/>
+          </g>
+        </svg>
+      </div>
+      <figcaption>
+        <div class="ci-detail ci-sample"><small>留存层</small><strong>先看还在的东西</strong><p>衣袂仍有笔墨，墙泥仍有裂纹。褪色和脱落也是此刻能够观察到的部分。</p></div>
+        <div class="ci-detail ci-mask"><small>标记层</small><strong>空白有自己的边界</strong><p>01：颜料脱落。02：尚能辨认的衣缘。标注是为了辨认损失，不等于知道损失之前的样子。</p></div>
+        <div class="ci-detail ci-guess"><small>推演层</small><strong>只走到还有依据的地方</strong><p>两条虚线都是对衣缘的假设，可以撤回。缺失的面容不补。原样保留在「只看留存」。</p></div>
+        <span class="ci-disclaimer">原创示意 · 非馆藏照片 · 虚线不是复原结论</span>
+      </figcaption>
+    </figure>
+  </fieldset>
+  <a href="#ch-4" class="ci-final">把推测与证据分开，<wbr>把落笔的权交还给人。 <span aria-hidden="true">↘</span></a>
+</section>
