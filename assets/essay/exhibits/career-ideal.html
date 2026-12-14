@@ -26,6 +26,7 @@
             <path id="ci-flake" d="M0 7 7 1 10 1 11 6 17 7 16 11 12 16 8 15 4 17 2 14Z"/>
             <g id="ci-ticks" stroke-width="1"><path d="M0 0V10M9 0V5M18 0V5M27 0V5M36 0V5M45 0V10M54 0V5M63 0V5M72 0V5M81 0V5M90 0V10"/></g>
           </defs>
+          <g id="ci-paint-plate">
           <path fill="url(#ci-shadow)" d="M0 0H840V610H0Z"/>
           <path fill="none" stroke="#b8ad8852" d="M24 60V24H60M780 24H816V60M24 550v36h36m720 0h36v-36"/>
           <g stroke="#ddd0a39e"><use href="#ci-ticks" transform="translate(43 517) rotate(-90)"/><use href="#ci-ticks" transform="translate(43 427) rotate(-90)"/><use href="#ci-ticks" transform="translate(681 559)"/></g>
@@ -314,6 +315,7 @@
             <use href="#ci-flake" transform="translate(316.8 370.0) rotate(9) scale(0.36)" fill="#f1d4a2" opacity="0.50"/>
             <use href="#ci-edge" fill="url(#ci-glance)" opacity=".38"/>
           </g>
+          </g>
           <g class="ci-outline">
             <use href="#ci-loss" fill="url(#ci-hatch)" stroke="#ffe4a1" stroke-width="2" stroke-dasharray="2 5" stroke-linejoin="round"/>
             <path d="M615 176H729M645 318L712 320L730 304H760" fill="none" stroke="#ffe4ac" stroke-width="1.3"/>
@@ -338,3 +340,41 @@
   </fieldset>
   <a href="#ch-4" class="ci-final">把推测与证据分开，<wbr>把落笔的权交还给人。 <span aria-hidden="true">↘</span></a>
 </section>
+<template id="ci-front-piece">
+  <figure class="ci-frontplate" aria-label="壁画残片，原创示意，非馆藏照片">
+    <div class="ci-aperture">
+      <svg viewBox="73 48 658 520" role="img" aria-label="唐风的留存衣袂与半边面容，另外半边没有绘补">
+        <use href="#ci-paint-plate"/>
+      </svg>
+      <span class="ci-lamp-ray" aria-hidden="true"></span>
+    </div>
+    <figcaption><span>原创示意 · 非馆藏照片</span><span>斜光下 · 01</span></figcaption>
+  </figure>
+</template>
+<template id="ci-near-piece">
+  <figure class="ci-cut ci-cut-near">
+    <svg viewBox="293 77 324 270" role="img" aria-label="同一幅示意画的局部，右侧剥落，并没有补出面容">
+      <use href="#ci-paint-plate"/>
+      <path class="ci-catching" d="M433 115L425 131L435 141L418 151L423 167L405 191L410 203L397 226L418 237L415 255L445 273L458 300L486 308" fill="none" stroke="#fff1bb" stroke-width="1.7"/>
+    </svg>
+    <figcaption><span>01 ／ 仍在的半张脸</span><small>原创示意 · 非馆藏照片</small></figcaption>
+  </figure>
+</template>
+<template id="ci-ethical-piece">
+  <figure class="ci-cut ci-cut-try">
+    <div class="ci-porch">
+      <svg viewBox="355 181 330 224" role="img" aria-label="衣领接近残缺处的局部；推演只在衣缘，不涉及脸">
+        <use href="#ci-paint-plate"/>
+      </svg>
+      <details class="ci-try-overlay">
+        <summary><span class="ci-try-on">试描两条衣缘</span><span class="ci-try-off">撤去推演线</span></summary>
+        <svg viewBox="355 181 330 224" aria-hidden="true" fill="none" stroke-linecap="round">
+          <path d="M468 305Q487 292 492 278Q530 277 544 299Q555 318 560 339M477 315Q516 294 532 311Q546 324 552 347" stroke="#ffe4a0" stroke-width="2.6" stroke-dasharray="5 5"/>
+          <path d="M468 305Q495 307 526 288Q560 268 584 280Q581 302 560 339M477 315Q506 318 537 300Q560 284 573 288Q560 315 552 347" stroke="#bcf4d4" stroke-width="2.6" stroke-dasharray="2 5"/>
+          <ellipse cx="468" cy="305" rx="5.5" ry="5.5" stroke="#ffe4a0"/><ellipse cx="560" cy="339" rx="5.5" ry="5.5" stroke="#bcf4d4"/>
+        </svg>
+      </details>
+    </div>
+    <figcaption><span>02 ／ 只在有迹可循处试笔</span><small>虚线为可撤回的衣缘假设，面容不补</small></figcaption>
+  </figure>
+</template>

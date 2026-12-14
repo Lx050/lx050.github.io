@@ -1,6 +1,6 @@
 <section class="exhibit-li" id="exhibit" aria-label="以五笔写立">
   <div class="li-impression">
-    <svg viewBox="0 0 880 644" role="img" aria-label="草木皆向一边俯倒，众声退去，五笔写成一个立字。">
+    <svg viewBox="0 0 880 644" role="group" aria-label="草木皆向一边俯倒，众声退去，五笔写成一个立字。">
       <defs>
         <filter id="li-bristles" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
           <feTurbulence type="fractalNoise" baseFrequency=".092 .22" numOctaves="3" seed="18" result="fibre"/>
@@ -78,7 +78,7 @@
           <use href="#li-voice" transform="translate(706 395) rotate(101) scale(.6)"/>
         </g>
       </g>
-      <g fill="url(#li-wash)" filter="url(#li-bristles)">
+      <g class="li-ink-object" fill="url(#li-wash)" filter="url(#li-bristles)">
         <g class="li-brush">
           <path d="M393 48 Q418 55 464 89 Q489 107 483 133 C479 154 458 170 444 165 Q427 160 421 149 L414 119 Q415 119 406 104 L401 82 Q398 65 388 53 L401 58Z"/>
           <path d="M383 47 Q402 61 405 90 L414 112 L406 88 L403 73 Q399 56 383 47 M410 122l-7 -24l12 22l1 23Z" opacity=".71"/>
@@ -111,18 +111,22 @@
       <path fill="#393529" opacity=".65" d="M39 566Q91 562 146 565L490 565L819 562L852 566L831 568L705 567L111 569L53 567Z"/>
       <path fill="#393529" opacity=".22" d="M54 571L825 570L702 574L99 573L293 577L553 580L211 580L94 576Z M123 582L429 583L157 587Z M449 585L672 582L541 587Z"/>
     </svg>
+    <a class="li-ink-link" href="#ch-1" aria-label="跟着立字读五章"></a>
     <div class="li-question" aria-live="polite" aria-atomic="true">
       <span>我说的，</span><span>是我真心想说的吗？</span>
     </div>
   </div>
   <div class="li-tail">
     <div class="li-guide" role="group" aria-label="按原文五章，逐笔写立" hidden>
-      <button type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M12 6 Q32 15 28 27 Q24 37 19 29 Q17 17 12 6"/></svg>发声</button>
-      <button type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M3 20Q7 22 30 15Q36 14 37 20Q22 20 7 24Q4 24 3 20"/></svg>责任</button>
-      <button type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M11 6Q28 19 27 26Q26 37 21 32Q17 16 11 6"/></svg>立诚</button>
-      <button type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M23 4 Q31 5 30 10 Q17 31 8 35 Q23 10 23 4"/></svg>三思</button>
-      <button type="button" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M1 19 Q4 21 30 15 Q35 13 39 21 Q26 19 7 25 Q4 26 1 19"/></svg>开口之前</button>
+      <a href="#ch-1"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M12 6 Q32 15 28 27 Q24 37 19 29 Q17 17 12 6"/></svg>发声</a>
+      <a href="#ch-2"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M3 20Q7 22 30 15Q36 14 37 20Q22 20 7 24Q4 24 3 20"/></svg>责任</a>
+      <a href="#ch-3"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M11 6Q28 19 27 26Q26 37 21 32Q17 16 11 6"/></svg>立诚</a>
+      <a href="#ch-4"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M23 4 Q31 5 30 10 Q17 31 8 35 Q23 10 23 4"/></svg>三思</a>
+      <a href="#ch-5"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M1 19 Q4 21 30 15 Q35 13 39 21 Q26 19 7 25 Q4 26 1 19"/></svg>开口之前</a>
     </div>
     <a href="#ch-1">读原文 <span aria-hidden="true">→</span></a>
   </div>
 </section>
+<template id="li-reading-template">
+  <div class="li-reading-plate" aria-hidden="true"></div>
+</template>

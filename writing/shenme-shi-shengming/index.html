@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="../../assets/essay/text-font.css?v=b6ad746a">
 <link rel="stylesheet" href="../../assets/essay/essay.css?v=ff51a957">
 <link rel="stylesheet" href="../../assets/essay/exhibits/exhibit-base.css?v=7ad07500">
-<link rel="stylesheet" href="../../assets/essay/exhibits/shenme-shi-shengming.css?v=fbdc427c">
+<link rel="stylesheet" href="../../assets/essay/exhibits/shenme-shi-shengming.css?v=98f74c3c">
 </head>
 <body data-scene="night" data-edition="early" data-essay="shenme-shi-shengming" data-exhibit="yes">
 <!-- 由 tools/build-essays.py 从 content/essays/shenme-shi-shengming.md 生成，请改源文件 -->
@@ -59,6 +59,25 @@
     <div class="micro-field">
       <img width="1536" height="850" src="../../assets/essay/exhibits/shenme-shi-shengming.webp" fetchpriority="high" alt="一颗细胞伸出微细的纤毛，壳的纹理沿螺旋延伸，渐成星河。">
       <canvas width="1536" height="850" aria-hidden="true"></canvas>
+      <span class="life-native-ember" aria-hidden="true"></span>
+      <a class="life-seed-link" href="#ch-1" aria-label="跟随光核进入正文">
+        <svg class="life-seed-svg" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="life-seed-light">
+              <stop stop-color="#fffde8"/>
+              <stop offset=".12" stop-color="#ffe7a8"/>
+              <stop offset=".43" stop-color="#f1b457" stop-opacity=".83"/>
+              <stop offset="1" stop-color="#de9c50" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g class="life-seed-original" fill="none">
+            <circle r="39" fill="url(#life-seed-light)"/>
+            <path d="M27 1Q26-16 7-23Q-17-28-25-8T-12 21Q1 29 17 19Q28 15 27 1Z" stroke="#ecd697" stroke-width="1.28" opacity=".66"/>
+            <path d="M-22 5Q-17-12-7-13Q8-16 13-5Q15 4 4 6Q-6 8-5 1Q-1-4 3 0" stroke="#ffedb6" stroke-width=".85" opacity=".74"/>
+            <circle r="5.1" fill="#fff9c5" opacity=".9"/>
+          </g>
+        </svg>
+      </a>
     </div>
     <div class="micro-tianwen"><span>为何不能像吹气球一样，</span><br><span>让微观长大，</span><br><span>而不是凿进去，</span><br><span>穿透微观？</span></div>
   </div>
@@ -68,6 +87,9 @@
     <button type="button">回望星河</button>
   </div>
 </section>
+<template id="life-scroll-template">
+  <div class="life-reading-canvas" aria-hidden="true"><canvas width="1000" height="700"></canvas></div>
+</template>
 </div>
 
 <nav class="chapter-nav" data-scene="night" aria-label="章节">
@@ -161,6 +183,6 @@
   </div>
 </footer>
 <script src="../../assets/essay/essay.js?v=4d715614" defer></script>
-<script src="../../assets/essay/exhibits/shenme-shi-shengming.js?v=9f48c66a" defer></script>
+<script src="../../assets/essay/exhibits/shenme-shi-shengming.js?v=82a64fb2" defer></script>
 </body>
 </html>

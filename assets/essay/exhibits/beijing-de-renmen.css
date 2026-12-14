@@ -1,3 +1,15 @@
+/* Shared geometry only. Every story decides how its moving layer draws. No
+   override of typography, anchors, prose width or header from this sheet. */
+body[data-reading-continuity] { isolation:isolate; }
+body[data-reading-continuity] .chapter .wrap { position:relative; z-index:2; }
+body[data-reading-continuity] .essay-end { position:relative; z-index:3; }
+.reading-projector { position:fixed; inset:0; pointer-events:none; user-select:none; overflow:hidden; z-index:1; }
+.reading-projector canvas { width:100%; height:100%; display:block; }
+.reading-projector[hidden],body.text-only .reading-projector { display:none; }
+.reading-projector :where(svg,img) { display:block; }
+@media (prefers-reduced-motion:reduce) { .reading-projector { display:none; } }
+@media print { .reading-projector { display:none !important; } }
+
 /* 「背景」与两个能被认出的背影。 */
 body[data-essay="beijing-de-renmen"]:not(.text-only),body[data-essay="beijing-de-renmen"]:not(.text-only) > :is(.cover,.masthead) { --bg:#0e1a28; --accent:#ffce95; --rule:#aabcc449; }
 body[data-essay="beijing-de-renmen"]:not(.text-only) > .cover > .wrap { padding-block:clamp(20px,2.35vw,38px); }
@@ -36,3 +48,24 @@ body[data-essay="beijing-de-renmen"]:not(.text-only) .cover-title { letter-spaci
  body[data-essay="beijing-de-renmen"]:not(.text-only) .cover .tk { display:grid; grid-template-columns:auto auto; column-gap:1em; }
  body[data-essay="beijing-de-renmen"]:not(.text-only) .cover .tk cite { grid-column:1 / -1; }
 }
+/* Each real foreground figure is also its link; the empty sky is not. */
+.crowd-portrait-link { display:block; position:absolute; bottom:0; width:14.58333%; height:32.94118%; left:42.70833%; z-index:3; touch-action:manipulation; }
+.crowd-portrait-reed { transform:translateX(-64%); }
+.crowd-portrait-silk { transform:translateX(64%); }
+.crowd-portrait-link .crowd-reed,.crowd-portrait-link .crowd-silk {
+  width:100%;height:100%;left:0;bottom:0; 
+}
+.crowd-portrait-link .crowd-reed,
+.crowd-portrait-link .crowd-silk { transform:none; }
+.crowd-portrait-link:hover span,.crowd-portrait-link:focus-visible span { filter: brightness(1.18) drop-shadow(0 0 5px #f1be8f70); }
+.crowd-portrait-link:focus-visible { outline:2px solid #f8d1a3; outline-offset:3px; border-radius:34%; }
+.crowd-reading-layer,.crowd-reading-layer canvas { position:absolute; inset:0; }
+.crowd-reading-portrait :is(.crowd-reed,.crowd-silk) {
+  width:100%;height:100%;left:0;bottom:0;transform:none!important;opacity:1!important;
+  -webkit-mask-image:linear-gradient(#000 63%,#000c 82%,transparent);
+  mask-image:linear-gradient(#000 63%,#000c 82%,transparent);
+}
+body[data-reading-continuity="beijing-de-renmen"]:not(.text-only) .chapter .chapter-prose { color:#fff4e0; }
+body[data-reading-continuity="beijing-de-renmen"]:not(.text-only) #ch-5 .chapter-prose { color:#1a2022; }
+body[data-reading-continuity="beijing-de-renmen"] .chapter-nav,
+body[data-reading-continuity="beijing-de-renmen"] .chapter-nav [aria-current="location"] { transition:none; }

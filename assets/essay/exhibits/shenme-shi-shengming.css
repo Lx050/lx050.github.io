@@ -1,3 +1,15 @@
+/* Shared geometry only. Every story decides how its moving layer draws. No
+   override of typography, anchors, prose width or header from this sheet. */
+body[data-reading-continuity] { isolation:isolate; }
+body[data-reading-continuity] .chapter .wrap { position:relative; z-index:2; }
+body[data-reading-continuity] .essay-end { position:relative; z-index:3; }
+.reading-projector { position:fixed; inset:0; pointer-events:none; user-select:none; overflow:hidden; z-index:1; }
+.reading-projector canvas { width:100%; height:100%; display:block; }
+.reading-projector[hidden],body.text-only .reading-projector { display:none; }
+.reading-projector :where(svg,img) { display:block; }
+@media (prefers-reduced-motion:reduce) { .reading-projector { display:none; } }
+@media print { .reading-projector { display:none !important; } }
+
 /* 暗室。不切换图片；放大星河里最小的那个世界。 */
 body[data-essay="shenme-shi-shengming"]:not(.text-only),
 body[data-essay="shenme-shi-shengming"]:not(.text-only) > :is(.masthead,.cover) { --bg:#08181c; --ink:#f4e8c8; --ink-2:#bbccc1; --accent:#f2c185; --rule:#94ae9e4f; }
@@ -48,3 +60,26 @@ body[data-essay="shenme-shi-shengming"]:not(.text-only) .cover-title { font-size
  .micro-tianwen span { display:inline-block; }
  .micro-tianwen span:nth-of-type(1) { white-space:normal; }
 }
+.life-seed-link {
+  position:absolute; left:59.19%; top:44.6%; width:5.7%; aspect-ratio:1;
+  min-width:43px; z-index:4; touch-action:manipulation;
+}
+.life-seed-link svg { width:100%; height:auto; overflow:visible; }
+.life-seed-link:is(:hover,:focus-visible) { outline:1px solid #e9c58d; outline-offset:2px; border-radius:50%; filter:drop-shadow(0 0 11px #eac07da1); }
+.life-seed-link:focus-visible { outline:2px solid #ffe6ab; }
+body[data-origin-location="scene"] .life-seed-link { background:none; }
+.life-reading-canvas { position:absolute; inset:0; }
+.life-reading-canvas .life-seed-carrier { display:block; overflow:visible; pointer-events:none; }
+body[data-reading-continuity="shenme-shi-shengming"]:not(.text-only) .chapter[data-scene="paper"] .chapter-prose,
+body[data-reading-continuity="shenme-shi-shengming"]:not(.text-only) .chapter[data-scene="mist"] .chapter-prose { color:#1a1612; }
+body[data-reading-continuity="shenme-shi-shengming"]:not(.text-only) .chapter:is([data-scene="night"],[data-scene="ink"],[data-scene="dusk"]) .chapter-prose { color:#fcf3df; }
+.life-native-ember {
+  position:absolute; left:61.2%; top:46.1%; width:3.5%; aspect-ratio:1;
+  transform:scale(1.16); border-radius:50%; pointer-events:none; opacity:0;
+  background:radial-gradient(ellipse,#0f2a2a 7%,#152e2d 21%,#162e2ccf 41%,#18342c70 61%,transparent 72%);
+}
+body[data-origin-location="scene"] .life-native-ember { opacity:.98; }
+body[data-reading-continuity="shenme-shi-shengming"] .micro-field::after { pointer-events:none; }
+body[data-reading-continuity="shenme-shi-shengming"] .life-seed-link { z-index:13; }
+body[data-reading-continuity="shenme-shi-shengming"] .chapter-nav,
+body[data-reading-continuity="shenme-shi-shengming"] .chapter-nav [aria-current="location"] { transition:none; }
