@@ -8,15 +8,42 @@ body[data-essay="hongmei-yingxin"] .cover-title .acc { color:#982c22; }
 .mei-water { position:relative; overflow:hidden; }
 .mei-water::before { position:absolute; z-index:1; content:""; inset:0 0 auto; height:9%; background:linear-gradient(#eee4ce,transparent); pointer-events:none; }
 .mei-sheet { position:relative; width:100%; aspect-ratio:1536/850; }
-.mei-sheet > :is(img,svg,canvas) { position:absolute; width:100%; height:100%; inset:0; }
-.mei-sheet canvas { pointer-events:none; }
+.mei-sheet > :is(img,.mei-hero-illustration) { position:absolute; width:100%; height:100%; inset:0; }
+
+/* The boat is the only control in the painting. Its position is in the same
+   1536×850 grid as the painted reflection, including on the mobile crop. */
+.mei-hero-hit {
+  position:absolute; z-index:3; left:45.703125%; top:71.294117647%;
+  width:13.020833333%; height:9.764705882%; cursor:pointer;
+  display:block; color:#fff5de; touch-action:manipulation;
+}
+.mei-hero-hit::before {
+  content:""; position:absolute; z-index:-1; inset:50% auto auto 50%;
+  height:max(100%,45px); width:max(100%,56px); transform:translate(-50%,-50%);
+  border-radius:52%; 
+}
+.mei-hero-hit svg { width:100%; height:100%; overflow:visible; pointer-events:none; }
+.mei-hero-hit:focus-visible {
+  outline:2px solid #fff1ce; outline-offset:1px; border-radius:55%;
+  box-shadow:0 0 0 4px #694a327d;
+}
+.mei-hero-hit:focus-visible svg,
+.mei-hero-hit:hover svg { filter:drop-shadow(0 2px 7px #fff0c990); }
+.mei-launch-stage {
+  position:fixed; display:block; width:100vw; height:100vh; inset:0;
+  overflow:hidden; pointer-events:none; z-index:20;
+  color:#fff6e3; stroke:#73553d;
+}
+.mei-launch-ink { pointer-events:none; }
+.text-only .mei-launch-stage { display:none; }
+body[data-mei-ink-place="launch"] .mei-hero-illustration .mei-echo { opacity:.12; }
+body[data-mei-ink-place="morph"] .mei-hero-illustration .mei-echo,
+body[data-mei-ink-place="river"] .mei-hero-illustration .mei-echo,
+body[data-mei-ink-place="gone"] .mei-hero-illustration .mei-echo { opacity:.05; }
+@media (prefers-reduced-motion:reduce) { .mei-launch-stage { display:none; } }
 .mei-drop { transform:translate(847px,442px); }
-.mei-shore { background:#273937; color:#f3e6cb; padding:clamp(14px,2vw,36px) max(5.8%,24px); display:flex; align-items:center; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; }
+.mei-shore { background:#273937; color:#f3e6cb; padding:clamp(14px,2vw,36px) max(5.8%,24px); }
 .mei-words { font-size:clamp(16px,1.5vw,25px); line-height:1.8; letter-spacing:.105em; text-wrap:pretty; }
-.mei-shore button { --accent:#ffcb9c; color:#ffdbad; border-bottom:1px solid #f2d39d8c; min-height:44px; padding:0 .16em; font-size:16px; letter-spacing:.14em; }
-.mei-shore button::after { content:"　→"; font-size:.9em; }
-.mei-shore button:hover { color:#fff6e8; }
-.mei-shore button[aria-disabled="true"] { cursor:default; opacity:.84; }
 @media (min-width:1024px) {
   body[data-essay="hongmei-yingxin"]:not(.text-only) > .cover > .wrap { min-height:210px; }
   body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .tk { display:flex; gap:.95em; align-items:baseline; }
@@ -27,7 +54,6 @@ body[data-essay="hongmei-yingxin"] .cover-title .acc { color:#982c22; }
   body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .tk { display:grid; grid-template-columns:auto auto; justify-content:start; column-gap:1em; }
   body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .tk cite { grid-column:1/-1; margin-top:2px; }
   .mei-sheet { width:190%; margin-left:-38%; }
-  .mei-shore { gap:5px; }
   .mei-words { letter-spacing:.06em; }
 }
 @media (max-width:355px) {
@@ -184,3 +210,30 @@ body.mei-is-morphing:not(.text-only) .chapter:not(#ch-4) .chapter-prose { color:
 .mei-journey[data-paper-scene="plum"] .mei-morph-contour { stroke:#9d7461; opacity:.56; }
 .mei-journey[data-paper-scene="day"] .mei-morph-bristles,
 .mei-journey[data-paper-scene="plum"] .mei-morph-bristles { stroke:#806756; opacity:.16; }
+
+.mei-morph-ornament path { fill:none; stroke-linecap:round; stroke-linejoin:round; stroke:#e8c8b2; }
+.mei-morph-ornament .mei-kunpeng-umbra { stroke:#745261; stroke-width:.67; fill:#9c718316; }
+.mei-morph-ornament .mei-wing-striations { stroke:#e3bfaf; stroke-width:1.05; }
+.mei-morph-ornament .mei-fish-scales { stroke:#cedbc1; stroke-width:.84; }
+.mei-fish-eye circle:first-child { fill:#53665d; stroke:#deb880; stroke-width:.74; }
+.mei-fish-eye circle:last-child { fill:#f0d7af; }
+@media print { .mei-launch-stage { display:none; } }
+.mei-morph-ornament .mei-bird-tail { stroke:#d7b09b; stroke-width:.82; opacity:.8; }
+.mei-bird-eye circle:first-child { fill:#785448; stroke:#e3b687; stroke-width:.74; }
+.mei-bird-eye circle:last-child { fill:#f3d7a4; }
+body[data-mei-ink-place="main"] .mei-hero-illustration .mei-echo { opacity:.06; }
+body[data-mei-ink-place="main"] .mei-launch-ink { opacity:.9; }
+.mei-morph-ornament .mei-wing-striations { opacity:.91; }
+.mei-night-emboss { pointer-events:none; }
+/* Keep wet plum paper behind the ink, not in competition with it. */
+.mei-journey[data-creature="yes"] .mei-morph-contour { stroke:#a58f81; opacity:.43; }
+.mei-journey[data-creature="yes"] .mei-morph-fibre { opacity:.45; }
+.mei-journey[data-creature="yes"] .mei-morph-bristles { opacity:.13; }
+.mei-journey[data-paper-scene="deep"] .mei-morph-contour { stroke:#7a6b70; opacity:.7; }
+.mei-journey[data-paper-scene="deep"] .mei-morph-stitches,
+.mei-journey[data-paper-scene="deep"] .mei-morph-mend { stroke:#7d7272; opacity:.59; }
+/* Cape the chroma of new folded creatures without reducing their silhouette. */
+.mei-journey[data-creature="yes"] .mei-morph-form { filter:brightness(1.11); }
+.mei-journey[data-creature="yes"] .mei-morph-ornament { filter:brightness(1.11); }
+.mei-journey[data-creature="yes"] .mei-morph-petal { opacity:0 !important; }
+.mei-morph-still { opacity:.68; }

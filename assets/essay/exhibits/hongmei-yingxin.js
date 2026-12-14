@@ -1,87 +1,3 @@
-// 船的两面相逢后都消失。雨水复归原位；并非同一艘船回到画里。
-(() => {
-  'use strict';
-  const art = document.querySelector('.mei-sea');
-  if (!art) return;
-  const get = s => art.querySelector(s);
-  const btn = get('button'), echo=get('.mei-echo'), vessel=get('.mei-vessel'), wake=get('.mei-wake');
-  const petal=get('.mei-drop'), words=get('.mei-words'), c=get('canvas').getContext('2d');
-  if (!c) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = n => Math.max(0,Math.min(1,n));
-  const ease = n => (1-Math.cos(Math.PI*clamp(n)))*.5;
-  const pos = (el,x,y,w,h=w) => el.setAttribute('transform','translate('+x+' '+y+') scale('+w+' '+h+')');
-  const dust=Array.from({length:166},(_,i)=>({
-    a:i*2.399963, range:38+(i*71)%209, size:.6+(i%7)*.28, drift:Math.sin(i)*21
-  }));
-  function draw(t) {
-    c.clearRect(0,0,1536,850);
-    const go=ease(t/.54), x=805-119*go, y=680-119*go+Math.sin(go*10)*4;
-    const s=(1-.6*go)*(1-ease((t-.41)/.14));
-    pos(vessel,x,y-2,s); pos(echo,x,y+2,s,-.76*s);pos(wake,x,y,s);
-    const fall=ease(t/.54);
-    petal.style.transform='translate('+(847-161*fall+19*Math.sin(18*fall))+'px,'+(442+119*fall)+'px) rotate('+(fall*571)+'deg) scale('+(1-ease((t-.48)/.07))+')';
-    if(t<.02)return;
-    for(let j=0;j<5;j++){
-      const phase=clamp((t-.035*j)/.46);
-      if(!phase||phase>=1)continue;
-      const d=ease(.42*j/5);
-      c.globalAlpha=Math.sin(Math.PI*phase)*.73;c.strokeStyle=j%2?'#f6e4c9':'#334943';c.lineWidth=1.2;
-      c.beginPath();c.ellipse(805-119*d,680-119*d,36+163*phase,4+12*phase,0,0,Math.PI*2);c.stroke();
-    }
-    if (t<.44)return;
-    const after=clamp((t-.44)/.56),spread=ease(after/.54),back=ease((after-.47)/.53);
-    c.globalAlpha=Math.sin(3.14159*clamp(after/.28));
-    const light=c.createRadialGradient(686,561,0,686,561,102);
-    light.addColorStop(0,'#fffce6');light.addColorStop(1,'rgba(255,241,199,0)');
-    c.fillStyle=light;c.fillRect(584,459,204,204);
-    for(const p of dust){
-      const r=p.range*spread*(1-.86*back);
-      const px=686+Math.sin(p.a)*r+119*back,py=561+Math.cos(p.a)*r*.36+119*back+Math.sin(after*8)*p.drift;
-      c.globalAlpha=clamp(after*9)*(1-back*.95);
-      c.fillStyle=p.a%3<1?'#9f2e28':p.a%2<1?'#425457':'#ffedb5';
-      c.beginPath();c.ellipse(px,py,p.size*(1+back*3),p.size*.65,0,0,Math.PI*2);c.fill();
-    }
-    if(after>.42){
-      c.globalAlpha=clamp((after-.42)*3);
-      for(let i=0;i<9;i++){
-        const n=(i+1)*.11;
-        c.strokeStyle=i%2?'#fcdfb1':'#3a5356';c.lineWidth=i%2?1.4:.97;
-        c.beginPath();c.ellipse(805,680,(22+116*n)*back,(3+17*n)*back,.013,.5*i,.5*i+4.1);c.stroke();
-      }
-    }
-    c.globalAlpha=1;
-  }
-  let phase=0,frame;
-  function finish(){
-    cancelAnimationFrame(frame);draw(1);phase=2;
-    words.textContent='干涸的墨重新汇入大海池洼';
-    btn.textContent='再读一遍';btn.removeAttribute('aria-disabled');
-  }
-  function run(){
-    if(phase===1)return;
-    if(phase===2){
-      phase=0;draw(0);words.textContent='纸船已流入鲲鹏，从天边入海，相思不浅。';btn.textContent='放纸船';
-      return;
-    }
-    if(reduce.matches){ finish();return; }
-    phase=1;btn.setAttribute('aria-disabled','true');btn.textContent='入海';
-    const start=performance.now();
-    function step(now){
-      const t=Math.max(0,(now-start)/4580);
-      if(t>=1||reduce.matches)return finish();
-      draw(t);frame=requestAnimationFrame(step);
-    }
-    frame=requestAnimationFrame(step);
-  }
-  btn.hidden=false;btn.addEventListener('click',run);
-  const sheet=get('.mei-water');
-  sheet.style.cursor='pointer';
-  sheet.addEventListener('click',run);
-  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(!e.isIntersecting&&phase===1)finish()}).observe(art);
-})();
-
-
 // One paper has one set of creases. Only their coordinates, tension and pigment
 // change; the paths do not replace one another with a succession of icons.
 (() => {
@@ -91,7 +7,10 @@
   const main=root.querySelector('main'), template=root.querySelector('#mei-scroll-template');
   if(!main||!template)return;
   const nav=root.querySelector('.chapter-nav'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const hero=root.querySelector('.mei-hero-hit'), heroSVG=hero?.querySelector('svg'), originalInk=hero?.querySelector('.mei-launch-ink');
+  const heroCrop=root.querySelector('.mei-water');
   const sections=[...main.querySelectorAll('.chapter')];
+  if(!hero||!heroSVG||!originalInk||!heroCrop)return;
   const art=template.content.firstElementChild.cloneNode(true);
   const one=s=>art.querySelector(s), all=s=>[...art.querySelectorAll(s)];
   const form=one('.mei-morph-form'), wash=one('.mei-morph-wash'), group=one('.mei-morph-throw');
@@ -102,7 +21,15 @@
   const washEdge=one('.mei-wash-edge'), washThread=one('.mei-wash-thread'), seams=all('.mei-morph-seam path');
   const leaf=one('.mei-morph-petal'), reach=one('.mei-river-reach'), ripples=one('.mei-journey-ripples');
   const stills=all('.mei-morph-still use');
-  const riverBoat=one('.mei-journey-boat');
+  const riverBoat=one('.mei-journey-boat'),riverHull=one('.mei-journey-hull'),mainInk=one('.mei-main-ink-slot');
+  const wing=one('.mei-wing-striations'), shadow=one('.mei-kunpeng-umbra'), fishScales=one('.mei-fish-scales'), eye=one('.mei-fish-eye'), birdEye=one('.mei-bird-eye'), birdTail=one('.mei-bird-tail');
+  const originMarker=document.createComment('original hero skiff returns here when scrolling back');
+  heroSVG.insertBefore(originMarker,originalInk);
+  const launchStage=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  launchStage.classList.add('mei-launch-stage');
+  launchStage.setAttribute('aria-hidden','true');
+  launchStage.setAttribute('focusable','false');
+  let inkPlace='cover', kick, kickFrame=0, bridge, refoldReady=false;
   const ns='http://www.w3.org/2000/svg';
   const min=Math.min, max=Math.max, abs=Math.abs, sin=Math.sin, cos=Math.cos, PI=Math.PI;
   const trim=(v,a=0,b=1)=>min(max(a,v),b);
@@ -125,7 +52,9 @@
     flood:[[-198,59],[-156,32],[-117,-1],[-69,-54],[-22,-88],[74,-102],[211,-91],[174,-43],[146,-1],[60,45],[-42,75],[-118,82],[-118,47],[-44,3],[9,-12],[112,-19],[33,-67],[-16,70]],
     staff:[[-211,-1],[-155,-7],[-113,-11],[-47,-15],[17,-18],[111,-17],[188,-5],[163,5],[103,11],[-6,17],[-96,15],[-175,9],[-127,3],[-52,-5],[18,-5],[130,-4],[10,-11],[-27,12]],
     blade:[[-217,9],[-117,-18],[-51,-35],[8,-42],[77,-30],[147,-18],[220,0],[148,17],[72,32],[-3,38],[-63,25],[-143,17],[-100,6],[-45,-9],[22,0],[128,2],[31,-21],[-16,23]],
-    ash:[[-158,0],[-132,-4],[-85,-6],[-41,-10],[14,-7],[69,-5],[165,2],[108,8],[57,11],[-3,12],[-55,8],[-106,4],[-87,2],[-34,-1],[10,3],[67,5],[14,-6],[-19,8]]
+    ash:[[-158,0],[-132,-4],[-85,-6],[-41,-10],[14,-7],[69,-5],[165,2],[108,8],[57,11],[-3,12],[-55,8],[-106,4],[-87,2],[-34,-1],[10,3],[67,5],[14,-6],[-19,8]],
+    fish:[[-216,-57],[-139,-21],[-84,-31],[-26,-104],[50,-47],[124,-36],[207,2],[149,38],[74,49],[-2,90],[-85,36],[-219,57],[-128,5],[-65,-7],[31,-5],[105,18],[23,-31],[-6,40]],
+    peng:[[-234,53],[-135,20],[-248,-140],[-75,-98],[33,-27],[98,-32],[151,-52],[193,-31],[242,-21],[169,10],[83,24],[91,143],[-6,150],[-76,78],[-143,58],[-43,-4],[22,30],[119,-12]]
   };
   const panels=[[0,1,12,11],[1,2,3,16,13,12],[3,4,14,16],[4,5,6,15,14],[6,7,8,15],[15,8,9,17,14],[12,13,14,17,10,11],[11,10,17,9,8,15,6,14,13,12]];
   const palette=[
@@ -162,9 +91,22 @@
       k:smooth(t), l:b, r:c,
     };
   }
-  function formAt(shot,collapse=1) {
+  function formAt(shot) {
     const V=folds[shot.l.key].map((a,i)=>tuple(a,folds[shot.r.key][i],shot.k));
-    if(collapse!==1) V.forEach((a,i)=>V[i]=p(a[0]*collapse, a[1]*collapse));
+    if(shot.fish>.002){
+      for(const i of [0,1,11,12]) {
+        const n=(193-abs(V[i][0]-V[2][0]))/193;
+        V[i][0]+=shot.fish*12*(1-n)*cos(shot.y*.026);
+        V[i][1]+=shot.fish*38*(1-n)*sin(shot.y*.024);
+      }
+    }
+    if(shot.peng>.002){
+      const beat=sin(shot.y*.0081);
+      for(const i of [2,3,4,5,11,12,13,14]) {
+        V[i][1]+=shot.peng*beat*min(38,abs(V[i][1])*.21)*(i<6?1:-1);
+        V[i][0]+=shot.peng*beat*(i<6?13:-10);
+      }
+    }
     return V;
   }
 
@@ -174,7 +116,7 @@
   const removeDecorativeAttrs = () => {
     art.dataset.phase='hidden';art.dataset.chapter='0';art.dataset.milestone='static';
   };
-  main.appendChild(art);
+  main.appendChild(art);root.appendChild(launchStage);
   function rebuild(){
     const b=main.getBoundingClientRect(), W=b.width, H=b.height;
     dirty=false;
@@ -203,12 +145,19 @@
     const riverStart=riverEnd-trim(riverHeight*.56,162,245);
     const riverVisualY=riverTop+riverHeight*.48, sinkY=riverTop+riverHeight*.675;
     const riverX=W*.532, enterX=W*.398;
+    const hm=heroSVG.getScreenCTM(), hmO=hm?new DOMPoint(103,72).matrixTransform(hm):new DOMPoint(W*.52,0);
+    const hmS=hm?Math.hypot(hm.a,hm.b):.48;
+    const view=innerHeight, documentMainY=b.top+window.scrollY;
+    const heroTop=hmO.y+window.scrollY;
+    const crop=heroCrop.getBoundingClientRect();
+    const leadingScroll=trim(heroTop-view*.57,0,max(0,crop.bottom+window.scrollY-view*.42));
+    const startP=hAt(p1[0],.25);
     const track=[];
     function write(key,x,y,s,a,mark=key) {
       if(track.length&&y<=track.at(-1).y+1)y=track.at(-1).y+1;
       track.push({key,x,y,s:base*s,a,mark});
     }
-    write('boat',frac(p1[0],.3),yStart,.33,-14,'launch');
+    write('boat',frac(p1[0],.3),yStart,.43,-10,'launch');
     write('boat',frac(p1[0],.48),hAt(p1[0],.4),1.17,14);
     write('boat',frac(p1[0],.64),hAt(p1[0],.8),1.24,-13);
     write('flood',frac(p1[1],.55),hAt(p1[1],.44),1.48,-26,'wide-fold');
@@ -222,9 +171,10 @@
     write('boat',frac(p3[0],.52),loc[2].t+72,.88,-11);
     write('boat',frac(p3[0],.68),hAt(p3[0],.14),1.17,14);
     write('boat',frac(p3[0],.43),hAt(p3[0],.41),1.27,-16);
-    write('flood',frac(p3[0],.57),hAt(p3[0],.64),1.29,-24,'plum-fold');
-    write('flood',frac(p3[0],.52),hAt(p3[0],.86),1.26,-31);
-    write('blade',frac(p3[1],.52),hAt(p3[1],.61),1.67,-40,'paper-blade');
+    write('fish',frac(p3[0],.58),hAt(p3[0],.48),focus?1.23:.85,-6,'fish');
+    write('fish',frac(p3[0],.48),hAt(p3[0],.77),focus?1.34:.89,10,'fish');
+    write('peng',frac(p3[1],.53),hAt(p3[1],.58),focus?1.47:.76,-8,'kunpeng');
+    write('peng',frac(p3[1],.59),hAt(p3[1],.91),focus?1.49:1,12,'kunpeng');
     write('blade',frac(p4[0],.48),hAt(p4[0],.44),1.75,-35);
     write('blade',frac(p4[0],.53),hAt(p4[0],.91),1.5,-18);
     write('blade',frac(p4[1],.53),hAt(p4[1],.15),1.22,-8,'opposed-folds');
@@ -236,6 +186,9 @@
     write('boat',enterX,riverTop+riverHeight*.1,.285,-3,'river-shore');
     write('boat',enterX,riverStart,.21,0);
     attr(art,'viewBox','0 0 '+num(W)+' '+num(H));
+    for(const q of [one('.mei-kunpeng-night-zone'),one('.mei-night-emboss')]){
+      attr(q,'x',0);attr(q,'y',loc[3].t);attr(q,'width',W);attr(q,'height',max(0,riverTop-loc[3].t));
+    }
     setPose(stills[0],frac(p1[0],.73),p1[0].t+27,focus?.83:.67);
     setPose(stills[1],frac(p2[1],.68),p2[1].b+35,focus?1.28:.86,-3);
     setPose(stills[2],frac(p3[0],.78),p3[0].t+27,1.19,23);
@@ -243,15 +196,71 @@
     attr(reach,'d',dry+' Q'+num(W*.431)+','+num(riverVisualY+riverHeight*.095)+' '+num(riverX)+','+num(sinkY));
     attr(reach,'pathLength','1');attr(reach,'stroke-dasharray','1');
     geometry={W,H,loc,track,yStart,riverTop,riverStart,riverEnd,riverVisualY,sinkY,riverX,enterX,
-      zero: hAt(p4[1],.52), opp:hAt(p4[1],.06), resolved:hAt(p4[2],.45), imprint:hAt(p4[1],.71)};
+      zero: hAt(p4[1],.52), opp:hAt(p4[1],.06), resolved:hAt(p4[2],.45), imprint:hAt(p4[1],.71),
+      startP, landScroll:max(leadingScroll+95,documentMainY+startP-follow()), leadingScroll,
+      heroX: hmO.x, heroTop, heroS:hmS
+    };
   }
 
+  function baseTone(ch,ash,tier,i) {
+    return ash>.45&&i%3===1?(ch===3?'url(#mei-paper-purple)':'url(#mei-paper-wet)')
+      : i===2&&ch!==3?'url(#mei-paper-silk)':tier&&ch!==3&&i%2===1?'url(#mei-paper-wet)':palette[ch][i];
+  }
   function colours(ch, ash, tier) {
-    faces.forEach((e,i)=>attr(e,'fill',ash>.45&&i%3===1?(ch===3?'url(#mei-paper-purple)':'url(#mei-paper-wet)')
-      : i===2&&ch!==3?'url(#mei-paper-silk)':tier&&ch!==3&&i%2===1?'url(#mei-paper-wet)':palette[ch][i]));
+    faces.forEach((e,i)=>attr(e,'fill',baseTone(ch,ash,tier,i)));
     attr(disc,'fill',ch===3?'url(#mei-paper-purple)':ch===2?'url(#mei-paper-red)':ch===1?'url(#mei-paper-wet)':'url(#mei-shadow-fold)');
   }
-  function foldSurface(V,v,ash,split,chapter,tier) {
+  function pigment(a,b,t){
+    const x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);
+    const c=i=>Math.round(mix((x>>(i*8))&255,(y>>(i*8))&255,t));
+    return 'rgb('+c(2)+','+c(1)+','+c(0)+')';
+  }
+  function wingDetails(V,amount,y) {
+    cssAlpha(wing,amount*.77);cssAlpha(shadow,amount*.57);cssAlpha(birdEye,amount*.78);cssAlpha(birdTail,amount*.68);
+    if(amount<.001)return;
+    const golden=sin(y*.018)*1.3;
+    const strokes=[];
+    const near=[[11,12],[12,13],[13,14],[14,0]],far=[[2,3],[3,4],[4,5]];
+    for(const [edge,body,count] of [[near,16,26],[far,15,19]]) {
+      for(let h=0;h<count;h++){
+        const t=h/(count-1), f=t*(edge.length-1), i=Math.min(edge.length-1,Math.floor(f)), [u,v]=edge[i];
+        const tip=tuple(V[u],V[v],((f%1)*.71+.11)+(h%3)*.034);
+        const attach=tuple(V[body],V[17],t*.56);
+        const bow=tuple(attach,tip,.56);
+        bow[1]+=10*cos(t*PI*1.23)+golden;
+        strokes.push('M'+pt(attach)+' Q'+pt(bow)+' '+pt(tip));
+      }
+    }
+    attr(wing,'d',strokes.join(' '));
+    attr(shadow,'d',path([V[2],V[3],V[4],V[5],V[16],V[15],V[1]],true));
+    const eyePoint=tuple(V[6],V[17],.39);
+    setPose(birdEye,eyePoint[0],eyePoint[1]);
+    const tails=[];
+    for(let i=0;i<9;i++){
+      const tip=tuple(V[14],V[0],i/8), attach=tuple(V[15],V[1],.17+i*.069);
+      tails.push('M'+pt(attach)+' Q'+pt(tuple(attach,tip,.59))+' '+pt(tip));
+    }
+    attr(birdTail,'d',tails.join(' '));
+  }
+  function fishDetails(V,amount) {
+    cssAlpha(eye,amount*.78);cssAlpha(fishScales,amount*.77);
+    if(amount<.001)return;
+    const e1=tuple(V[5],V[6],.56), e2=tuple(e1,V[15],.23);
+    setPose(eye,e2[0],e2[1]);
+    const lines=[];
+    for(let i=0;i<35;i++){
+      const run=i%7, row=(i/7)|0;
+      const across=tuple(V[12],V[15],.24+.078*run);
+      const upper=tuple(V[2],V[5],.43+.076*run);
+      const down=tuple(V[10],V[8],.32+.074*run);
+      const q=tuple(upper,down,.22+.127*row);
+      q[0]=mix(q[0],across[0],.15);
+      lines.push('M'+pt([q[0]-5,q[1]-5])+' Q'+pt([q[0]+9,q[1]])+' '+pt([q[0]-5,q[1]+5]));
+    }
+    lines.push('M'+pt(tuple(V[5],V[6],.4))+' Q'+pt(V[15])+' '+pt(tuple(V[7],V[8],.49)));
+    attr(fishScales,'d',lines.join(' '));
+  }
+  function foldSurface(V,v,ash,split,chapter,tier,fish,peng,featherY) {
     const perimeter=V.slice(0,12);
     const contour=path(perimeter,true);
     for(const e of [clip,disc,outline])attr(e,'d',contour);
@@ -264,6 +273,13 @@
     }).join(' ');
     attr(mend,'d',repairs);
     colorsIfNeeded(chapter,ash,tier);
+    const cold=max(fish,peng);
+    faces.forEach((e,i)=>{
+      if(cold>.08&&i!==2) attr(e,'fill',pigment(palette[chapter][i],i%4===2?'#b68f81':peng>fish?'#9d8790':'#8ca396',cold*.86));
+      else attr(e,'fill',baseTone(chapter,ash,tier,i));
+    });
+    wingDetails(V,peng,featherY);
+    fishDetails(V,fish);
     const threads=lines.map(([k,l,m,n])=>{
       const q=tuple(V[0],V[6],k), dz=tuple(V[2],V[10],l);
       const q0=tuple(q,dz,.22+.21*m);
@@ -307,33 +323,104 @@
     cssAlpha(one('.mei-morph-seam'),light*l0);
   }
 
+  function settle(location,pose) {
+    const was=inkPlace;
+    if(location!==inkPlace){
+      if(location==='cover')heroSVG.insertBefore(originalInk,originMarker.nextSibling);
+      else if(location==='launch')launchStage.appendChild(originalInk);
+      else if(location==='river')riverHull.appendChild(originalInk);
+      else if(location==='main')mainInk.appendChild(originalInk);
+      inkPlace=location;root.dataset.meiInkPlace=location;
+    }
+    if(location==='cover'){attr(originalInk,'transform','translate(103 72)');cssAlpha(originalInk,1);}
+    else if(location==='river')attr(originalInk,'transform','translate(0 0)');
+    else if(location==='main'&&pose)setPose(originalInk,...pose);
+    else if(location==='launch'&&pose) {
+      launchStage.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);
+      setPose(originalInk,...pose);
+    }
+    if(location==='morph' || location==='gone') originalInk.style.visibility='hidden';
+    if((location==='main'||location==='river')&&was!==location)cssAlpha(originalInk,1);
+    else originalInk.style.visibility='visible';
+  }
+  function startBridge(refine=false){
+    if(!geometry)return;
+    const s=geometry, start=refine?window.scrollY:s.leadingScroll;
+    const mainBox=main.getBoundingClientRect(), at=spread(s.track,s.startP);
+    // A click can take off wherever the reader happened to see and touch it.
+    // Organic scrolling instead starts at the last naturally visible spot.
+    bridge={
+      start:min(start,s.landScroll-44),end:s.landScroll,
+      x:s.heroX, y:s.heroTop-min(start,s.landScroll-44),m:s.heroS,
+      dx:at.x+mainBox.left, dy:follow(),endScale:at.s*1.83,endRotate:at.a
+    };
+  }
+  function originPose(v) {
+    const b=bridge;
+    if(!b)return null;
+    const t=ratio(v,b.start,b.end), steer=smooth(t);
+    const horizontal=mix(b.x,b.dx,steer)-sin(PI*t)*min(42,innerWidth*.08);
+    const vertical=mix(b.y,b.dy,steer)+sin(PI*t)*min(115,innerHeight*.145);
+    const a=mix(0,b.endRotate,smooth(ratio(t,.3,1)));
+    const z=mix(b.m,max(.78,b.endScale),smooth(ratio(t,.16,1)));
+    return [horizontal,vertical,z,a];
+  }
+  function drawingClear(){
+    cssAlpha(group,0);cssAlpha(wash,0);cssAlpha(one('.mei-morph-seam'),0);cssAlpha(riverBoat,0);
+    cssAlpha(one('.mei-night-emboss'),0);
+    cssAlpha(ripples,0);attr(reach,'visibility','hidden');
+    stills.forEach(e=>cssAlpha(e,0));
+  }
   function read() {
     pending=0;
-    if(reduce.matches||root.classList.contains('text-only')){removeDecorativeAttrs();return;}
-    if(dirty)rebuild();
+    if(reduce.matches||root.classList.contains('text-only')){settle('cover');removeDecorativeAttrs();return;}
+    if(dirty){rebuild();if(!kick)startBridge(false);}
     if(!geometry)return;
-    const {W,loc,track,yStart,riverTop,riverStart,riverEnd,riverVisualY,sinkY,riverX,enterX,zero,opp,imprint,resolved}=geometry;
+    const {W,loc,track,yStart,riverTop,riverStart,riverEnd,riverVisualY,sinkY,riverX,enterX,zero,opp,imprint,resolved,landScroll,startP}=geometry;
+    const sy=window.scrollY;
     const scrollY=follow()-main.getBoundingClientRect().top;
     if(lastY===scrollY&&!dirty)return;
     lastY=scrollY;
+    if(bridge&&sy<bridge.end-1) {
+      drawingClear();
+      if((kick||sy>=bridge.start)&&!refoldReady){
+        const pose=originPose(sy),pageBox=main.getBoundingClientRect();
+        const rear=pose[1]-71*pose[2];
+        if(rear>pageBox.top+5)settle('main',[pose[0]-pageBox.left,pose[1]-pageBox.top,pose[2],pose[3]]);
+        else settle('launch',pose);
+        cssAlpha(originalInk,1);
+        art.dataset.phase='cover-bridge';art.dataset.milestone='launch';art.dataset.chapter='0';
+      } else {
+        settle('cover');
+        if(sy<geometry.leadingScroll)refoldReady=false;
+        art.dataset.phase='hidden';art.dataset.milestone='cover';art.dataset.chapter='0';
+      }
+      return;
+    }
 
     const inWater=scrollY>=riverStart, arrived=scrollY>=riverEnd;
     const t=ratio(scrollY,riverStart,riverEnd);
     const chapter=trim(loc.findLastIndex(e=>scrollY>=e.t),0,3);
     const lit=smooth(ratio(scrollY,yStart-30,yStart+120));
     const blended=spread(track,scrollY);
+    blended.y=scrollY;
+    const presence=key=>mix(blended.l.key===key?1:0,blended.r.key===key?1:0,blended.k);
+    blended.fish=presence('fish');blended.peng=presence('peng');
     const rawIn=ratio(scrollY,opp,zero);
     const rawOut=ratio(scrollY,imprint,resolved);
     const vanish=smooth(ratio(rawIn,.25,.89))*(1-smooth(rawOut));
     const ash=smooth(ratio(rawIn,.53,1))*(1-smooth(ratio(rawOut,.12,.9)));
     const split=smooth(rawIn)*(1-smooth(ratio(scrollY,zero-4,zero+94)));
     const strand=blended.k>.76?blended.r.mark:blended.l.mark;
+    const introBlend=smooth(ratio(scrollY,startP,startP+108));
     const phase=scrollY<yStart-34?'hidden':arrived?'arrived':inWater?'river':'morphing';
     const dark=chapter===3;
+    const inkMask=dark?0:smooth(ratio(scrollY,loc[3].t-270,loc[3].t-90))*(1-smooth(ratio(scrollY,loc[3].t-45,loc[3].t)));
     art.dataset.paperScene=dark?'deep':chapter===2?'plum':'day';
     art.dataset.phase=phase;art.dataset.chapter=scrollY<0?'0':String(chapter+1);
     art.dataset.milestone=arrived?'washed-away':inWater?'river-mouth':strand;
     art.dataset.mix=num(blended.k);
+    art.dataset.creature=blended.peng>.08||blended.fish>.08?'yes':'no';
 
     const landEnd=smooth(ratio(scrollY,riverTop-12,riverStart+4));
     const inkShow=lit*(1-landEnd);
@@ -342,9 +429,20 @@
     const ry=scrollY < riverTop ? scrollY : mix(riverTop,riverVisualY,smooth(ratio(scrollY,riverTop,riverStart)));
     const fade=1-smooth(ratio(t,.47,1));
     const showRiver=inWater?fade:smooth(ratio(scrollY,riverStart-43,riverStart));
-    foldSurface(V,scrollY,ash,split,chapter,strand==='ink-staff');
-    cssAlpha(form,lit*(1-vanish*.98)*(1-landEnd));
+    const morphAlpha=lit*(1-vanish*.98)*(1-landEnd)*introBlend;
+    if(!inWater && introBlend<1 && bridge) {
+      settle('main',[blended.x,ry,blended.s*1.83,blended.a]);
+      cssAlpha(originalInk,1-introBlend);
+    } else if(showRiver>.001&&!arrived) {
+      settle('river');cssAlpha(originalInk,1);
+    } else {
+      settle(arrived?'gone':'morph');
+    }
+    foldSurface(V,scrollY,ash,split,chapter,strand==='ink-staff',blended.fish,blended.peng,scrollY);
+    cssAlpha(form,morphAlpha);
     cssAlpha(group,lit*(1-vanish*.22)*(1-landEnd));
+    cssAlpha(one('.mei-night-emboss'),inkMask*.42);
+    cssAlpha(launchStage,1);
     stills.forEach((el,i)=>cssAlpha(el,.20+(chapter===i?.42:0)));
     setPose(group,blended.x,ry,blended.s,dir);
     currentSections(W,blended.x,ry,dir,blended.s,strand,inkShow,ash);
@@ -357,7 +455,7 @@
       cssAlpha(e,inkShow*((i<26?.16:.02)+(i<88?.75:.31)*ash));
     }
     const pet=chapter===2 ? sin(PI*ratio(scrollY,loc[2].p[0].t,loc[2].p[1].b)) : 0;
-    cssAlpha(leaf,pet*(1-ash));
+    cssAlpha(leaf,pet*(1-ash)*(1-blended.peng));
     if(pet>0)setPose(leaf,-130+120*pet,40+51*pet,1.41+pet*.6,dir*5+scrollY*.26);
     const bend=smooth(t), sailX=mix(enterX,riverX,bend), sailY=mix(riverVisualY,sinkY,bend);
     cssAlpha(riverBoat,showRiver);
@@ -377,10 +475,56 @@
   function preference(){
     const allow=!reduce.matches&&!root.classList.contains('text-only');
     if(root.classList.contains('mei-is-morphing')!==allow) root.classList.toggle('mei-is-morphing',allow);
+    if(!allow){interrupt();settle('cover');cssAlpha(originalInk,1);}
     update(true);
   }
+  function interrupt(){
+    if(!kick)return;
+    cancelAnimationFrame(kickFrame);kickFrame=0;kick=null;
+    root.classList.remove('mei-is-launching');
+    update();
+  }
+  function launch(e){
+    if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey||e.button>0||reduce.matches||root.classList.contains('text-only'))return;
+    if(dirty)rebuild();
+    if(!geometry||window.scrollY>=geometry.landScroll-50)return;
+    e.preventDefault();
+    if(kick)return;
+    refoldReady=false;startBridge(true);
+    const start=window.scrollY,end=geometry.landScroll;
+    const from=performance.now(),duration=trim((end-start)*2.22,620,1160);
+    kick={start,end};
+    root.classList.add('mei-is-launching');hero.blur();
+    const hash='#ch-1';
+    if(location.hash!==hash)history.pushState({meiOrigin:start},'',hash);
+    function fly(now){
+      if(!kick)return;
+      const f=trim((now-from)/duration);
+      const easeOut=(1-cos(f*PI))/2;
+      window.scrollTo({top:mix(start,end,easeOut),behavior:'instant'});
+      update();
+      if(f<1){kickFrame=requestAnimationFrame(fly);return;}
+      kick=null;kickFrame=0;
+      root.classList.remove('mei-is-launching');
+      sections[0].focus({preventScroll:true});
+    }
+    lastY=-Infinity;
+    read();
+    kickFrame=requestAnimationFrame(fly);
+  }
+  hero.addEventListener('click',launch);
   addEventListener('scroll',()=>update(),{passive:true});
-  for(const event of ['resize','pageshow','hashchange'])addEventListener(event,()=>update(true));
+  for(const evt of ['wheel','touchstart','pointerdown']) addEventListener(evt,interrupt,{passive:true});
+  addEventListener('keydown',e=>{if(['Tab','Escape','Home','End','ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','PageUp','PageDown'].includes(e.key))interrupt()});
+  for(const event of ['resize','pageshow','hashchange','popstate'])addEventListener(event,()=>{
+    if(event==='popstate'||event==='hashchange'){
+      refoldReady=!location.hash;
+      if(event==='popstate'&&refoldReady){
+        bridge=null;settle('cover');
+      }
+    }
+    interrupt();update(true);
+  });
   if('ResizeObserver' in window){
     const obs=new ResizeObserver(()=>update(true));
     sections.forEach(e=>obs.observe(e)); if(nav)obs.observe(nav);
