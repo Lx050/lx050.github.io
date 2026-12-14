@@ -1,0 +1,56 @@
+/* A projector above five successive frames. The native radio group works without JS. */
+.xk-contact{--umber:#f5b479;--proof:#fff3de;--film:#090e12;display:block;width:min(var(--page),1120px);margin:0 auto clamp(32px,6vw,80px);color:var(--proof)}
+.xk-contact .xk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;color:var(--umber);font:14px/1.6 var(--type);letter-spacing:.12em}
+.xk-contact a{display:inline-flex;min-height:44px;align-items:center;letter-spacing:.065em;font-size:14px;color:var(--proof)}
+.xk-contact a:hover{color:var(--umber);text-decoration:underline;text-underline-offset:.3em}
+.xk-contact fieldset{--g:clamp(6px,1.25vw,18px);min-inline-size:0;margin:0;padding:var(--g) var(--g) calc(var(--g) + 17px);border:0;background:var(--film);position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 var(--g);isolation:isolate}
+.xk-contact fieldset:after,.xk-contact figure:after{content:"";height:7px;background:radial-gradient(ellipse at center,#c8b79a 51%,transparent 59%) left center/18px 9px repeat-x;opacity:.55}
+.xk-contact fieldset:after{position:absolute;inset:auto var(--g) 9px}
+.xk-contact legend,.xk-contact input{position:absolute;inset:auto auto 2px 1px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.xk-contact figure{display:none;grid-template-columns:minmax(0,1.79fr) minmax(0,1fr);grid-area:1/1/2/-1;align-items:stretch;margin-bottom:var(--g)}
+.xk-contact input:checked+label+figure{display:grid}
+.xk-contact figure:after{grid-column:1/-1;margin-top:var(--g)}
+.xk-contact .xk-print{position:relative;align-self:center;aspect-ratio:4/3;min-width:0;background:#161819;box-shadow:0 0 10px #0008}
+.xk-contact .xk-print:after{position:absolute;inset:0;pointer-events:none;content:"";box-shadow:inset 0 0 7px #0207145e}
+.xk-contact #xk-exposure-0 .xk-print{background:linear-gradient(115deg,#191c20,#101113)}
+.xk-contact #xk-exposure-0 .xk-print:before{content:"";position:absolute;inset:12% 6%;pointer-events:none;background:
+  linear-gradient(#bead91,#bead91) left top/1px 12px,linear-gradient(#bead91,#bead91) left top/12px 1px,
+  linear-gradient(#bead91,#bead91) right top/1px 12px,linear-gradient(#bead91,#bead91) right top/12px 1px,
+  linear-gradient(#bead91,#bead91) left bottom/1px 12px,linear-gradient(#bead91,#bead91) left bottom/12px 1px,
+  linear-gradient(#bead91,#bead91) right bottom/1px 12px,linear-gradient(#bead91,#bead91) right bottom/12px 1px;
+  background-repeat:no-repeat;opacity:.55}
+.xk-contact .xk-print img{width:100%;height:100%;object-fit:contain}
+.xk-contact figcaption{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:1.5rem;position:relative;padding:clamp(12px,3.3vw,46px) clamp(16px,3.5vw,50px);background:linear-gradient(110deg,#101216,#10161a 70%,#1c1b1c);font-family:var(--type);color:var(--proof)}
+.xk-contact small{color:var(--umber);font-size:14px;letter-spacing:.12em}
+.xk-contact b{font:500 .96em/1 ui-monospace,monospace;letter-spacing:.12em;color:var(--umber)}
+.xk-contact p{font:400 clamp(20px,2.15vw,31px)/1.75 var(--type);letter-spacing:.03em;text-wrap:pretty}
+.xk-contact label{grid-row:2;min-width:0;position:relative;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:48px;touch-action:manipulation}
+.xk-contact label img{width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;opacity:.7;filter:saturate(.66)}
+.xk-contact label span{font-size:14px;letter-spacing:.1em;color:#d9d4c9}
+.xk-contact label b{margin-right:.7em;font-size:12px}
+.xk-contact input:checked+label img,.xk-contact label:hover img{filter:none;opacity:1}
+.xk-contact input:focus-visible+label{outline:2px solid var(--proof);outline-offset:2px}
+.xk-contact input:checked+label span{color:var(--umber)}
+.xk-contact input:checked+label:before,.xk-contact input:checked+label:after{position:absolute;z-index:2;content:"";inset:-3% -2% 14% -5%;border:solid #ff6b3c;border-width:2px 4px 2px 2px;border-radius:52% 42% 49% 43%;transform:rotate(-6deg);pointer-events:none}
+.xk-contact input:checked+label:after{inset:0 -3% 17%;transform:rotate(-9deg);border-width:1px 2px 2px 0;opacity:.7}
+@media (prefers-reduced-motion:no-preference){
+  .xk-contact label img{transition:opacity .22s,filter .22s}
+  .xk-contact input:checked+label+figure .xk-print{animation:xk-expose .32s ease-out}
+  @keyframes xk-expose{from{filter:brightness(1.32) saturate(.5)}to{filter:none}}
+}
+@media(max-width:740px){
+  .xk-contact figure{grid-template-columns:1fr}
+  .xk-contact figcaption{padding:15px 12px;display:grid;grid-template-columns:1fr auto;gap:0 .4em;align-items:center}
+  .xk-contact p{grid-row:2;grid-column:1/-1;min-height:5.05em;line-height:1.67;font-size:clamp(17px,4.7vw,21px)}
+  .xk-contact small{letter-spacing:.02em;font-size:13px}
+  .xk-contact label img{aspect-ratio:1}
+  .xk-contact label span{font-size:13px}
+  .xk-contact label b{display:none}
+  .xk-contact input:checked+label:before,.xk-contact input:checked+label:after{bottom:27%;border-right-width:2px}
+}
+@media(max-width:380px){
+  .xk-contact .xk-head,.xk-contact a{font-size:13px}
+  .xk-contact p{min-height:6.7em}
+}
+.text-only .xk-contact{display:none}
+@media print{.xk-contact{display:none}}

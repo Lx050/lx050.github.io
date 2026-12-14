@@ -1,0 +1,154 @@
+/* 城墙下的人们 | 四折照片册。纸边与题注不压进照片；原比例冲印。 */
+body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover {
+  display:block; width:100%; min-height:0; overflow:visible;
+}
+body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .wrap {
+  display:grid; width:var(--page); max-width:none; grid-template-columns:minmax(0,1fr) auto;
+  align-items:center; padding:clamp(22px,2.6vw,50px) 0 22px; gap:0 24px;
+}
+body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .cover-art {display:none}
+body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .cover-title.long {
+  font-size:min(7.25vw,126px); line-height:1.12; letter-spacing:.065em; margin:.13em 0 .16em -.06em;
+}
+body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .cover-top {grid-column:1; font-size:14px;}
+body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .byline {grid-column:1; font-size:14px;}
+body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .cover-bottom {
+  grid-area:1/2/4/3; align-self:stretch; display:flex; align-items:flex-end;
+  justify-content:flex-end; flex-flow:column; text-align:right;
+}
+body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .tk {
+  margin:0; line-height:1.7; font-size:clamp(19px,1.75vw,33px); letter-spacing:.23em;
+}
+body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .start {
+  font-size:14px; margin:8px 0 -6px; letter-spacing:.1em;
+}
+.cq-album {width:var(--page); margin:0 auto clamp(28px,3.2vw,64px); color:#262922;}
+.cq-album .cq-plates {
+  min-inline-size:0; width:100%; display:grid; grid-template-columns:repeat(4,1fr);
+  border:0; margin:0; padding:0; border-top:1px solid #958f82;
+}
+.cq-album .cq-plates legend,.cq-album .cq-plates input {
+  position:absolute; width:1px; height:1px; margin:0; padding:0; clip-path:inset(50%); overflow:hidden; white-space:nowrap;
+}
+.cq-album .cq-plates label {
+  position:relative; cursor:pointer; min-height:50px; display:flex; align-items:center; gap:.75em;
+  color:#5b5b53; font-size:clamp(15px,1.3vw,21px); letter-spacing:.13em;
+}
+.cq-album .cq-plates label::before {content:""; background:#5f5d552e; position:absolute; top:-1px; height:5px; width:1px;}
+.cq-album .cq-plates label > span,.cq-album .cq-print figcaption span {
+  font:400 12px/1.4 ui-monospace,"SF Mono","Consolas",monospace; letter-spacing:.05em;
+}
+.cq-album .cq-plates input:checked + label, .cq-album .cq-plates label:hover {color:#8f331f;}
+.cq-album .cq-plates input:checked + label::before {width:calc(100% - 14px); background:#98351d; height:3px;}
+.cq-album .cq-plates input:focus-visible + label {outline:2px solid #8f331f; outline-offset:3px;}
+.cq-album .cq-spread {
+  display:none; grid-column:1/-1; width:100%; gap:clamp(12px,1.25vw,23px);
+  align-items:start; grid-template-columns:1.68fr 1fr 1fr; margin-top:10px;
+}
+.cq-album #cq-brick:checked ~ .cq-brick,.cq-album #cq-pigment:checked ~ .cq-pigment,
+.cq-album #cq-arms:checked ~ .cq-arms,.cq-album #cq-sun:checked ~ .cq-sun {display:grid;}
+.cq-album .cq-print {margin:0; display:block; position:relative; align-self:start;}
+.cq-album .cq-print img {display:block; width:100%; height:auto; border-radius:0; max-height:none; background:#d2cfc7;}
+.cq-album .cq-print figcaption {
+  display:flex; align-items:center; gap:1em; margin:7px 0 0; font-size:13px; letter-spacing:.1em; color:#4d514b;
+}
+.cq-album .cq-print figcaption span {display:inline-flex; align-items:center; gap:1em; color:#7e3623;}
+.cq-album .cq-print figcaption span::after {content:""; height:1px; width:18px; background:#9d998b;}
+.cq-album .cq-voice {display:grid; align-content:center; justify-items:start; gap:.4em; min-width:0; padding:clamp(4px,1.1vw,24px) 0 0;}
+.cq-album .cq-voice q {display:block; quotes:none; font-size:clamp(17px,1.45vw,26px); line-height:1.78; letter-spacing:.075em; text-wrap:balance;}
+.cq-album .cq-voice a {display:inline-flex; align-items:center; gap:.85em; color:#80311f; min-height:44px; font-size:14px; letter-spacing:.08em;}
+.cq-album .cq-voice a:hover,.cq-album .cq-voice a:focus-visible {text-decoration:underline; text-underline-offset:.35em;}
+/* 灰墙以砖为格，三身衣裳把刻度打乱。 */
+.cq-album .cq-pigment {grid-template-columns: 2.25fr 1fr 1.24fr; align-items:start;}
+.cq-album .cq-pigment .cq-p1,.cq-album .cq-pigment .cq-p2 {grid-row:1/3;}
+.cq-album .cq-pigment .cq-p3 {grid-area:1/3;}
+.cq-album .cq-pigment .cq-voice {grid-area:2/3; align-self:start;}
+.cq-album .cq-pigment .cq-voice::before {content:"";display:block;width:3.3em;height:3px;background:linear-gradient(90deg,#2c528e 0 33%,#c3662e 33% 67%,#bc9c41 67%);}
+.cq-album .cq-pigment .cq-voice q {margin-top:.35em;}
+.cq-album .cq-brick .cq-p1 {grid-area:1/1/3/2;}
+.cq-album .cq-brick .cq-p2 {grid-area:1/2;}
+.cq-album .cq-brick .cq-p3 {grid-area:1/3;}
+.cq-album .cq-brick .cq-p4 {grid-area:2/3;}
+.cq-album .cq-brick .cq-voice {grid-area:2/2;}
+.cq-album .cq-arms {grid-template-columns:1fr 1fr 1.66fr;}
+.cq-album .cq-arms .cq-p1 {grid-area:1/3/3/4;}
+.cq-album .cq-arms .cq-p2 {grid-area:1/1;}
+.cq-album .cq-arms .cq-p3 {grid-area:2/1;}
+.cq-album .cq-arms .cq-p4 {grid-area:2/2;}
+.cq-album .cq-arms .cq-voice {grid-area:1/2; align-self:center;}
+.cq-album .cq-sun {grid-template-columns:1fr 1.66fr 1fr;}
+.cq-album .cq-sun .cq-p1 {grid-area:1/2/3/3; align-self:center;}
+.cq-album .cq-sun .cq-p2 {grid-area:1/1;}
+.cq-album .cq-sun .cq-p3 {grid-area:2/1;}
+.cq-album .cq-sun .cq-p4 {grid-area:2/3;}
+.cq-album .cq-sun .cq-voice {grid-area:1/3; align-self:end;}
+@media(max-width:700px) {
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .wrap {gap:0 5px; padding:24px 0 15px;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .cover-top {grid-column:1/-1; font-size:12px;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .cover-title.long {grid-column:1/-1; font-size:min(13.6vw,80px); line-height:1.27; margin:.16em 0 .09em -.05em;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .cover-bottom {display:contents;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .tk {grid-area:3/1/4/3; justify-self:start; display:flex; gap:1.15em; font-size:16px; letter-spacing:.11em; margin:0 0 8px;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .eyebrow {position:absolute;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .start {grid-area:4/2; margin:0; gap:10px; letter-spacing:0;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .byline {grid-area:4/1; font-size:13px; gap:.65em; letter-spacing:.04em;}
+  .cq-album .cq-plates label {min-height:48px; font-size:15px; gap:.32em; letter-spacing:.04em;}
+  .cq-album .cq-plates label span {font-size:10px;}
+  .cq-album .cq-plates .cq-spread {grid-template-columns:1fr 1fr; gap:14px 12px; margin:0;}
+  .cq-album .cq-plates .cq-spread > * {grid-area:auto; align-self:start;}
+  .cq-album .cq-plates .cq-spread > .cq-p1 {grid-column:1/-1;}
+  .cq-album .cq-plates .cq-pigment > .cq-p2 {grid-area:2/1/4/2;}
+  .cq-album .cq-plates .cq-pigment > .cq-voice {grid-area:3/2;}
+  .cq-album .cq-voice {gap:0; padding:0;}
+  .cq-album .cq-voice q {font-size:15px; line-height:1.65; letter-spacing:.025em;}
+  .cq-album .cq-print figcaption {font-size:12px; margin-top:4px; gap:.6em;}
+  .cq-album .cq-print figcaption span {font-size:11px; gap:.7em;}
+}
+body[data-essay="chengqiang-xia-de-renmen"].text-only .cq-album {display:none;}
+@media (prefers-reduced-motion:no-preference) {
+  .cq-album .cq-spread {animation:cq-print-in .24s ease-out both;}
+  @keyframes cq-print-in {from{opacity:.32} to{opacity:1}}
+}
+@media print {.cq-album{display:none;}}
+@media(min-width:701px) {
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .cover-bottom {display:grid;grid-template-columns:auto auto;align-content:end;align-items:baseline;justify-items:end;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .tk {grid-column:1/-1;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .eyebrow {position:absolute;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .visual-link {font-size:14px;}
+}
+@media(max-width:700px){
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .wrap {grid-template-columns:auto 1fr auto;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .tk {grid-column:1/-1;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .start {grid-area:4/3; gap:6px; font-size:13px;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .visual-link {grid-area:4/2; justify-self:center; margin:0; font-size:13px; letter-spacing:0;}
+}
+@media (max-width:360px) {
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) > .cover .start span {width:16px;}
+}
+/* 正文也沿用相册原始片号和每一组的取色；底片顺序与图片裁切都不变。 */
+@media screen {
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) #ch-1 {--cq-roll:"01"; --cq-inks:#384040 33%,#bfc2af 33% 67%,#818855 67%;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) #ch-1 .pass:nth-of-type(2) {--cq-roll:"04";}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) #ch-2 {--cq-roll:"05"; --cq-inks:#2c528e 33%,#c3662e 33% 67%,#bc9c41 67%;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) #ch-3 {--cq-roll:"09"; --cq-inks:#181c1e 33%,#fffef6 33% 67%,#a7261e 67%;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) #ch-4 {--cq-roll:"12"; --cq-inks:#94b4da 33%,#97533d 33% 67%,#47362c 67%;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) #ch-5 {--cq-roll:"15"; --cq-inks:#5a5b52 33%,#88927a 33% 67%,#d4aba7 67%;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) main .chapter-heading {
+    grid-template-columns:auto minmax(0,1fr) auto; gap:0 1em; align-items:center;
+    border-top:1px solid var(--rule); padding-top:1em; margin-bottom:clamp(20px,2.5vw,42px);
+  }
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) main .chapter-number {grid-column:1; font:400 14px/1.5 ui-monospace,monospace;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) main .chapter-number::before {content:none;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) main .chapter-title {grid-area:1/2; font-size:clamp(31px,3.2vw,52px); margin:0;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) main .chapter-hint {grid-area:1/3; font-size:clamp(13px,1.15vw,19px); letter-spacing:.08em;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) main .chapter-heading::after {content:""; position:absolute; top:-2px; width:5.75em; height:4px; background:linear-gradient(90deg,var(--cq-inks));}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) main .panel-photo .by {display:flex; gap:.9em; align-items:baseline;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) main .panel-photo .by::before {
+    content:var(--cq-roll); color:var(--accent); font:400 13px/1.3 ui-monospace,monospace; border-right:1px solid var(--rule); padding-right:.9em;
+  }
+}
+@media screen and (min-width:821px) {
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) main .pass.spread {grid-template-columns:1.22fr 1fr; gap:5vw;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) main #ch-1 .pass.spread:nth-child(2) {grid-template-columns:1fr 1.22fr;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) main :is(#ch-2,#ch-4) .pass.spread {grid-template-columns:1fr 1.22fr;}
+  body[data-essay="chengqiang-xia-de-renmen"]:not(.text-only) main :is(#ch-2,#ch-4) .panel-photo {order:2;}
+}

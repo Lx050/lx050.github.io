@@ -1,0 +1,38 @@
+/* 「背景」与两个能被认出的背影。 */
+body[data-essay="beijing-de-renmen"]:not(.text-only),body[data-essay="beijing-de-renmen"]:not(.text-only) > :is(.cover,.masthead) { --bg:#0e1a28; --accent:#ffce95; --rule:#aabcc449; }
+body[data-essay="beijing-de-renmen"]:not(.text-only) > .cover > .wrap { padding-block:clamp(20px,2.35vw,38px); }
+body[data-essay="beijing-de-renmen"]:not(.text-only) .cover-title { letter-spacing:.135em; font-size:clamp(40px,5.6vw,100px); }
+.crowd-night { max-width:1610px; margin:auto; position:relative; color:#fff0d0; }
+.crowd-frame { position:relative; overflow:hidden; }
+.crowd-painting { position:relative; width:100%; aspect-ratio:1536/850; }
+.crowd-painting > :is(img,canvas,.crowd-figures) { position:absolute; display:block; width:100%; height:100%; inset:0; }
+.crowd-painting canvas { pointer-events:none; }
+.crowd-frame::after { content:""; position:absolute; pointer-events:none; inset:0; background:linear-gradient(#0e1a28,transparent 11%,transparent 93%,#0e1a28); }
+.crowd-reed,.crowd-silk { position:absolute; bottom:0; width:14.58333%; height:32.94118%; left:42.70833%; background:url("renmen-two.webp") no-repeat; background-size:200% 100%; transform-origin:50% 100%; }
+.crowd-reed { transform:translateX(-64%); background-position:left; }
+.crowd-silk { transform:translateX(64%); background-position:right; }
+.crowd-couplet { display:flex; flex-direction:column; writing-mode:vertical-rl; position:absolute; inset:11% auto auto 8%; z-index:1; line-height:1.95; font-size:clamp(24px,2.3vw,40px); letter-spacing:.23em; text-shadow:0 2px 12px #000c; }
+.crowd-couplet span:nth-child(2) { margin-top:1.2em; }
+.crowd-acts:not([hidden]) { display:flex; align-items:center; justify-content:center; gap:clamp(26px,6vw,112px); margin:auto; padding:1.2em 0 2.15em; }
+.crowd-acts button { position:relative; font-size:clamp(16px,1.3vw,22px); letter-spacing:.14em; min-height:44px; min-width:44px; color:#c7c7bd; }
+.crowd-acts button:hover,.crowd-acts button[aria-pressed=true] { color:#ffcf8d; }
+.crowd-acts button[aria-pressed=true]::after { content:""; position:absolute; bottom:-2px; width:6px; height:6px; left:calc(50% - 3px); border-radius:50%; background:#ffce94; box-shadow:0 0 11px #efb07080; }
+@media(max-width:700px) {
+ body[data-essay="beijing-de-renmen"]:not(.text-only) .cover .tk { display:flex; flex-wrap:wrap; gap:0 .8em; letter-spacing:.055em; }
+ body[data-essay="beijing-de-renmen"]:not(.text-only) .cover .tk cite { flex-basis:100%; margin-top:1px; }
+ .crowd-painting { width:212%; margin-left:-56%; }
+ .crowd-frame::after { background:linear-gradient(#0e1a28,transparent 17%,transparent 93%,#0e1a28),radial-gradient(ellipse 45% 55% at 8% 15%,#0e1a28b3,transparent); }
+ .crowd-couplet { inset:7% auto auto 5.2%; font-size:clamp(16px,4.45vw,23px); letter-spacing:.12em; line-height:1.75; }
+ .crowd-acts:not([hidden]) { padding:.7em 0 1.5em; gap:clamp(26px,11vw,60px); }
+}
+@media (min-width:701px) and (max-width:980px) {
+ .crowd-couplet { font-size:20px; }
+}
+@media (max-width:700px) {
+ body[data-essay="beijing-de-renmen"]:not(.text-only) > .cover > .wrap { padding-bottom:4px; }
+}
+@media (min-width:981px) {
+ body[data-essay="beijing-de-renmen"]:not(.text-only) > .cover > .wrap { padding-block:2vw .2em; }
+ body[data-essay="beijing-de-renmen"]:not(.text-only) .cover .tk { display:grid; grid-template-columns:auto auto; column-gap:1em; }
+ body[data-essay="beijing-de-renmen"]:not(.text-only) .cover .tk cite { grid-column:1 / -1; }
+}

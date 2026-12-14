@@ -1,0 +1,22 @@
+/* A quiet masthead leaves the visual composition to each work. The original
+   reading rail, text mode, illustrations and URL fragments remain intact. */
+body[data-exhibit] > .cover { min-height:0; }
+body[data-exhibit] > .cover > .cover-art { display:none; }
+body[data-exhibit] > .cover > .wrap { position:relative; padding-block:clamp(28px,4vw,66px) clamp(23px,3vw,44px); }
+body[data-exhibit] > .cover .cover-title { font-size:clamp(42px,6.2vw,102px); margin-block:.18em .25em; }
+body[data-exhibit] > .cover .cover-title.long { font-size:clamp(36px,5.1vw,84px); }
+body[data-exhibit] > .cover .cover-title.solo { font-size:clamp(70px,11vw,164px); }
+body[data-exhibit] > .cover .tk,
+body[data-exhibit] > .cover .lead-small { margin-block-start:.7em; font-size:clamp(16px,1.8vw,20px); }
+body[data-exhibit] > .cover .start { margin-block-start:1rem; }
+.essay-exhibit { position:relative; min-width:0; }
+.text-only > .essay-exhibit { display:none; }
+@media (min-width: 820px) {
+  body[data-exhibit]:not(.text-only) > .cover > .wrap { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:0 clamp(24px,5vw,90px); }
+  body[data-exhibit]:not(.text-only) > .cover :is(.cover-top,.cover-title,.byline) { grid-column:1; }
+  body[data-exhibit]:not(.text-only) > .cover .cover-bottom { grid-column:2; grid-row:1 / span 3; position:static; align-self:end; }
+}
+@media print { .essay-exhibit { display:none !important; } }
+.visual-link { display:inline-flex; align-items:center; gap:.25em; min-height:44px; margin-inline-start:1.6em; font-size:15px; letter-spacing:.08em; color:var(--accent); }
+.text-only .visual-link { display:none; }
+#visual-exhibit { scroll-margin-top:1rem; }

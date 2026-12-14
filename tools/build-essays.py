@@ -406,6 +406,30 @@ def chapter_flow(chapter, no):
     return chr(10).join(passes)
 
 
+def exhibition(meta):
+    """Read an optional, authored visual section without changing the article body."""
+    slug = meta['id']
+    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug):
+        raise ValueError(f'Invalid essay id: {slug}')
+    assets = ROOT / 'assets' / 'essay' / 'exhibits'
+    fragment = assets / f'{slug}.html'
+    if not fragment.is_file():
+        return '', '', '', ''
+    body = fragment.read_text(encoding='utf-8').strip()
+    if not body:
+        raise ValueError(f'Empty essay exhibit: {slug}')
+    if re.search(r'<(?:html|head|body|h1|script)\b', body, re.I):
+        raise ValueError(f'Expected a standalone exhibit fragment for {slug}')
+    base = '../../assets/essay/exhibits'
+    css = f'<link rel="stylesheet" href="{base}/exhibit-base.css">'
+    if (assets / f'{slug}.css').is_file():
+        css += f'\n<link rel="stylesheet" href="{base}/{slug}.css">'
+    js = ''
+    if (assets / f'{slug}.js').is_file():
+        js = f'<script src="{base}/{slug}.js" defer></script>'
+    return ' data-exhibit="yes"', '\n' + css, '<div class="essay-exhibit" id="visual-exhibit" tabindex="-1">\n' + body + '\n</div>', js
+
+
 def themed(meta, chs, no, prev, nxt):
     e = html.escape
     theme = meta['theme']
@@ -418,6 +442,8 @@ def themed(meta, chs, no, prev, nxt):
                 title = title.replace(mark, mark + '<br>', 1)
                 break
     art = cover_art(meta)
+    exhibit_attr, exhibit_styles, exhibit, exhibit_script = exhibition(meta)
+    visual_link = '<a class="visual-link" href="#visual-exhibit">观其形<span aria-hidden="true"> ↓</span></a>' if exhibit else ''
     # Keep each deliberate half of a long title on the same line.
     rows = re.split(r'(?<=[，：])|(?<=——)', meta['title'], maxsplit=1)
     measure = max(map(len, rows))
@@ -450,8 +476,8 @@ def themed(meta, chs, no, prev, nxt):
     shots = photo_counts().get(meta['id'])
     if shots:
         note += f'<p class="photos-link"><a href="../../photos/#{meta["id"]}">看这篇的照片 · {shots} 张<span aria-hidden="true"> →</span></a></p>'
-    return head(meta, '<link rel="stylesheet" href="../../assets/essay/text-font.css">\n<link rel="stylesheet" href="../../assets/essay/essay.css">') + f'''
-<body data-scene="{theme}" data-edition="{meta["group"]}" data-essay="{meta["id"]}">
+    return head(meta, '<link rel="stylesheet" href="../../assets/essay/text-font.css">\n<link rel="stylesheet" href="../../assets/essay/essay.css">' + exhibit_styles) + f'''
+<body data-scene="{theme}" data-edition="{meta["group"]}" data-essay="{meta["id"]}"{exhibit_attr}>
 <!-- 由 tools/build-essays.py 从 content/essays/{meta["id"]}.md 生成，请改源文件 -->
 <a class="skip" href="#ch-1">跳到正文</a>
 <div class="progress" aria-hidden="true"></div>
@@ -468,12 +494,12 @@ def themed(meta, chs, no, prev, nxt):
     <div class="cover-bottom">
         <span class="eyebrow"><span>{e(GROUPS[meta["group"]])} · <time datetime="{meta["written"]}">{ym(meta["written"])}</time></span>{e(meta.get("subtitle", ""))}</span>
         {tikuan(meta)}
-        <a class="start" href="#ch-1">从第一章读起<span aria-hidden="true">↘</span></a>
+        <a class="start" href="#ch-1">从第一章读起<span aria-hidden="true">↘</span></a>{visual_link}
     </div>
   </div>
   {art}
 </section>
-
+{exhibit + chr(10) if exhibit else ""}
 <nav class="chapter-nav" data-scene="{theme}" aria-label="章节">
   <div class="wrap">
     <details class="contents">
@@ -495,7 +521,7 @@ def themed(meta, chs, no, prev, nxt):
     <nav class="pager" aria-label="翻页">{"".join(pager)}</nav>
   </div>
 </footer>
-<script src="../../assets/essay/essay.js" defer></script>
+<script src="../../assets/essay/essay.js" defer></script>{chr(10) + exhibit_script if exhibit_script else ""}
 </body>
 </html>
 '''

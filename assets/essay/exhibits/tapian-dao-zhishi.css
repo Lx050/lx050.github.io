@@ -1,0 +1,106 @@
+/* 从拓片到知识 | 摊开的纸与台下的声音。 */
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover {display:block;min-height:0; overflow:visible;}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .cover-art {display:none;}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .wrap {
+  display:grid;grid-template-columns:minmax(0,1fr) auto; width:var(--page); max-width:none; align-items:center;
+  gap:.35em 3vw; padding:clamp(22px,2.1vw,42px) 0 clamp(18px,2vw,36px);
+}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .cover-top {font-size:14px; grid-column:1;}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .cover-title.long {
+  grid-column:1; font-size:min(4.58vw,76px); margin:.04em 0 .09em -.05em; letter-spacing:.06em; line-height:1.22;
+}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .cover-title .acc {color:#803623;}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .byline {font-size:14px; grid-column:1;}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .cover-bottom {grid-area:1/2/4/3; align-self:stretch; display:grid; justify-content:end; grid-template-columns:auto auto; justify-items:end; align-items:end; gap:.3em 1em;}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .tk {
+  grid-column:1/-1; margin:0; display:flex; flex-direction:column; writing-mode:vertical-rl;
+  font-size:clamp(16px,1.4vw,24px); letter-spacing:.12em; line-height:2.25;
+}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .eyebrow {position:absolute;}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover :is(.start,.visual-link) {font-size:14px; margin:0; letter-spacing:.04em;}
+.tp-proof {
+  position:relative; width:var(--page); display:grid; align-items:center; grid-template-columns:1.13fr 1fr;
+  gap:clamp(26px,6.5vw,114px); padding:clamp(25px,2.4vw,42px) 0 clamp(32px,3.5vw,50px);
+  margin:auto; border-top:1px solid #968d79; color:#272c27;
+}
+.tp-proof .tp-work {margin:0; width:100%; min-width:0;}
+.tp-proof .tp-impression {width:100%; height:auto; display:block; margin:-1% 0 0 -1%; transform:rotate(-1.3deg); filter:drop-shadow(1px 5px 6px #251c111e);}
+.tp-proof .tp-work figcaption {display:flex; justify-content:space-between; gap:1.25em; flex-wrap:wrap; align-items:center; margin-top:12px; color:#5d574a;}
+.tp-proof .tp-printnote {font-size:14px; letter-spacing:.14em;}
+.tp-proof .tp-sweep:not([hidden]) {display:flex; align-items:center; gap:14px; flex:1; min-width:185px; margin-left:auto; max-width:355px;}
+.tp-proof .tp-sweep span {font-size:14px; letter-spacing:.14em; white-space:nowrap;}
+.tp-proof .tp-sweep input {
+  min-width:0; width:100%; flex:1; height:44px; padding:0; margin:0; background:none;
+  appearance:none; -webkit-appearance:none; accent-color:#8a3420; touch-action:pan-y; cursor:ew-resize;
+}
+.tp-proof .tp-sweep input::-webkit-slider-runnable-track {height:2px; background:linear-gradient(to right,#a49b88,#212925);}
+.tp-proof .tp-sweep input::-webkit-slider-thumb {appearance:none; -webkit-appearance:none; width:19px; height:19px; border-radius:50%; border:2px solid #eae7df; outline:1px solid #932e1e; margin-top:-8px; background:#952f1d;}
+.tp-proof .tp-sweep input::-moz-range-track {height:2px; background:linear-gradient(to right,#a49b88,#212925);}
+.tp-proof .tp-sweep input::-moz-range-thumb {width:17px; height:17px; border-radius:50%; border:2px solid #eae7df; outline:1px solid #932e1e; background:#952f1d;}
+.tp-proof .tp-record {display:grid; gap:clamp(24px,3.1vw,54px); align-content:center; margin:0;}
+.tp-proof .tp-record a {display:grid; gap:12px; text-decoration:none; margin:0; letter-spacing:.07em;}
+.tp-proof .tp-record a:hover,.tp-proof .tp-record a:focus-visible {color:#812e20;}
+.tp-proof .tp-record a > span:first-child,.tp-proof .tp-record time {
+  display:flex; align-items:center; gap:.84em; color:#8d3523; font-size:14px; letter-spacing:.14em;
+}
+.tp-proof .tp-record a > span:first-child::after,.tp-proof .tp-record time::after {content:""; display:block; flex:1; height:1px; background:#a79f8d;}
+.tp-proof .tp-candidates svg {width:100%; max-width:490px; margin-left:-1.35%; height:auto;}
+.tp-proof .tp-candidates > span:last-child {font-size:16px; color:#565745; letter-spacing:.085em;}
+.tp-proof .tp-query q {quotes:none; font-size:clamp(22px,2.45vw,40px); line-height:1.55; letter-spacing:.09em;}
+.tp-proof .tp-supper {grid-template-columns:minmax(75px,32%) 1fr; align-items:center; gap:clamp(18px,2vw,38px);}
+.tp-proof .tp-supper img {width:100%; height:auto; display:block;}
+.tp-proof .tp-supper > span {display:grid; gap:8px; font-size:clamp(16px,1.23vw,20px); line-height:1.9;}
+@media(max-width:850px) {
+  .tp-proof {gap:3vw;grid-template-columns:1.1fr 1fr;}
+  .tp-proof .tp-record {gap:20px;}
+  .tp-proof .tp-record a {gap:10px;}
+  .tp-proof .tp-work figcaption {gap:0 16px;}
+}
+@media(max-width:700px) {
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .wrap {grid-template-columns:auto 1fr auto; gap:6px 5px; padding:22px 0 14px;}
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .cover-title.long {grid-area:2/1/3/4; font-size:min(10.3vw,60px); margin:.12em 0 .15em -.05em;}
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .cover-top {grid-area:1/1/2/4;font-size:12px;}
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .byline {grid-area:4/1; font-size:13px; letter-spacing:.04em; gap:.5em;}
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .cover-bottom {display:contents;}
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .tk {
+    grid-area:3/1/4/4; display:grid; justify-items:start; writing-mode:horizontal-tb; grid-template-columns:auto auto;
+    gap:0 .8em; letter-spacing:.055em; line-height:1.8; font-size:clamp(14px,3.95vw,20px); margin:0; justify-self:start;
+  }
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .start {grid-area:4/3; gap:6px; letter-spacing:0; font-size:13px;}
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .visual-link {grid-area:4/2; justify-self:center; font-size:13px; letter-spacing:0;}
+  .tp-proof {display:block; padding:20px 0 34px;}
+  .tp-proof .tp-work {max-width:470px; margin:auto;}
+  .tp-proof .tp-work figcaption {margin-top:10px; gap:0 9px;}
+  .tp-proof .tp-sweep:not([hidden]) {gap:9px; min-width:150px;}
+  .tp-proof .tp-sweep span,.tp-proof .tp-printnote {font-size:13px; letter-spacing:.05em;}
+  .tp-proof .tp-record {margin-top:26px; gap:30px;}
+  .tp-proof .tp-query q {font-size:clamp(22px,6.1vw,30px);}
+  .tp-proof .tp-supper {grid-template-columns:32% 1fr;}
+  .tp-proof .tp-supper > span {font-size:15px; line-height:1.75;}
+}
+@media(max-width:360px) {
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) > .cover .start span {width:16px;}
+}
+body[data-essay="tapian-dao-zhishi"].text-only .tp-proof {display:none;}
+@media print {.tp-proof{display:none;}}
+/* 现场只给有记录的时刻，不替投资人发问的那一刻编造时间。 */
+@media screen {
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) main .chapter-heading {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:.28em .8em;
+    border-top:1px solid var(--rule); padding-top:1em; margin-bottom:clamp(26px,3vw,53px);
+  }
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) main .chapter-heading::before {
+    content:""; position:absolute; width:8px; height:8px; border-radius:50%; background:var(--accent); top:-4.5px; left:0;
+  }
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) main .chapter-number {grid-area:1/2; justify-self:end;}
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) main .chapter-date {
+    grid-area:1/1; font:400 clamp(16px,1.6vw,28px)/1.6 ui-monospace,monospace; letter-spacing:.04em; color:var(--ink-2);
+  }
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) main .chapter-title {grid-area:2/1/3/3; margin:0;}
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) main #ch-4 .chapter-heading::before {background:var(--bg); border:1px solid var(--accent);}
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) main #ch-4 .chapter-hint {grid-area:1/1; letter-spacing:.06em;}
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) main #ch-4 .pass-text p:first-child {
+    font-size:clamp(23px,2.25vw,37px); text-align:start; line-height:1.72; letter-spacing:.065em; text-wrap:balance;
+  }
+  body[data-essay="tapian-dao-zhishi"]:not(.text-only) main #ch-5 .pass-text p:last-child {color:#f2d8aa;}
+}
