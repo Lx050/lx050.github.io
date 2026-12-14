@@ -5,8 +5,8 @@ Each source file starts with a small front matter block (key: value lines betwee
 followed by the text: blank-line separated paragraphs, '## ' headings and '> ' quotes.
 
 An essay with `theme:` in its front matter gets the full layout (assets/essay/): a cover
-with big title and ink art, then one scene per '## ' chapter, prose on the left and
-margin panels on the right. Extra front matter for it:
+with a title and ink art, then one scene per '## ' chapter. Photos are paired with
+the paragraphs that follow them; essays keep a continuous reading column. Extra front matter for it:
     theme   cover scene (paper, plum, blush, mist, night, ink, dusk, moss, temple, lights, stone, summer, snow)
     kicker  small caps line above the title          range  text at the top right
     lead    one big sentence under the title
@@ -184,13 +184,18 @@ def panel(a):
         return f'<figure class="panel panel-time reveal">{label}<span class="t">{re.sub(r"\^(.+?)\^", r"<sup>\1</sup>", e(lines[0]))}</span><span class="q">{q}</span></figure>'
     if a['kind'] == 'photo':
         imgs = []
+        captions = []
         for pid in a['lines']:
             ph = PHOTOS[pid]
+            captions.append(e(ph['caption']))
             shape = 'p' if ph['h'] > ph['w'] * 1.1 else 'l'
-            imgs.append(f'<img class="{shape}" src="../../assets/photos/{pid}-s.webp" srcset="../../assets/photos/{pid}-s.webp 420w, ../../assets/photos/{pid}.webp 720w" sizes="(max-width: 960px) 92vw, 460px" width="{ph["w"]}" height="{ph["h"]}" loading="lazy" decoding="async" alt="{e(ph["caption"])}">')
-        by = f'<figcaption class="by">{e(a["label"])}</figcaption>' if a['label'] else ''
+            imgs.append(f'<img class="{shape}" src="../../assets/photos/{pid}-s.webp" srcset="../../assets/photos/{pid}-s.webp 420w, ../../assets/photos/{pid}.webp 720w" sizes="(max-width: 820px) 90vw, (max-width: 1440px) 41vw, 600px" width="{ph["w"]}" height="{ph["h"]}" loading="lazy" decoding="async" alt="{e(ph["caption"])}">')
+        # Use existing photo descriptions only. Preserve the original caption
+        # verbatim when it already carries a timestamp from the author.
+        desc = e(a['label']) or ' · '.join(captions)
+        by = f'<figcaption class="by">{desc}</figcaption>' if desc else ''
         return f'<figure class="panel panel-photo reveal"><div class="ph">{"".join(imgs)}</div>{by}</figure>'
-    art = (ART / f'{a["name"]}.svg').read_text(encoding='utf-8').strip()
+    art = ink_art(a['name'], a.get('prefix', 'margin'))
     by = f'<span class="by">{e(a["label"])}</span>' if a['label'] else ''
     return f'<figure class="panel panel-art reveal" aria-hidden="true">{art}{by}</figure>'
 
@@ -341,6 +346,66 @@ def head(meta, extra_css):
 </head>'''
 
 
+def ink_art(name, prefix):
+    """Repeated plates may define gradients; localize their IDs to each instance."""
+    svg = (ART / (name + '.svg')).read_text(encoding='utf-8').strip()
+    if prefix == 'cover':
+        return svg
+    for ident in re.findall(r'\bid="([^"]+)"', svg):
+        svg = svg.replace(f'id="{ident}"', f'id="{prefix}-{ident}"')
+        svg = svg.replace(f'url(#{ident})', f'url(#{prefix}-{ident})')
+    return svg
+
+
+# Published self-illustration and selected photographs from the linked albums.
+# The body still contains every original plate, in manuscript order.
+FRONTISPIECES = {
+    'san-shan-ji': ('essay/san-shan.webp', 1400, 800),
+    'xiaomi-hackathon': ('photos/540096-02.webp', 0, 0),
+    'xikesong': ('photos/759752-03.webp', 0, 0),
+}
+
+
+def cover_art(meta):
+    if meta['id'] in FRONTISPIECES:
+        file, w, h = FRONTISPIECES[meta['id']]
+        if file.startswith('photos/'):
+            photo = PHOTOS[pathlib.Path(file).stem]
+            w, h = photo['w'], photo['h']
+        kind = 'landscape' if meta['id'] == 'san-shan-ji' else 'photograph'
+        return (f'<div class="cover-art {kind}" aria-hidden="true">'
+                f'<img alt="" width="{w}" height="{h}" fetchpriority="high" '
+                f'src="../../assets/{file}"></div>')
+    if not meta.get('art'):
+        return ''
+    name, _, place = meta['art'].partition(' ')
+    return (f'<div class="cover-art place-{place or "right"} art-{name}" aria-hidden="true">'
+            f'{ink_art(name, "cover")}</div>')
+
+
+def chapter_flow(chapter, no):
+    """A pass starts at a figure; keep text before the first figure in place."""
+    passes, figure, paragraphs = [], '', []
+
+    def finish():
+        if not (figure or paragraphs):
+            return
+        prose_html = '<div class="pass-text">' + ''.join(paragraphs) + '</div>' if paragraphs else ''
+        layout = 'spread' if figure and paragraphs else 'single'
+        passes.append(f'        <div class="pass {layout}">{figure}{prose_html}</div>')
+
+    for k, block in enumerate(chapter['blocks'] + [None]):
+        for j, aside in enumerate(chapter['asides'], 1):
+            if aside['at'] == k:
+                finish()
+                figure = panel(dict(aside, prefix=f'plate-{no}-{j}'))
+                paragraphs = []
+        if block is not None:
+            paragraphs.append(prose(block))
+    finish()
+    return chr(10).join(passes)
+
+
 def themed(meta, chs, no, prev, nxt):
     e = html.escape
     theme = meta['theme']
@@ -352,28 +417,25 @@ def themed(meta, chs, no, prev, nxt):
             if mark in title:
                 title = title.replace(mark, mark + '<br>', 1)
                 break
-    art = ''
-    if meta.get('art'):
-        name, _, place = meta['art'].partition(' ')
-        art = f'<div class="cover-art place-{place or "right"} art-{name}" aria-hidden="true">{(ART / (name + ".svg")).read_text(encoding="utf-8").strip()}</div>'
+    art = cover_art(meta)
+    # Keep each deliberate half of a long title on the same line.
+    rows = re.split(r'(?<=[，：])|(?<=——)', meta['title'], maxsplit=1)
+    measure = max(map(len, rows))
     toc = ''.join(f'<li><a href="#ch-{i}"><b>{e(c["title"])}</b><span>{e(c["hint"] or c["date"])}</span></a></li>' for i, c in enumerate(chs, 1))
-    tabs = ''.join(f'<a href="#ch-{i}"><small>{i:02d}</small>{e(c["title"])}</a>' for i, c in enumerate(chs, 1))
+    tabs = ''.join(f'<a href="#ch-{i}"><small>{i:02d}</small><b>{e(c["title"])}</b></a>' for i, c in enumerate(chs, 1))
     body = []
     for i, c in enumerate(chs, 1):
         scene = c['scene'] or theme
         hint = f'<span class="chapter-hint" aria-hidden="true">{e(c["hint"])}</span>' if c['hint'] else ''
         date = f'<span class="chapter-date">{e(c["date"])}</span>' if c['date'] else '<span class="chapter-date"></span>'
-        flow = []
-        for k, b in enumerate(c['blocks'] + [None]):
-            flow += ['        ' + panel(a) for a in c['asides'] if a['at'] == k]
-            if b is not None:
-                flow.append('        ' + prose(b))
-        body.append(f'''<section class="chapter" id="ch-{i}" data-scene="{scene}" aria-labelledby="ch-{i}-t">
+        flow = chapter_flow(c, i)
+        layout = 'illustrated' if c['asides'] and meta['group'] in ('photo', 'event') else 'column'
+        body.append(f'''<section class="chapter" id="ch-{i}" data-scene="{scene}" data-layout="{layout}" tabindex="-1" aria-labelledby="ch-{i}-t">
   <div class="wrap">
     <header class="chapter-heading"><span class="chapter-number" aria-hidden="true">{i:02d}</span>{date}{hint}<h2 class="chapter-title" id="ch-{i}-t">{e(c["title"])}</h2></header>
     <div class="chapter-grid">
       <div class="chapter-prose">
-{chr(10).join(flow)}
+{flow}
       </div>
     </div>
   </div>
@@ -389,34 +451,39 @@ def themed(meta, chs, no, prev, nxt):
     if shots:
         note += f'<p class="photos-link"><a href="../../photos/#{meta["id"]}">看这篇的照片 · {shots} 张<span aria-hidden="true"> →</span></a></p>'
     return head(meta, '<link rel="stylesheet" href="../../assets/essay/text-font.css">\n<link rel="stylesheet" href="../../assets/essay/essay.css">') + f'''
-<body data-scene="{theme}">
+<body data-scene="{theme}" data-edition="{meta["group"]}" data-essay="{meta["id"]}">
 <!-- 由 tools/build-essays.py 从 content/essays/{meta["id"]}.md 生成，请改源文件 -->
 <a class="skip" href="#ch-1">跳到正文</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="masthead" data-scene="{theme}">
   <a class="brand" href="../../">maniforld</a>
-  <span class="series">文章 · {e(GROUPS[meta["group"]])} · {no:03d}</span>
   <nav aria-label="站点导航"><a href="../">全部文章</a><a href="../../works/">作品集</a><a href="../../journey/">轨迹</a><a href="../../photos/">照片</a></nav>
-  <span class="byline">梁博星 / 记</span>
 </header>
 
 <section class="cover" data-scene="{theme}">
-  {art}
   <div class="wrap">
     <div class="cover-top"><span>{e(meta.get("kicker", ""))}</span><span>{e(meta.get("range", ym(meta["written"])))}</span></div>
-    <h1 class="cover-title{long_}" style="--n:{len(meta["title"])}">{title}</h1>
+    <h1 class="cover-title{long_}" style="--n:{measure}">{title}</h1>
+    <div class="byline"><span class="seal" aria-hidden="true">墨</span>梁博星 / 记</div>
     <div class="cover-bottom">
-      <div>
-        <span class="eyebrow">{e(GROUPS[meta["group"]])} · <time datetime="{meta["written"]}">{ym(meta["written"])}</time>{" · " + e(meta["subtitle"]) if meta.get("subtitle") else ""}</span>
+        <span class="eyebrow"><span>{e(GROUPS[meta["group"]])} · <time datetime="{meta["written"]}">{ym(meta["written"])}</time></span>{e(meta.get("subtitle", ""))}</span>
         {tikuan(meta)}
         <a class="start" href="#ch-1">从第一章读起<span aria-hidden="true">↘</span></a>
-      </div>
-      <nav class="cover-panel" aria-label="目录"><div class="label"><span>目录</span><span>{len(chs)} 章</span></div><ol>{toc}</ol></nav>
     </div>
   </div>
+  {art}
 </section>
 
-<nav class="chapter-nav" data-scene="{theme}" aria-label="章节"><div class="wrap">{tabs}<button class="mode" type="button" aria-pressed="false">只读文字</button></div></nav>
+<nav class="chapter-nav" data-scene="{theme}" aria-label="章节">
+  <div class="wrap">
+    <details class="contents">
+      <summary>目录<span class="count"> · {len(chs)} 章</span></summary>
+      <div class="cover-panel"><ol>{toc}</ol></div>
+    </details>
+    <div class="chapter-links">{tabs}</div>
+    <button class="mode" type="button" aria-pressed="false" hidden>只读文字</button>
+  </div>
+</nav>
 
 <main>
 {chr(10).join(body)}
@@ -424,7 +491,7 @@ def themed(meta, chs, no, prev, nxt):
 
 <footer class="essay-end" data-scene="{theme}">
   <div class="wrap">
-    <div>{note}<p class="sign">梁博星 / 记</p></div>
+    <div><span class="series">文章 · {e(GROUPS[meta["group"]])} · {no:03d}</span>{note}<p class="sign">梁博星 / 记</p></div>
     <nav class="pager" aria-label="翻页">{"".join(pager)}</nav>
   </div>
 </footer>
@@ -435,7 +502,7 @@ def themed(meta, chs, no, prev, nxt):
 
 
 def tikuan(meta):
-    """题款：诗竖写，按标点分行；出处（若是引句）另起一行，字小、起首低。"""
+    """题款：按标点分行；出处（若是引句）另起一行。"""
     e = html.escape
     cols = [c for c in re.split(r'[，。；？！、]+', meta.get('verse', '')) if c]
     if not cols:

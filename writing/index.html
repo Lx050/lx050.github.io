@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f1012">
+<meta name="theme-color" content="#f1ebdf">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230c0e10%22/><circle cx=%2250%22 cy=%2250%22 r=%2226%22 fill=%22%23c0563e%22/><circle cx=%2258%22 cy=%2242%22 r=%227%22 fill=%22%23e8e2d5%22 opacity=%220.55%22/></svg>">
 <title>文章 · maniforld</title>
 <meta name="description" content="梁博星的文章：早年随笔、职业理想、比赛与活动回看，以及写身边人与事的长文。">
@@ -25,83 +25,115 @@
 <meta itemprop="name" content="文章 · maniforld">
 <meta itemprop="description" content="梁博星的文章：早年随笔、职业理想、比赛与活动回看，以及写身边人与事的长文。">
 <meta itemprop="image" content="https://maniforld.com/assets/share/writing.jpg?v=cf279bfc">
-<link rel="preload" href="../data/essays.json" as="fetch" crossorigin>
-<link rel="preload" href="../data/works.json" as="fetch" crossorigin>
 <link rel="preload" href="../assets/portfolio/fonts/lx-serif-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/portfolio/portfolio.css?v=ac09b92b">
-<link rel="stylesheet" href="../assets/portfolio/site.css?v=965d3a7d">
+<link rel="preload" href="../assets/portfolio/fonts/lx-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/portfolio/writing.css?v=cffa61ef">
+<script defer src="../assets/portfolio/writing.js?v=0f617575"></script>
 </head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="../"><span class="seal">墨</span>maniforld</a>
-    <nav aria-label="站点导航">
-      <a href="../works/">作品集</a>
-      <a href="./" aria-current="page">文章</a>
-      <a href="../journey/">轨迹</a>
-      <a href="../photos/">照片</a>
-      <a class="go" href="../world.html">入灯港</a>
-    </nav>
-  </div>
+<body id="top">
+<a class="skip" href="#catalogue">跳至文章目录</a>
+<header class="mast page">
+  <a class="brand" href="../">maniforld</a>
+  <nav aria-label="站点导航">
+    <a href="./" aria-current="page">全部文章</a>
+    <a href="../works/">作品集</a>
+    <a href="../journey/">轨迹</a>
+    <a href="../photos/">照片</a>
+  </nav>
 </header>
-
-<main class="wrap">
-  <section class="page-head">
-    <div class="hero-ink">
-      <h1>文章</h1>
-      <p class="tk lg"><span>笔下有人</span><span>人后有城</span><span>十年灯火</span><span>一纸平生</span><span class="sign">博星题<i class="yin">博星</i></span></p>
+<main>
+  <header class="cover">
+    <div class="page">
+      <div class="inscription">
+        <h1>文章</h1>
+        <p class="colophon"><span>笔下有人</span><span>人后有城</span><span>十年灯火</span><span>一纸平生</span><span class="signature">博星题<i class="seal">博星</i></span></p>
+      </div>
+      <a class="feature" href="san-shan-ji/">
+        <img src="../assets/essay/san-shan.webp" width="1400" height="800" fetchpriority="high" alt="">
+        <span>读《三山记》<i aria-hidden="true"></i></span>
+      </a>
     </div>
-  </section>
-  <section class="sec" style="padding-top:24px" aria-labelledby="h-essays">
-    <div class="sec-head"><h2 id="h-essays">随笔</h2><span class="rule"></span><span class="note" id="essaysNote"></span></div>
-    <div id="essays"><p class="empty">正在载入……</p></div>
-  </section>
-  <section class="sec" aria-labelledby="h-books">
-    <div class="sec-head"><h2 id="h-books">长文</h2><span class="rule"></span><span class="note" id="booksNote"></span></div>
-    <div id="lead" style="margin:-24px 0 24px"></div>
-    <div class="books" id="bookList"></div>
-  </section>
-</main>
+  </header>
 
-<footer class="foot">
-  <div class="wrap">
-    <div><p>随笔在本站阅读；长文是独立的网页，会在新标签页打开。</p></div>
-    <div>
-      <p><a href="../">首页</a> · <a href="../works/">作品集</a> · <a href="../journey/">轨迹</a></p>
-      <div class="sign"><span class="seal sm">墨</span><span>© maniforld</span></div>
+  <div class="page" id="catalogue" tabindex="-1">
+    <div class="tools">
+      <nav class="jumps" aria-label="目录分卷">
+        <a href="#h-essays">随笔 <span id="essaysNote">15 篇</span></a>
+        <a href="#h-books">长文 <span id="booksNote">11 篇</span></a>
+      </nav>
+      <div class="search" role="search" hidden>
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.25"/><path d="M15.2 15.2 22 22"/></svg>
+        <input id="find" type="search" placeholder="查篇名、诗句" autocomplete="off" aria-label="查找文章，按篇名、诗句、摘要或日期">
+        <button type="button" id="clear" hidden>清空</button>
+      </div>
     </div>
+    <p id="results" aria-live="polite" aria-atomic="true"></p>
+    <section class="volume" aria-labelledby="h-essays">
+      <h2 id="h-essays" class="sr" tabindex="-1">随笔</h2>
+      <!-- 纯文字书目：即使未开启脚本或数据源暂时不可用，也能直达所有篇目。
+           正常联网时，writing.js 根据 data/essays.json 和 data/works.json 展开目录。 -->
+      <div id="essays">
+      <section class="essays-group" data-group="career"><h3>志向</h3>
+        <ul class="essay-list">
+          <li><a href="career-ideal/">以算法为笔，为千年续色</a></li>
+        </ul>
+      </section>
+      <section class="essays-group" data-group="photo"><h3>札记</h3>
+        <ul class="essay-list">
+          <li><a href="deng-xia/">灯下</a></li>
+          <li><a href="san-shan-ji/">三山记</a></li>
+          <li><a href="chengqiang-xia-de-renmen/">城墙下的人们</a></li>
+          <li><a href="si-shi/">四时</a></li>
+          <li><a href="zhumie-cheng-deng/">竹篾成灯</a></li>
+        </ul>
+      </section>
+      <section class="essays-group" data-group="event"><h3>活动</h3>
+        <ul class="essay-list">
+          <li><a href="tapian-dao-zhishi/">从拓片到知识：在上海讲了一遍</a></li>
+          <li><a href="xikesong/">西客松</a></li>
+          <li><a href="xiaomi-hackathon/">小米黑客松</a></li>
+        </ul>
+      </section>
+      <section class="essays-group" data-group="early"><h3>早期随笔</h3>
+        <ul class="essay-list">
+          <li><a href="lx-origin/">几何依旧壮阔——Lx 的由来</a></li>
+          <li><a href="beijing-de-renmen/">背景的人们</a></li>
+          <li><a href="hongmei-yingxin/">红梅迎新</a></li>
+          <li><a href="li/">立</a></li>
+          <li><a href="xisheng-yu-weilai/">牺牲与未来</a></li>
+          <li><a href="shenme-shi-shengming/">什么是生命</a></li>
+        </ul>
+      </section>
+      </div>
+    </section>
+
+    <section class="volume" aria-labelledby="h-books">
+      <div class="books-head">
+        <h2 id="h-books" tabindex="-1">长文</h2>
+        <div id="lead"></div>
+        <span>在新标签页打开 ↗</span>
+      </div>
+      <div class="books" id="bookList">
+      <a class="book" target="_blank" rel="noopener" href="https://ai-two-years.maniforld.com">与 AI 同行的两年</a>
+      <a class="book" target="_blank" rel="noopener" href="https://crying-city.maniforld.com">一个爱哭的城市</a>
+      <a class="book" target="_blank" rel="noopener" href="https://biographies.maniforld.com">凝结核·列传</a>
+      <a class="book" target="_blank" rel="noopener" href="https://causal-web.maniforld.com">因果网</a>
+      <a class="book" target="_blank" rel="noopener" href="https://five-versions.maniforld.com">思想者的五个版本</a>
+      <a class="book" target="_blank" rel="noopener" href="https://double-stars.maniforld.com">双星记</a>
+      <a class="book" target="_blank" rel="noopener" href="https://moon-snow.maniforld.com">月色与雪色之外</a>
+      <a class="book" target="_blank" rel="noopener" href="https://moon-snow.maniforld.com/book/">月色与雪色之外（小说）</a>
+      <a class="book" target="_blank" rel="noopener" href="https://qingyang-before-proof.maniforld.com">清样之前</a>
+      <a class="book" target="_blank" rel="noopener" href="https://inside-qingmei.maniforld.com">置身青媒内</a>
+      <a class="book" target="_blank" rel="noopener" href="https://uncolored-butterfly.maniforld.com">未上色的蝴蝶</a>
+      </div>
+    </section>
+    <div id="empty" hidden><button type="button">查看全部文章</button></div>
   </div>
+</main>
+<footer class="page">
+  <span>© maniforld</span>
+  <nav aria-label="页尾导航"><a href="../">首页</a><a href="../works/">作品集</a><a href="../journey/">轨迹</a><a href="../world.html">入灯港</a></nav>
+  <a href="#top">回页首 ↑</a>
 </footer>
-
-<script src="../assets/portfolio/data.js?v=b9e81241"></script>
-<script>
-// 本站随笔：data/essays.json 由 tools/build-essays.py 生成
-fetch(new URL('data/essays.json', window.PORTFOLIO_DATA.root)).then(r => r.json()).then(function (E) {
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const ym = s => s.replace('-', '.');
-  document.getElementById('essaysNote').textContent = `${E.essays.length} 篇`;
-  document.getElementById('essays').innerHTML = E.groups.map(g => {
-    const es = E.essays.filter(e => e.group === g.id);
-    return es.length ? `<div class="essays-group"><h3>${esc(g.name)}</h3><ul class="essay-list">${es.map(e => `<li><a href="${esc(e.id)}/">
-      <time datetime="${esc(e.written)}">${esc(ym(e.written))}</time><b>${esc(e.title)}</b>${e.verse ? `<span class="v">${esc(e.verse)}${e.cite ? `<cite>${esc(e.cite)}</cite>` : ''}</span>` : `<span>${esc(e.summary)}</span>`}</a></li>`).join('')}</ul></div>` : '';
-  }).join('');
-}).catch(function (e) { console.error(e); document.getElementById('essays').innerHTML = '<p class="empty">随笔列表加载失败，请刷新重试。</p>'; });
-</script>
-<script>
-window.PORTFOLIO_READY.then(function (P) {
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const DIG = '〇一二三四五六七八九';
-  const d = P.districts.find(x => x.id === 'writing');
-  const essays = P.works.filter(w => w.d === 'writing');
-  document.getElementById('lead').innerHTML = d ? tikuan(d.verse, { line: true }) : '';
-  document.getElementById('booksNote').textContent = `${essays.length} 篇`;
-  document.getElementById('bookList').innerHTML = essays.map((w, i) => `<a class="book" href="${esc(w.url)}" target="_blank" rel="noopener" style="--c:${d ? d.color : 'var(--seal)'}">
-      <span class="num">${String(i + 1).padStart(2, '0').split('').map(n => DIG[n]).join('')}</span><h4>${esc(w.name)}</h4><span class="sub">${esc(w.tag)}</span>${tikuan(w.verse, { line: true })}<span class="arrow">读 ↗</span>
-    </a>`).join('');
-}).catch(function (e) {
-  console.error(e);
-  document.getElementById('bookList').innerHTML = '<p class="empty">文章数据加载失败，请刷新重试。</p>';
-});
-</script>
 </body>
 </html>
