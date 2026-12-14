@@ -16,3 +16,34 @@
   window.addEventListener('pageshow', unveil)
   unveil()
 })()
+
+;
+// The last plug is deliberately never shown connected; the essay asks a question rather than awarding an answer.
+(() => {
+ const entry=document.body;
+ if(entry.dataset.essay!=='xiaomi-hackathon')return;
+ const plates=[...document.querySelectorAll('main .re-reading')];
+ if(!plates.length)return;
+ const quiet=matchMedia('(prefers-reduced-motion:reduce)');
+ let frame;
+ const clamp=(n)=>Math.min(1,Math.max(0,n));
+ function paint(){
+   frame=0;
+   if(quiet.matches||entry.classList.contains('text-only'))return;
+   for(let i=0;i<plates.length;i++){
+    const shape=plates[i],r=shape.getBoundingClientRect(),v=window.innerHeight;
+    if(r.top>v||r.bottom<0)continue;
+    const t=clamp((v-r.top)/(v*.63)); const p=t*t*(3-2*t);
+    shape.style.setProperty('--re-run',(0.25+.75*p).toFixed(3));
+    shape.style.setProperty('--re-veil',(.27+.73*p).toFixed(3));
+    shape.style.setProperty('--re-figure',(.17+.83*p).toFixed(3));
+    shape.style.setProperty('--re-separates',(23*(1-p)).toFixed(2)+'px');
+   }
+ }
+ const tick=()=>{if(!frame)frame=requestAnimationFrame(paint);};
+ addEventListener('scroll',tick,{passive:true});
+ addEventListener('resize',tick,{passive:true});
+ addEventListener('pageshow',tick);
+ quiet.addEventListener?.('change',tick);
+ tick();
+})();

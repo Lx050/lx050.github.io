@@ -162,3 +162,37 @@
   canvas.hidden=false;
   root.querySelector('.bamboo-steps').hidden=false;
 })();
+
+;
+// During a read, tone and tension change along the very same weave.
+(() => {
+  const root=document.body;
+  if(root.dataset.essay!=='zhumie-cheng-deng') return;
+  const paint=[...document.querySelectorAll('main .bm-reading')];
+  if(!paint.length) return;
+  const settle=matchMedia('(prefers-reduced-motion:reduce)');
+  let raf=0;
+  const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
+  function update(){
+    raf=0;
+    if(root.classList.contains('text-only')||settle.matches)return;
+    const height=window.innerHeight;
+    for(let i=0;i<paint.length;i++){
+      const plate=paint[i], r=plate.getBoundingClientRect();
+      if(r.top>height||r.bottom<0)continue;
+      const approach=clamp((height-r.top)/(height*.76));
+      const pace=approach*approach*(3-2*approach);
+      plate.style.setProperty('--bm-open',String(.31+.69*pace));
+      plate.style.setProperty('--bm-shift',((1-pace)*(i===0?32:i===3?14:22)).toFixed(2)+'px');
+      plate.style.setProperty('--bm-size',String(.92+.08*pace));
+      plate.style.setProperty('--bm-angle',((1-pace)*(i===1?-9:i===2?4:0)).toFixed(2)+'deg');
+      plate.style.setProperty('--bm-shine',String(.72+.28*pace));
+    }
+  }
+  const request=()=>{if(!raf)raf=requestAnimationFrame(update);};
+  addEventListener('scroll',request,{passive:true});
+  addEventListener('resize',request,{passive:true});
+  addEventListener('pageshow',request);
+  settle.addEventListener?.('change',request);
+  request();
+})();

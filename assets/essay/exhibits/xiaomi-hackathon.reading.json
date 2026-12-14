@@ -1,0 +1,98 @@
+{
+  "1": {
+    "place": "front",
+    "class": "re-reading",
+    "source": "re-view-01",
+    "width": 760,
+    "height": 280,
+    "layers": [
+      "re-trace",
+      "re-facet"
+    ],
+    "beam": null,
+    "caption": [
+      "茶歇",
+      "从四十八小时记起"
+    ]
+  },
+  "2": {
+    "place": "front",
+    "class": "re-reading",
+    "source": "re-view-02",
+    "width": 760,
+    "height": 280,
+    "layers": [
+      "re-trace",
+      "re-facet"
+    ],
+    "beam": null,
+    "caption": [
+      "四个人",
+      "三所学校"
+    ]
+  },
+  "3": {
+    "place": "front",
+    "class": "re-reading",
+    "source": "re-view-03",
+    "width": 760,
+    "height": 280,
+    "layers": [
+      "re-trace",
+      "re-facet"
+    ],
+    "beam": null,
+    "caption": [
+      "十个小时",
+      "是真需求，还是伪需求"
+    ]
+  },
+  "4": {
+    "place": "front",
+    "class": "re-reading",
+    "source": "re-view-04",
+    "width": 760,
+    "height": 280,
+    "layers": [
+      "re-trace",
+      "re-facet"
+    ],
+    "beam": null,
+    "caption": [
+      "火柴人",
+      "十七个点"
+    ]
+  },
+  "5": {
+    "place": "front",
+    "class": "re-reading",
+    "source": "re-view-05",
+    "width": 760,
+    "height": 280,
+    "layers": [
+      "re-trace",
+      "re-facet"
+    ],
+    "beam": null,
+    "caption": [
+      "幕布后头",
+      "一遍遍往地上倒"
+    ]
+  },
+  "6": {
+    "place": "end",
+    "class": "re-reading",
+    "source": "re-view-06",
+    "width": 760,
+    "height": 280,
+    "layers": [
+      "re-trace",
+      "re-facet"
+    ],
+    "beam": null,
+    "caption": [
+      "名单",
+      "电源插头，还在等一个回答。"
+    ]
+  }
+}

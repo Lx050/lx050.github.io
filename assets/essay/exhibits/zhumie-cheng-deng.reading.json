@@ -1,0 +1,54 @@
+{
+  "1": {
+    "place": "front",
+    "class": "bm-reading",
+    "source": "bm-01",
+    "width": 640,
+    "height": 392,
+    "layers": [
+      "bm-breath bm-reveal",
+      "bm-side"
+    ],
+    "beam": null,
+    "caption": []
+  },
+  "2": {
+    "place": "front",
+    "class": "bm-reading",
+    "source": "bm-02",
+    "width": 640,
+    "height": 392,
+    "layers": [
+      "bm-breath bm-reveal",
+      "bm-side"
+    ],
+    "beam": null,
+    "caption": []
+  },
+  "3": {
+    "place": "front",
+    "class": "bm-reading",
+    "source": "bm-03",
+    "width": 640,
+    "height": 392,
+    "layers": [
+      "bm-breath bm-reveal",
+      "bm-side"
+    ],
+    "beam": null,
+    "caption": []
+  },
+  "4": {
+    "place": "front",
+    "class": "bm-reading",
+    "source": "bm-04",
+    "width": 640,
+    "height": 392,
+    "layers": [
+      "bm-breath bm-reveal",
+      "bm-side"
+    ],
+    "beam": null,
+    "caption": []
+  }
+}

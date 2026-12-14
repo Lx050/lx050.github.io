@@ -23,3 +23,38 @@
 }
 .text-only .reme-threshold{display:none}
 @media print{.reme-threshold{display:none}}
+
+/* The old ranging demo remains. In the text, a separate cable is never interactive:
+   the reader keeps the choice of how the last gap is interpreted. */
+body[data-essay="xiaomi-hackathon"] .re-library { position:absolute; width:0; height:0; overflow:hidden; }
+body[data-essay="xiaomi-hackathon"] main .re-reading { display:none; }
+body[data-essay="xiaomi-hackathon"]:not(.text-only) .cover { background:linear-gradient(180deg,#e7ebe7,#e5e9e1); }
+body[data-essay="xiaomi-hackathon"]:not(.text-only) .cover > .wrap::after {
+ content:""; display:block; width:min(40vw,392px); height:27px; position:absolute; left:19px; bottom:1px; pointer-events:none;
+ opacity:.48; background:linear-gradient(90deg,#526b5e,#9b6e44 54%,transparent); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 392 27'%3E%3Cpath d='M1 21c78-1 122 8 209-7 40-7 71-9 118-6m24 1h37' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E"); mask-repeat:no-repeat; mask-size:100% 100%;
+}
+body[data-essay="xiaomi-hackathon"]:not(.text-only) main .re-reading {
+ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:center;
+ background:radial-gradient(ellipse 40% 90% at 42% 49%,#2d4e43,transparent),#16352f;
+ color:#ebdfc9; padding:clamp(11px,1.3vw,23px) clamp(13px,2vw,34px);
+ margin:0 auto clamp(27px,3.6vw,53px); width:100%;
+}
+body[data-essay="xiaomi-hackathon"] .re-reading svg { width:min(100%,580px); justify-self:center; max-height:214px; }
+body[data-essay="xiaomi-hackathon"] .re-reading figcaption { color:#d8d5c1; letter-spacing:.045em; font-size:14px; line-height:1.55; }
+body[data-essay="xiaomi-hackathon"] .re-reading figcaption span { display:block; }
+body[data-essay="xiaomi-hackathon"] .re-reading figcaption span:first-child { color:#f4cf9e; letter-spacing:.085em; font:400 clamp(17px,1.65vw,26px)/1.65 var(--type); }
+body[data-essay="xiaomi-hackathon"] .re-numeral { font-family:ui-monospace,monospace; fill:#ddc9a6; letter-spacing:.17em; }
+body[data-essay="xiaomi-hackathon"]:not(.text-only) #ch-6 .re-reading { margin:clamp(26px,4vw,66px) auto 0; }
+@media (prefers-reduced-motion:no-preference) {
+ body[data-essay="xiaomi-hackathon"] .re-reading .re-cable { clip-path:inset(0 calc((1 - var(--re-run,1)) * 86%) 0); }
+ body[data-essay="xiaomi-hackathon"] .re-reading .re-cut-bars { opacity:var(--re-veil,1); }
+ body[data-essay="xiaomi-hackathon"] .re-reading .re-privacy-pose { opacity:var(--re-figure,1); }
+ body[data-essay="xiaomi-hackathon"] .re-reading .re-last-plug { transform:translateX(var(--re-separates,0px)); }
+}
+@media(max-width:680px) {
+ body[data-essay="xiaomi-hackathon"]:not(.text-only) .cover > .wrap::after { display:none; }
+ body[data-essay="xiaomi-hackathon"]:not(.text-only) main .re-reading { grid-template-columns:1fr; gap:5px; padding:7px 10px 11px; }
+ body[data-essay="xiaomi-hackathon"] .re-reading figcaption { display:flex; justify-content:space-between; align-items:baseline; gap:4px; font-size:12px; }
+ body[data-essay="xiaomi-hackathon"] .re-reading figcaption span:first-child { font-size:15px; }
+}
+@media print { body[data-essay="xiaomi-hackathon"] main .re-reading { display:none !important; } }

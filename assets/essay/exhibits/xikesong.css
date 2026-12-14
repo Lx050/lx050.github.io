@@ -54,3 +54,46 @@
 }
 .text-only .xk-contact{display:none}
 @media print{.xk-contact{display:none}}
+
+/* A second strip on the real page. Exposure changes without pre-empting reading. */
+body[data-essay="xikesong"] .ck-library { position:absolute; width:0; height:0; overflow:hidden; }
+body[data-essay="xikesong"] main .ck-reel { display:none; }
+body[data-essay="xikesong"]:not(.text-only) .cover { background:radial-gradient(ellipse at 47% 92%,#272c33,transparent 57%),#151e28; }
+body[data-essay="xikesong"]:not(.text-only) .cover > .wrap::after {
+  position:absolute; content:""; height:8px; left:0; right:0; bottom:2px; pointer-events:none;
+  background:radial-gradient(ellipse at center,#c8b79a 49%,transparent 58%) left center/23px 7px repeat-x; opacity:.26;
+}
+body[data-essay="xikesong"]:not(.text-only) main .ck-reel {
+  position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:18px;
+  width:100%; padding:clamp(10px,1vw,18px) clamp(13px,2vw,34px); background:#15191d; color:#ebc6a1;
+  margin:2px auto clamp(32px,4vw,57px); box-shadow:inset 0 0 90px #090c12;
+  --ck-start:#955038;--ck-stop:#d29772;
+}
+body[data-essay="xikesong"] .ck-reel > svg { width:min(100%,530px); max-height:191px; justify-self:center; overflow:hidden; }
+body[data-essay="xikesong"] .ck-current { position:absolute; top:0; bottom:0; width:min(21%,190px); left:var(--ck-slide,0%); pointer-events:none; z-index:-1;
+  background:linear-gradient(to right,transparent,#b7805c28 39%,#ebb98c2a 61%,transparent);
+}
+body[data-essay="xikesong"] .ck-reel figcaption { font-size:14px; color:#dfc7ae; line-height:1.65; letter-spacing:.082em; white-space:nowrap; }
+body[data-essay="xikesong"] .ck-reel figcaption span { display:block; }
+body[data-essay="xikesong"] .ck-reel figcaption span:first-child { font:400 22px/1.6 var(--type); color:#ecc398; letter-spacing:.11em; }
+body[data-essay="xikesong"] .ck-mono { font-family:ui-monospace,monospace; fill:#d4b099; letter-spacing:.125em; }
+body[data-essay="xikesong"] .chapter:nth-child(2) .ck-reel { --ck-start:#586e7f; --ck-stop:#95bcbf; }
+body[data-essay="xikesong"] .chapter:nth-child(3) .ck-reel { --ck-start:#7a664e; --ck-stop:#d7b28b; }
+body[data-essay="xikesong"] .chapter:nth-child(4) .ck-reel { --ck-start:#685d57; --ck-stop:#e1a98b; }
+body[data-essay="xikesong"] .chapter:nth-child(5) .ck-reel { --ck-start:#89583e; --ck-stop:#d6b8a1; }
+body[data-essay="xikesong"] .ck-reel::after {
+  content:""; position:absolute; width:100%; height:2px; left:0; right:0; bottom:0;
+  background:linear-gradient(90deg,var(--ck-start),var(--ck-stop) 38%,#a58e7922);
+  transform-origin:left; transform:scaleX(var(--ck-progress,1));
+}
+@media (prefers-reduced-motion:no-preference) {
+ body[data-essay="xikesong"] .ck-reel > svg { clip-path:inset(0 calc((1 - var(--ck-reveal,1)) * 78%) 0 0); }
+ body[data-essay="xikesong"] .chapter[data-ck-lit="yes"] .ck-entry { animation:ck-expose-works .56s both calc(var(--n) * 32ms); }
+ @keyframes ck-expose-works { 0% {opacity:.12;} 100% {opacity:1;} }
+}
+@media(max-width:680px) {
+ body[data-essay="xikesong"]:not(.text-only) main .ck-reel { grid-template-columns:1fr; gap:9px; padding:6px 9px 10px; }
+ body[data-essay="xikesong"] .ck-reel figcaption { display:flex; justify-content:space-between; gap:1em; white-space:normal; align-items:baseline; font-size:12px; }
+ body[data-essay="xikesong"] .ck-reel figcaption span:first-child { flex:none; font-size:15px; }
+}
+@media print { body[data-essay="xikesong"] main .ck-reel { display:none !important; } }

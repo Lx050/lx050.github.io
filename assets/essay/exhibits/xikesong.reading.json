@@ -1,0 +1,82 @@
+{
+  "1": {
+    "place": "front",
+    "class": "ck-reel",
+    "source": "ck-01",
+    "width": 960,
+    "height": 321,
+    "layers": [
+      "ck-scan",
+      "ck-stage"
+    ],
+    "beam": "ck-current",
+    "caption": [
+      "签到",
+      "10 月 2 日"
+    ]
+  },
+  "2": {
+    "place": "front",
+    "class": "ck-reel",
+    "source": "ck-02",
+    "width": 960,
+    "height": 321,
+    "layers": [
+      "ck-scan",
+      "ck-stage"
+    ],
+    "beam": "ck-current",
+    "caption": [
+      "专线",
+      "谁把插头拔了"
+    ]
+  },
+  "3": {
+    "place": "front",
+    "class": "ck-reel",
+    "source": "ck-03",
+    "width": 960,
+    "height": 321,
+    "layers": [
+      "ck-scan",
+      "ck-stage"
+    ],
+    "beam": "ck-current",
+    "caption": [
+      "桌边",
+      "10 月 3 日凌晨"
+    ]
+  },
+  "4": {
+    "place": "front",
+    "class": "ck-reel",
+    "source": "ck-04",
+    "width": 960,
+    "height": 321,
+    "layers": [
+      "ck-scan",
+      "ck-stage"
+    ],
+    "beam": "ck-current",
+    "caption": [
+      "台前",
+      "四个赛道 · 二十四件作品"
+    ]
+  },
+  "5": {
+    "place": "front",
+    "class": "ck-reel",
+    "source": "ck-05",
+    "width": 960,
+    "height": 321,
+    "layers": [
+      "ck-scan",
+      "ck-stage"
+    ],
+    "beam": "ck-current",
+    "caption": [
+      "茄子",
+      "散场前"
+    ]
+  }
+}

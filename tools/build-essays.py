@@ -430,6 +430,49 @@ def exhibition(meta):
     return ' data-exhibit="yes"', '\n' + css, '<div class="essay-exhibit" id="visual-exhibit" tabindex="-1">\n' + body + '\n</div>', js
 
 
+
+def reading_plates(slug, n_chapters):
+    """Load typed, local reading-plate metadata. The renderer owns every HTML tag."""
+    p = ROOT / 'assets' / 'essay' / 'exhibits' / (slug + '.reading.json')
+    if not p.exists():
+        return {}
+    plates = json.loads(p.read_text(encoding='utf-8'))
+    if not isinstance(plates, dict):
+        raise ValueError(f'{p}: reading plates must be keyed by chapter')
+    for key, plate in plates.items():
+        if not re.fullmatch(r'[1-9][0-9]*', key) or not 1 <= int(key) <= n_chapters:
+            raise ValueError(f'{p}: invalid chapter {key!r}')
+        allowed = {'place', 'class', 'source', 'width', 'height', 'layers', 'beam', 'caption'}
+        if not isinstance(plate, dict) or set(plate) != allowed:
+            raise ValueError(f'{p}: unexpected fields for chapter {key}')
+        def token(s):
+            return isinstance(s, str) and re.fullmatch(r'[a-z][a-z0-9-]{0,47}', s)
+        def length(v):
+            return type(v) is int and 100 <= v <= 2400
+        if (plate['place'] not in ('front', 'end') or not token(plate['class'])
+            or not token(plate['source']) or not length(plate['width']) or not length(plate['height'])
+            or not isinstance(plate['layers'], list) or len(plate['layers']) != 2
+            or not all(isinstance(g, str) and all(token(n) for n in g.split(' ')) for g in plate['layers'])
+            or (plate['beam'] is not None and not token(plate['beam']))
+            or not isinstance(plate['caption'], list) or len(plate['caption']) not in (0, 2)
+            or not all(isinstance(c, str) and len(c) <= 72 for c in plate['caption'])):
+            raise ValueError(f'{p}: invalid reading plate for chapter {key}')
+    return {int(k): v for k, v in plates.items()}
+
+
+def reading_plate(chapter, plate):
+    if not plate:
+        return ''
+    e = html.escape
+    beam = f'<i class="{plate["beam"]}" aria-hidden="true"></i>' if plate['beam'] else ''
+    group, inner = plate['layers']
+    caption = ('<figcaption aria-hidden="true">' + ''.join(f'<span>{e(c)}</span>' for c in plate['caption'])
+               + '</figcaption>') if plate['caption'] else ''
+    return (f'<figure class="{plate["class"]}" aria-hidden="true" data-visual="{chapter:02d}">{beam}'
+            f'<svg viewBox="0 0 {plate["width"]} {plate["height"]}" role="presentation" focusable="false">'
+            f'<g class="{group}"><g class="{inner}"><use href="#{plate["source"]}"/></g></g></svg>{caption}</figure>')
+
+
 def themed(meta, chs, no, prev, nxt):
     e = html.escape
     theme = meta['theme']
@@ -450,21 +493,26 @@ def themed(meta, chs, no, prev, nxt):
     toc = ''.join(f'<li><a href="#ch-{i}"><b>{e(c["title"])}</b><span>{e(c["hint"] or c["date"])}</span></a></li>' for i, c in enumerate(chs, 1))
     tabs = ''.join(f'<a href="#ch-{i}"><small>{i:02d}</small><b>{e(c["title"])}</b></a>' for i, c in enumerate(chs, 1))
     body = []
+    plates = reading_plates(meta["id"], len(chs))
     for i, c in enumerate(chs, 1):
         scene = c['scene'] or theme
         hint = f'<span class="chapter-hint" aria-hidden="true">{e(c["hint"])}</span>' if c['hint'] else ''
         date = f'<span class="chapter-date">{e(c["date"])}</span>' if c['date'] else '<span class="chapter-date"></span>'
         flow = chapter_flow(c, i)
         layout = 'illustrated' if c['asides'] and meta['group'] in ('photo', 'event') else 'column'
+        plate = plates.get(i, {})
+        markup = reading_plate(i, plate)
+        first_art = chr(10) + '    ' + markup if plate.get('place') == 'front' else ''
+        last_art = '    ' + markup + chr(10) if plate.get('place') == 'end' else ''
         body.append(f'''<section class="chapter" id="ch-{i}" data-scene="{scene}" data-layout="{layout}" tabindex="-1" aria-labelledby="ch-{i}-t">
   <div class="wrap">
-    <header class="chapter-heading"><span class="chapter-number" aria-hidden="true">{i:02d}</span>{date}{hint}<h2 class="chapter-title" id="ch-{i}-t">{e(c["title"])}</h2></header>
+    <header class="chapter-heading"><span class="chapter-number" aria-hidden="true">{i:02d}</span>{date}{hint}<h2 class="chapter-title" id="ch-{i}-t">{e(c["title"])}</h2></header>{first_art}
     <div class="chapter-grid">
       <div class="chapter-prose">
 {flow}
       </div>
     </div>
-  </div>
+{last_art}  </div>
 </section>''')
     pager = []
     if prev:
