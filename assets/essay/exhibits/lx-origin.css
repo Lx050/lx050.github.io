@@ -45,3 +45,51 @@
  .exhibit-lx .lx-reading a { gap:.2em; }
 }
 @media print { .exhibit-lx { display:none; } }
+
+/* Chapter-bound continuation. These figures live in the margin of the prose, never above a glyph. */
+.weft-tape,.weft-bridge[hidden]{display:none!important}
+.weft-bridge{position:fixed;pointer-events:none;inset:0;isolation:isolate;z-index:10;overflow:hidden}
+.weft-bridge svg{width:100%;height:100%;overflow:hidden}
+.narrative-weft{position:relative;color:#7d7869;align-self:start;inline-size:min(100%,565px);margin:0 0 1.35rem;border-radius:1px;contain:layout paint;background:radial-gradient(ellipse 75% 87% at 55% 67%,#ded8c359,transparent 81%),repeating-linear-gradient(112deg,transparent 4px,#806b4711 5px,transparent 6px,transparent 10px);box-shadow:inset 0 -.5px 0 #83786140;}
+[data-scene="dusk"] .narrative-weft,[data-scene="ink"] .narrative-weft,[data-scene="night"] .narrative-weft{
+ color:#e6ca94;background:radial-gradient(ellipse 70% 80% at 51% 46%,#5364623f,transparent 90%),repeating-linear-gradient(122deg,transparent 5px,#dedcbe12 6px,transparent 7px,transparent 12px);box-shadow:inset 0 -.5px 0 #e2d5ac36;
+}
+.narrative-weft svg{width:100%;aspect-ratio:450 / 270;overflow:hidden;pointer-events:none}
+.narrative-weft .weft-axis{opacity:.43}.narrative-weft .weft-border{opacity:.54}
+.narrative-weft .weft-warm{opacity:.37}
+.narrative-weft .weft-fallback{opacity:.73}
+.narrative-weft .weft-motion{display:none}
+.has-weft .narrative-weft:not(.weft-panel) .weft-fallback{display:none}
+.has-weft .narrative-weft .weft-motion{display:block}
+.narrative-weft .weft-thread{stroke-width:1.26;stroke-linecap:round;stroke-linejoin:round}
+.narrative-weft .weft-reflect{stroke-width:2;opacity:.53;filter:var(--weft-blend)}
+.narrative-weft .weft-anchor{opacity:.76}
+.narrative-weft .weft-rings{stroke:currentColor;stroke-width:1;transform-origin:225px 188px;opacity:.48}
+.narrative-weft .weft-cut{opacity:.57;stroke-width:1.1}
+.narrative-weft .weft-outline{stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.narrative-weft .weft-stain{opacity:.24}
+.narrative-weft .weft-mesh path{vector-effect:non-scaling-stroke;stroke-width:1.04;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.narrative-weft .weft-mesh path:nth-child(4n){stroke-width:1.33}
+.has-weft .cover .ink-art{opacity:var(--at-opening,1)}
+.text-only :is(.narrative-weft,.weft-bridge){display:none!important}
+@media(min-width:921px){
+ .chapter .chapter-prose{position:relative}
+ .narrative-weft{inline-size:clamp(200px,23vw,370px);margin-top:1.18rem;margin-bottom:1.8rem;grid-column:1/-1;}
+}
+@media(max-width:920px){
+ .narrative-weft{margin-top:1rem;margin-bottom:1.2rem;inline-size:min(96%,540px)}
+}
+@media(prefers-reduced-motion:reduce),print{
+ .weft-bridge{display:none!important}
+}
+@media print{.narrative-weft{display:none}}
+.narrative-weft.weft-dew{background:radial-gradient(ellipse 82% 101% at 53% 69%,#c7bc996e,transparent 92%),radial-gradient(ellipse at 21% 40%,#eef9e62e,transparent 71%);box-shadow:none}
+[data-scene="dusk"] .narrative-weft.weft-dew,[data-scene="night"] .narrative-weft.weft-dew{background:radial-gradient(ellipse 73% 85% at 72% 73%,#47706940,transparent 89%),radial-gradient(ellipse 81% 82% at 26% 38%,#75718a30,transparent 84%)}
+.narrative-weft.weft-ribbon{background:radial-gradient(ellipse at 49% 44%,#d3d1b638,transparent 89%),repeating-linear-gradient(132deg,transparent 3px,#624b2e15 4px,transparent 5px,transparent 13px);box-shadow:inset 0 -.5px 0 #83786135}
+[data-scene="ink"] .narrative-weft.weft-ribbon,[data-scene="night"] .narrative-weft.weft-ribbon{background:radial-gradient(ellipse at 49% 44%,#66848c26,transparent 88%),repeating-linear-gradient(132deg,transparent 5px,#c2d2d41a 6px,transparent 7px,transparent 13px)}
+.narrative-weft.weft-dew .weft-border{opacity:.29}
+.narrative-weft .weft-structure{stroke:var(--weft-grad);fill:none;stroke-width:1.07;stroke-linecap:round}
+.narrative-weft .weft-pool{fill:var(--weft-halo)}
+.narrative-weft .weft-drop{fill:var(--weft-grad);stroke-width:.8}
+.narrative-weft .weft-reflect{stroke-width:3;opacity:.62}
+.narrative-weft .weft-thread{stroke-width:1.62}
