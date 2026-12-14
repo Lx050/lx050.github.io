@@ -42,8 +42,20 @@ body[data-essay="hongmei-yingxin"] .cover-title .acc { color:#982c22; }
  .mei-shore { padding-block:10px; }
 }
 
-/* 四章的水路：段落之间是渡口，整个正文仍完全是普通文本。 */
+
+/* A moving ink-and-paper plate runs under the real letterforms. Chapter
+   backgrounds at level 0, the plate at 1, original text and figure at 2. */
 body[data-essay="hongmei-yingxin"] main { position:relative; isolation:isolate; }
+body.mei-is-morphing:not(.text-only) .chapter .wrap { position:relative; z-index:2; }
+body.mei-is-morphing:not(.text-only) #ch-3 .panel-art { position:relative; background:transparent; }
+body.mei-is-morphing:not(.text-only) .chapter-prose {
+  color:#201713;
+  text-shadow:0 0 1.2px #fffafa42;
+}
+body.mei-is-morphing:not(.text-only) #ch-4 .chapter-prose {
+  color:#fff3e1;
+  text-shadow:0 0 1px #1b11140a;
+}
 :where(body[data-essay="hongmei-yingxin"]:not(.text-only)) #ch-4 {
   --bg:#292632;
   position:relative;
@@ -70,67 +82,63 @@ body[data-essay="hongmei-yingxin"] main { position:relative; isolation:isolate; 
   --rule:#cfcdc64b;
   color-scheme:dark;
 }
-:where(body[data-essay="hongmei-yingxin"]:not(.text-only)) .chapter-nav { box-shadow:0 2px 7px #241d160a; }
-
-/* Deliberate gaps, with the same measured lanes on either bank of the column. */
-body.mei-is-drifting:not(.text-only) main .pass-text p + p { margin-top:clamp(54px,4.4vw,65px); }
-body.mei-is-drifting:not(.text-only) #ch-4 .pass-text { padding-bottom:28px; }
-body.mei-is-drifting:not(.text-only) #ch-4::after { margin-top:0; }
-body.mei-is-drifting:not(.text-only) .chapter .chapter-heading { z-index:2; }
-@media (max-width:780px) {
-  body.mei-is-drifting:not(.text-only) .chapter .wrap {
-    width:min(calc(100% - clamp(72px,19vw,128px)),640px);
-  }
-  body.mei-is-drifting:not(.text-only) #ch-3 .panel { margin-bottom:2.2em; }
-  body.mei-is-drifting:not(.text-only) #ch-4 .pass-text p:last-child { text-align:start; }
-}
-@media (max-width:345px) {
-  body.mei-is-drifting:not(.text-only) .chapter .wrap { width:calc(100% - 63px); }
+body[data-essay="hongmei-yingxin"] .chapter-nav { transition:none; }
+body[data-essay="hongmei-yingxin"] .chapter-nav [aria-current="location"] { transition:none; }
+body[data-essay="hongmei-yingxin"] .chapter-nav { box-shadow:0 2px 7px #241d160a; }
+@media screen {
+  body.mei-is-morphing:not(.text-only) #ch-4::after { height:clamp(246px,40vw,500px); margin-top:35px; }
+  body.mei-is-morphing:not(.text-only) .essay-end { min-height:calc(69svh - 22px); }
 }
 .mei-journey {
-  pointer-events:none;
-  position:absolute;
-  z-index:1;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  user-select:none;
+  position:absolute; z-index:1; inset:0; width:100%; height:100%;
+  display:block; overflow:hidden; user-select:none; pointer-events:none;
 }
-.mei-journey-mask { mask-type:luminance; }
-.mei-route-thread { stroke:url(#mei-tide-ink); opacity:.62; }
-.mei-route-grain { stroke:url(#mei-tide-ink); opacity:.31; transform:translateX(1.65px); }
+.mei-journey[data-phase="hidden"] { visibility:hidden; }
+.mei-morph-silhouette { opacity:.62; }
+.mei-morph-wash { --wash-stroke:#9b6455; }
+.mei-wash-edge { opacity:.24; }
+.mei-wash-thread { stroke:var(--wash-stroke); opacity:.40; stroke-width:.87; stroke-dasharray:1 2 4 3 18 6 1 3 6 1 1 2 7 8; }
+.mei-morph-seam path { stroke:#8a7960; stroke-width:.69; opacity:.37; stroke-dasharray:5 3 1 4 2 6 5 1 12 12 6 4 7; }
+.mei-morph-seam path:nth-child(2) { stroke:#a35d50; opacity:.58; stroke-dasharray:17 11 5 2 1 3 4 3 26 4 10 9 4 3; }
+.mei-morph-seam path:nth-child(3) { stroke:#b6997b; opacity:.53; stroke-dasharray:4 5 3 8 22 3 6 1 10 12 8; }
+.mei-morph-bristles { fill:none; stroke:#604a41; stroke-width:.35; opacity:.19; }
+.mei-morph-fibre { opacity:.84; }
+.mei-morph-contour { fill:none; stroke:#906252; stroke-linejoin:round; stroke-width:1.34; opacity:.67; }
+.mei-morph-stitches { fill:none; stroke:#fff4d9; stroke-width:.85; opacity:.81; }
+.mei-morph-mend { fill:none; stroke:#f9d29b; stroke-width:1.35; stroke-linecap:round; }
+.mei-morph-double path { stroke:#895346; stroke-width:1.17; opacity:.66; }
+.mei-morph-double path:nth-child(2n) { stroke:#4e6e61; stroke-width:.96; opacity:.62; }
+.mei-morph-petal { fill:#ad5144; stroke:#e39d70; stroke-width:.7; }
+.mei-grain-0,.mei-grain-2 { fill:#ba7657; }
+.mei-grain-1,.mei-grain-4 { fill:#8b6f58; }
+.mei-grain-3 { fill:#f9dbad; }
+.mei-journey[data-paper-scene="deep"] .mei-morph-contour { stroke:#b2827a; opacity:.69; }
+.mei-journey[data-paper-scene="deep"] .mei-morph-stitches,
+.mei-journey[data-paper-scene="deep"] .mei-morph-mend { stroke:#d4ae8c; opacity:.55; }
+.mei-journey[data-paper-scene="deep"] .mei-morph-seam path,
+.mei-journey[data-paper-scene="deep"] .mei-wash-thread { stroke:#d0ae8c; }
+.mei-journey[data-paper-scene="deep"] .mei-morph-double path { stroke:#c69a89; }
+.mei-journey[data-paper-scene="deep"] .mei-morph-double path:nth-child(2n) { stroke:#99a69a; }
+.mei-journey[data-paper-scene="deep"] .mei-grain-0,
+.mei-journey[data-paper-scene="deep"] .mei-grain-2 { fill:#bb8a7e; }
+.mei-journey[data-paper-scene="deep"] .mei-grain-1,
+.mei-journey[data-paper-scene="deep"] .mei-grain-4 { fill:#b29e8a; }
 .mei-journey-boat { stroke-width:1.6; }
-.mei-journey-wake { stroke:#877b61; opacity:.66; }
+.mei-journey-wake { stroke:#f9d6a8; opacity:.72; }
 .mei-journey-ripples { stroke:#ffdab1; opacity:0; }
 .mei-journey[data-phase="river"] .mei-journey-echo { opacity:.43; }
-.mei-journey[data-phase="river"] .mei-journey-wake { stroke:#f9d6a8; opacity:.77; }
+.mei-journey-ripples path:nth-child(2) { opacity:.83; }
+.mei-journey-ripples path:nth-child(3) { opacity:.59; }
 .mei-journey[data-phase="hidden"] .mei-journey-boat,
 .mei-journey[data-phase="arrived"] .mei-journey-boat { visibility:hidden; }
 .text-only .mei-journey { display:none; }
-@media (prefers-reduced-motion:reduce) {
- .mei-journey { display:none; }
-}
+@media (prefers-reduced-motion:reduce) { .mei-journey { display:none; } }
 
 @media print {
- .mei-journey { display:none !important; }
- :where(body[data-essay="hongmei-yingxin"]) #ch-4::after { content:none; }
- :where(body[data-essay="hongmei-yingxin"]:not(.text-only)) #ch-4 .pass-text p:last-child { color:#1e1c19; }
- body.mei-is-drifting:not(.text-only) main .pass-text p + p { margin-top:1.1em; }
+  .mei-journey { display:none !important; }
+  :where(body[data-essay="hongmei-yingxin"]) #ch-4::after { content:none; }
+  :where(body[data-essay="hongmei-yingxin"]:not(.text-only)) #ch-4 .pass-text p:last-child { color:#1e1c19; }
 }
-@media screen {
- body.mei-is-drifting:not(.text-only) #ch-4::after { height:clamp(246px,40vw,500px); }
- body.mei-is-drifting:not(.text-only) .essay-end { min-height:calc(69svh - 22px); }
-}
-.mei-route-thread { opacity:.47; }
-.mei-route-grain { opacity:.28; }
-.mei-journey-ripples path:nth-child(2) { opacity:.83; }
-.mei-journey-ripples path:nth-child(3) { opacity:.59; }
-
-/* Reader chrome must retain its palette even while variable colors interpolate. */
-body[data-essay="hongmei-yingxin"] .chapter-nav { transition:none; }
-body[data-essay="hongmei-yingxin"] .chapter-nav [aria-current="location"] { transition:none; }
 @media screen {
  :where(body[data-essay="hongmei-yingxin"]:not(.text-only)) .chapter:is(#ch-1,#ch-2,#ch-3) .chapter-title::after {
    content:""; position:absolute; display:none; left:0; top:calc(100% + 11px); width:45px; height:28px; pointer-events:none;
@@ -145,6 +153,34 @@ body[data-essay="hongmei-yingxin"] .chapter-nav [aria-current="location"] { tran
  :where(body[data-essay="hongmei-yingxin"]:not(.text-only)) #ch-3 .chapter-title::after {
    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='28'%3E%3Cpath d='M23 9c3-5 0-7-4-7-3-4-9-1-10 1-2 3 4 10 9 11 2 0 4-3 5-5z' fill='%23a83b32'/%3E%3Cpath d='M18 11q-5-4-6-7m8 5-3-7' stroke='%23e39b7d' stroke-width='.7' fill='none'/%3E%3Cpath d='M26 20q1-4 7-5 1 4-7 6z' fill='%23b44739' opacity='.65'/%3E%3C/svg%3E");
  }
- body[data-essay="hongmei-yingxin"]:not(.mei-is-drifting):not(.text-only) .chapter:is(#ch-1,#ch-2,#ch-3) .chapter-title::after { display:block; }
- body[data-essay="hongmei-yingxin"]:not(.mei-is-drifting):not(.text-only) .chapter:is(#ch-1,#ch-2,#ch-3) .chapter-hint { margin-bottom:27px; }
+ body[data-essay="hongmei-yingxin"]:not(.mei-is-morphing):not(.text-only) .chapter:is(#ch-1,#ch-2,#ch-3) .chapter-title::after { display:block; }
+ body[data-essay="hongmei-yingxin"]:not(.mei-is-morphing):not(.text-only) .chapter:is(#ch-1,#ch-2,#ch-3) .chapter-hint { margin-bottom:27px; }
 }
+@media (max-width:430px) {
+ body.mei-is-morphing:not(.text-only) #ch-4 .pass-text p:last-child { text-align:start; text-wrap:pretty; }
+}
+.mei-morph-double path { fill:#725348; fill-opacity:.13; stroke-width:1.44; }
+.mei-morph-double path:nth-child(2n) { fill:none; }
+.mei-journey[data-paper-scene="deep"] .mei-morph-double path:nth-child(3) { fill:#446b60; fill-opacity:.19; stroke:#a2ada3; }
+/* The night ink has its own lowering of the paper highlights; no white
+   crease, grit or gold fleck is allowed to rival the actual letterforms. */
+.mei-journey[data-paper-scene="deep"] .mei-morph-contour { stroke:#886c6c; opacity:.73; }
+.mei-journey[data-paper-scene="deep"] .mei-morph-stitches,
+.mei-journey[data-paper-scene="deep"] .mei-morph-mend { stroke:#857977; opacity:.62; }
+.mei-journey[data-paper-scene="deep"] .mei-morph-fibre { opacity:.23; }
+.mei-journey[data-paper-scene="deep"] .mei-morph-seam path,
+.mei-journey[data-paper-scene="deep"] .mei-wash-thread { stroke:#847365; }
+.mei-journey[data-paper-scene="deep"] .mei-morph-double path,
+.mei-journey[data-paper-scene="deep"] .mei-morph-double path:nth-child(2n),
+.mei-journey[data-paper-scene="deep"] .mei-morph-double path:nth-child(3) { stroke:#898081; opacity:.6; }
+.mei-journey[data-paper-scene="deep"] .mei-grain-0,
+.mei-journey[data-paper-scene="deep"] .mei-grain-2 { fill:#918074; }
+.mei-journey[data-paper-scene="deep"] .mei-grain-1,
+.mei-journey[data-paper-scene="deep"] .mei-grain-4 { fill:#947f72; }
+.mei-journey[data-paper-scene="deep"] .mei-grain-3 { fill:#9d8776; }
+/* Keep the stained paper warm, but reserve the deepest ink for the prose. */
+body.mei-is-morphing:not(.text-only) .chapter:not(#ch-4) .chapter-prose { color:#120e0c; }
+.mei-journey[data-paper-scene="day"] .mei-morph-contour,
+.mei-journey[data-paper-scene="plum"] .mei-morph-contour { stroke:#9d7461; opacity:.56; }
+.mei-journey[data-paper-scene="day"] .mei-morph-bristles,
+.mei-journey[data-paper-scene="plum"] .mei-morph-bristles { stroke:#806756; opacity:.16; }
