@@ -123,3 +123,27 @@ body[data-essay="deng-xia"].text-only .dx-night {display:none;}
     width:68%; justify-self:center; align-self:center;
   }
 }
+
+/* The same lit edge of the cover is carried into its recorded photographs.
+   Nothing is painted over the live text; the travelling glint occupies the gutter. */
+.dx-afterlight{position:fixed;top:0;left:0;width:200px;height:168px;display:block;z-index:12;overflow:visible;pointer-events:none;transform-origin:0 0;transform-box:border-box;contain:layout style;mix-blend-mode:screen}
+.dx-afterlight[hidden],body.text-only .dx-afterlight{display:none}
+.dx-tails,.dx-ribs,.dx-trinity,.dx-afterlight .cool,.dx-filament{opacity:0}
+body[data-essay="deng-xia"]:not(.text-only) #ch-5{isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 36% 57%,#25394b 0,transparent 55%),#0c1522;}
+body[data-essay="deng-xia"]:not(.text-only) #ch-5 .chapter-prose{position:relative}
+body[data-essay="deng-xia"]:not(.text-only) #ch-5 .chapter-prose::before{
+  content:"";pointer-events:none;position:absolute;z-index:0;inset:-20px -22px -43px;
+  background:radial-gradient(ellipse at 75% 74%,#6f9dae28,transparent 47%),
+    url("deng-xia-asterism.svg") center/100% auto repeat-y;
+  opacity:var(--dx-heavens,.79);mask-image:linear-gradient(transparent,#000 19%,#000 90%,transparent)
+}
+body[data-essay="deng-xia"]:not(.text-only) #ch-5 .pass{position:relative}
+body[data-essay="deng-xia"]:not(.text-only) #ch-5 .pass-text p:last-child{
+  padding-block:clamp(18px,2.5vw,32px) 40px;
+  margin-top:clamp(29px,4.5vw,65px);
+  border-top:1px solid #d2b58168;
+  position:relative;text-wrap:pretty;
+  text-shadow:0 1px 9px #070f17ca;
+}
+@media print{.dx-afterlight,body[data-essay="deng-xia"] #ch-5 .chapter-prose::before{display:none}}

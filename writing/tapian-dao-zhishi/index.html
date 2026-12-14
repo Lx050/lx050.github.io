@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="../../assets/essay/text-font.css?v=b6ad746a">
 <link rel="stylesheet" href="../../assets/essay/essay.css?v=ff51a957">
 <link rel="stylesheet" href="../../assets/essay/exhibits/exhibit-base.css?v=7ad07500">
-<link rel="stylesheet" href="../../assets/essay/exhibits/tapian-dao-zhishi.css?v=67b811f2">
+<link rel="stylesheet" href="../../assets/essay/exhibits/tapian-dao-zhishi.css?v=198bdce4">
 </head>
 <body data-scene="stone" data-edition="event" data-essay="tapian-dao-zhishi" data-exhibit="yes">
 <!-- 由 tools/build-essays.py 从 content/essays/tapian-dao-zhishi.md 生成，请改源文件 -->
@@ -168,6 +168,34 @@
     </a>
   </div>
 </section>
+<svg id="tp-trace" class="tp-trace" width="180" height="150" viewBox="-90 -75 180 150" aria-hidden="true" focusable="false" hidden>
+  <defs>
+    <linearGradient id="tp-puncture-stock" x1="0%" y1="10%" x2="82%" y2="100%">
+      <stop stop-color="#e8d5a9" stop-opacity=".97"/><stop offset="1" stop-color="#ad8e63" stop-opacity=".84"/>
+    </linearGradient>
+    <linearGradient id="tp-carbon-stock" x1="4%" y1="15%" x2="100%" y2="90%">
+      <stop stop-color="#655a40"/><stop offset=".37" stop-color="#252824"/><stop offset=".8" stop-color="#333228"/><stop offset="1" stop-color="#83714e"/>
+    </linearGradient>
+  </defs>
+  <g class="tp-dust" fill="currentColor">
+    <circle cx="-34" cy="12" r="1.3"/><circle cx="-23" cy="-18" r=".9"/><circle cx="31" cy="-12" r="1.4"/>
+    <circle cx="19" cy="17" r="1.4"/><circle cx="36" cy="18" r="1.1"/><circle cx="-21" cy="14" r=".7"/>
+    <circle cx="-39" cy="-7" r=".8"/><circle cx="-27" cy="-7" r="1.1"/>
+  </g>
+  <g class="tp-record-lines" fill="none" stroke-linecap="round">
+    <path d="M-58 -8L-39-7 -33-13 -22-10 9-15 32-13 58-13" stroke="currentColor" opacity=".44" stroke-width=".9"/>
+    <path d="M-50 6l19 1 10-3 26 1 22-2 30 1M-30 12l10 1 18-3 16 .8 37-1" stroke="currentColor" opacity=".72" stroke-width=".8"/>
+  </g>
+  <ellipse class="tp-carbon-shadow" rx="30" ry="22" fill="#1f2720" opacity=".12"/>
+  <path class="tp-token-under" d="M-8-9L6-10 10-5 9 7 5 9 -8 8 -10 3 -10-4Z" fill="url(#tp-puncture-stock)" stroke="#a38966" stroke-width=".7"/>
+  <path class="tp-token-surface" d="M-8-9L6-10 10-5 9 7 5 9 -8 8 -10 3 -10-4Z" fill="url(#tp-carbon-stock)"/>
+  <g class="tp-stamp-ghost" fill="none" stroke="#a24632" stroke-linejoin="round">
+    <path d="M-11-10L10-11 11 10 -10 11Z" fill="#be5b401b" stroke-width=".7"/>
+    <path d="M-8-7L7-8 8 7 -7 8ZM-5 0l4-3 6 .1m-4-3 .1 11M-3 3l7-1" stroke-width=".68"/>
+  </g>
+  <path class="tp-letter-edge" d="M-7 0l4-1 4 .1 6 -2 M-4 -6l1 3v1l-.8 4m4-7 1 5-1 6m-5-1 10-1" fill="none" stroke="#f4e6bc" stroke-width=".8" stroke-linecap="round" opacity=".74"/>
+  <path class="tp-seam" d="M-5-6L-3-2 -4 0 0 3 3 4 5 8M0 3l2-1 4 1" fill="none" stroke="#ecdaba" stroke-width=".73" opacity=".84"/>
+</svg>
 </div>
 
 <nav class="chapter-nav" data-scene="stone" aria-label="章节">
@@ -244,6 +272,6 @@
   </div>
 </footer>
 <script src="../../assets/essay/essay.js?v=4d715614" defer></script>
-<script src="../../assets/essay/exhibits/tapian-dao-zhishi.js?v=a1cdee0b" defer></script>
+<script src="../../assets/essay/exhibits/tapian-dao-zhishi.js?v=db176dd2" defer></script>
 </body>
 </html>

@@ -104,3 +104,21 @@ body[data-essay="tapian-dao-zhishi"].text-only .tp-proof {display:none;}
   }
   body[data-essay="tapian-dao-zhishi"]:not(.text-only) main #ch-5 .pass-text p:last-child {color:#f2d8aa;}
 }
+
+/* 从这页纸到台下。白文是证据，朱是存档，不让装饰盖住正文。 */
+.tp-trace{position:fixed;top:0;left:0;width:180px;height:150px;display:block;z-index:12;overflow:visible;pointer-events:none;transform-origin:0 0;transform-box:border-box;contain:style layout}
+.tp-trace[hidden],body.text-only .tp-trace{display:none}
+.tp-proof .tp-impression{touch-action:pan-y}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) main #ch-2 .pass-text p{--witness:#b07057;}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) main #ch-3 .chapter-prose{position:relative}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) main #ch-3 .chapter-prose::before{
+ content:"";position:absolute;top:0;bottom:0;left:-10px;width:1px;pointer-events:none;
+ background:linear-gradient(transparent 1%,#713e293f 24% 79%,transparent 97%);opacity:var(--tp-evidence,.66)
+}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) main #ch-4 .pass-text:first-child p:first-child{
+ border-bottom:1px dotted #7d3d2f77;padding-block-end:.56em
+}
+body[data-essay="tapian-dao-zhishi"]:not(.text-only) main #ch-5 .pass:last-child .pass-text p:last-child{
+ position:relative;padding-block-start:clamp(14px,2vw,26px);border-top:1px solid #dbbd877c
+}
+@media print{.tp-trace{display:none}}
