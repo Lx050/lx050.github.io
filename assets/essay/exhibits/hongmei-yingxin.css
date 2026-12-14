@@ -41,3 +41,110 @@ body[data-essay="hongmei-yingxin"] .cover-title .acc { color:#982c22; }
  body[data-essay="hongmei-yingxin"]:not(.text-only) > .cover > .wrap { padding-bottom:0; }
  .mei-shore { padding-block:10px; }
 }
+
+/* 四章的水路：段落之间是渡口，整个正文仍完全是普通文本。 */
+body[data-essay="hongmei-yingxin"] main { position:relative; isolation:isolate; }
+:where(body[data-essay="hongmei-yingxin"]:not(.text-only)) #ch-4 {
+  --bg:#292632;
+  position:relative;
+  padding-bottom:0;
+}
+:where(body[data-essay="hongmei-yingxin"]:not(.text-only)) #ch-4 .pass-text p:last-child {
+  color:#f5ddba;
+  letter-spacing:.09em;
+}
+:where(body[data-essay="hongmei-yingxin"]:not(.text-only)) #ch-4::after {
+  content:"";
+  display:block;
+  margin-top:18px;
+  min-height:200px;
+  height:clamp(205px,34vw,450px);
+  background:#292632 url("hongmei-river.webp") center center/cover no-repeat;
+}
+:where(body[data-essay="hongmei-yingxin"]:not(.text-only)) .essay-end {
+  --bg:#24373a;
+  --ink:#f0e1c6;
+  --ink-2:#e4d6bf;
+  --soft:#c9c5af;
+  --accent:#f5c893;
+  --rule:#cfcdc64b;
+  color-scheme:dark;
+}
+:where(body[data-essay="hongmei-yingxin"]:not(.text-only)) .chapter-nav { box-shadow:0 2px 7px #241d160a; }
+
+/* Deliberate gaps, with the same measured lanes on either bank of the column. */
+body.mei-is-drifting:not(.text-only) main .pass-text p + p { margin-top:clamp(54px,4.4vw,65px); }
+body.mei-is-drifting:not(.text-only) #ch-4 .pass-text { padding-bottom:28px; }
+body.mei-is-drifting:not(.text-only) #ch-4::after { margin-top:0; }
+body.mei-is-drifting:not(.text-only) .chapter .chapter-heading { z-index:2; }
+@media (max-width:780px) {
+  body.mei-is-drifting:not(.text-only) .chapter .wrap {
+    width:min(calc(100% - clamp(72px,19vw,128px)),640px);
+  }
+  body.mei-is-drifting:not(.text-only) #ch-3 .panel { margin-bottom:2.2em; }
+  body.mei-is-drifting:not(.text-only) #ch-4 .pass-text p:last-child { text-align:start; }
+}
+@media (max-width:345px) {
+  body.mei-is-drifting:not(.text-only) .chapter .wrap { width:calc(100% - 63px); }
+}
+.mei-journey {
+  pointer-events:none;
+  position:absolute;
+  z-index:1;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  user-select:none;
+}
+.mei-journey-mask { mask-type:luminance; }
+.mei-route-thread { stroke:url(#mei-tide-ink); opacity:.62; }
+.mei-route-grain { stroke:url(#mei-tide-ink); opacity:.31; transform:translateX(1.65px); }
+.mei-journey-boat { stroke-width:1.6; }
+.mei-journey-wake { stroke:#877b61; opacity:.66; }
+.mei-journey-ripples { stroke:#ffdab1; opacity:0; }
+.mei-journey[data-phase="river"] .mei-journey-echo { opacity:.43; }
+.mei-journey[data-phase="river"] .mei-journey-wake { stroke:#f9d6a8; opacity:.77; }
+.mei-journey[data-phase="hidden"] .mei-journey-boat,
+.mei-journey[data-phase="arrived"] .mei-journey-boat { visibility:hidden; }
+.text-only .mei-journey { display:none; }
+@media (prefers-reduced-motion:reduce) {
+ .mei-journey { display:none; }
+}
+
+@media print {
+ .mei-journey { display:none !important; }
+ :where(body[data-essay="hongmei-yingxin"]) #ch-4::after { content:none; }
+ :where(body[data-essay="hongmei-yingxin"]:not(.text-only)) #ch-4 .pass-text p:last-child { color:#1e1c19; }
+ body.mei-is-drifting:not(.text-only) main .pass-text p + p { margin-top:1.1em; }
+}
+@media screen {
+ body.mei-is-drifting:not(.text-only) #ch-4::after { height:clamp(246px,40vw,500px); }
+ body.mei-is-drifting:not(.text-only) .essay-end { min-height:calc(69svh - 22px); }
+}
+.mei-route-thread { opacity:.47; }
+.mei-route-grain { opacity:.28; }
+.mei-journey-ripples path:nth-child(2) { opacity:.83; }
+.mei-journey-ripples path:nth-child(3) { opacity:.59; }
+
+/* Reader chrome must retain its palette even while variable colors interpolate. */
+body[data-essay="hongmei-yingxin"] .chapter-nav { transition:none; }
+body[data-essay="hongmei-yingxin"] .chapter-nav [aria-current="location"] { transition:none; }
+@media screen {
+ :where(body[data-essay="hongmei-yingxin"]:not(.text-only)) .chapter:is(#ch-1,#ch-2,#ch-3) .chapter-title::after {
+   content:""; position:absolute; display:none; left:0; top:calc(100% + 11px); width:45px; height:28px; pointer-events:none;
+   background-repeat:no-repeat; background-position:center left; opacity:.86;
+ }
+ :where(body[data-essay="hongmei-yingxin"]:not(.text-only)) #ch-1 .chapter-title::after {
+   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='28' fill='none' stroke-width='.75'%3E%3Cpath d='M1 14h13l4 -3 3 4 4 -9 3 14 4 -6h12' stroke='%23ad2d28'/%3E%3Ccircle cx='22' cy='14' r='10' stroke='%23a75b45' stroke-dasharray='1 2'/%3E%3Ccircle cx='31' cy='13' r='8' stroke='%23425148' stroke-dasharray='3 3'/%3E%3C/svg%3E");
+ }
+ :where(body[data-essay="hongmei-yingxin"]:not(.text-only)) #ch-2 .chapter-title::after {
+   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='28'%3E%3Cpath d='M12 22h28m-26 3h24' stroke='%23846648' stroke-width='.78'/%3E%3Cpath d='M21 7q-1-5 4-5t5 5q-1 3-3 4l3 2 3 8H18l2-8 3-2q-2-1-2-4z' fill='%2384684f'/%3E%3Cpath d='M22 13l-2 7m5-8-1 8m2-8 2 8m-6-15 6-1m-6 3 6-1' fill='none' stroke='%23ecc79e' stroke-width='.6'/%3E%3C/svg%3E");
+ }
+ :where(body[data-essay="hongmei-yingxin"]:not(.text-only)) #ch-3 .chapter-title::after {
+   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='28'%3E%3Cpath d='M23 9c3-5 0-7-4-7-3-4-9-1-10 1-2 3 4 10 9 11 2 0 4-3 5-5z' fill='%23a83b32'/%3E%3Cpath d='M18 11q-5-4-6-7m8 5-3-7' stroke='%23e39b7d' stroke-width='.7' fill='none'/%3E%3Cpath d='M26 20q1-4 7-5 1 4-7 6z' fill='%23b44739' opacity='.65'/%3E%3C/svg%3E");
+ }
+ body[data-essay="hongmei-yingxin"]:not(.mei-is-drifting):not(.text-only) .chapter:is(#ch-1,#ch-2,#ch-3) .chapter-title::after { display:block; }
+ body[data-essay="hongmei-yingxin"]:not(.mei-is-drifting):not(.text-only) .chapter:is(#ch-1,#ch-2,#ch-3) .chapter-hint { margin-bottom:27px; }
+}
