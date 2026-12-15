@@ -237,3 +237,380 @@ body[data-mei-ink-place="main"] .mei-launch-ink { opacity:.9; }
 .mei-journey[data-creature="yes"] .mei-morph-ornament { filter:brightness(1.11); }
 .mei-journey[data-creature="yes"] .mei-morph-petal { opacity:0 !important; }
 .mei-morph-still { opacity:.68; }
+
+/* 红梅迎新 · 题签、版心与水边的两次落款
+   The essay HTML, prose and link targets stay intact. Everything here is local
+   to this edition; JS measures the real lines after layout. */
+@media screen {
+  body[data-essay="hongmei-yingxin"] {
+    --rail:60px;
+    --copy:1.125rem;
+    --mei-line:31.25;
+    --mei-side:clamp(225px,21.4vw,304px);
+    --mei-gap:clamp(55px,6.6vw,105px);
+    --mei-width:calc(var(--copy) * var(--mei-line));
+    --mei-page:min(89%,calc(var(--mei-width) + var(--mei-side) + var(--mei-gap)));
+  }
+  body[data-essay="hongmei-yingxin"] .masthead { min-height:clamp(62px,5.2vw,78px); }
+  body[data-essay="hongmei-yingxin"] .masthead nav { letter-spacing:.04em; }
+  body[data-essay="hongmei-yingxin"] .masthead .brand { letter-spacing:-.038em; }
+  body[data-essay="hongmei-yingxin"] .cover-top {
+    line-height:1.55; font-size:.87rem; letter-spacing:.095em; gap:.8em;
+    font-variant-numeric:tabular-nums;
+  }
+  body[data-essay="hongmei-yingxin"] .cover-top span:last-child { gap:.8em; }
+  body[data-essay="hongmei-yingxin"] .cover-top span:last-child::before { width:1.75em; opacity:.62; }
+  body[data-essay="hongmei-yingxin"] .cover .byline { gap:.68em; font-size:.93rem; letter-spacing:.1em; }
+  body[data-essay="hongmei-yingxin"] .cover .seal { font-size:1.08em; width:1.47em; height:1.53em; }
+  body[data-essay="hongmei-yingxin"] .cover .cover-title { color:#30231d; letter-spacing:.085em; line-height:1.15; }
+  body[data-essay="hongmei-yingxin"] .cover-title .acc { color:#962920; }
+  body[data-essay="hongmei-yingxin"] .cover .start { margin-top:0; gap:.88em; letter-spacing:.055em; }
+  body[data-essay="hongmei-yingxin"] .start span { width:34px; }
+  body[data-essay="hongmei-yingxin"] .cover .visual-link { margin-inline-start:1.8em; }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) > .cover > .wrap {
+    position:relative; display:block; min-height:0; padding-block:clamp(24px,4vw,34px) .3em;
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .cover-bottom { display:contents; }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .cover-title {
+    font-size:clamp(36px,13.35vw,78px); margin:.22em 0 .24em -.055em;
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .start { margin-top:.52em; }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .eyebrow { margin:0; }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .tk {
+    margin:0; position:absolute; top:2.05em; right:0;
+    display:flex; flex-flow:row-reverse nowrap; align-items:flex-start;
+    gap:.58em; font-size:clamp(15px,4.15vw,21px); line-height:1.1;
+    font-weight:400; color:#47332a;
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .tk > * {
+    writing-mode:vertical-rl; white-space:nowrap; letter-spacing:.19em; line-height:1.2;
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .tk cite {
+    font-size:max(.75rem,.68em); letter-spacing:.1em; margin:2.12em .18em 0 0; color:#6a5443;
+  }
+  /* The inscription is already the essay's last sentence. Don't reveal it
+     a second time before the first paragraph, including to screen readers. */
+  body[data-essay="hongmei-yingxin"] .mei-shore { display:none; }
+
+  /* Keep the sticky navigator on a single rail, including phones.
+     Anchor offsets are the same values that essay.js measures. */
+  body[data-essay="hongmei-yingxin"] .chapter-nav { box-shadow:none; }
+  body[data-essay="hongmei-yingxin"] .chapter-nav .wrap {
+    width:var(--mei-page); border-top:none; border-bottom:1px solid var(--rule);
+  }
+  body[data-essay="hongmei-yingxin"] .chapter-nav .chapter-links a { font-size:1rem; letter-spacing:.055em; }
+  body[data-essay="hongmei-yingxin"] .chapter-links a.on::after { bottom:0; }
+  body[data-essay="hongmei-yingxin"] .chapter-links small { font-size:.8rem; }
+  body[data-essay="hongmei-yingxin"] .chapter-nav .contents summary,
+  body[data-essay="hongmei-yingxin"] .chapter-nav .mode { letter-spacing:.02em; }
+  body[data-essay="hongmei-yingxin"] .chapter { scroll-margin-top:calc(var(--rail) - 1px); }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .chapter {
+    padding-top:clamp(76px,7.45vw,120px);
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .chapter:is(#ch-1,#ch-2) {
+    padding-bottom:clamp(80px,7.85vw,130px);
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .chapter .wrap {
+    width:var(--mei-page); max-width:none; grid-template-columns:var(--mei-side) minmax(0,1fr);
+    gap:var(--mei-gap);
+  }
+  body[data-essay="hongmei-yingxin"] .chapter-heading {
+    grid-template-columns:auto minmax(0,1fr); gap:0 .8em;
+    line-height:1.65; top:calc(var(--rail) + clamp(30px,6vh,66px));
+  }
+  body[data-essay="hongmei-yingxin"] :is(.chapter-number,.chapter-date) {
+    line-height:1.6; font-size:.86rem; letter-spacing:.115em;
+  }
+  body[data-essay="hongmei-yingxin"] .chapter-date:not(:empty) { display:inline-flex; align-items:center; gap:.81em; }
+  body[data-essay="hongmei-yingxin"] .chapter-date:not(:empty)::before {
+    content:""; width:1.6em; height:1px; background:currentColor; opacity:.62;
+  }
+  body[data-essay="hongmei-yingxin"] .chapter-title {
+    letter-spacing:.13em; margin:.19em 0 .21em -.054em;
+    font-size:clamp(2.25rem,3.2vw,3.18rem); line-height:1.32;
+  }
+  body[data-essay="hongmei-yingxin"] .chapter-hint {
+    font-size:clamp(.92rem,1.1vw,1.03rem); letter-spacing:.115em; line-height:1.65;
+  }
+  body[data-essay="hongmei-yingxin"]:not(.mei-is-morphing):not(.text-only) .chapter:is(#ch-1,#ch-2,#ch-3) .chapter-title::after { display:none; }
+  body[data-essay="hongmei-yingxin"]:not(.mei-is-morphing):not(.text-only) .chapter:is(#ch-1,#ch-2,#ch-3) .chapter-hint { margin-bottom:0; }
+  body[data-essay="hongmei-yingxin"] .chapter-prose {
+    font-size:var(--copy); letter-spacing:.035em; line-height:2.06;
+    line-break:strict; word-break:normal; overflow-wrap:normal;
+  }
+  body[data-essay="hongmei-yingxin"] .chapter .pass-text { max-width:none; }
+  body[data-essay="hongmei-yingxin"] .chapter .pass-text p {
+    text-align:justify; text-align-last:start; text-wrap:pretty;
+  }
+  body[data-essay="hongmei-yingxin"] .chapter .pass-text p+p { margin-top:1.15em; }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) #ch-2 {
+    background:linear-gradient(#f4ece2 0%,#f1ebdf 18%,#f1ebdf 82%,#f3e7de 100%);
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) #ch-3 {
+    --mei-dusk:clamp(116px,13.2vw,194px);
+    padding-bottom:calc(var(--mei-dusk) + 1.85em);
+    background:
+      linear-gradient(#f3e7de,#f2e1dc 24%,#f2e1dc calc(100% - var(--mei-dusk)),
+        transparent calc(100% - var(--mei-dusk) * .44)),
+      radial-gradient(ellipse 142% 96% at 78% 0%,#f2e1dc 9%,#e2c8c4 26%,
+        #af8a8f 48%,#5c4657 73%,#292632 100%) center bottom/100% var(--mei-dusk) no-repeat,
+      #292632;
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) #ch-3 .pass-text p:last-child {
+    position:relative; margin-top:2.66em; color:#38201e;
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) #ch-3 .pass-text p:last-child::before {
+    position:absolute; content:""; left:0; top:-1.27em; width:1.92em; height:1px; background:var(--accent);
+  }
+  body[data-essay="hongmei-yingxin"] #ch-4 .pass-text p:last-child {
+    font-size:1.105em; margin-top:3.3em; margin-inline:auto; letter-spacing:.105em;
+    text-align:center; text-align-last:center; line-height:2.04; text-wrap:wrap;
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) #ch-4 .pass-text p:last-child { color:#f3dbb8; text-shadow:0 0 .18em #292632,0 0 .34em #292632; }
+
+  /* The colophon keeps the note and the date together, away from the next link. */
+  body[data-essay="hongmei-yingxin"] .essay-end { padding-block:clamp(48px,6.8vw,105px); border-top:0; }
+  body[data-essay="hongmei-yingxin"] .essay-end .wrap { width:var(--mei-page); }
+  body[data-essay="hongmei-yingxin"] .essay-end .series { color:var(--ink-2); letter-spacing:.095em; }
+  body[data-essay="hongmei-yingxin"] .essay-end .note {
+    margin-top:.83em; font-size:.93rem; line-height:1.91; letter-spacing:.04em;
+    max-inline-size:20.05em; text-wrap:wrap; line-break:strict;
+  }
+  body[data-essay="hongmei-yingxin"] .essay-end .sign { letter-spacing:.09em; font-size:1.05rem; margin-top:1.4em; }
+  body[data-essay="hongmei-yingxin"] .pager a { gap:1em; min-height:48px; }
+  body[data-essay="hongmei-yingxin"] .pager a:first-child { padding-top:0; }
+  body[data-essay="hongmei-yingxin"] .pager b { font-size:1.04rem; letter-spacing:.09em; }
+
+  body[data-essay="hongmei-yingxin"].text-only :is(.cover .wrap,.masthead,.chapter .wrap,.essay-end .wrap) {
+    width:min(89%,var(--mei-width)); max-width:none;
+  }
+  body[data-essay="hongmei-yingxin"].text-only .cover .wrap { padding-block:2rem; }
+  body[data-essay="hongmei-yingxin"].text-only .cover .cover-title { font-size:clamp(2.5rem,13.4vw,3.6rem); }
+  body[data-essay="hongmei-yingxin"].text-only .cover .tk { margin-block:.9em; }
+  body[data-essay="hongmei-yingxin"].text-only .chapter-title { font-size:clamp(1.92rem,3vw,2.28rem); }
+  body[data-essay="hongmei-yingxin"].text-only .chapter-heading { margin-bottom:1.28em; }
+  body[data-essay="hongmei-yingxin"].text-only #ch-4 .pass-text p:last-child { margin-top:1.9em; font-size:1em; }
+}
+@media screen and (min-width:1050px) {
+  body[data-essay="hongmei-yingxin"] { --copy:1.1875rem; }
+}
+@media screen and (min-width:1260px) {
+  body[data-essay="hongmei-yingxin"] { --copy:1.25rem; }
+}
+@media screen and (min-width:1640px) {
+  body[data-essay="hongmei-yingxin"] { --copy:1.3125rem; }
+}
+@media screen and (min-width:650px) {
+  body[data-essay="hongmei-yingxin"] #ch-1 .pass-text p:nth-child(2) { letter-spacing:.005em; }
+}
+@media screen and (min-width:961px) {
+  @supports (font-size:1cqw) {
+  /* Set the name and verse into the empty sky of the same 1536×850 sheet.
+     Its measured width, not viewport height or an image-dependent pixel offset,
+     sets title scale. The masthead links stay in normal flow above the branches. */
+  body[data-essay="hongmei-yingxin"]:not(.text-only) {
+    --mei-paper-width:calc(min(100%,1540px,max(1050px,152svh)) - 6vw);
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .masthead,
+  body[data-essay="hongmei-yingxin"]:not(.text-only) > .cover > .wrap { width:var(--mei-paper-width); }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) > .cover {
+    overflow:visible; z-index:2;
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) > .cover > .wrap {
+    display:flex; align-items:center; justify-content:flex-end; padding:4px 0 5px; gap:0;
+    container-type:inline-size;
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .cover-top { margin-right:auto; }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .start { margin:0; }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .cover-title {
+    position:absolute; margin:0; writing-mode:vertical-rl; white-space:nowrap;
+    top:calc(100% + 2.7cqw); right:77.85%; font-size:4.77cqw; letter-spacing:.115em; line-height:1.1;
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .tk {
+    top:calc(100% + 4.7cqw); right:85.28%; font-size:clamp(16px,1.57cqw,23px);
+    gap:.52em; color:#3f2b24;
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .tk cite { margin-top:2.25em; }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .cover .byline {
+    position:absolute; left:3.65%; top:calc(100% + 10.25cqw);
+    writing-mode:vertical-rl; white-space:nowrap; flex-direction:row-reverse;
+    gap:.51em; font-size:clamp(13px,1.18cqw,17px); line-height:1.35;
+  }
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) #ch-4 .pass-text p:last-child {
+    transform:translateX(calc((var(--mei-side) + var(--mei-gap)) * -.5));
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) #ch-4 .chapter-heading { margin-bottom:calc(var(--copy) * 6); }
+}
+@media screen and (min-width:961px) and (max-width:1023px) {
+  body[data-essay="hongmei-yingxin"]:not(.text-only) { --mei-paper-width:91%; }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) > .cover > .wrap { width:100%; padding-inline:4.5%; }
+}
+@media screen and (max-width:960px) {
+  body[data-essay="hongmei-yingxin"] { --mei-page:min(89%,var(--mei-width)); --rail:56px; }
+  body[data-essay="hongmei-yingxin"] .chapter-nav .wrap { width:min(90%,680px); }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .chapter-heading {
+    position:relative; top:auto; min-height:106px; align-content:center; margin-bottom:1.7em;
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .chapter { padding-top:clamp(46px,8.25vw,69px); }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .chapter:is(#ch-1,#ch-2) { padding-bottom:clamp(56px,9.25vw,80px); }
+  body[data-essay="hongmei-yingxin"] .chapter-prose { line-height:2; }
+  body[data-essay="hongmei-yingxin"] .essay-end .wrap { grid-template-columns:1fr; gap:2em; }
+}
+@media screen and (max-width:700px) {
+  body[data-essay="hongmei-yingxin"] {
+    --copy:1.125rem;
+    --rail:54px;
+  }
+  body[data-essay="hongmei-yingxin"] .masthead { gap:8px; min-height:60px; }
+  body[data-essay="hongmei-yingxin"] .masthead nav { letter-spacing:0; }
+  body[data-essay="hongmei-yingxin"] .cover .cover-top { font-size:.8rem; letter-spacing:.052em; }
+  body[data-essay="hongmei-yingxin"] .cover .byline { font-size:.866rem; }
+  body[data-essay="hongmei-yingxin"] .cover .visual-link { font-size:.86rem; margin-inline-start:1.35em; }
+  body[data-essay="hongmei-yingxin"] .chapter-nav .wrap { gap:clamp(8px,2.9vw,16px); }
+  body[data-essay="hongmei-yingxin"] .chapter-nav .chapter-links { gap:clamp(4px,1.55vw,16px); }
+  body[data-essay="hongmei-yingxin"] .chapter-nav .chapter-links a {
+    min-width:32px; justify-content:center; gap:4px; font-size:.91rem; letter-spacing:.025em;
+  }
+  body[data-essay="hongmei-yingxin"] .chapter-heading .chapter-title { font-size:clamp(2rem,8.8vw,2.55rem); }
+  body[data-essay="hongmei-yingxin"] .chapter-heading :is(.chapter-number,.chapter-date) { font-size:.8rem; }
+  body[data-essay="hongmei-yingxin"] .chapter-hint { font-size:.88rem; letter-spacing:.08em; }
+  body[data-essay="hongmei-yingxin"] .chapter-prose { line-height:1.98; letter-spacing:.028em; }
+  body[data-essay="hongmei-yingxin"] .chapter .pass-text p+p { margin-top:1em; }
+  body[data-essay="hongmei-yingxin"] .essay-end .series { font-size:.846rem; }
+}
+@media screen and (max-width:649px) {
+  body[data-essay="hongmei-yingxin"] { --mei-line:26.98; }
+}
+@media screen and (max-width:548px) {
+  body[data-essay="hongmei-yingxin"] { --mei-line:23.93; }
+}
+@media screen and (max-width:482px) {
+  body[data-essay="hongmei-yingxin"] { --mei-line:21.82; }
+}
+@media screen and (max-width:437px) {
+  body[data-essay="hongmei-yingxin"] { --mei-line:18.91; }
+}
+@media screen and (min-width:397px) and (max-width:437px) {
+  body[data-essay="hongmei-yingxin"] { --copy:1.1875rem; }
+}
+/* A fraction of extra tracking moves one glyph per line onto otherwise
+   orphaned endings (e.g. 唇香。) without changing the paragraph's measure. */
+@media screen and (min-width:549px) and (max-width:649px) {
+  body[data-essay="hongmei-yingxin"] #ch-2 .pass-text p:nth-child(2) { letter-spacing:.046em; }
+}
+@media screen and (min-width:483px) and (max-width:548px) {
+  body[data-essay="hongmei-yingxin"] #ch-1 .pass-text p:first-child { letter-spacing:.048em; }
+}
+@media screen and (min-width:375px) and (max-width:482px) {
+  body[data-essay="hongmei-yingxin"] #ch-4 .pass-text p:nth-child(2) { letter-spacing:.058em; }
+}
+@media screen and (max-width:374px) {
+  body[data-essay="hongmei-yingxin"] { --mei-line:16.85; }
+  body[data-essay="hongmei-yingxin"] #ch-3 .pass-text p:last-child { letter-spacing:.06em; }
+}
+@media screen and (max-width:348px) {
+  body[data-essay="hongmei-yingxin"] { --copy:1.0625rem; }
+}
+@media screen and (max-width:475px) {
+  body[data-essay="hongmei-yingxin"] .chapter-links small { display:none; }
+  body[data-essay="hongmei-yingxin"] .chapter-nav .chapter-links a { font-size:.88rem; }
+}
+@media screen and (max-width:486px) {
+  /* In the last 19 characters of the voyage, reserve a little air
+     on both sides of the first eight; the second line keeps 相思不浅 together. */
+  body[data-essay="hongmei-yingxin"] #ch-4 .pass-text p:last-child {
+    width:12.16em; max-width:100%; letter-spacing:.08em; text-indent:1.62em;
+    line-height:1.94; text-align:center; text-align-last:center; text-wrap:wrap;
+  }
+  body[data-essay="hongmei-yingxin"] #ch-4 .pass-text p:last-child::before {
+    content:""; display:block; float:right; width:1.62em; height:1em;
+  }
+}
+@media screen and (max-width:374px) {
+  body[data-essay="hongmei-yingxin"] .masthead .brand { font-size:1.1rem; }
+  body[data-essay="hongmei-yingxin"] .masthead nav { gap:8px; font-size:.75rem; }
+  body[data-essay="hongmei-yingxin"] .cover .cover-top { font-size:.75rem; letter-spacing:.03em; gap:.46em; }
+  body[data-essay="hongmei-yingxin"] .cover .cover-top span:last-child { gap:.46em; }
+  body[data-essay="hongmei-yingxin"] .cover .cover-top span:last-child::before { width:1.2em; }
+  body[data-essay="hongmei-yingxin"] .cover .start { gap:.65em; }
+  body[data-essay="hongmei-yingxin"] .start span { width:24px; }
+  body[data-essay="hongmei-yingxin"] .chapter-nav .contents summary::before { display:none; }
+  body[data-essay="hongmei-yingxin"] .chapter-date:not(:empty)::before { width:1.1em; }
+  body[data-essay="hongmei-yingxin"] .chapter-heading { column-gap:.48em; }
+}
+@media screen and (max-height:490px) and (min-width:961px) {
+  body[data-essay="hongmei-yingxin"] .chapter .chapter-heading { position:relative; top:auto; }
+}
+
+
+/* Four small impressions of the same river. The title column carries the
+   ink; the prose column is reserved for the travelling fold. */
+@media screen {
+  body[data-essay="hongmei-yingxin"]:not(.text-only) #ch-1 .chapter-heading { --mei-plate:url("hongmei-first-sea.svg"); }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) #ch-2 .chapter-heading { --mei-plate:url("hongmei-keepsake.svg"); }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) #ch-3 .chapter-heading { --mei-plate:url("hongmei-new-shoot.svg"); }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) #ch-4 .chapter-heading { --mei-plate:url("hongmei-star-rain.svg"); }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .chapter-heading::after {
+    content:""; display:block; grid-column:1/-1; grid-row:4; width:100%;
+    aspect-ratio:3/2; margin-top:1.22em; pointer-events:none;
+    background:var(--mei-plate) center/contain no-repeat;
+  }
+  /* The old spot drawings are now fully represented in the marginalia.
+     They stay in the source for print; no painted double under a sentence. */
+  body[data-essay="hongmei-yingxin"]:not(.text-only) #ch-3 .panel-art,
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .mei-morph-still { display:none; }
+
+  /* The sun in the 1536 x 850 source is (459,410). Tint the water separately
+     from the fold, keeping its actual 200 x 83 target and its creases intact. */
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .mei-sheet > img {
+    filter:contrast(1.055) saturate(1.09) brightness(.988);
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .mei-sheet::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 15% 26% at 29.88% 48.24%,#ffc17232,transparent),
+      radial-gradient(ellipse 33% 16% at 52.4% 79.8%,#ffe2a838,transparent),
+      linear-gradient(180deg,transparent 62%,#3b36360a 73%,#23414161 94%,#273b39d9);
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .mei-hero-illustration {
+    z-index:1; pointer-events:none;
+  }
+  /* Fixed to the painted moon's x, not the geometric centre: the shrinking
+     boat follows the reflection even under a narrow cover crop. */
+  body[data-essay="hongmei-yingxin"]:not(.text-only) #ch-4::after {
+    background:
+      linear-gradient(#292632,transparent 15%,transparent 71%,#24373a),
+      radial-gradient(ellipse 12% 40% at 53% 28%,#ffcd8426,transparent),
+      linear-gradient(90deg,#12191d47,transparent 35%,transparent 72%,#12191d47),
+      #292632 url("hongmei-river.webp") 53% 38%/cover no-repeat;
+    pointer-events:none;
+  }
+}
+@media screen and (max-width:960px) {
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .chapter-heading {
+    --mei-plate-w:clamp(112px,39vw,180px);
+    position:relative; padding-inline-end:calc(var(--mei-plate-w) + .7rem);
+  }
+  body[data-essay="hongmei-yingxin"]:not(.text-only) .chapter-heading::after {
+    position:absolute; margin:0; grid-area:auto; right:0; top:50%;
+    width:var(--mei-plate-w); transform:translateY(-50%);
+  }
+}
+
+
+/* A single folded strip. Keep glitter below the prose and never use a
+   per-frame brightness filter on the full-size paper plate. */
+.mei-journey[data-creature] :is(.mei-morph-form,.mei-morph-ornament) { filter:none; }
+.mei-morph-form { stroke-linejoin:round; stroke-linecap:round; }
+.mei-journey .mei-morph-silhouette { opacity:1; }
+.mei-journey .mei-morph-form .mei-morph-contour { stroke:var(--mei-ink); stroke-width:.91; opacity:.68; }
+.mei-journey .mei-morph-form .mei-morph-stitches { stroke:var(--mei-light); stroke-width:.81; }
+.mei-journey .mei-morph-form .mei-morph-mend { fill:var(--mei-vermilion); stroke:var(--mei-light); stroke-width:.92; }
+.mei-journey .mei-morph-form .mei-morph-bristles { stroke:var(--mei-ink); stroke-width:.47; opacity:.2; }
+.mei-journey .mei-morph-ornament .mei-fish-scales { stroke:var(--mei-light); stroke-width:.89; }
+.mei-journey .mei-morph-ornament :is(.mei-wing-striations,.mei-bird-tail) { stroke:var(--mei-light); stroke-width:.92; }
+.mei-journey .mei-morph-ornament :is(.mei-fish-eye,.mei-bird-eye) circle:first-child { stroke:#fce3ae; stroke-width:1.15; fill:#686165; }
+.mei-journey .mei-morph-ornament :is(.mei-fish-eye,.mei-bird-eye) circle:last-child { fill:#fff3d7; }
+.mei-morph-throw .mei-morph-grains { pointer-events:none; }
+.mei-journey .mei-morph-ornament .mei-kunpeng-umbra { stroke:var(--mei-ink); }

@@ -45,24 +45,39 @@
   const setPose=(el,x,y,s=1,angle=0)=>attr(el,'transform','translate('+num(x)+' '+num(y)+') rotate('+num(angle)+') scale('+num(s)+')');
   let seed=50132;
   const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
-  // Point order: perimeter, in contour order, then six persistent fold vertices.
-  // The first and last states are the same folded boat proportions as the cover.
+  // One strip, measured from the same waterline as #mei-skiff. Each entry is
+  // the clockwise outline (tail, shoulder, forehead, point, belly, notch),
+  // the folded centre, then four control points for each hinged paper wing.
+  // Changing the station coordinates never swaps out the animated drawing.
   const folds={
-    boat:[[-185,-31],[-123,-13],[-85,-25],[-15,-79],[50,-11],[121,-35],[185,-63],[138,-4],[113,20],[18,25],[-83,16],[-133,0],[-75,6],[-22,-14],[-10,3],[82,9],[-13,-40],[2,23]],
-    flood:[[-198,59],[-156,32],[-117,-1],[-69,-54],[-22,-88],[74,-102],[211,-91],[174,-43],[146,-1],[60,45],[-42,75],[-118,82],[-118,47],[-44,3],[9,-12],[112,-19],[33,-67],[-16,70]],
-    staff:[[-211,-1],[-155,-7],[-113,-11],[-47,-15],[17,-18],[111,-17],[188,-5],[163,5],[103,11],[-6,17],[-96,15],[-175,9],[-127,3],[-52,-5],[18,-5],[130,-4],[10,-11],[-27,12]],
-    blade:[[-217,9],[-117,-18],[-51,-35],[8,-42],[77,-30],[147,-18],[220,0],[148,17],[72,32],[-3,38],[-63,25],[-143,17],[-100,6],[-45,-9],[22,0],[128,2],[31,-21],[-16,23]],
-    ash:[[-158,0],[-132,-4],[-85,-6],[-41,-10],[14,-7],[69,-5],[165,2],[108,8],[57,11],[-3,12],[-55,8],[-106,4],[-87,2],[-34,-1],[10,3],[67,5],[14,-6],[-19,8]],
-    fish:[[-216,-57],[-139,-21],[-84,-31],[-26,-104],[50,-47],[124,-36],[207,2],[149,38],[74,49],[-2,90],[-85,36],[-219,57],[-128,5],[-65,-7],[31,-5],[105,18],[23,-31],[-6,40]],
-    peng:[[-234,53],[-135,20],[-248,-140],[-75,-98],[33,-27],[98,-32],[151,-52],[193,-31],[242,-21],[169,10],[83,24],[91,143],[-6,150],[-76,78],[-143,58],[-43,-4],[22,30],[119,-12]]
+    boat:[[-174,-82],[-116,-74],[-62,-66],[51,-71],[84,-78],[119,-85],[144,-91],[165,-95],[132,-56],[93,-9],[45,-3],[4,2],[-104,-7],[-140,-45],[-159,-66],[9,-26],
+          [-5,-123],[-25,-106],[-42,-91],[-57,-77],[41,-3],[30,-1],[13,1],[7,1]],
+    flood:[[-198,59],[-155,29],[-133,11],[36,-75],[78,-83],[134,-88],[177,-90],[211,-91],[171,-40],[121,-4],[61,31],[-51,71],[-115,82],[-166,70],[-186,63],[-15,6],
+          [-24,-99],[-67,-62],[-90,-39],[-111,-16],[41,43],[11,60],[-16,73],[-39,74]],
+    staff:[[-211,-1],[-166,-8],[-94,-13],[8,-16],[96,-15],[142,-13],[187,-8],[208,-3],[188,3],[132,10],[61,16],[-73,15],[-135,12],[-180,8],[-194,4],[-24,2],
+          [-39,-20],[-60,-17],[-69,-16],[-83,-14],[27,19],[-4,18],[-28,17],[-55,16]],
+    fish:[[-218,-79],[-129,-5],[-74,-32],[24,-53],[83,-48],[138,-34],[181,-13],[207,4],[187,17],[143,34],[62,52],[-66,43],[-129,15],[-211,81],[-181,5],[20,7],
+          [-32,-100],[-58,-90],[-80,-64],[-90,-45],[38,82],[12,101],[-15,85],[-42,59]],
+    peng:[[-241,42],[-112,4],[-55,-14],[45,-23],[94,-34],[149,-56],[181,-43],[216,-15],[174,-23],[110,7],[62,29],[-61,34],[-113,18],[-207,94],[-211,65],[24,0],
+          [-42,-119],[-219,-189],[-235,-136],[-137,-51],[64,119],[13,198],[-103,167],[-118,82]],
+    blade:[[-217,-1],[-175,-11],[-112,-12],[-63,-37],[35,-32],[133,-20],[186,-9],[223,0],[183,9],[138,17],[34,32],[-65,36],[-108,10],[-176,11],[-201,8],[-64,0],
+          [-109,-47],[-115,-41],[-115,-30],[-113,-19],[-71,33],[-89,47],[-104,28],[-82,27]],
+    ash:[[-163,-1],[-128,-3],[-82,-4],[-46,-6],[23,-6],[105,-4],[136,-3],[172,0],[127,3],[82,6],[24,7],[-37,7],[-84,5],[-122,3],[-151,2],[-18,0],
+          [-64,-9],[-70,-7],[-74,-6],[-79,-5],[5,9],[-16,9],[-26,8],[-30,7]]
   };
-  const panels=[[0,1,12,11],[1,2,3,16,13,12],[3,4,14,16],[4,5,6,15,14],[6,7,8,15],[15,8,9,17,14],[12,13,14,17,10,11],[11,10,17,9,8,15,6,14,13,12]];
-  const palette=[
-    ['#e6b283','#daba98','#efd7b4','#e8c09d','#cc9c7d','#ad7360','#d6a68c','#dbb396'],
-    ['#c89376','#e2b592','#f3ddbc','#ccb592','#97836d','#9b7762','#b78c70','#d7b293'],
-    ['#c37a69','#dc9f8a','#efd2b2','#d69a81','#b4675c','#aa5953','#c88871','#daa08b'],
-    ['#4c4958','#5c5363','#635665','#514b5f','#68525b','#544658','#60535d','#4c4960'],
-  ];
+  // Flax paper, wet celadon, old-lilac shadow and oxidised brass. Each
+  // adjacent exposure is mixed continuously, including the small red seal.
+  const stocks={
+    boat:['#c59c72','#f4d9ac','#b17d57','#fff8df','#c39372','#efd5b1','#dcc4a0','#fff4d9','#7c5746','#a43429'],
+    flood:['#bc886d','#d6ac81','#a2735c','#edc89f','#b58572','#e6ba90','#b88b69','#f9dfb6','#845547','#ac4031'],
+    staff:['#c6987d','#e8c6a7','#977565','#e2b490','#b6876a','#c79c71','#9c785c','#f9dec0','#936247','#ae4c37'],
+    fish:['#5f817f','#94af9f','#71908f','#cfd2ae','#8eaaa0','#d7c8a0','#a7b6a3','#ffe2af','#415d62','#ad4235'],
+    peng:['#636675','#8e8aa0','#74687a','#cba498','#928696','#ebc6a0','#aca3a5','#ffdfb5','#544e62','#a84639'],
+    blade:['#353441','#494659','#484355','#615766','#4b4658','#635462','#575461','#a08475','#393647','#9c6356'],
+    ash:['#423943','#52465b','#4a4956','#574653','#4f4554','#5b4754','#61525d','#947b72','#3d3947','#936958']
+  };
+  // Nightfall is bound to the chapter boundary, not to the centre of the boat.
+  const nightStock=['#393a48','#545965','#50495d','#726471','#634e5b','#75606b','#575266','#88746c','#4a434f','#965449'];
   const grains=Array.from({length:108},(_,i)=>{
     const x=rand(), y=rand(), power=rand(), e=document.createElementNS(ns,i%6?'ellipse':'path');
     if(i%6===0)attr(e,'d','M0 -1 Q3 -1 5 0 L1 .75Z');
@@ -93,23 +108,27 @@
   }
   function formAt(shot) {
     const V=folds[shot.l.key].map((a,i)=>tuple(a,folds[shot.r.key][i],shot.k));
-    if(shot.fish>.002){
-      for(const i of [0,1,11,12]) {
-        const n=(193-abs(V[i][0]-V[2][0]))/193;
-        V[i][0]+=shot.fish*12*(1-n)*cos(shot.y*.026);
-        V[i][1]+=shot.fish*38*(1-n)*sin(shot.y*.024);
+    const {fish,peng,y}=shot;
+    if(fish>0){
+      // Delay the fin tips behind the peduncle, then let the short fins answer.
+      for(const i of [0,1,2,11,12,13,14]) {
+        const t=trim((-V[i][0]-53)/160), phase=y*.022-t*.85;
+        V[i][0]+=fish*7*t*cos(phase);
+        V[i][1]+=fish*28*t*sin(phase);
       }
+      for(const i of [16,17,18,19,20,21,22,23])V[i][0]+=fish*7*sin(y*.019+i*.13);
     }
-    if(shot.peng>.002){
-      const beat=sin(shot.y*.0081);
-      for(const i of [2,3,4,5,11,12,13,14]) {
-        V[i][1]+=shot.peng*beat*min(38,abs(V[i][1])*.21)*(i<6?1:-1);
-        V[i][0]+=shot.peng*beat*(i<6?13:-10);
+    if(peng>0){
+      for(const i of [16,17,18,19,20,21,22,23]){
+        const side=i<20?-1:1, span=trim(abs(V[i][1])/188);
+        const reach=peng*sin(y*.0096-span*.74+(side>0?.25:0))*span;
+        V[i][1]+=reach*side*23;
+        V[i][0]-=reach*16;
       }
+      for(const i of [0,13,14])V[i][1]+=peng*8*sin(y*.011);
     }
     return V;
   }
-
   let geometry, pending=0, dirty=true, lastY=-Infinity;
   const follow = () => threshold() + (innerHeight-threshold())*.47;
   const threshold=()=>nav?.offsetHeight||0;
@@ -131,7 +150,7 @@
     if(loc.length<4||loc[3].p.length<4)return;
 
     const p1=loc[0].p,p2=loc[1].p,p3=loc[2].p,p4=loc[3].p;
-    const focus = W>959;
+    const focus = W>960;
     const colwidth=min(...[p1,p2,p3,p4].map(b=>b[0].w));
     const base=focus?trim(colwidth/487,.94,1.35):trim(colwidth/356,.81,1.13);
     const frac=(r,t)=>mix(r.l,r.r,t);
@@ -155,7 +174,11 @@
     const track=[];
     function write(key,x,y,s,a,mark=key) {
       if(track.length&&y<=track.at(-1).y+1)y=track.at(-1).y+1;
-      track.push({key,x,y,s:base*s,a,mark});
+      // Keep the prow, bill, and primary tips on the page at narrow widths.
+      const span=key==='peng'?480:key==='boat'?381:454;
+      const size=min(base*s,focus?W*.65/span:W*.924/span);
+      const half=span*size*(focus?.477:.495);
+      track.push({key,x:trim(x,half+5,W-half-5),y,s:size,a,mark});
     }
     write('boat',frac(p1[0],.3),yStart,.43,-10,'launch');
     write('boat',frac(p1[0],.48),hAt(p1[0],.4),1.17,14);
@@ -169,12 +192,12 @@
     // The printed red plum stays put in the third chapter; the folded outline
     // passes through its paper, then deepens in colour across the text itself.
     write('boat',frac(p3[0],.52),loc[2].t+72,.88,-11);
-    write('boat',frac(p3[0],.68),hAt(p3[0],.14),1.17,14);
-    write('boat',frac(p3[0],.43),hAt(p3[0],.41),1.27,-16);
-    write('fish',frac(p3[0],.58),hAt(p3[0],.48),focus?1.23:.85,-6,'fish');
-    write('fish',frac(p3[0],.48),hAt(p3[0],.77),focus?1.34:.89,10,'fish');
-    write('peng',frac(p3[1],.53),hAt(p3[1],.58),focus?1.47:.76,-8,'kunpeng');
-    write('peng',frac(p3[1],.59),hAt(p3[1],.91),focus?1.49:1,12,'kunpeng');
+    write('boat',frac(p3[0],.61),hAt(p3[0],.10),1.17,14);
+    write('boat',frac(p3[0],.43),hAt(p3[0],.23),1.27,-16);
+    write('fish',frac(p3[0],.59),hAt(p3[0],.50),focus?1.23:.85,-6,'fish');
+    write('fish',frac(p3[0],focus?.65:.51),hAt(p3[0],.78),focus?1.34:.89,10,'fish');
+    write('peng',frac(p3[1],.57),hAt(p3[1],.45),focus?1.47:.76,-8,'kunpeng');
+    write('peng',frac(p3[1],.57),hAt(p3[1],.87),focus?1.42:.91,7,'kunpeng');
     write('blade',frac(p4[0],.48),hAt(p4[0],.44),1.75,-35);
     write('blade',frac(p4[0],.53),hAt(p4[0],.91),1.5,-18);
     write('blade',frac(p4[1],.53),hAt(p4[1],.15),1.22,-8,'opposed-folds');
@@ -182,12 +205,14 @@
     write('ash',frac(p4[1],.52),hAt(p4[1],.73),1.56,13,'imprint');
     write('boat',frac(p4[2],.46),hAt(p4[2],.56),1.08,11,'refold');
     write('boat',frac(p4[2],.57),hAt(p4[2],.87),.92,-10);
-    write('boat',frac(p4[3],.64),hAt(p4[3],.58),.55,5);
+    write('boat',frac(p4[3],.55),p4[3].t-9,.32,-2);
     write('boat',enterX,riverTop+riverHeight*.1,.285,-3,'river-shore');
     write('boat',enterX,riverStart,.21,0);
     attr(art,'viewBox','0 0 '+num(W)+' '+num(H));
+    const duskStart=min(loc[3].t-10,p3[1].b+9);
+    attr(dusk,'y1',duskStart);attr(dusk,'y2',loc[3].t+27);
     for(const q of [one('.mei-kunpeng-night-zone'),one('.mei-night-emboss')]){
-      attr(q,'x',0);attr(q,'y',loc[3].t);attr(q,'width',W);attr(q,'height',max(0,riverTop-loc[3].t));
+      attr(q,'x',0);attr(q,'y',duskStart);attr(q,'width',W);attr(q,'height',max(0,riverTop-duskStart));
     }
     setPose(stills[0],frac(p1[0],.73),p1[0].t+27,focus?.83:.67);
     setPose(stills[1],frac(p2[1],.68),p2[1].b+35,focus?1.28:.86,-3);
@@ -202,105 +227,306 @@
     };
   }
 
-  function baseTone(ch,ash,tier,i) {
-    return ash>.45&&i%3===1?(ch===3?'url(#mei-paper-purple)':'url(#mei-paper-wet)')
-      : i===2&&ch!==3?'url(#mei-paper-silk)':tier&&ch!==3&&i%2===1?'url(#mei-paper-wet)':palette[ch][i];
+  // Stain lives in drawing space; fold lines stay attached to their paper
+  // even on reverse scroll. No filters, per-frame nodes, or timed playback.
+  function node(tag, parent, props={}, before=null){
+    const el=document.createElementNS(ns,tag);
+    for(const [k,v] of Object.entries(props))attr(el,k,v);
+    parent.insertBefore(el,before);return el;
   }
-  function colours(ch, ash, tier) {
-    faces.forEach((e,i)=>attr(e,'fill',baseTone(ch,ash,tier,i)));
-    attr(disc,'fill',ch===3?'url(#mei-paper-purple)':ch===2?'url(#mei-paper-red)':ch===1?'url(#mei-paper-wet)':'url(#mei-shadow-fold)');
+  // A vertical glaze follows the same paper-to-night transition as the
+  // article. A solid rectangle here would sever the lower wing at chapter 4.
+  const dusk=node('linearGradient',one('defs'),{id:'mei-wing-dusk',x1:0,x2:0,gradientUnits:'userSpaceOnUse'});
+  for(const [offset,a] of [[0,0],[.29,.06],[.54,.42],[.82,.94],[1,1]]){
+    node('stop',dusk,{offset,'stop-color':'#292632','stop-opacity':a});
   }
-  function pigment(a,b,t){
-    const x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);
-    const c=i=>Math.round(mix((x>>(i*8))&255,(y>>(i*8))&255,t));
-    return 'rgb('+c(2)+','+c(1)+','+c(0)+')';
+  attr(one('.mei-night-emboss'),'fill','url(#mei-wing-dusk)');
+  const wells=[];
+  function gradient(name,stops,dir=[0,.1,.22,1]){
+    const [x1,y1,x2,y2]=dir;
+    const g=node('linearGradient',one('defs'),{id:'mei-dye-'+name,x1,y1,x2,y2});
+    for(const [offset,index] of stops)wells.push([node('stop',g,{offset}),index]);
+    return 'url(#mei-dye-'+name+')';
   }
-  function wingDetails(V,amount,y) {
-    cssAlpha(wing,amount*.77);cssAlpha(shadow,amount*.57);cssAlpha(birdEye,amount*.78);cssAlpha(birdTail,amount*.68);
-    if(amount<.001)return;
-    const golden=sin(y*.018)*1.3;
-    const strokes=[];
-    const near=[[11,12],[12,13],[13,14],[14,0]],far=[[2,3],[3,4],[4,5]];
-    for(const [edge,body,count] of [[near,16,26],[far,15,19]]) {
-      for(let h=0;h<count;h++){
-        const t=h/(count-1), f=t*(edge.length-1), i=Math.min(edge.length-1,Math.floor(f)), [u,v]=edge[i];
-        const tip=tuple(V[u],V[v],((f%1)*.71+.11)+(h%3)*.034);
-        const attach=tuple(V[body],V[17],t*.56);
-        const bow=tuple(attach,tip,.56);
-        bow[1]+=10*cos(t*PI*1.23)+golden;
-        strokes.push('M'+pt(attach)+' Q'+pt(bow)+' '+pt(tip));
+  const bodyDye=gradient('body',[[0,0],[.37,2],[.57,4],[.87,5],[1,1]]);
+  const duskDye=gradient('shadow',[[0,2],[.55,0],[1,8]],[.9,.73,.13,.37]);
+  const wingDye=gradient('wing',[[0,1],[.36,4],[.64,2],[1,0]],[.85,.16,.37,1]);
+  const amberDye=gradient('rim',[[0,7],[.27,3],[.46,5],[1,4]],[.82,0,.37,.93]);
+  const seaDye=gradient('tail',[[0,0],[.38,4],[.62,2],[1,5]],[.67,.18,.12,.99]);
+  const swell=one('.mei-morph-colour'), grain=one('.mei-morph-fibre');
+  const ornament=one('.mei-morph-ornament');
+  form.appendChild(ornament);
+  attr(swell,'clip-path','url(#mei-morph-edge)');
+  const foldLine=(parent,style,name='')=>node('path',parent,{
+    'class':'mei-filament'+(name?' mei-'+name:''),fill:'none',stroke:'none',...style
+  });
+  const washIn=(parent,fill,opacity=1,name)=>foldLine(parent,{fill,opacity},name);
+  const pen=(parent,stroke,w,opacity=1,name)=>foldLine(parent,{stroke,'stroke-width':w,opacity},name);
+  const place=(el,d)=>attr(el,'d',d);
+  const polygon=(...a)=>path(a,true), line=(...a)=>path(a);
+  const Q=(a,b)=>'Q'+pt(a)+' '+pt(b), L=a=>'L'+pt(a), M=a=>'M'+pt(a);
+  const shift=([x,y],dx,dy)=>[x+dx,y+dy];
+  const quad=(a,q,b,t)=>tuple(tuple(a,q,t),tuple(q,b,t),t);
+  const lamp='var(--mei-light)', ink='var(--mei-ink)', sealInk='var(--mei-vermilion)';
+  const bodyShadow=washIn(swell,duskDye,.45);
+  const bodyFlash=washIn(swell,amberDye,.57);
+  const boatFold=washIn(swell,amberDye,1,'inner-fold'),boatShade=washIn(swell,duskDye,.51);
+  const rim=pen(swell,lamp,1.4,.9);
+  const gillDye=washIn(swell,bodyDye,.8), gillCut=pen(swell,ink,1,.64);
+  const extraScales=washIn(swell,lamp,.31);
+  const bladeScore=pen(swell,lamp,.89,.82,'crease-inlay');
+  const seal=washIn(swell,sealInk,1,'travel-seal'),sealMark=pen(swell,lamp,.92,.91);
+  const tailInk=pen(swell,lamp,.88,.62);
+  const eyeLine=pen(swell,ink,1.18,.77);
+  const cheek=washIn(swell,amberDye,.93);
+  function wingLayers(name,before){
+    const g=node('g',form,{'class':'mei-fan mei-'+name},before);
+    return {
+      g, ground:washIn(g,name==='far'?duskDye:wingDye),
+      edge:pen(g,ink,.8,.75), shadow:washIn(g,ink,.24),
+      light:washIn(g,amberDye,.71), split:washIn(g,ink,.29),
+      barbs:pen(g,lamp,.75,.65), veil:washIn(g,wingDye,.92),
+      secondary:washIn(g,lamp,.48), shaft:pen(g,lamp,.91,.84),
+      shoulder:washIn(g,amberDye,.88), fold:pen(g,ink,.81,.67),
+      paper:washIn(g,'url(#mei-fold-fibre)',.42)
+    };
+  }
+  const upper=wingLayers('far',disc), lower=wingLayers('near',outline);
+  const outlineInk=outline;
+  attr(disc,'fill',bodyDye);
+  const faceInks=[seaDye,duskDye,wingDye,amberDye,bodyDye,amberDye,duskDye,wingDye];
+  faces.forEach((e,i)=>attr(e,'fill',faceInks[i]));
+  // Keep the cheek, eye, and scale strokes inside one sheet while the fins unfold.
+  attr(ornament,'clip-path','url(#mei-morph-edge)');
+  function stain(shot,night){
+    const a=stocks[shot.l.key],b=stocks[shot.r.key];
+    const dye=a.map((x,i)=>{
+      const B=parseInt(b[i].slice(1),16),A=parseInt(x.slice(1),16);
+      const D=parseInt(nightStock[i].slice(1),16);
+      const channel=k=>Math.round(mix(mix((A>>k)&255,(B>>k)&255,shot.k),(D>>k)&255,night));
+      return 'rgb('+channel(16)+','+channel(8)+','+channel(0)+')';
+    });
+    for(const [e,i] of wells)if(e.getAttribute('stop-color')!==dye[i])attr(e,'stop-color',dye[i]);
+    form.style.setProperty('--mei-ink',dye[8]);
+    form.style.setProperty('--mei-light',dye[7]);
+    form.style.setProperty('--mei-vermilion',dye[9]);
+  }
+  // Broad (far) and foreshortened (near) wings share a shoulder but not
+  // a mirror axis. The quills turn at the elbow and separate only at their tips.
+  function fan(V,near,bird,fish){
+    const layer=near?lower:upper, start=near?20:16;
+    const shoulder=V[near?10:3], back=V[near?11:2];
+    const [elbow,first,mid,inner]=V.slice(start,start+4);
+    const fanAmount=bird+fish, sign=near?1:-1;
+    const bow=shift(tuple(shoulder,elbow,.46),bird*(near?26:12),-bird*(near?3:13));
+    const turn=shift(tuple(elbow,first,.52),bird*(near?18:-10),sign*bird*(near?8:29));
+    const tips=near?[0,.069,.147,.227,.319,.413,.52,.628,.72,.797,.87,.942,1]:
+                    [0,.074,.15,.246,.354,.472,.593,.688,.769,.847,.926,1];
+    const leans=near?[0,.031,.044,.017,.033,.01,-.024,.012,-.019,.013,-.012,.008,0]:
+                     [0,.046,.065,.026,.01,-.01,.024,-.04,.017,-.02,.018,0];
+    function outer(t){
+      const nodes=[first,mid,inner,back];
+      const r=t<.42?t/.42:t<.8?1+(t-.42)/.38:2+(t-.8)/.2;
+      const j=min(2,Math.floor(r));
+      const q=tuple(nodes[j],nodes[j+1],r-j);
+      const z=[0,1].map(k=>spline(nodes[max(0,j-1)][k],nodes[j][k],nodes[j+1][k],nodes[min(3,j+2)][k],r-j,.39));
+      return tuple(q,z,fanAmount);
+    }
+    function socket(t){
+      return quad(tuple(elbow,shoulder,.05),tuple(shoulder,elbow,.33),tuple(back,shoulder,.09),t);
+    }
+    const ends=tips.map((t,i)=>tuple(outer(t),socket(t),-leans[i]*bird));
+    const lift=near?.33:.36;
+    const lobe=bird+fish*.34;
+    let d=M(shoulder)+Q(bow,elbow)+Q(turn,first);
+    const shade=[],bright=[],shafts=[],carved=[],coverts=[],barbs=[],veils=[];
+    for(let i=0;i<tips.length-1;i++){
+      const t=tips[i],u=tips[i+1],a=socket(t), b=socket(u);
+      const l=ends[i], r=ends[i+1], crown=outer(t+(u-t)*.81);
+      const spine=tuple(a,b,.5), apex=tuple(l,r,.24);
+      const cut=tuple(crown,spine,lobe*(i===tips.length-2?0:(i<5?lift:.19)*(1-t*.68)));
+      const bevel=tuple(l,r,lobe*(i<6?.19:.35));
+      const hinge=tuple(tuple(l,r,.51),cut,.38);
+      const heel=tuple(tuple(l,r,.91),r,.45);
+      d+=Q(tuple(l,bevel,.67),bevel)+Q(hinge,cut)+Q(heel,r);
+      const lead=shift(tuple(a,l,.5),-sign*bird*3,sign*bird*4);
+      const sides=M(a)+Q(lead,l)+L(bevel)+Q(hinge,cut)+L(b)+'Z';
+      (i%3===1?bright:shade).push(sides);
+      const startQ=tuple(spine,apex,.14),endQ=tuple(l,cut,.17);
+      const bend=shift(tuple(startQ,endQ,.55),-sign*3*bird,sign*bird*3);
+      shafts.push(M(startQ)+Q(bend,endQ));
+      carved.push(M(tuple(startQ,b,.18))+Q(bend,l)+L(tuple(startQ,a,.06))+'Z');
+      if(i<8){
+        for(let f=0;f<4;f++){
+          const s=.48+.081*f;
+          const g=quad(startQ,bend,endQ,s);
+          const tooth=tuple(tuple(b,cut,min(.97,s+.126)),g,.19);
+          barbs.push(M(g)+Q(shift(tuple(g,tooth,.5),0,-sign*1.46),tooth));
+        }
+      }
+      // Shorter, round-ended coverts overlap the long primaries. Secondary
+      // filaments are shorter on the far wing and deliberately out of phase.
+      const t0=.52+.12*sin(PI*t)+.044*cos(i*2.1);
+      const scallop=tuple(spine,apex,t0);
+      const root=tuple(a,l,.22),tip=tuple(b,cut,.24);
+      coverts.push(M(a)+L(root)+Q(scallop,tip)+L(b)+'Z');
+      const cap=tuple(spine,apex,t0*.94);
+      veils.push(M(tuple(a,l,.14))+Q(cap,tuple(b,cut,.16))+
+        Q(tuple(spine,apex,t0*.82),tuple(a,l,.14))+'Z');
+      veils.push(M(tuple(a,l,.02))+Q(tuple(spine,apex,.58*t0),tuple(b,cut,.1))+
+        Q(tuple(spine,apex,t0*.49),tuple(a,l,.02))+'Z');
+    }
+    d+='Z';
+    place(layer.ground,d);place(layer.paper,d);place(layer.edge,d);
+    place(layer.shadow,shade.join(''));place(layer.light,bright.join(''));
+    place(layer.split,carved.join(''));place(layer.shaft,shafts.join(''));
+    place(layer.barbs,barbs.join(''));place(layer.veil,coverts.join(''));
+    place(layer.secondary,veils.join(''));
+    const joint=tuple(shoulder,back,.54),weft=tuple(elbow,first,.21);
+    const where=M(shoulder)+Q(bow,elbow)+L(weft)+Q(tuple(elbow,joint,.47),joint)+L(back)+'Z';
+    place(layer.shoulder,where);
+    place(layer.fold,line(back,elbow,shoulder)+M(joint)+Q(tuple(elbow,joint,.52),weft));
+    cssAlpha(layer.barbs,bird*.38+fish*.18);cssAlpha(layer.veil,bird*.77);
+    cssAlpha(layer.secondary,bird*.71);cssAlpha(layer.shaft,bird*.84+fish*.62);
+    cssAlpha(layer.shadow,bird*.36+fish*.18);cssAlpha(layer.light,bird*.53+fish*.31);
+    cssAlpha(layer.split,fanAmount*.22);cssAlpha(layer.fold,.44+bird*.27);
+    cssAlpha(layer.shoulder,.48+bird*.19);
+    return d;
+  }
+  function flank(V,fish,bird){
+    // Scale rows ride an arched lateral line. Their centres are staggered
+    // and their apertures compress towards the tail, rather than tiling a box.
+    const scales=[],gleams=[];
+    if(fish>.001){
+      const roof=shift(V[3],0,-7*fish), floor=shift(V[10],0,10*fish);
+      for(let j=0;j<6;j++){
+        for(let i=0;i<11;i++){
+          const t=.074+(i+(j%2)*.51)*.067;
+          const a=quad(V[1],roof,V[4],t), b=quad(V[12],floor,V[9],t);
+          const r=.115+.145*j+.044*sin(t*7+.17*j);
+          const m=tuple(a,b,r), s=6.7+8.8*t, h=(b[1]-a[1])*.098;
+          const u=shift(m,0,-h),v=shift(m,-2.1*s,-h*.05),w=shift(m,-.16*s,h);
+          scales.push(M(u)+Q(v,w));
+          if((j+i*3)%5<2)gleams.push(M(u)+Q(v,w)+Q(shift(v,s*.71,h*.23),u)+'Z');
+        }
       }
     }
-    attr(wing,'d',strokes.join(' '));
-    attr(shadow,'d',path([V[2],V[3],V[4],V[5],V[16],V[15],V[1]],true));
-    const eyePoint=tuple(V[6],V[17],.39);
-    setPose(birdEye,eyePoint[0],eyePoint[1]);
-    const tails=[];
+    place(fishScales,scales.join(''));place(extraScales,gleams.join(''));
+    cssAlpha(fishScales,fish*.68);cssAlpha(extraScales,fish*.36);
+    const at=tuple(V[4],V[9],.51), line1=tuple(V[1],V[12],.44);
+    const fin=tuple(V[15],V[10],.22), plum=tuple(V[4],V[15],.23);
+    const curve=tuple(V[1],V[3],.69);
+    const sweep=shift(tuple(V[4],V[10],.43),-24*fish,0);
+    place(gillDye,M(plum)+Q(sweep,V[10])+Q(V[9],V[7])+L(V[6])+L(V[5])+'Z');
+    place(gillCut,M(plum)+Q(sweep,V[10])+M(tuple(V[4],plum,.6))+
+      Q(shift(sweep,14,2),tuple(V[10],V[9],.35))+M(line1)+Q(shift(curve,0,9),at)+
+      M(tuple(V[9],V[8],.39))+Q(tuple(V[7],at,.42),V[7]));
+    cssAlpha(gillDye,.76*fish);cssAlpha(gillCut,.88*fish);
+    const plume=tuple(V[5],V[7],.37), upperJaw=tuple(V[7],V[8],.37);
+    const throat=tuple(V[9],V[10],.3), chin=tuple(V[8],V[9],.39);
+    const brow=tuple(V[5],V[6],.58);
+    const accent=tuple(V[3],V[9],.41);
+    place(cheek,M(upperJaw)+Q(plume,brow)+L(V[6])+L(V[7])+Q(V[8],chin)+
+        Q(tuple(V[4],V[8],.72),throat)+Q(tuple(accent,V[5],.54),upperJaw)+'Z');
+    cssAlpha(cheek,bird*.95);
+    place(wing,M(V[2])+Q(accent,V[5])+M(tuple(V[3],V[15],.22))+Q(tuple(V[4],V[9],.49),chin)+
+      M(tuple(V[2],V[11],.66))+Q(V[15],V[9]));
+    cssAlpha(wing,.8*bird);
+    place(shadow,polygon(V[2],V[15],V[3]));cssAlpha(shadow,.55*bird);
+    // One position and a single glint, from first gill to hooked beak.
+    const pupil=tuple(tuple(V[5],V[6],.33),tuple(V[4],V[8],.78),.52);
+    setPose(eye,...pupil,1.09);setPose(birdEye,...pupil,1.23);
+    cssAlpha(eye,fish*.98);cssAlpha(birdEye,bird*.98);
+    place(eyeLine,M(shift(pupil,-21,-2))+Q(shift(pupil,-2,-10),shift(pupil,10,-6))+
+      M(shift(pupil,9,6))+Q(tuple(V[6],V[8],.58),V[7])+M(V[6])+Q(shift(pupil,21,-4),V[8]));
+    cssAlpha(eyeLine,bird*.86+fish*.28);
+    const penLines=[];
     for(let i=0;i<9;i++){
-      const tip=tuple(V[14],V[0],i/8), attach=tuple(V[15],V[1],.17+i*.069);
-      tails.push('M'+pt(attach)+' Q'+pt(tuple(attach,tip,.59))+' '+pt(tip));
+      const u=i/8;
+      const tip=u<.5?tuple(V[0],V[14],u*2):tuple(V[14],V[13],u*2-1);
+      const base=tuple(V[1],V[12],u);
+      penLines.push(M(tuple(base,tip,.06))+Q(shift(tuple(base,tip,.48),-4,5*sin(u*2*PI)),tuple(base,tip,.94)));
     }
-    attr(birdTail,'d',tails.join(' '));
+    place(tailInk,penLines.join(''));cssAlpha(tailInk,fish*.73);
+    place(birdTail,penLines.join(''));cssAlpha(birdTail,bird*.89);
+    return fin;
   }
-  function fishDetails(V,amount) {
-    cssAlpha(eye,amount*.78);cssAlpha(fishScales,amount*.77);
-    if(amount<.001)return;
-    const e1=tuple(V[5],V[6],.56), e2=tuple(e1,V[15],.23);
-    setPose(eye,e2[0],e2[1]);
-    const lines=[];
-    for(let i=0;i<35;i++){
-      const run=i%7, row=(i/7)|0;
-      const across=tuple(V[12],V[15],.24+.078*run);
-      const upper=tuple(V[2],V[5],.43+.076*run);
-      const down=tuple(V[10],V[8],.32+.074*run);
-      const q=tuple(upper,down,.22+.127*row);
-      q[0]=mix(q[0],across[0],.15);
-      lines.push('M'+pt([q[0]-5,q[1]-5])+' Q'+pt([q[0]+9,q[1]])+' '+pt([q[0]-5,q[1]+5]));
-    }
-    lines.push('M'+pt(tuple(V[5],V[6],.4))+' Q'+pt(V[15])+' '+pt(tuple(V[7],V[8],.49)));
-    attr(fishScales,'d',lines.join(' '));
-  }
-  function foldSurface(V,v,ash,split,chapter,tier,fish,peng,featherY) {
-    const perimeter=V.slice(0,12);
-    const contour=path(perimeter,true);
-    for(const e of [clip,disc,outline])attr(e,'d',contour);
-    faces.forEach((e,i)=>attr(e,'d',path(panels[i].map(k=>V[k]),true)));
-    const seams=[[0,12,13,16,3],[12,14,15,6],[4,14,17,10],[11,12,14,8],[3,16,14,6],[12,17,15,7]];
-    attr(seam,'d',seams.map(t=>path(t.map(i=>V[i]))).join(' '));
-    const repairs=Array.from({length:12},(_,i)=>{
-      const q=tuple(V[4],V[9],i*.026+.29), d=tuple(V[2],V[7],i*.044+.27);
-      return path([tuple(q,d,.34),tuple(q,d,.38+i*.012)]);
-    }).join(' ');
-    attr(mend,'d',repairs);
-    colorsIfNeeded(chapter,ash,tier);
-    const cold=max(fish,peng);
+  function foldSurface(V,shot,night,split) {
+    const {fish,peng:bird}=shot, animal=bird+fish;
+    const amount=key=>mix(+(shot.l.key===key),+(shot.r.key===key),shot.k);
+    const boat=amount('boat'), blade=amount('blade');
+    stain(shot,night);
+    const bend=(i,j,dx,dy)=>shift(tuple(V[i],V[j],.5),dx,dy);
+    const body=M(V[0])+Q(bend(0,1,0,fish*27),V[1])+Q(bend(1,2,-4*fish,0),V[2])+
+      Q(bend(2,3,-8*fish,-fish*15-bird*5),V[3])+Q(bend(3,4,0,-6*fish+bird*3),V[4])+
+      Q(bend(4,5,1*bird,-fish*6-bird*8),V[5])+Q(bend(5,6,5*bird,-fish*6-bird*8),V[6])+
+      Q(bend(6,7,fish*5+bird*16,-fish*4-bird*13),V[7])+Q(bend(7,8,fish*3,-5*bird),V[8])+
+      Q(bend(8,9,0,5*fish-4*bird),V[9])+Q(bend(9,10,0,fish*7+7*bird),V[10])+
+      Q(bend(10,11,0,fish*18+7*bird),V[11])+Q(bend(11,12,-8*fish,-2*fish),V[12])+
+      Q(bend(12,13,0,-29*fish),V[13])+Q(bend(13,14,9*fish,-7*bird),V[14])+
+      Q(bend(14,0,6*fish,1*bird),V[0])+'Z';
+    place(clip,body);place(disc,body);
+    const far=fan(V,false,bird,fish),near=fan(V,true,bird,fish);
+    const contour=body+far+near;
+    place(outlineInk,contour);
+    const pts=[
+      [0,1,12,13,14],[1,2,15,12],[2,3,4,15],[4,5,6,7,15],
+      [7,8,9,10,15],[10,11,15],[11,12,15],[0,12,11,9,7,15]
+    ];
+    const weight=[1,.43,.65,.49,.61,.85,.38,.18];
     faces.forEach((e,i)=>{
-      if(cold>.08&&i!==2) attr(e,'fill',pigment(palette[chapter][i],i%4===2?'#b68f81':peng>fish?'#9d8790':'#8ca396',cold*.86));
-      else attr(e,'fill',baseTone(chapter,ash,tier,i));
+      place(e,polygon(...pts[i].map(k=>V[k])));
+      cssAlpha(e,weight[i]*(i?.92-.28*animal:1));
     });
-    wingDetails(V,peng,featherY);
-    fishDetails(V,fish);
-    const threads=lines.map(([k,l,m,n])=>{
-      const q=tuple(V[0],V[6],k), dz=tuple(V[2],V[10],l);
-      const q0=tuple(q,dz,.22+.21*m);
-      return path([q0,p(q0[0]+9+46*n,q0[1]+(m-.42)*14)]);
-    }).join(' ');
-    attr(brush,'d',threads);
-    for(let i=0;i<4;i++){
-      const spread=split*(i%2?.84:1);
-      const a=(i%2?1:-1)*(1+(i%2?1:-1)*.07*spread);
-      attr(twins[i],'d',i%2===0?contour:path([V[0],V[13],V[6],V[14],V[1]]));
-      setPose(twins[i],(i%2?1:-1)*182*spread,(i%2?-1:1)*43*spread,a,(i%2?1:-1)*42*spread);
+    const peak=V[16], center=V[15],base=tuple(V[11],center,.14);
+    const port=tuple(V[12],V[1],.54),bow=tuple(V[7],V[9],.64);
+    place(boatFold,polygon(peak,port,base,bow));cssAlpha(boatFold,boat);
+    place(boatShade,polygon(peak,base,bow));cssAlpha(boatShade,boat*.52);
+    place(bodyShadow,polygon(V[0],V[1],V[2],center,V[7],V[6],V[5],V[4],V[3],V[2],V[1]));
+    cssAlpha(bodyShadow,.73-.56*animal);
+    place(bodyFlash,polygon(V[0],center,V[7],V[9],V[11],V[12]));cssAlpha(bodyFlash,.27+.54*boat);
+    place(rim,line(V[0],center,V[7])+line(V[12],center,V[11])+line(center,V[9]));
+    cssAlpha(rim,.23+.62*boat+.46*blade);
+    place(seam,line(peak,center,V[7])+line(V[1],center,V[10])+line(center,V[12]));
+    cssAlpha(seam,.48-.35*animal);
+    const creases=[];
+    for(let i=0;i<5;i++){
+      const k=i*.16+.071;
+      creases.push(line(tuple(V[1],V[2],k),tuple(V[12],center,k+.03),tuple(V[1],V[2],k+.15)));
     }
-    cssAlpha(duplex,split*.88);
-    cssAlpha(mend,.41+.24*sin(v*.03));
+    creases.push(line(V[2],center,V[3]),line(V[12],center,V[11]),line(V[16],center,V[20]));
+    creases.push(line(tuple(center,V[3],.36),tuple(V[4],V[7],.57),V[7],tuple(V[10],V[7],.43),tuple(center,V[11],.28)));
+    place(bladeScore,creases.join(''));cssAlpha(bladeScore,.74*blade+.26*amount('staff'));
+    const fin=flank(V,fish,bird);
+    // The small cinnabar mark on the bow remains readable at each change of
+    // material. Its lower edge opens into the fish's folded pectoral fin.
+    const mark=tuple(tuple(V[0],center,.46),V[12],.26);
+    const stamp=tuple(tuple(mark,tuple(V[2],center,.34),blade),tuple(V[4],V[9],.54),animal);
+    setPose(seal,...stamp,1,boat*14-bird*29);setPose(sealMark,...stamp,1,boat*14-bird*29);
+    place(seal,'M-7 -6 6 -6 6 6 -7 6Z');
+    place(sealMark,'M-4 -4H3V3H-4V-1H0V1M-1 -4V-2H3');
+    cssAlpha(seal,.95-.15*animal);cssAlpha(sealMark,.9);
+    const mendStart=tuple(V[4],V[9],.54);
+    const fold=shift(fin,-42*fish,19*fish);
+    const tip=tuple(fold,mendStart,.14);
+    const edge=shift(tuple(fold,mendStart,.38),13*fish,12*fish);
+    place(mend,M(mendStart)+Q(shift(fin,-14*fish,-8*fish),fold)+Q(edge,mendStart)+'Z'+
+      M(mendStart)+Q(fin,tip));
+    cssAlpha(mend,.62*fish);
+    const fibres=lines.map(([k,l,m,n])=>{
+      const a=tuple(V[1],V[7],k), b=tuple(V[12],V[9],l);
+      const q=tuple(a,b,.14+.83*m);
+      return line(q,shift(q,5+35*n,(m-.53)*8));
+    });
+    place(brush,fibres.join(''));cssAlpha(grain,.64-.26*animal-.34*night);
+    for(let i=0;i<4;i++){
+      const side=i<2?-1:1;
+      const opening=split*(side<0?.95:1);
+      place(twins[i],i%2?line(V[0],center,V[7]):contour);
+      setPose(twins[i],side*95*opening,side*35*opening,1-.13*opening,side*30*opening);
+    }
+    cssAlpha(duplex,.88*sin(PI*split));
   }
-  let paintPalette='';
-  function colorsIfNeeded(ch,ash,tier){
-    const key=[ch,ash>.45,tier].join(':');
-    if(key!==paintPalette){colours(ch,ash,tier);paintPalette=key;}
-  }
-
   function currentSections(W, X,Y,A,scale,stage,light,ash) {
     const f=W>959?1.6:1.17;
     const T=.014*Y, x0=X-320*scale*f, y0=Y+95*scale*f;
@@ -319,7 +545,7 @@
       const x=x0+(j+1)*.082*(x3-x0);
       attr(seams[i],'d','M'+pt(p(x, y0+delta))+' C'+pt(p(x1,y1+delta+j*38))+' '+pt(p(x2,y2+delta-j*35))+' '+pt(p(x3-j*57,y3+delta*.72)));
     }
-    const l0=stage==='paper-blade'?.83:stage==='wide-fold'?.79:.61;
+    const l0=stage==='blade'?.83:stage==='wide-fold'?.79:.61;
     cssAlpha(one('.mei-morph-seam'),light*l0);
   }
 
@@ -339,9 +565,10 @@
       launchStage.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);
       setPose(originalInk,...pose);
     }
-    if(location==='morph' || location==='gone') originalInk.style.visibility='hidden';
+    // Anchor jumps can skip every frame of the bridge. A stale launch-stage
+    // node must not float above the prose, or reappear on the final river.
+    originalInk.style.visibility=location==='morph'||location==='gone'?'hidden':'visible';
     if((location==='main'||location==='river')&&was!==location)cssAlpha(originalInk,1);
-    else originalInk.style.visibility='visible';
   }
   function startBridge(refine=false){
     if(!geometry)return;
@@ -410,12 +637,13 @@
     const rawOut=ratio(scrollY,imprint,resolved);
     const vanish=smooth(ratio(rawIn,.25,.89))*(1-smooth(rawOut));
     const ash=smooth(ratio(rawIn,.53,1))*(1-smooth(ratio(rawOut,.12,.9)));
-    const split=smooth(rawIn)*(1-smooth(ratio(scrollY,zero-4,zero+94)));
+    const split=smooth(rawIn);
     const strand=blended.k>.76?blended.r.mark:blended.l.mark;
     const introBlend=smooth(ratio(scrollY,startP,startP+108));
     const phase=scrollY<yStart-34?'hidden':arrived?'arrived':inWater?'river':'morphing';
     const dark=chapter===3;
-    const inkMask=dark?0:smooth(ratio(scrollY,loc[3].t-270,loc[3].t-90))*(1-smooth(ratio(scrollY,loc[3].t-45,loc[3].t)));
+    const twilight=smooth(ratio(scrollY,loc[3].t-165,loc[3].t+155));
+    const inkMask=smooth(ratio(scrollY,loc[3].t-485,loc[3].t-260))*(1-twilight);
     art.dataset.paperScene=dark?'deep':chapter===2?'plum':'day';
     art.dataset.phase=phase;art.dataset.chapter=scrollY<0?'0':String(chapter+1);
     art.dataset.milestone=arrived?'washed-away':inWater?'river-mouth':strand;
@@ -438,22 +666,32 @@
     } else {
       settle(arrived?'gone':'morph');
     }
-    foldSurface(V,scrollY,ash,split,chapter,strand==='ink-staff',blended.fish,blended.peng,scrollY);
-    cssAlpha(form,morphAlpha);
+    foldSurface(V,blended,twilight,split);
+    const closeLine=loc[3].p[3];
+    const hush=smooth(ratio(scrollY,closeLine.t-11,closeLine.t+24))*(1-smooth(ratio(scrollY,closeLine.b,closeLine.b+49)));
+    const plumMargin=smooth(ratio(scrollY,loc[2].p[0].b-65,loc[2].p[0].b+25))*(1-twilight);
+    cssAlpha(form,morphAlpha*(.665+.09*twilight-.135*plumMargin)*(1-.69*hush));
     cssAlpha(group,lit*(1-vanish*.22)*(1-landEnd));
-    cssAlpha(one('.mei-night-emboss'),inkMask*.42);
+    cssAlpha(one('.mei-night-emboss'),inkMask*.52);
     cssAlpha(launchStage,1);
     stills.forEach((el,i)=>cssAlpha(el,.20+(chapter===i?.42:0)));
     setPose(group,blended.x,ry,blended.s,dir);
     currentSections(W,blended.x,ry,dir,blended.s,strand,inkShow,ash);
 
-    for(let i=0;i<grains.length;i++){
-      const {e,x,y,power}=grains[i], k=x*PI*2, radius=14+(69+124*power)*ash;
-      const from=-178+360*x, to=cos(k)*radius, yy=sin(k)*radius*.48;
-      const gx=mix(from,to,ash*.81)+ash*27*sin(k*3+rawOut*3), gy=mix(16+(y-.48)*92,yy,ash);
-      setPose(e,gx,gy,.49+(power*1.7)*(1-rawOut),x*360+gy*.31);
-      cssAlpha(e,inkShow*((i<26?.16:.02)+(i<88?.75:.31)*ash));
+    // Flecks leave the paper on opposed arcs. On a backwards scroll every
+    // fleck retraces its own path instead of respawning at a random position.
+    const cloud=ash*(1-.35*rawOut);
+    if(cloud>.001 || !grainGroup.hasAttribute('opacity')){
+      for(const {e,x,y,power} of grains){
+        const side=x<.5?-1:1, radial=13+power*151;
+        const theta=(x*2+rawOut*.18)*PI+side*ash*(1.3+y*.93);
+        const gx=mix(-166+341*x,cos(theta)*radial,ash);
+        const gy=mix((y-.5)*26,sin(theta)*radial*.72,ash);
+        setPose(e,gx,gy,.49+power*(1.9-.94*rawOut),x*360+side*ash*75+gy*.47);
+        cssAlpha(e,.24+.73*power);
+      }
     }
+    attr(grainGroup,'opacity',num(inkShow*cloud));
     const pet=chapter===2 ? sin(PI*ratio(scrollY,loc[2].p[0].t,loc[2].p[1].b)) : 0;
     cssAlpha(leaf,pet*(1-ash)*(1-blended.peng));
     if(pet>0)setPose(leaf,-130+120*pet,40+51*pet,1.41+pet*.6,dir*5+scrollY*.26);
